@@ -1,4 +1,9 @@
-import type { MessageLabel, PendingTaskTypes } from 'stream-chat';
+import type {
+  MessageLabel,
+  PendingTaskTypes,
+  ScheduledMessageFailureReason,
+  ScheduledMessageStatus,
+} from 'stream-chat';
 
 import type { ValueOf } from '../types/types';
 
@@ -200,6 +205,7 @@ export const tables: Tables = {
       ownMarks: 'TEXT',
       poll_id: 'TEXT',
       reactionGroups: 'TEXT',
+      scheduledAt: 'INTEGER',
       shared_location: 'TEXT',
       text: "TEXT DEFAULT ''",
       type: 'TEXT',
@@ -334,6 +340,34 @@ export const tables: Tables = {
     ],
     primaryKey: ['messageId'],
   },
+  scheduledMessages: {
+    columns: {
+      channel: 'TEXT',
+      cid: 'TEXT NOT NULL',
+      createdAt: 'INTEGER',
+      failureReason: 'TEXT',
+      id: 'TEXT NOT NULL',
+      status: 'TEXT NOT NULL',
+      updatedAt: 'INTEGER',
+      userId: 'TEXT',
+    },
+    foreignKeys: [
+      {
+        column: 'id',
+        onDeleteAction: 'CASCADE',
+        referenceTable: 'messages',
+        referenceTableColumn: 'id',
+      },
+    ],
+    indexes: [
+      {
+        columns: ['cid', 'status'],
+        name: 'index_scheduled_messages',
+        unique: false,
+      },
+    ],
+    primaryKey: ['id'],
+  },
   users: {
     columns: {
       banned: 'BOOLEAN DEFAULT FALSE',
@@ -460,6 +494,8 @@ export type Schema = {
     shared_location: string;
     type: MessageLabel;
     updatedAt: number | null;
+    /** Set only on the message of a scheduled message, which no message list shows. */
+    scheduledAt?: number | null;
     text?: string;
     userId?: string;
   };
@@ -533,6 +569,17 @@ export type Schema = {
     messageId: string;
     updatedAt: number | null;
     userId: string;
+  };
+  scheduledMessages: {
+    cid: string;
+    createdAt: number | null;
+    id: string;
+    status: ScheduledMessageStatus;
+    updatedAt: number | null;
+    /** The channel as the scheduled message describes it, for a list across channels. */
+    channel?: string;
+    failureReason?: ScheduledMessageFailureReason | null;
+    userId?: string;
   };
   users: {
     id: string;

@@ -14,9 +14,10 @@ export const deleteMessagesForChannel = async ({
   execute?: boolean;
 }) => {
   // `createdAt` holds unix nanoseconds, so the cutoff is one too and the comparison is numeric.
+  // Truncating a channel leaves its scheduled messages scheduled.
   const timestamp = truncated_at ?? nowNs();
   const query: [string, (string | number)[]] = [
-    `DELETE FROM messages WHERE cid = ? AND createdAt <= ?`,
+    `DELETE FROM messages WHERE cid = ? AND createdAt <= ? AND scheduledAt IS NULL`,
     [cid, timestamp],
   ];
 

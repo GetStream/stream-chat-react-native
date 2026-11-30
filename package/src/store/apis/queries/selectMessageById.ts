@@ -32,7 +32,7 @@ export const selectMessageForId = async (
       SELECT
       *
       FROM messages
-      WHERE id = ?
+      WHERE id = ? AND scheduledAt IS NULL
     ) a
     LEFT JOIN
       users b

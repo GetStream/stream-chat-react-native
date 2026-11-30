@@ -78,6 +78,12 @@ export class OfflineDB extends AbstractOfflineDB {
 
   getReactions = api.getReactionsForFilterSort;
 
+  upsertScheduledMessages = api.upsertScheduledMessages;
+
+  getScheduledMessages = api.getScheduledMessages;
+
+  deleteScheduledMessages = api.deleteScheduledMessages;
+
   getMessageMarks = api.getMessageMarks;
 
   addPendingTask = api.addPendingTask;

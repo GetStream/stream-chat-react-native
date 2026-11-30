@@ -38,7 +38,7 @@ export const selectMessagesForChannels = async (
           ORDER BY createdAt DESC
         ) RowNum
       FROM messages
-      WHERE cid in (${questionMarks})
+      WHERE cid in (${questionMarks}) AND scheduledAt IS NULL
     ) a
     LEFT JOIN
       users b
