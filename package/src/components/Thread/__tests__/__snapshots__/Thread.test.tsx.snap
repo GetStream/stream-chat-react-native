@@ -1817,6 +1817,7 @@ exports[`Thread should match thread snapshot 1`] = `
                 {},
               ]
             }
+            testID="message-composer-measured-view"
           >
             <View
               style={

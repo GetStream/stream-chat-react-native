@@ -368,6 +368,26 @@ describe('ScheduledMessageList', () => {
     expect(screen.queryByTestId('scheduled-message-list-loading-skeleton')).toBeNull();
   });
 
+  it('shows a message the server is sending as sending and keeps it from being acted on', async () => {
+    const sending = generateScheduledMessage(channel, {
+      message: { text: 'On its way' },
+      status: 'sending',
+    });
+    const notify = jest.spyOn(client.notifications, 'add');
+    renderList();
+    ingest(channel, [sending]);
+
+    await waitFor(() => expect(screen.getByText('Sending…')).toBeTruthy());
+    expect(screen.queryByText('Uploading…')).toBeNull();
+
+    fireEvent.press(screen.getByTestId(`scheduled-message-item-${sending.id}`));
+
+    expect(screen.queryByTestId('scheduled-message-action-delete')).toBeNull();
+    expect(notify).toHaveBeenCalledWith(
+      expect.objectContaining({ message: 'Still sending. Try again in a moment.' }),
+    );
+  });
+
   it('shows a message being scheduled as uploading, then sending, and keeps it from being acted on', async () => {
     const upload = (() => {
       let resolve: (value: { file: string }) => void = () => undefined;

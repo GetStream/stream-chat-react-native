@@ -399,6 +399,7 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
                     wrapper,
                   ]
             }
+            testID='message-composer-measured-view'
           >
             {Input ? (
               <Input additionalTextInputProps={additionalTextInputProps} getUsers={getUsers} />

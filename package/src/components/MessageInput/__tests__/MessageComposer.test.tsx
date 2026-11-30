@@ -117,12 +117,7 @@ describe('MessageComposer', () => {
       const layout = {
         nativeEvent: { layout: { height, width: 400, x: 0, y: 0 } },
       };
-      const measuredView = screen.UNSAFE_root.find(
-        (node) =>
-          typeof node.type === 'string' &&
-          typeof node.props.onLayout === 'function' &&
-          String(node.props.onLayout).includes('setHeight'),
-      );
+      const measuredView = screen.getByTestId('message-composer-measured-view');
       act(() => measuredView.props.onLayout(layout));
       return heightStore?.store.getLatestValue().height;
     };
