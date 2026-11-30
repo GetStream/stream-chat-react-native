@@ -388,6 +388,26 @@ describe('ScheduledMessageList', () => {
     );
   });
 
+  it('lets a message being scheduled be acted on while its request waits in the offline queue', async () => {
+    const pending = {
+      ...generateScheduledMessage(channel, { message: { text: 'Queued' } }),
+      pending: true,
+      requestState: 'queued' as const,
+    };
+    const notify = jest.spyOn(client.notifications, 'add');
+    renderList();
+    ingest(channel, [pending]);
+    await waitFor(() => expect(screen.getByText('Sending…')).toBeTruthy());
+
+    fireEvent.press(screen.getByTestId(`scheduled-message-item-${pending.id}`));
+
+    await waitFor(() => expect(screen.getByTestId('scheduled-message-action-delete')).toBeTruthy());
+    expect(screen.getByTestId('scheduled-message-action-sendNow')).toBeTruthy();
+    expect(notify).not.toHaveBeenCalledWith(
+      expect.objectContaining({ message: 'Still sending. Try again in a moment.' }),
+    );
+  });
+
   it('shows a message being scheduled as uploading, then sending, and keeps it from being acted on', async () => {
     const upload = (() => {
       let resolve: (value: { file: string }) => void = () => undefined;

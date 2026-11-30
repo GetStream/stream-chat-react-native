@@ -10,7 +10,7 @@ import { getScheduledMessageFailureText } from './utils/failureReason';
 import { hasDeletedQuote } from './utils/quote';
 
 import { formatScheduledDateTime } from './utils/scheduledTimeLabels';
-import { isScheduledMessageInFlight, isScheduledMessageUploading } from './utils/status';
+import { isScheduledMessageSending, isScheduledMessageUploading } from './utils/status';
 
 import { useChatContext } from '../../contexts/chatContext/ChatContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
@@ -67,7 +67,7 @@ export const ScheduledMessageListItem = ({
       : undefined;
 
   const isFailed = scheduledMessage.status === SCHEDULED_MESSAGE_STATUS.Failed;
-  const isInFlight = isScheduledMessageInFlight(scheduledMessage);
+  const isSending = isScheduledMessageSending(scheduledMessage);
   const failureText = isFailed
     ? getScheduledMessageFailureText(t, scheduledMessage)
     : hasDeletedQuote(scheduledMessage)
@@ -160,7 +160,7 @@ export const ScheduledMessageListItem = ({
                     {failureText}
                   </Text>
                 </View>
-              ) : isInFlight ? (
+              ) : isSending ? (
                 <View style={[styles.status, listItem.status]}>
                   <View style={[styles.statusIcon, listItem.statusIcon]}>
                     <Spinner height={components.iconSizeSm} width={components.iconSizeSm} />

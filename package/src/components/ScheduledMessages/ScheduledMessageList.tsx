@@ -18,7 +18,7 @@ import { useScheduledMessageList } from './hooks/useScheduledMessageList';
 import { ScheduledMessageListLoadingSkeleton } from './ScheduledMessageListLoadingSkeleton';
 
 import { formatScheduledDateTime } from './utils/scheduledTimeLabels';
-import { isScheduledMessageInFlight } from './utils/status';
+import { isScheduledMessageLocked } from './utils/status';
 
 import { useChatContext } from '../../contexts/chatContext/ChatContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
@@ -199,7 +199,7 @@ const ScheduledMessageListContent = ({
 
   const onPressItem = useCallback(
     (scheduledMessage: ScheduledMessageResponse) => {
-      if (isScheduledMessageInFlight(scheduledMessage)) {
+      if (isScheduledMessageLocked(scheduledMessage)) {
         notifyStillSending();
         return;
       }

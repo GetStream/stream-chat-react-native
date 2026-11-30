@@ -8,7 +8,7 @@ import type { IconsMap } from '../../../contexts/componentsContext/defaultCompon
 import type { TranslationContextValue } from '../../../contexts/translationContext/TranslationContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
 import type { ActionItem } from '../../../hooks/actions/types';
-import { isScheduledMessageInFlight } from '../utils/status';
+import { isScheduledMessageLocked } from '../utils/status';
 
 // Required lazily: a static import of defaultComponents.ts would form a cycle
 // (defaultComponents -> ScheduledMessageActionsSheet -> this file) and corrupt init order.
@@ -52,17 +52,18 @@ export type BuildDefaultScheduledMessageActionItems = (
 ) => ScheduledMessageActionItem[];
 
 /**
- * The default actions of a scheduled message, by its status: none while it is sending or still being scheduled; edit,
- * reschedule, send now and delete while it waits; edit, reschedule and delete once it failed; copy
- * and delete once its channel was deleted. Edit also needs `actions.edit`.
+ * The default actions of a scheduled message, by its status: none while the client's request for it
+ * is in flight or the server is sending it; edit, reschedule, send now and delete while it waits;
+ * edit, reschedule and delete once it failed; copy and delete once its channel was deleted; delete
+ * alone while its send now waits in the offline queue. Edit also needs `actions.edit`.
  */
 export const buildDefaultScheduledMessageActionItems: BuildDefaultScheduledMessageActionItems = ({
   actions,
   icons = getDefaultIcons(),
-  scheduledMessage: { failure_reason, pending, status },
+  scheduledMessage: { failure_reason, requestState, status },
   t,
 }) => {
-  if (isScheduledMessageInFlight({ pending, status })) return [];
+  if (isScheduledMessageLocked({ requestState, status })) return [];
 
   const copyMessageText: ScheduledMessageActionItem = {
     action: actions.copyMessageText,
@@ -84,6 +85,11 @@ export const buildDefaultScheduledMessageActionItems: BuildDefaultScheduledMessa
     failure_reason === SCHEDULED_MESSAGE_FAILURE_REASON.ChannelDeleted
   ) {
     return [copyMessageText, deleteItem];
+  }
+
+  // Its send now waits in the offline queue: it can only be taken back.
+  if (status === SCHEDULED_MESSAGE_STATUS.Sending && requestState === 'queued') {
+    return [deleteItem];
   }
 
   const items: ScheduledMessageActionItem[] = [];
