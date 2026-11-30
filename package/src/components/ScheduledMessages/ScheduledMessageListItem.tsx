@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { I18nManager, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import type { ScheduledMessageResponse } from 'stream-chat';
+import type { LocalScheduledMessage } from 'stream-chat';
 import { nsToDate, SCHEDULED_MESSAGE_STATUS, toScheduledMessagePreview } from 'stream-chat';
 
 import { getScheduledMessageChannel } from './hooks/useScheduledMessageActionHandlers';
@@ -10,6 +10,7 @@ import { getScheduledMessageFailureText } from './utils/failureReason';
 import { hasDeletedQuote } from './utils/quote';
 
 import { formatScheduledDateTime } from './utils/scheduledTimeLabels';
+import { isScheduledMessageInFlight, isScheduledMessageUploading } from './utils/status';
 
 import { useChatContext } from '../../contexts/chatContext/ChatContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
@@ -22,8 +23,8 @@ import { ChannelAvatar } from '../ui/Avatar/ChannelAvatar';
 import { Spinner } from '../UIComponents/Spinner';
 
 export type ScheduledMessageListItemProps = {
-  onPress: (scheduledMessage: ScheduledMessageResponse) => void;
-  scheduledMessage: ScheduledMessageResponse;
+  onPress: (scheduledMessage: LocalScheduledMessage) => void;
+  scheduledMessage: LocalScheduledMessage;
 };
 
 export const ScheduledMessageListItem = ({
@@ -66,7 +67,7 @@ export const ScheduledMessageListItem = ({
       : undefined;
 
   const isFailed = scheduledMessage.status === SCHEDULED_MESSAGE_STATUS.Failed;
-  const isSending = scheduledMessage.status === SCHEDULED_MESSAGE_STATUS.Sending;
+  const isInFlight = isScheduledMessageInFlight(scheduledMessage);
   const failureText = isFailed
     ? getScheduledMessageFailureText(t, scheduledMessage)
     : hasDeletedQuote(scheduledMessage)
@@ -159,7 +160,7 @@ export const ScheduledMessageListItem = ({
                     {failureText}
                   </Text>
                 </View>
-              ) : isSending ? (
+              ) : isInFlight ? (
                 <View style={[styles.status, listItem.status]}>
                   <View style={[styles.statusIcon, listItem.statusIcon]}>
                     <Spinner height={components.iconSizeSm} width={components.iconSizeSm} />
@@ -171,7 +172,9 @@ export const ScheduledMessageListItem = ({
                       listItem.statusText,
                     ]}
                   >
-                    {t('scheduledMessages.sending.label', 'Sending…')}
+                    {isScheduledMessageUploading(scheduledMessage)
+                      ? t('scheduledMessages.uploading.label', 'Uploading…')
+                      : t('scheduledMessages.sending.label', 'Sending…')}
                   </Text>
                 </View>
               ) : null}

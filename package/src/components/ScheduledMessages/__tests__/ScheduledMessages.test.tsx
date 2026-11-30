@@ -368,6 +368,75 @@ describe('ScheduledMessageList', () => {
     expect(screen.queryByTestId('scheduled-message-list-loading-skeleton')).toBeNull();
   });
 
+  it('shows a message being scheduled as uploading, then sending, and keeps it from being acted on', async () => {
+    const upload = (() => {
+      let resolve: (value: { file: string }) => void = () => undefined;
+      const promise = new Promise<{ file: string }>((r) => {
+        resolve = r;
+      });
+      return { promise, resolve };
+    })();
+    jest.spyOn(client.uploadManager, 'upload').mockReturnValue(upload.promise as never);
+    let respond: (value: unknown) => void = () => undefined;
+    jest.spyOn(client, 'sendMessage').mockReturnValue(
+      new Promise((resolve) => {
+        respond = resolve;
+      }) as never,
+    );
+    const notify = jest.spyOn(client.notifications, 'add');
+    renderList();
+    ingest(channel, []);
+
+    let scheduling: Promise<unknown> = Promise.resolve();
+    act(() => {
+      scheduling = channel.messageOperations.scheduleMessage({
+        localMessage: {
+          attachments: [
+            {
+              localMetadata: {
+                file: { name: 'photo.png', type: 'image/png', uri: 'file://photo.png' },
+                id: 'upload-1',
+                uploadState: 'uploading',
+              },
+              type: 'image',
+            },
+          ],
+          id: 'pending-1',
+          text: 'With a photo',
+        } as never,
+        message: { id: 'pending-1', text: 'With a photo' },
+        options: { scheduled_at: new Date(Date.now() + 60 * 60 * 1000) },
+      });
+    });
+
+    await waitFor(() => expect(screen.getByText('Uploading…')).toBeTruthy());
+    fireEvent.press(screen.getByTestId('scheduled-message-item-pending-1'));
+    expect(screen.queryByTestId('scheduled-message-action-delete')).toBeNull();
+    expect(notify).toHaveBeenCalledWith(
+      expect.objectContaining({ message: 'Still sending. Try again in a moment.' }),
+    );
+
+    await act(async () => {
+      upload.resolve({ file: 'https://example.com/photo.png' });
+      await Promise.resolve();
+    });
+    await waitFor(() => expect(screen.getByText('Sending…')).toBeTruthy());
+    expect(screen.queryByText('Uploading…')).toBeNull();
+
+    const confirmed = generateScheduledMessage(channel, {
+      id: 'pending-1',
+      message: { text: 'With a photo' },
+    });
+    await act(async () => {
+      respond({ duration: '', message: { id: 'pending-1' }, scheduled_message: confirmed });
+      await scheduling;
+    });
+
+    expect(screen.queryByText('Sending…')).toBeNull();
+    fireEvent.press(screen.getByTestId('scheduled-message-item-pending-1'));
+    await waitFor(() => expect(screen.getByTestId('scheduled-message-action-delete')).toBeTruthy());
+  });
+
   it('deletes a scheduled message after the confirmation', async () => {
     const scheduledMessage = generateScheduledMessage(channel, { message: { text: 'To delete' } });
     const { data } = channel.state.getLatestValue();

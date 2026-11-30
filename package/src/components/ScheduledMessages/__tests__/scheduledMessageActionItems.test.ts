@@ -1,4 +1,4 @@
-import type { ScheduledMessageResponse } from 'stream-chat';
+import type { LocalScheduledMessage } from 'stream-chat';
 
 import type { IconsMap } from '../../../contexts/componentsContext/defaultComponents';
 import { buildDefaultScheduledMessageActionItems } from '../hooks/useScheduledMessageActionItems';
@@ -16,13 +16,13 @@ const actions = {
 };
 
 const idsFor = (
-  scheduledMessage: Pick<ScheduledMessageResponse, 'failure_reason' | 'status'>,
+  scheduledMessage: Pick<LocalScheduledMessage, 'failure_reason' | 'pending' | 'status'>,
   overrides: Partial<typeof actions> = {},
 ) =>
   buildDefaultScheduledMessageActionItems({
     actions: { ...actions, ...overrides },
     icons,
-    scheduledMessage: scheduledMessage as ScheduledMessageResponse,
+    scheduledMessage: scheduledMessage as LocalScheduledMessage,
     t,
   }).map(({ id }) => id);
 
@@ -48,6 +48,10 @@ describe('buildDefaultScheduledMessageActionItems', () => {
 
   it('offers nothing while the message is sending', () => {
     expect(idsFor({ status: 'sending' })).toEqual([]);
+  });
+
+  it('offers nothing while the message is still being scheduled', () => {
+    expect(idsFor({ pending: true, status: 'scheduled' })).toEqual([]);
   });
 
   it('leaves out edit when there is nowhere to edit', () => {

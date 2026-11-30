@@ -548,6 +548,7 @@ export type TranslationCatalog = {
   'scheduledMessages.tooSoon.error': 'Pick a time at least 1 minute from now';
   'scheduledMessages.tryAgain.label': 'Try again';
   'scheduledMessages.updateFailed.error': "Couldn't update the scheduled message. Try again";
+  'scheduledMessages.uploading.label': 'Uploading…';
   'scheduledMessages.usage.text': '{{ count }} of {{ max }} scheduled in this channel';
   'scheduledMessages.userLimit.error': "You've reached your limit of scheduled messages.";
   'scheduledMessages.userLimitCount.error': "You've reached your limit of {{ count }} scheduled messages.";

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import type { ScheduledMessageResponse } from 'stream-chat';
+import type { LocalScheduledMessage } from 'stream-chat';
 import { SCHEDULED_MESSAGE_FAILURE_REASON, SCHEDULED_MESSAGE_STATUS } from 'stream-chat';
 
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
@@ -8,6 +8,7 @@ import type { IconsMap } from '../../../contexts/componentsContext/defaultCompon
 import type { TranslationContextValue } from '../../../contexts/translationContext/TranslationContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
 import type { ActionItem } from '../../../hooks/actions/types';
+import { isScheduledMessageInFlight } from '../utils/status';
 
 // Required lazily: a static import of defaultComponents.ts would form a cycle
 // (defaultComponents -> ScheduledMessageActionsSheet -> this file) and corrupt init order.
@@ -40,7 +41,7 @@ export type ScheduledMessageActions = {
 export type ScheduledMessageActionItemsParams = {
   actions: ScheduledMessageActions;
   icons: IconsMap;
-  scheduledMessage: ScheduledMessageResponse;
+  scheduledMessage: LocalScheduledMessage;
   t: TranslationContextValue['t'];
 };
 
@@ -51,17 +52,17 @@ export type BuildDefaultScheduledMessageActionItems = (
 ) => ScheduledMessageActionItem[];
 
 /**
- * The default actions of a scheduled message, by its status: none while it is sending; edit,
+ * The default actions of a scheduled message, by its status: none while it is sending or still being scheduled; edit,
  * reschedule, send now and delete while it waits; edit, reschedule and delete once it failed; copy
  * and delete once its channel was deleted. Edit also needs `actions.edit`.
  */
 export const buildDefaultScheduledMessageActionItems: BuildDefaultScheduledMessageActionItems = ({
   actions,
   icons = getDefaultIcons(),
-  scheduledMessage: { failure_reason, status },
+  scheduledMessage: { failure_reason, pending, status },
   t,
 }) => {
-  if (status === SCHEDULED_MESSAGE_STATUS.Sending) return [];
+  if (isScheduledMessageInFlight({ pending, status })) return [];
 
   const copyMessageText: ScheduledMessageActionItem = {
     action: actions.copyMessageText,
@@ -126,7 +127,7 @@ export const getScheduledMessageActionItems: GetScheduledMessageActionItems = ({
 
 type UseScheduledMessageActionItemsParams = {
   actions: ScheduledMessageActions;
-  scheduledMessage: ScheduledMessageResponse;
+  scheduledMessage: LocalScheduledMessage;
   getScheduledMessageActionItems?: GetScheduledMessageActionItems;
 };
 
