@@ -1,12 +1,9 @@
 import { isPendingUpload, SCHEDULED_MESSAGE_STATUS } from 'stream-chat';
 import type { LocalScheduledMessage } from 'stream-chat';
 
-/** Whether a scheduled message shows as sending: it is still being scheduled, or being sent. */
-export const isScheduledMessageSending = ({
-  localMetadata,
-  status,
-}: Pick<LocalScheduledMessage, 'localMetadata' | 'status'>) =>
-  !!localMetadata?.pending || status === SCHEDULED_MESSAGE_STATUS.Sending;
+/** Whether the server is sending a scheduled message. */
+export const isScheduledMessageSending = ({ status }: Pick<LocalScheduledMessage, 'status'>) =>
+  status === SCHEDULED_MESSAGE_STATUS.Sending;
 
 /** Whether a message still being scheduled waits for its attachments to upload. */
 export const isScheduledMessageUploading = ({

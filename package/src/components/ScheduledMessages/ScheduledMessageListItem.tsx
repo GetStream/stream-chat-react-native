@@ -67,6 +67,7 @@ export const ScheduledMessageListItem = ({
       : undefined;
 
   const isFailed = scheduledMessage.status === SCHEDULED_MESSAGE_STATUS.Failed;
+  const isUploading = isScheduledMessageUploading(scheduledMessage);
   const isSending = isScheduledMessageSending(scheduledMessage);
   const failureText = isFailed
     ? getScheduledMessageFailureText(t, scheduledMessage)
@@ -160,7 +161,7 @@ export const ScheduledMessageListItem = ({
                     {failureText}
                   </Text>
                 </View>
-              ) : isSending ? (
+              ) : isUploading || isSending ? (
                 <View style={[styles.status, listItem.status]}>
                   <View style={[styles.statusIcon, listItem.statusIcon]}>
                     <Spinner height={components.iconSizeSm} width={components.iconSizeSm} />
@@ -172,7 +173,7 @@ export const ScheduledMessageListItem = ({
                       listItem.statusText,
                     ]}
                   >
-                    {isScheduledMessageUploading(scheduledMessage)
+                    {isUploading
                       ? t('scheduledMessages.uploading.label', 'Uploading…')
                       : t('scheduledMessages.sending.label', 'Sending…')}
                   </Text>

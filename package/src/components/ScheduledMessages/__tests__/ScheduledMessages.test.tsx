@@ -396,7 +396,8 @@ describe('ScheduledMessageList', () => {
     const notify = jest.spyOn(client.notifications, 'add');
     renderList();
     ingest(channel, [pending]);
-    await waitFor(() => expect(screen.getByText('Sending…')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('Queued')).toBeTruthy());
+    expect(screen.queryByText('Sending…')).toBeNull();
 
     fireEvent.press(screen.getByTestId(`scheduled-message-item-${pending.id}`));
 
@@ -407,7 +408,7 @@ describe('ScheduledMessageList', () => {
     );
   });
 
-  it('shows a message being scheduled as uploading, then sending, and keeps it from being acted on', async () => {
+  it('shows a message being scheduled as uploading, and keeps it from being acted on until its request settles', async () => {
     const upload = (() => {
       let resolve: (value: { file: string }) => void = () => undefined;
       const promise = new Promise<{ file: string }>((r) => {
@@ -459,8 +460,10 @@ describe('ScheduledMessageList', () => {
       upload.resolve({ file: 'https://example.com/photo.png' });
       await Promise.resolve();
     });
-    await waitFor(() => expect(screen.getByText('Sending…')).toBeTruthy());
-    expect(screen.queryByText('Uploading…')).toBeNull();
+    await waitFor(() => expect(screen.queryByText('Uploading…')).toBeNull());
+    expect(screen.queryByText('Sending…')).toBeNull();
+    fireEvent.press(screen.getByTestId('scheduled-message-item-pending-1'));
+    expect(screen.queryByTestId('scheduled-message-action-delete')).toBeNull();
 
     const confirmed = generateScheduledMessage(channel, {
       id: 'pending-1',
