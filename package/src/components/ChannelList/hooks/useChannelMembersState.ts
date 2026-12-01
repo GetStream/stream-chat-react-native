@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import type { Channel, ChannelMemberResponse } from 'stream-chat';
+import type { Channel, ChannelMemberResponse, ScheduledMessageChannelResponse } from 'stream-chat';
 
 import { useStateStore } from '../../../hooks/useStateStore';
 
@@ -71,24 +71,12 @@ export function useChannelMembersState(channel?: Channel, pick?: ChannelMemberPi
 }
 
 /**
- * What a response tells of a channel before its state is loaded, e.g. the `channel` of a scheduled
- * message: its name, image and some of its members.
- */
-export type ChannelSummary = {
-  image?: string;
-  member_count?: number;
-  members?: ChannelMemberResponse[];
-  name?: string;
-};
-
-/**
  * The channel's members, read reactively from its state like {@link useChannelMembersState}. While
  * that state holds none, e.g. for a channel that is not loaded, the summary's members stand in, by
  * user ID like the channel's.
  *
  * @param params.channel The channel.
- * @param params.channelSummary What a response tells of the channel, e.g. a scheduled message's
- * `channel`.
+ * @param params.channelSummary A scheduled message's `channel`, with its name, image and some members.
  * @param params.pick Picks the member fields the caller reads.
  * @returns The members by user ID.
  */
@@ -98,7 +86,7 @@ export const useChannelSummaryMembers = ({
   pick,
 }: {
   channel?: Channel;
-  channelSummary?: ChannelSummary;
+  channelSummary?: ScheduledMessageChannelResponse;
   pick?: ChannelMemberPick;
 }) => {
   const stateMembers = useChannelMembersState(channel, pick);

@@ -1,14 +1,11 @@
 import { useMemo } from 'react';
 
-import type { Channel, ChannelMemberResponse } from 'stream-chat';
+import type { Channel, ChannelMemberResponse, ScheduledMessageChannelResponse } from 'stream-chat';
 
 import { useChatContext } from '../../../contexts/chatContext/ChatContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
 import { useChannelName } from '../../../hooks/useChannelName';
-import {
-  type ChannelSummary,
-  useChannelSummaryMembers,
-} from '../../ChannelList/hooks/useChannelMembersState';
+import { useChannelSummaryMembers } from '../../ChannelList/hooks/useChannelMembersState';
 
 const getMemberName = (member: ChannelMemberResponse) =>
   member.user?.name || member.user?.id || 'Unknown User';
@@ -24,7 +21,7 @@ const pickName = (member: ChannelMemberResponse) => ({
  */
 export const useChannelPreviewDisplayName = (
   channel?: Channel,
-  channelSummary?: ChannelSummary,
+  channelSummary?: ScheduledMessageChannelResponse,
 ) => {
   const { client } = useChatContext();
   const { t } = useTranslationContext();

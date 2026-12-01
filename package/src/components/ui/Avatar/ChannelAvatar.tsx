@@ -1,6 +1,11 @@
 import React, { useMemo } from 'react';
 
-import { Channel, ChannelMemberResponse, UserResponse } from 'stream-chat';
+import {
+  Channel,
+  ChannelMemberResponse,
+  ScheduledMessageChannelResponse,
+  UserResponse,
+} from 'stream-chat';
 
 import { Avatar } from './Avatar';
 
@@ -16,10 +21,7 @@ import { useChannelImage } from '../../../hooks/useChannelImage';
 import { useChannelName } from '../../../hooks/useChannelName';
 import { useDisplayedChannelMemberCount } from '../../../hooks/useDisplayedChannelMemberCount';
 import { CompositeAccessibilityProbe } from '../../Accessibility/CompositeAccessibilityProbe';
-import {
-  type ChannelSummary,
-  useChannelSummaryMembers,
-} from '../../ChannelList/hooks/useChannelMembersState';
+import { useChannelSummaryMembers } from '../../ChannelList/hooks/useChannelMembersState';
 
 const pickAvatarFields = (member: ChannelMemberResponse) => ({
   id: member.user?.id,
@@ -30,7 +32,7 @@ const pickAvatarFields = (member: ChannelMemberResponse) => ({
 export type ChannelAvatarProps = {
   channel: Channel;
   /** Drawn from while the channel's state is not loaded, e.g. a scheduled message's `channel`. */
-  channelSummary?: ChannelSummary;
+  channelSummary?: ScheduledMessageChannelResponse;
   /** Renders `previewUri` in place of the channel's stored image. Defaults to false. */
   isPreview?: boolean;
   /** Image shown when `isPreview` is true. `null` shows the fallback member or user avatar. */
