@@ -16,10 +16,7 @@ const actions = {
 };
 
 const idsFor = (
-  scheduledMessage: Pick<
-    LocalScheduledMessage,
-    'failure_reason' | 'pending' | 'requestState' | 'status'
-  >,
+  scheduledMessage: Pick<LocalScheduledMessage, 'failure_reason' | 'localMetadata' | 'status'>,
   overrides: Partial<typeof actions> = {},
 ) =>
   buildDefaultScheduledMessageActionItems({
@@ -54,29 +51,32 @@ describe('buildDefaultScheduledMessageActionItems', () => {
   });
 
   it('offers nothing while the request scheduling it is in flight', () => {
-    expect(idsFor({ pending: true, requestState: 'inFlight', status: 'scheduled' })).toEqual([]);
+    expect(
+      idsFor({ localMetadata: { pending: true, requestState: 'inFlight' }, status: 'scheduled' }),
+    ).toEqual([]);
   });
 
   it('offers nothing while a request changing it is in flight', () => {
-    expect(idsFor({ requestState: 'inFlight', status: 'scheduled' })).toEqual([]);
-    expect(idsFor({ requestState: 'inFlight', status: 'sending' })).toEqual([]);
+    expect(idsFor({ localMetadata: { requestState: 'inFlight' }, status: 'scheduled' })).toEqual(
+      [],
+    );
+    expect(idsFor({ localMetadata: { requestState: 'inFlight' }, status: 'sending' })).toEqual([]);
   });
 
   describe('while its request waits in the offline queue', () => {
     it('offers every action for a message still being scheduled', () => {
-      expect(idsFor({ pending: true, requestState: 'queued', status: 'scheduled' })).toEqual([
-        'edit',
-        'reschedule',
-        'sendNow',
-        'delete',
-      ]);
+      expect(
+        idsFor({ localMetadata: { pending: true, requestState: 'queued' }, status: 'scheduled' }),
+      ).toEqual(['edit', 'reschedule', 'sendNow', 'delete']);
     });
 
     it('offers only delete for a message whose send now waits', () => {
-      expect(idsFor({ requestState: 'queued', status: 'sending' })).toEqual(['delete']);
-      expect(idsFor({ pending: true, requestState: 'queued', status: 'sending' })).toEqual([
+      expect(idsFor({ localMetadata: { requestState: 'queued' }, status: 'sending' })).toEqual([
         'delete',
       ]);
+      expect(
+        idsFor({ localMetadata: { pending: true, requestState: 'queued' }, status: 'sending' }),
+      ).toEqual(['delete']);
     });
   });
 

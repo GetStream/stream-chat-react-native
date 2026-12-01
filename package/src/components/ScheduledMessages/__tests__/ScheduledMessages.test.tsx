@@ -391,8 +391,7 @@ describe('ScheduledMessageList', () => {
   it('lets a message being scheduled be acted on while its request waits in the offline queue', async () => {
     const pending = {
       ...generateScheduledMessage(channel, { message: { text: 'Queued' } }),
-      pending: true,
-      requestState: 'queued' as const,
+      localMetadata: { pending: true, requestState: 'queued' as const },
     };
     const notify = jest.spyOn(client.notifications, 'add');
     renderList();

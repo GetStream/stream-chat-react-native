@@ -60,10 +60,10 @@ export type BuildDefaultScheduledMessageActionItems = (
 export const buildDefaultScheduledMessageActionItems: BuildDefaultScheduledMessageActionItems = ({
   actions,
   icons = getDefaultIcons(),
-  scheduledMessage: { failure_reason, requestState, status },
+  scheduledMessage: { failure_reason, localMetadata, status },
   t,
 }) => {
-  if (isScheduledMessageLocked({ requestState, status })) return [];
+  if (isScheduledMessageLocked({ localMetadata, status })) return [];
 
   const copyMessageText: ScheduledMessageActionItem = {
     action: actions.copyMessageText,
@@ -88,7 +88,7 @@ export const buildDefaultScheduledMessageActionItems: BuildDefaultScheduledMessa
   }
 
   // Its send now waits in the offline queue: it can only be taken back.
-  if (status === SCHEDULED_MESSAGE_STATUS.Sending && requestState === 'queued') {
+  if (status === SCHEDULED_MESSAGE_STATUS.Sending && localMetadata?.requestState === 'queued') {
     return [deleteItem];
   }
 
