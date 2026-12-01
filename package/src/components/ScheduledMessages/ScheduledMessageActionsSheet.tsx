@@ -24,15 +24,20 @@ export type ScheduledMessageActionsSheetProps = {
   getScheduledMessageActionItems?: GetScheduledMessageActionItems;
 };
 
-const ScheduledMessageActionsSheetContent = ({
+export type ScheduledMessageActionsSheetContentProps = {
+  /** The actions of `scheduledMessage`, bound to it. */
+  actions: ScheduledMessageActions;
+  scheduledMessage: ScheduledMessageResponse;
+  /** Customizes the default action items. */
+  getScheduledMessageActionItems?: GetScheduledMessageActionItems;
+};
+
+/** The action rows of a scheduled message, inside its actions sheet. */
+export const ScheduledMessageActionsSheetContent = ({
   actions,
   getScheduledMessageActionItems,
   scheduledMessage,
-}: {
-  actions: ScheduledMessageActions;
-  getScheduledMessageActionItems?: GetScheduledMessageActionItems;
-  scheduledMessage: ScheduledMessageResponse;
-}) => {
+}: ScheduledMessageActionsSheetContentProps) => {
   const { ChannelDetailsActionItem } = useComponentsContext();
   const { dismiss } = useBottomSheetContext();
   const {
@@ -70,17 +75,21 @@ export const ScheduledMessageActionsSheet = ({
   onClose,
   scheduledMessage,
   ...props
-}: ScheduledMessageActionsSheetProps) => (
-  <BottomSheetModal enableDynamicSizing onClose={onClose} visible={!!scheduledMessage}>
-    {scheduledMessage && actions ? (
-      <ScheduledMessageActionsSheetContent
-        actions={actions}
-        scheduledMessage={scheduledMessage}
-        {...props}
-      />
-    ) : null}
-  </BottomSheetModal>
-);
+}: ScheduledMessageActionsSheetProps) => {
+  const { ScheduledMessageActionsSheetContent } = useComponentsContext();
+
+  return (
+    <BottomSheetModal enableDynamicSizing onClose={onClose} visible={!!scheduledMessage}>
+      {scheduledMessage && actions ? (
+        <ScheduledMessageActionsSheetContent
+          actions={actions}
+          scheduledMessage={scheduledMessage}
+          {...props}
+        />
+      ) : null}
+    </BottomSheetModal>
+  );
+};
 
 const styles = StyleSheet.create({
   container: {

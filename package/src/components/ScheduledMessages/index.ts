@@ -8,6 +8,7 @@ export * from './ScheduledMessagesBanner';
 export * from './ScheduleMessageSheet';
 export * from './ScheduleSheetHeader';
 export * from './ScheduleSheetNotice';
+export * from './ScheduleTimePicker';
 export * from './ScheduleTimeSheet';
 export * from './hooks/useChannelScheduledMessageLimit';
 export * from './hooks/useChannelScheduledMessages';

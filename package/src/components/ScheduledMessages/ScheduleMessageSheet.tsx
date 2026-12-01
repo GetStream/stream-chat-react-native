@@ -150,7 +150,8 @@ const CustomTimeOption = ({ disabled }: { disabled: boolean }) => {
   );
 };
 
-const ScheduleMessageSheetContent = () => {
+/** The content of the sheet a long press on the send button opens: quick times and `Custom time`. */
+export const ScheduleMessageSheetContent = () => {
   const { close } = useBottomSheetContext();
   const { channel } = useChannelContext();
   const { isLimitReached, maxPerChannel } = useChannelScheduledMessageLimit(channel);
@@ -208,6 +209,7 @@ const ScheduleMessageSheetContent = () => {
 export const ScheduleMessageSheet = () => {
   const { closeScheduleSheet, scheduleSheetStore } = useMessageInputContext();
   const { isOpen } = useStateStore(scheduleSheetStore, scheduleSheetSelector);
+  const { ScheduleMessageSheetContent } = useComponentsContext();
 
   return (
     <BottomSheetModal enableDynamicSizing onClose={closeScheduleSheet} visible={isOpen}>

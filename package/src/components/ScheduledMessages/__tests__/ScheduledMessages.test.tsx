@@ -20,6 +20,7 @@ import {
 } from 'stream-chat';
 
 import { OverlayProvider } from '../../../contexts';
+import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
 import {
   type MessageComposerAPIContextValue,
   useMessageComposerAPIContext,
@@ -41,6 +42,7 @@ import { ScheduledMessageEditComposer } from '../ScheduledMessageEditComposer';
 import { ScheduledMessageList } from '../ScheduledMessageList';
 import { ScheduledMessagesBanner } from '../ScheduledMessagesBanner';
 import { ScheduleMessageSheet } from '../ScheduleMessageSheet';
+import type { ScheduleTimePickerProps } from '../ScheduleTimePicker';
 import { ScheduleTimeSheet } from '../ScheduleTimeSheet';
 
 // The real modal runs `dismiss` callbacks only after iOS reports the dismissal, which never
@@ -676,6 +678,39 @@ describe('ScheduledMessageList', () => {
     expect(screen.queryByTestId('schedule-time-sheet')).toBeNull();
   });
 
+  it("renders the app's loading skeleton and actions sheet content", async () => {
+    const scheduledMessage = generateScheduledMessage(channel, { message: { text: 'Custom' } });
+    const ActionsContent = ({
+      scheduledMessage: target,
+    }: {
+      scheduledMessage: ScheduledMessageResponse;
+    }) => <Text>{`Actions for ${target.message.text}`}</Text>;
+    render(
+      <OverlayProvider>
+        <Chat client={client}>
+          <WithComponents
+            overrides={{
+              ScheduledMessageActionsSheetContent: ActionsContent,
+              ScheduledMessageListLoadingSkeleton: () => <Text>Custom skeleton</Text>,
+            }}
+          >
+            <Channel channel={channel} initializeOnMount={false} markReadOnMount={false}>
+              <ChannelScheduledMessages />
+            </Channel>
+          </WithComponents>
+        </Chat>
+      </OverlayProvider>,
+    );
+
+    expect(screen.getByText('Custom skeleton')).toBeTruthy();
+    ingest(channel, [scheduledMessage]);
+    await waitFor(() => expect(screen.getByText('Custom')).toBeTruthy());
+
+    fireEvent.press(screen.getByTestId(`scheduled-message-item-${scheduledMessage.id}`));
+    await waitFor(() => expect(screen.getByText('Actions for Custom')).toBeTruthy());
+    expect(screen.queryByTestId('scheduled-message-actions')).toBeNull();
+  });
+
   it('lets the app customize the actions', async () => {
     const scheduledMessage = generateScheduledMessage(channel);
     const sendNowSpy = jest.spyOn(channel.messageOperations, 'sendScheduledMessageNow');
@@ -934,6 +969,64 @@ describe('ScheduleTimeSheet', () => {
       </OverlayProvider>,
     );
 
+  it("renders the app's time picker with the time and bounds, and takes its changes", async () => {
+    let pickerProps: ScheduleTimePickerProps | undefined;
+    const Picker = (props: ScheduleTimePickerProps) => {
+      pickerProps = props;
+      return <Text>Custom picker</Text>;
+    };
+    const onConfirm = jest.fn().mockResolvedValue({});
+    render(
+      <OverlayProvider>
+        <Chat client={client}>
+          <WithComponents overrides={{ ScheduleTimePicker: Picker }}>
+            <ScheduleTimeSheet
+              channel={channel}
+              onClose={jest.fn()}
+              onConfirm={onConfirm}
+              visible
+            />
+          </WithComponents>
+        </Chat>
+      </OverlayProvider>,
+    );
+
+    await waitFor(() => expect(screen.getByText('Custom picker')).toBeTruthy());
+    expect(screen.queryByTestId('schedule-time-sheet-date')).toBeNull();
+    expect(pickerProps?.value).toEqual(tomorrowAt(9));
+    expect(pickerProps?.bounds).toEqual(expect.objectContaining({ earliest: expect.any(Date) }));
+
+    const picked = tomorrowAt(18, 15);
+    act(() => pickerProps?.onChange(picked));
+    await act(() => {
+      fireEvent.press(screen.getByTestId('schedule-sheet-confirm'));
+      return Promise.resolve();
+    });
+    expect(onConfirm).toHaveBeenCalledWith(picked);
+  });
+
+  it("renders the app's sheet content inside the sheet", async () => {
+    const Content = ({ title }: { title?: string }) => <Text>{`Custom content: ${title}`}</Text>;
+    render(
+      <OverlayProvider>
+        <Chat client={client}>
+          <WithComponents overrides={{ ScheduleTimeSheetContent: Content }}>
+            <ScheduleTimeSheet
+              channel={channel}
+              onClose={jest.fn()}
+              onConfirm={jest.fn()}
+              title='Pick a time'
+              visible
+            />
+          </WithComponents>
+        </Chat>
+      </OverlayProvider>,
+    );
+
+    await waitFor(() => expect(screen.getByText('Custom content: Pick a time')).toBeTruthy());
+    expect(screen.queryByTestId('schedule-time-sheet')).toBeNull();
+  });
+
   it('picks the date and then the time, with the bounds and the translated buttons', async () => {
     const pickedDay = tomorrowAt(9);
     pickedDay.setDate(pickedDay.getDate() + 2);
@@ -1076,6 +1169,27 @@ describe('ScheduleMessageSheet', () => {
   afterEach(() => {
     cleanup();
     jest.restoreAllMocks();
+  });
+
+  it("renders the app's quick times content inside the sheet", async () => {
+    render(
+      <OverlayProvider>
+        <Chat client={client}>
+          <WithComponents
+            overrides={{ ScheduleMessageSheetContent: () => <Text>Custom quick times</Text> }}
+          >
+            <Channel channel={channel} initializeOnMount={false} markReadOnMount={false}>
+              <ScheduleMessageSheet />
+              <OpenScheduleSheet />
+            </Channel>
+          </WithComponents>
+        </Chat>
+      </OverlayProvider>,
+    );
+
+    fireEvent.press(screen.getByTestId('open-schedule-sheet'));
+    await waitFor(() => expect(screen.getByText('Custom quick times')).toBeTruthy());
+    expect(screen.queryByTestId('schedule-message-sheet')).toBeNull();
   });
 
   it('opens the quick times on a long press on send', async () => {

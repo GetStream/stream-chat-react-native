@@ -171,11 +171,22 @@ import { PollOptionFullResultsContent } from '../../components/Poll/components/P
 import { PollResultsContent } from '../../components/Poll/components/PollResults/PollResults';
 import { PollHeader } from '../../components/Poll/Poll';
 import { Reply } from '../../components/Reply/Reply';
-import { ScheduledMessageActionsSheet } from '../../components/ScheduledMessages/ScheduledMessageActionsSheet';
+import {
+  ScheduledMessageActionsSheet,
+  ScheduledMessageActionsSheetContent,
+} from '../../components/ScheduledMessages/ScheduledMessageActionsSheet';
 import { ScheduledMessageListItem } from '../../components/ScheduledMessages/ScheduledMessageListItem';
+import { ScheduledMessageListLoadingSkeleton } from '../../components/ScheduledMessages/ScheduledMessageListLoadingSkeleton';
 import { ScheduledMessagesBanner } from '../../components/ScheduledMessages/ScheduledMessagesBanner';
-import { ScheduleMessageSheet } from '../../components/ScheduledMessages/ScheduleMessageSheet';
-import { ScheduleTimeSheet } from '../../components/ScheduledMessages/ScheduleTimeSheet';
+import {
+  ScheduleMessageSheet,
+  ScheduleMessageSheetContent,
+} from '../../components/ScheduledMessages/ScheduleMessageSheet';
+import { ScheduleTimePicker } from '../../components/ScheduledMessages/ScheduleTimePicker';
+import {
+  ScheduleTimeSheet,
+  ScheduleTimeSheetContent,
+} from '../../components/ScheduledMessages/ScheduleTimeSheet';
 import {
   DefaultThreadListComponent as ThreadListComponent,
   DefaultThreadListEmptyPlaceholder,
@@ -494,10 +505,15 @@ const components = {
   ReactionListTop,
   Reply,
   ScheduledMessageActionsSheet,
+  ScheduledMessageActionsSheetContent,
   ScheduledMessageListItem,
+  ScheduledMessageListLoadingSkeleton,
   ScheduledMessagesBanner,
   ScheduleMessageSheet,
+  ScheduleMessageSheetContent,
+  ScheduleTimePicker,
   ScheduleTimeSheet,
+  ScheduleTimeSheetContent,
   ScrollToBottomButton,
   SendButton,
   SendMessageDisallowedIndicator,

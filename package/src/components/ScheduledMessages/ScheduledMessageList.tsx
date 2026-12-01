@@ -15,8 +15,6 @@ import type {
 } from './hooks/useScheduledMessageActionItems';
 import { useScheduledMessageList } from './hooks/useScheduledMessageList';
 
-import { ScheduledMessageListLoadingSkeleton } from './ScheduledMessageListLoadingSkeleton';
-
 import { formatScheduledDateTime } from './utils/scheduledTimeLabels';
 import { isScheduledMessageLocked } from './utils/status';
 
@@ -117,8 +115,13 @@ const ScheduledMessageListContent = ({
       semantics,
     },
   } = useTheme();
-  const { icons, ScheduledMessageActionsSheet, ScheduledMessageListItem, ScheduleTimeSheet } =
-    useComponentsContext();
+  const {
+    icons,
+    ScheduledMessageActionsSheet,
+    ScheduledMessageListItem,
+    ScheduledMessageListLoadingSkeleton,
+    ScheduleTimeSheet,
+  } = useComponentsContext();
   const {
     copyScheduledMessageText,
     deleteScheduledMessage,
