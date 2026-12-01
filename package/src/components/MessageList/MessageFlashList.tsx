@@ -23,6 +23,7 @@ import { InlineLoadingMoreIndicator } from './InlineLoadingMoreIndicator';
 import { InlineLoadingMoreRecentIndicator } from './InlineLoadingMoreRecentIndicator';
 import { getMessageListItemCacheKey } from './utils/buildMessageListWithNeighbours';
 
+import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
 import {
   AttachmentPickerContextValue,
   useAttachmentPickerContext,
@@ -60,7 +61,6 @@ import { MessageInputHeightState } from '../../state-store/message-input-height-
 import { primitives } from '../../theme';
 import type { ScrollViewRef, ViewabilityConfig, ViewToken } from '../../types/react-native-compat';
 import { FileTypes } from '../../types/types';
-import { transitions } from '../../utils/animations/transitions';
 import { MarkReadFunctionOptions } from '../Channel/Channel';
 import { MessageWrapper } from '../Message/MessageItemView/MessageWrapper';
 import { excludeCanceledUploadNotifications } from '../Notifications/notificationFilters';
@@ -274,6 +274,7 @@ const MessageFlashListWithContext = (props: MessageFlashListPropsWithContext) =>
     TypingIndicatorContainer,
     UnreadMessagesNotification,
   } = useComponentsContext();
+  const animations = useAnimationsContext();
   const flashListRef = useRef<FlashListRef<LocalMessage> | null>(null);
 
   const { height: messageInputHeight } = useStateStore(
@@ -770,7 +771,7 @@ const MessageFlashListWithContext = (props: MessageFlashListPropsWithContext) =>
         ) : null}
       </View>
       <Animated.View
-        layout={transitions.layout200}
+        layout={animations.transitions.scrollToBottomButton.layout}
         style={[
           styles.scrollToBottomButtonContainer,
           {
@@ -795,7 +796,7 @@ const MessageFlashListWithContext = (props: MessageFlashListPropsWithContext) =>
         </View>
       ) : null}
       <Animated.View
-        layout={transitions.layout200}
+        layout={animations.transitions.suggestionList.layout}
         style={[
           {
             bottom: messageInputFloating ? messageInputHeight + 16 : 0,

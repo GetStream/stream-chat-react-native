@@ -9,6 +9,7 @@ import { useHasLinkPreviews } from './hooks/useLinkPreviews';
 import { idleRecordingStateSelector } from './utils/audioRecorderSelectors';
 import { messageComposerStateStoreSelector } from './utils/messageComposerSelectors';
 
+import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useMessageComposerAPIContext } from '../../contexts/messageComposerContext/MessageComposerAPIContext';
 import { useHasAttachments } from '../../contexts/messageInputContext/hooks/useHasAttachments';
@@ -20,6 +21,7 @@ import { primitives } from '../../theme';
 import { transitions } from '../../utils/animations/transitions';
 
 export const MessageInputHeaderView = () => {
+  const animations = useAnimationsContext();
   const {
     theme: {
       messageComposer: { contentContainer },
@@ -43,7 +45,7 @@ export const MessageInputHeaderView = () => {
 
   return isRecordingStateIdle ? (
     <Animated.View
-      layout={transitions.layout200}
+      layout={animations.transitions.composerContent.layout}
       style={[
         styles.contentContainer,
         {

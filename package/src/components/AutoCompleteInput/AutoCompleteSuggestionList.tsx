@@ -3,12 +3,13 @@ import { StyleSheet } from 'react-native';
 
 import { FlatList } from 'react-native-gesture-handler';
 
-import Animated, { LinearTransition, ZoomIn, ZoomOut } from 'react-native-reanimated';
+import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 
 import { SearchSourceState, TextComposerState, TextComposerSuggestion } from 'stream-chat';
 
 import { useA11yLabel } from '../../a11y/hooks/useA11yLabel';
 import { useAnnounceOnShow } from '../../a11y/hooks/useAnnounceOnShow';
+import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useMessageComposer } from '../../contexts/messageInputContext/hooks/useMessageComposer';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
@@ -31,6 +32,7 @@ const searchSourceStateSelector = (nextValue: SearchSourceState) => ({
 });
 
 export const AutoCompleteSuggestionList = () => {
+  const animations = useAnimationsContext();
   const { AutoCompleteSuggestionHeader, AutoCompleteSuggestionItem } = useComponentsContext();
 
   const messageComposer = useMessageComposer();
@@ -96,7 +98,7 @@ export const AutoCompleteSuggestionList = () => {
       accessibilityRole='menu'
       entering={ZoomIn.duration(200)}
       exiting={ZoomOut.duration(200)}
-      layout={LinearTransition.duration(200)}
+      layout={animations.transitions.suggestionListContent.layout}
       style={styles.container}
     >
       <FlatList

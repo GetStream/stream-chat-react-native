@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleProp, StyleSheet, ViewStyle } from 'react-native';
 
-import Animated, { type AnimatedStyle, LinearTransition } from 'react-native-reanimated';
+import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 
+import { useAnimationsContext } from '../../../../contexts/animationsContext/AnimationsContext';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { AudioRecorderManagerState } from '../../../../state-store/audio-recorder-manager';
@@ -21,6 +22,7 @@ export const AudioRecordingLockIndicator = ({
   micLocked,
   style,
 }: AudioRecordingLockIndicatorProps) => {
+  const animations = useAnimationsContext();
   const [visible, setVisible] = useState(true);
   const timeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
   const { icons } = useComponentsContext();
@@ -53,7 +55,7 @@ export const AudioRecordingLockIndicator = ({
 
   return (
     <Animated.View
-      layout={LinearTransition.duration(200)}
+      layout={animations.transitions.composerContent.layout}
       style={[styles.container, style, { bottom: messageInputHeight }, container]}
     >
       {micLocked ? (

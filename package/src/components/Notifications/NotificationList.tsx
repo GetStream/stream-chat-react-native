@@ -8,6 +8,7 @@ import type { Notification as NotificationType } from 'stream-chat';
 import { useNotificationListController } from './hooks/useNotificationListController';
 import type { NotificationTargetPanel } from './notificationTarget';
 
+import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
@@ -74,6 +75,7 @@ export const NotificationList = ({
   topOffset,
   verticalAlignment = 'bottom',
 }: NotificationListProps) => {
+  const animations = useAnimationsContext();
   const { Notification: NotificationComponent } = useComponentsContext();
   const styles = useStyles({ bottomOffset, topOffset, verticalAlignment });
   const { t } = useTranslationContext();
@@ -92,7 +94,7 @@ export const NotificationList = ({
     <Animated.View
       accessibilityLabel={t('notifications.list.accessibilityLabel', 'Notifications')}
       pointerEvents='box-none'
-      layout={transitions.layout200}
+      layout={animations.transitions.notificationList.layout}
       style={styles.container}
       testID='notification-list'
     >
