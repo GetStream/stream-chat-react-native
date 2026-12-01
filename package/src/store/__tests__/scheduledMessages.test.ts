@@ -7,6 +7,7 @@ import { BetterSqlite } from '../../test-utils/BetterSqlite';
 import { deleteMessagesForChannel } from '../apis/deleteMessagesForChannel';
 import { deleteScheduledMessages } from '../apis/deleteScheduledMessages';
 import { getChannelMessages } from '../apis/getChannelMessages';
+import { getChannels } from '../apis/getChannels';
 import { getScheduledMessages } from '../apis/getScheduledMessages';
 import { selectMessageForId } from '../apis/queries/selectMessageById';
 import { upsertChannels } from '../apis/upsertChannels';
@@ -127,6 +128,26 @@ describe('scheduled messages', () => {
     const [stored] = await getScheduledMessages({});
     expect(stored.status).toBe('sending');
     expect(stored).not.toHaveProperty('failure_reason');
+  });
+
+  it("returns each channel's scheduled messages with the channel", async () => {
+    await storeChannels(otherCid);
+    await upsertScheduledMessages({
+      scheduledMessages: [
+        scheduledMessage({ id: 'here' }),
+        scheduledMessage({ cid: otherCid, id: 'elsewhere' }),
+      ],
+    });
+
+    const channels = await getChannels({ channelIds: [cid, otherCid], userId: 'ava' });
+    const byCid = Object.fromEntries(
+      channels.map(({ channel, scheduled_messages }) => [
+        channel?.cid,
+        scheduled_messages?.map(({ id }) => id),
+      ]),
+    );
+
+    expect(byCid).toEqual({ [cid]: ['here'], [otherCid]: ['elsewhere'] });
   });
 
   it("leaves scheduled messages out of the channel's messages", async () => {

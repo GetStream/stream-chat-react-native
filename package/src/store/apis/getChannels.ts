@@ -5,14 +5,15 @@ import { getChannelMessages } from './getChannelMessages';
 import { getDraftForChannels } from './getDraftsForChannels';
 import { getMembers } from './getMembers';
 import { getReads } from './getReads';
+import { getScheduledMessages } from './getScheduledMessages';
 import { selectChannels } from './queries/selectChannels';
 
 import { mapStorableToChannel } from '../mappers/mapStorableToChannel';
 import { SqliteClient } from '../SqliteClient';
 
 /**
- * Returns the channels with the given IDs, including their members, reads, messages, draft and
- * active live locations.
+ * Returns the channels with the given IDs, including their members, reads, messages, draft, active
+ * live locations and the current user's scheduled messages.
  *
  * @param params.channelIds The channel IDs to fetch.
  * @param params.userId The ID of the current user.
@@ -30,19 +31,27 @@ export const getChannels = async ({
 }): Promise<Omit<ChannelStateResponseFields, 'duration'>[]> => {
   SqliteClient.logger?.('info', 'getChannels', { channelIds, userId, messageLimit });
 
-  const [channels, cidVsDraft, cidVsMembers, cidVsReads, cidVsMessages, cidVsActiveLocations] =
-    await Promise.all([
-      selectChannels({ channelIds }),
-      getDraftForChannels({ channelIds, userId }),
-      getMembers({ channelIds }),
-      getReads({ channelIds }),
-      getChannelMessages({
-        channelIds,
-        userId,
-        messageLimit,
-      }),
-      getChannelActiveLocations({ channelIds }),
-    ]);
+  const [
+    channels,
+    cidVsDraft,
+    cidVsMembers,
+    cidVsReads,
+    cidVsMessages,
+    cidVsActiveLocations,
+    scheduledMessages,
+  ] = await Promise.all([
+    selectChannels({ channelIds }),
+    getDraftForChannels({ channelIds, userId }),
+    getMembers({ channelIds }),
+    getReads({ channelIds }),
+    getChannelMessages({
+      channelIds,
+      userId,
+      messageLimit,
+    }),
+    getChannelActiveLocations({ channelIds }),
+    getScheduledMessages({}),
+  ]);
 
   return channels.map((c) => ({
     ...mapStorableToChannel(c),
@@ -53,6 +62,7 @@ export const getChannels = async ({
     messages: cidVsMessages[c.cid] || [],
     pinned_messages: [],
     read: cidVsReads[c.cid] || [],
+    scheduled_messages: scheduledMessages.filter(({ cid }) => cid === c.cid),
     threads: [],
   }));
 };
