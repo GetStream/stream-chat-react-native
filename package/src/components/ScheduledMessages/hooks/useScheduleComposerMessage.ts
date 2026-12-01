@@ -1,6 +1,7 @@
 import {
   CORE_NOTIFICATION_TYPE,
   getScheduledMessageErrorReason,
+  isQueuedRequestError,
   ScheduledMessageErrorReason,
 } from 'stream-chat';
 
@@ -68,6 +69,7 @@ export const useScheduleComposerMessage = () => {
 
       switch (result.status) {
         case 'failed': {
+          if (isQueuedRequestError(result.error)) return {};
           if (fromTimeSheet) {
             client.notifications.notifications
               .filter(({ type }) => type === CORE_NOTIFICATION_TYPE.scheduledMessageCreateFailed)

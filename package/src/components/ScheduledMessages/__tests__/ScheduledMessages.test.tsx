@@ -1,6 +1,7 @@
 import React from 'react';
 import { Alert, AppState, Keyboard, Platform, Pressable, Text } from 'react-native';
 
+import { StateStore } from '@stream-io/state-store';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import type {
   Channel as ChannelType,
@@ -118,6 +119,23 @@ const ingest = (channel: ChannelType, scheduledMessages: ScheduledMessageRespons
   act(() => {
     channel.scheduledMessagesPaginator.hydrate(scheduledMessages);
   });
+
+/** An offline DB whose queue keeps every request it is handed and fails it, as with no connection. */
+const queueRequestsOffline = (client: StreamChat) => {
+  const tasks: { messageId?: string; type: string }[] = [];
+  client.offlineDb = {
+    executeQuerySafely: jest.fn(),
+    getPendingTasks: jest.fn(({ messageId }: { messageId?: string } = {}) =>
+      Promise.resolve(tasks.filter((task) => !messageId || task.messageId === messageId)),
+    ),
+    queueTask: jest.fn(({ task }: { task: { messageId?: string; type: string } }) => {
+      tasks.push(task);
+      return Promise.reject(new Error('Network Error'));
+    }),
+    state: new StateStore({ initialized: true }),
+    syncManager: { scheduleSyncStatusChangeCallback: jest.fn() },
+  } as never;
+};
 
 describe('ScheduledMessagesBanner', () => {
   let client: StreamChat;
@@ -511,6 +529,91 @@ describe('ScheduledMessageList', () => {
     expect(deleteSpy).toHaveBeenCalledWith(scheduledMessage.id);
   });
 
+  it('says a delete failed when its request is not queued', async () => {
+    const scheduledMessage = generateScheduledMessage(channel, { message: { text: 'To delete' } });
+    jest
+      .spyOn(channel.messageOperations, 'deleteScheduledMessage')
+      .mockRejectedValue(new Error('Network Error'));
+    const notify = jest.spyOn(client.notifications, 'add');
+    const alertSpy = jest.spyOn(Alert, 'alert');
+    renderList();
+    ingest(channel, [scheduledMessage]);
+
+    await waitFor(() => expect(screen.getByText('To delete')).toBeTruthy());
+    fireEvent.press(screen.getByTestId(`scheduled-message-item-${scheduledMessage.id}`));
+    await waitFor(() => expect(screen.getByTestId('scheduled-message-action-delete')).toBeTruthy());
+    fireEvent.press(screen.getByTestId('scheduled-message-action-delete'));
+    await waitFor(() => expect(alertSpy).toHaveBeenCalled());
+    const buttons = alertSpy.mock.calls[0][2] ?? [];
+    await act(() => {
+      buttons.find((button) => button.style === 'destructive')?.onPress?.();
+      return Promise.resolve();
+    });
+
+    await waitFor(() =>
+      expect(notify).toHaveBeenCalledWith(
+        expect.objectContaining({
+          message: "Couldn't delete the scheduled message. Try again",
+          options: expect.objectContaining({ severity: 'error' }),
+        }),
+      ),
+    );
+  });
+
+  it('says a send now failed when its request is not queued', async () => {
+    const scheduledMessage = generateScheduledMessage(channel, { message: { text: 'Send me' } });
+    jest
+      .spyOn(channel.messageOperations, 'sendScheduledMessageNow')
+      .mockRejectedValue(new Error('Network Error'));
+    const notify = jest.spyOn(client.notifications, 'add');
+    renderList();
+    ingest(channel, [scheduledMessage]);
+
+    await waitFor(() => expect(screen.getByText('Send me')).toBeTruthy());
+    fireEvent.press(screen.getByTestId(`scheduled-message-item-${scheduledMessage.id}`));
+    await waitFor(() =>
+      expect(screen.getByTestId('scheduled-message-action-sendNow')).toBeTruthy(),
+    );
+    fireEvent.press(screen.getByTestId('scheduled-message-action-sendNow'));
+
+    await waitFor(() =>
+      expect(notify).toHaveBeenCalledWith(
+        expect.objectContaining({
+          message: "Couldn't send the message. Try again",
+          options: expect.objectContaining({ severity: 'error' }),
+        }),
+      ),
+    );
+  });
+
+  it('shows nothing for a delete queued offline', async () => {
+    const scheduledMessage = generateScheduledMessage(channel, { message: { text: 'To delete' } });
+    queueRequestsOffline(client);
+    const notify = jest.spyOn(client.notifications, 'add');
+    const deleteSpy = jest.spyOn(channel.messageOperations, 'deleteScheduledMessage');
+    const alertSpy = jest.spyOn(Alert, 'alert');
+    renderList();
+    ingest(channel, [scheduledMessage]);
+
+    await waitFor(() => expect(screen.getByText('To delete')).toBeTruthy());
+    fireEvent.press(screen.getByTestId(`scheduled-message-item-${scheduledMessage.id}`));
+    await waitFor(() => expect(screen.getByTestId('scheduled-message-action-delete')).toBeTruthy());
+    fireEvent.press(screen.getByTestId('scheduled-message-action-delete'));
+    await waitFor(() => expect(alertSpy).toHaveBeenCalled());
+    const buttons = alertSpy.mock.calls[0][2] ?? [];
+    await act(() => {
+      buttons.find((button) => button.style === 'destructive')?.onPress?.();
+      return Promise.resolve();
+    });
+
+    await act(async () => {
+      await deleteSpy.mock.results[0]?.value.catch(() => undefined);
+    });
+
+    expect(deleteSpy).toHaveBeenCalledWith(scheduledMessage.id);
+    expect(notify).not.toHaveBeenCalled();
+  });
+
   it('opens the message in a composer of its own, leaving the channel draft alone', async () => {
     const scheduledMessage = generateScheduledMessage(channel, { message: { text: 'Edit me' } });
     act(() => {
@@ -646,6 +749,24 @@ describe('ScheduledMessageList', () => {
       mockHeldSheetCloses = undefined;
     }
     await waitFor(() => expect(screen.queryByTestId('schedule-time-sheet')).toBeNull());
+  });
+
+  it('closes the sheet of a reschedule queued offline and shows nothing', async () => {
+    const scheduledMessage = generateScheduledMessage(channel, { message: { text: 'Move me' } });
+    queueRequestsOffline(client);
+    const notify = jest.spyOn(client.notifications, 'add');
+    renderList();
+    ingest(channel, [scheduledMessage]);
+
+    await openReschedule(scheduledMessage);
+    await act(() => {
+      fireEvent.press(screen.getByTestId('schedule-sheet-confirm'));
+      return Promise.resolve();
+    });
+
+    await waitFor(() => expect(screen.queryByTestId('schedule-time-sheet')).toBeNull());
+    expect(notify).not.toHaveBeenCalled();
+    expect(screen.queryByText("Couldn't reschedule the message. Try again")).toBeNull();
   });
 
   it('reschedules a failed message from its own time, as a new message', async () => {
@@ -923,6 +1044,25 @@ describe('ScheduleMessageSheet', () => {
 
     await waitFor(() => expect(screen.queryByTestId('schedule-time-sheet')).toBeNull());
     expect(screen.getByTestId('schedule-message-sheet')).toBeTruthy();
+  });
+
+  it('closes the sheets of a schedule queued offline and shows nothing', async () => {
+    jest.spyOn(channel, 'scheduledMessagesEnabled', 'get').mockReturnValue(true);
+    queueRequestsOffline(client);
+    jest.spyOn(channel, 'sendMessage').mockRejectedValue(new Error('Network Error'));
+    renderSheets();
+
+    fireEvent.press(screen.getByTestId('open-schedule-sheet'));
+    fireEvent.press(await screen.findByTestId('schedule-custom-time'));
+    await waitFor(() => expect(screen.getByTestId('schedule-sheet-confirm')).toBeTruthy());
+    await act(() => {
+      fireEvent.press(screen.getByTestId('schedule-sheet-confirm'));
+      return Promise.resolve();
+    });
+
+    await waitFor(() => expect(screen.queryByTestId('schedule-time-sheet')).toBeNull());
+    await waitFor(() => expect(screen.queryByTestId('schedule-message-sheet')).toBeNull());
+    expect(client.notifications.notifications).toEqual([]);
   });
 
   it('keeps confirm disabled once the per-user limit is reached', async () => {

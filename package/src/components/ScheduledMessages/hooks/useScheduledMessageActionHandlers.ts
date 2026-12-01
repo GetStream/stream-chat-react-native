@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import type { ScheduledMessageResponse, StreamChat } from 'stream-chat';
 import {
   getScheduledMessageErrorReason,
+  isQueuedRequestError,
   isScheduledMessageNotFoundError,
   ScheduledMessageErrorReason,
 } from 'stream-chat';
@@ -71,6 +72,7 @@ export const useScheduledMessageActionHandlers = () => {
       try {
         await channel.messageOperations.deleteScheduledMessage(scheduledMessage.id);
       } catch (error) {
+        if (isQueuedRequestError(error)) return;
         if (isScheduledMessageNotFoundError(error)) {
           notifyAlreadySent();
           return;
@@ -101,6 +103,7 @@ export const useScheduledMessageActionHandlers = () => {
           origin: { emitter: 'ScheduledMessageList' },
         });
       } catch (error) {
+        if (isQueuedRequestError(error)) return;
         if (isScheduledMessageNotFoundError(error)) {
           notifyAlreadySent();
           return;
@@ -128,6 +131,7 @@ export const useScheduledMessageActionHandlers = () => {
         await channel.messageOperations.rescheduleScheduledMessage(scheduledMessage, scheduledAt);
         return undefined;
       } catch (error) {
+        if (isQueuedRequestError(error)) return undefined;
         if (isScheduledMessageNotFoundError(error)) {
           notifyAlreadySent();
           return undefined;
