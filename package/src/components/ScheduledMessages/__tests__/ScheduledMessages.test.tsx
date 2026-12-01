@@ -820,6 +820,74 @@ describe('ScheduledMessageList', () => {
     expect(screen.getAllByText('Anywhere').length).toBeGreaterThan(1);
   });
 
+  /** A scheduled message in a channel the client has not loaded, with the summary the server sends. */
+  const inUnloadedChannel = (
+    summary: Partial<NonNullable<ScheduledMessageResponse['channel']>>,
+    text: string,
+  ) =>
+    ({
+      ...generateScheduledMessage(channel, { message: { text } }),
+      channel: {
+        cid: 'messaging:not-loaded',
+        id: 'not-loaded',
+        member_count: summary.members?.length ?? 0,
+        members: [],
+        type: 'messaging',
+        ...summary,
+      },
+      cid: 'messaging:not-loaded',
+    }) as ScheduledMessageResponse;
+
+  const hasImage = (uri: string) =>
+    screen.UNSAFE_root.findAll((node) => node.props.source?.uri === uri).length > 0;
+
+  it("draws a direct message whose channel isn't loaded from its summary's members", async () => {
+    const scheduledMessage = inUnloadedChannel(
+      {
+        members: [
+          {
+            user: { id: 'neil', image: 'https://example.com/neil.png', name: 'Neil Hannah' },
+            user_id: 'neil',
+          },
+          { user: { id: client.userID, name: 'Me' }, user_id: client.userID },
+        ] as NonNullable<ScheduledMessageResponse['channel']>['members'],
+      },
+      'To Neil',
+    );
+    await renderGlobalList([scheduledMessage]);
+
+    expect(screen.getByText('Neil Hannah')).toBeTruthy();
+    expect(hasImage('https://example.com/neil.png')).toBe(true);
+  });
+
+  it("draws a named channel that isn't loaded from its summary's name and image", async () => {
+    const scheduledMessage = inUnloadedChannel(
+      { image: 'https://example.com/team.png', name: 'Team room' },
+      'To the team',
+    );
+    await renderGlobalList([scheduledMessage]);
+
+    expect(screen.getByText('Team room')).toBeTruthy();
+    expect(hasImage('https://example.com/team.png')).toBe(true);
+  });
+
+  it("draws a loaded channel from its own state, not the message's summary", async () => {
+    const scheduledMessage = {
+      ...generateScheduledMessage(channel, { message: { text: 'Loaded' } }),
+      channel: {
+        cid: channel.cid,
+        id: channel.id,
+        member_count: 1,
+        members: [{ user: { id: 'ghost', name: 'Ghost Member' }, user_id: 'ghost' }],
+        type: channel.type,
+      },
+    } as ScheduledMessageResponse;
+    await renderGlobalList([scheduledMessage]);
+
+    expect(screen.getByText('Loaded')).toBeTruthy();
+    expect(screen.queryByText(/Ghost/)).toBeNull();
+  });
+
   it('hands editing to the app in a list across channels', async () => {
     const scheduledMessage = generateScheduledMessage(channel);
     const onEditScheduledMessage = jest.fn();

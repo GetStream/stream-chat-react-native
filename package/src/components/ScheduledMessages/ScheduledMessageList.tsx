@@ -130,6 +130,7 @@ const ScheduledMessageListContent = ({
   const [rescheduleTarget, setRescheduleTarget] = useState<ScheduledMessageResponse>();
   const actionTargetDisplayName = useChannelPreviewDisplayName(
     actionTarget ? getScheduledMessageChannel(client, actionTarget) : undefined,
+    actionTarget?.channel,
   )?.trim();
 
   const visibleItems = useMemo(
@@ -147,7 +148,7 @@ const ScheduledMessageListContent = ({
 
   const confirmDelete = useCallback(
     (scheduledMessage: ScheduledMessageResponse) => {
-      const name = scheduledMessage.channel?.name || actionTargetDisplayName;
+      const name = actionTargetDisplayName;
       Alert.alert(
         t('scheduledMessages.deleteConfirm.title', 'Delete scheduled message?'),
         name

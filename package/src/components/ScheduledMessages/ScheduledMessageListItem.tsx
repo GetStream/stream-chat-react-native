@@ -45,8 +45,7 @@ export const ScheduledMessageListItem = ({
     () => getScheduledMessageChannel(client, scheduledMessage),
     [client, scheduledMessage],
   );
-  const displayName = useChannelPreviewDisplayName(channel)?.trim();
-  const channelName = scheduledMessage.channel?.name || displayName;
+  const channelName = useChannelPreviewDisplayName(channel, scheduledMessage.channel)?.trim();
 
   const message = useMemo(() => toScheduledMessagePreview(scheduledMessage), [scheduledMessage]);
   const PreviewIcon = useMessagePreviewIcon({ message });
@@ -111,7 +110,12 @@ export const ScheduledMessageListItem = ({
             {sendTime}
           </Text>
           <View style={[styles.row, listItem.row]}>
-            <ChannelAvatar channel={channel} showOnlineIndicator={false} size='xl' />
+            <ChannelAvatar
+              channel={channel}
+              channelSummary={scheduledMessage.channel}
+              showOnlineIndicator={false}
+              size='xl'
+            />
             <View style={[styles.content, listItem.content]}>
               <View style={[styles.messageGroup, listItem.messageGroup]}>
                 {channelName ? (

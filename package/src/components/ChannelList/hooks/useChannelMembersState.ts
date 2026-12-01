@@ -69,3 +69,44 @@ export function useChannelMembersState(channel?: Channel, pick?: ChannelMemberPi
   );
   return useStateStore(channel?.state, membersSelector)?.members;
 }
+
+/**
+ * What a response tells of a channel before its state is loaded, e.g. the `channel` of a scheduled
+ * message: its name, image and some of its members.
+ */
+export type ChannelSummary = {
+  image?: string;
+  member_count?: number;
+  members?: ChannelMemberResponse[];
+  name?: string;
+};
+
+/**
+ * The channel's members, read reactively from its state like {@link useChannelMembersState}. While
+ * that state holds none, e.g. for a channel that is not loaded, the summary's members stand in, by
+ * user ID like the channel's.
+ *
+ * @param params.channel The channel.
+ * @param params.channelSummary What a response tells of the channel, e.g. a scheduled message's
+ * `channel`.
+ * @param params.pick Picks the member fields the caller reads.
+ * @returns The members by user ID.
+ */
+export const useChannelSummaryMembers = ({
+  channel,
+  channelSummary,
+  pick,
+}: {
+  channel?: Channel;
+  channelSummary?: ChannelSummary;
+  pick?: ChannelMemberPick;
+}) => {
+  const stateMembers = useChannelMembersState(channel, pick);
+  const summaryMembers = channelSummary?.members;
+  return useMemo(() => {
+    if (!summaryMembers?.length || Object.keys(stateMembers ?? {}).length) return stateMembers;
+    return Object.fromEntries(
+      summaryMembers.map((member) => [member.user?.id ?? member.user_id ?? '', member]),
+    );
+  }, [stateMembers, summaryMembers]);
+};

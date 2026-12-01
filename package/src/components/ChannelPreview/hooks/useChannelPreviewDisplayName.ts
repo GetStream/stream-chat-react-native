@@ -5,7 +5,10 @@ import type { Channel, ChannelMemberResponse } from 'stream-chat';
 import { useChatContext } from '../../../contexts/chatContext/ChatContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
 import { useChannelName } from '../../../hooks/useChannelName';
-import { useChannelMembersState } from '../../ChannelList/hooks/useChannelMembersState';
+import {
+  type ChannelSummary,
+  useChannelSummaryMembers,
+} from '../../ChannelList/hooks/useChannelMembersState';
 
 const getMemberName = (member: ChannelMemberResponse) =>
   member.user?.name || member.user?.id || 'Unknown User';
@@ -15,12 +18,19 @@ const pickName = (member: ChannelMemberResponse) => ({
   name: member.user?.name,
 });
 
-export const useChannelPreviewDisplayName = (channel?: Channel) => {
+/**
+ * The channel's name, or its other members' names without one. `channelSummary` stands in for the
+ * channel's state while that is not loaded.
+ */
+export const useChannelPreviewDisplayName = (
+  channel?: Channel,
+  channelSummary?: ChannelSummary,
+) => {
   const { client } = useChatContext();
   const { t } = useTranslationContext();
   const currentUserId = client?.userId;
-  const members = useChannelMembersState(channel, pickName);
-  const channelName = useChannelName(channel);
+  const members = useChannelSummaryMembers({ channel, channelSummary, pick: pickName });
+  const channelName = useChannelName(channel) ?? channelSummary?.name;
 
   const displayName = useMemo(() => {
     if (channelName) {
