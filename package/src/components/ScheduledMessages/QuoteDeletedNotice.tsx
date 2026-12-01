@@ -43,7 +43,7 @@ export const QuoteDeletedNotice = () => {
         onPress={() => messageComposer.setQuotedMessage(null)}
         testID='scheduled-message-remove-quote'
       >
-        <Text style={[styles.action, { color: semantics.textLink }]}>
+        <Text style={[styles.action, { color: semantics.textLink }, noticeTheme.action]}>
           {t('scheduledMessages.removeQuote.label', 'Remove quote')}
         </Text>
       </Pressable>

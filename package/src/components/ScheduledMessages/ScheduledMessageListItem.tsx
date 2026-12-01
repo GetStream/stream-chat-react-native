@@ -130,7 +130,7 @@ export const ScheduledMessageListItem = ({
                     {channelName}
                   </Text>
                 ) : null}
-                <View style={styles.previewRow}>
+                <View style={[styles.previewRow, listItem.previewRow]}>
                   {PreviewIcon && !!message.attachments?.length ? (
                     <PreviewIcon
                       height={components.iconSizeMd}

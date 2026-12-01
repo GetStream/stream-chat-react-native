@@ -11,6 +11,7 @@ import { ScheduledMessageList, type ScheduledMessageListProps } from './Schedule
 import { useChannelContext } from '../../contexts/channelContext/ChannelContext';
 import { useMessageComposerAPIContext } from '../../contexts/messageComposerContext/MessageComposerAPIContext';
 import { useMessageInputContext } from '../../contexts/messageInputContext/MessageInputContext';
+import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useStateStore } from '../../hooks/useStateStore';
 import type { MessageInputHeightState } from '../../state-store/message-input-height-store';
 import { NotificationList } from '../Notifications/NotificationList';
@@ -57,10 +58,15 @@ export const ChannelScheduledMessages = ({ view, ...props }: ChannelScheduledMes
   const channelWideView = useChannelWideScheduledMessagesView(channel);
   const { editScheduledMessage } = useMessageComposerAPIContext();
   const { editedScheduledMessage } = useEditedScheduledMessage();
+  const {
+    theme: {
+      scheduledMessages: { channelScheduledMessages: theme },
+    },
+  } = useTheme();
 
   return (
-    <View style={styles.container}>
-      <View style={styles.container}>
+    <View style={[styles.container, theme.container]}>
+      <View style={[styles.container, theme.listContainer]}>
         <ScheduledMessageList
           onEditScheduledMessage={editScheduledMessage}
           view={view ?? channelWideView}

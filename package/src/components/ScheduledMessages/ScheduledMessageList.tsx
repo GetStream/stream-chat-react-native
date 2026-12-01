@@ -70,18 +70,21 @@ const ScheduledMessageListLoadError = ({ onRetry }: { onRetry: () => void }) => 
   const { icons } = useComponentsContext();
   const { t } = useTranslationContext();
   const {
-    theme: { semantics },
+    theme: {
+      scheduledMessages: { list: listTheme },
+      semantics,
+    },
   } = useTheme();
 
   return (
-    <View style={styles.centered} testID='scheduled-message-list-error'>
+    <View style={[styles.centered, listTheme.errorContainer]} testID='scheduled-message-list-error'>
       <icons.ExclamationCircleOutline
         height={components.iconSizeLg}
         stroke={semantics.textTertiary}
         width={components.iconSizeLg}
       />
-      <View style={styles.errorBody}>
-        <Text style={[styles.errorText, { color: semantics.textSecondary }]}>
+      <View style={[styles.errorBody, listTheme.errorBody]}>
+        <Text style={[styles.errorText, { color: semantics.textSecondary }, listTheme.errorText]}>
           {t('scheduledMessages.loadFailed.error', "Couldn't load scheduled messages")}
         </Text>
         <Button

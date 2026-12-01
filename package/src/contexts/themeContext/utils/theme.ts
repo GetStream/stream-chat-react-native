@@ -1172,8 +1172,15 @@ export type Theme = {
       label: TextStyle;
       link: TextStyle;
     };
+    channelScheduledMessages: {
+      container: ViewStyle;
+      listContainer: ViewStyle;
+    };
     list: {
       container: ViewStyle;
+      errorBody: ViewStyle;
+      errorContainer: ViewStyle;
+      errorText: TextStyle;
       list: ViewStyle;
       listContent: ViewStyle;
     };
@@ -1184,6 +1191,7 @@ export type Theme = {
       contentContainer: ViewStyle;
       messageGroup: ViewStyle;
       preview: TextStyle;
+      previewRow: ViewStyle;
       row: ViewStyle;
       status: ViewStyle;
       statusIcon: ViewStyle;
@@ -1191,8 +1199,10 @@ export type Theme = {
       time: TextStyle;
     };
     notice: {
+      action: TextStyle;
       container: ViewStyle;
       description: TextStyle;
+      texts: ViewStyle;
       title: TextStyle;
     };
     presetSheet: {
@@ -1203,6 +1213,7 @@ export type Theme = {
     };
     sheetHeader: {
       container: ViewStyle;
+      side: ViewStyle;
       title: TextStyle;
     };
     timeSheet: {
@@ -2336,8 +2347,15 @@ export const defaultTheme: Theme = {
       label: {},
       link: {},
     },
+    channelScheduledMessages: {
+      container: {},
+      listContainer: {},
+    },
     list: {
       container: {},
+      errorBody: {},
+      errorContainer: {},
+      errorText: {},
       list: {},
       listContent: {},
     },
@@ -2348,6 +2366,7 @@ export const defaultTheme: Theme = {
       contentContainer: {},
       messageGroup: {},
       preview: {},
+      previewRow: {},
       row: {},
       status: {},
       statusIcon: {},
@@ -2355,8 +2374,10 @@ export const defaultTheme: Theme = {
       time: {},
     },
     notice: {
+      action: {},
       container: {},
       description: {},
+      texts: {},
       title: {},
     },
     presetSheet: {
@@ -2367,6 +2388,7 @@ export const defaultTheme: Theme = {
     },
     sheetHeader: {
       container: {},
+      side: {},
       title: {},
     },
     timeSheet: {

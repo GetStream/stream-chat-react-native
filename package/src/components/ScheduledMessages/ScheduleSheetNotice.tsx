@@ -45,7 +45,7 @@ export const ScheduleSheetNotice = ({ description, title, type }: ScheduleSheetN
         stroke={isError ? semantics.accentError : semantics.accentPrimary}
         width={components.iconSizeMd}
       />
-      <View style={styles.texts}>
+      <View style={[styles.texts, noticeTheme.texts]}>
         <Text style={[styles.title, { color: semantics.textPrimary }, noticeTheme.title]}>
           {title}
         </Text>

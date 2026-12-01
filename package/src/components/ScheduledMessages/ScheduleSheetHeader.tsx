@@ -44,7 +44,7 @@ export const ScheduleSheetHeader = ({
 
   return (
     <View style={[styles.container, sheetHeader.container]}>
-      <View style={styles.side}>
+      <View style={[styles.side, sheetHeader.side]}>
         <Button
           accessibilityLabelKey='common.close.accessibilityLabel'
           iconOnly
@@ -63,7 +63,7 @@ export const ScheduleSheetHeader = ({
       >
         {title}
       </Text>
-      <View style={styles.side}>
+      <View style={[styles.side, sheetHeader.side]}>
         {onConfirm ? (
           <Button
             accessibilityLabelKey='scheduledMessages.confirm.accessibilityLabel'
