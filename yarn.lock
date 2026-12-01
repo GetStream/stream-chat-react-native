@@ -6757,9 +6757,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@stream-io/state-store@npm:^1.2.0":
-  version: 1.2.0
-  resolution: "@stream-io/state-store@npm:1.2.0"
+"@stream-io/state-store@npm:^1.2.0, @stream-io/state-store@npm:^1.3.0":
+  version: 1.3.0
+  resolution: "@stream-io/state-store@npm:1.3.0"
   peerDependencies:
     react: ^17 || ^18 || ^19
     use-sync-external-store: ^1.5.0
@@ -6768,7 +6768,7 @@ __metadata:
       optional: true
     use-sync-external-store:
       optional: true
-  checksum: 10c0/27179805cb9a042416c741e1759c3324eefae0b27612c50f5fa0e0e13675d71bbe0a324978fcb5fdceaa4df5a99d11c6746eae319761216861b338e8cb7f1928
+  checksum: 10c0/92cfd7e3f5008dc84cb0bf7b8cb75a1501ef6fe32c17671f40f2f5ba5a2f874da3ecd806cde277c74f0cdf1443ae7f3e649184319511d803a56efe6acb6f6eb8
   languageName: node
   linkType: hard
 
@@ -19631,7 +19631,7 @@ __metadata:
     "@react-navigation/native-stack": "npm:^7.20.0"
     "@rnx-kit/metro-config": "npm:^2.2.6"
     "@shopify/flash-list": "npm:^2.3.3"
-    "@stream-io/state-store": "npm:^1.2.0"
+    "@stream-io/state-store": "npm:^1.3.0"
     "@stream-io/typescript-config": "workspace:^"
     "@types/lodash.mergewith": "npm:^4.6.9"
     "@types/react": "npm:^19.3.0"
@@ -20464,7 +20464,7 @@ __metadata:
     "@shopify/flash-list": "npm:^2.3.3"
     "@shopify/react-native-skia": "npm:^2.13.0"
     "@stream-io/i18n": "npm:^1.1.0"
-    "@stream-io/state-store": "npm:^1.2.0"
+    "@stream-io/state-store": "npm:^1.3.0"
     "@stream-io/typescript-config": "workspace:^"
     "@testing-library/jest-native": "npm:^5.4.3"
     "@testing-library/react-native": "npm:13.2.0"
