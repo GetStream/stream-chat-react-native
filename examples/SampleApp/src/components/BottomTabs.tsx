@@ -1,9 +1,10 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Animated, {
+  type ExitAnimationsValues,
   LayoutAnimationConfig,
   SlideInDown,
-  SlideOutDown,
+  withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -23,6 +24,18 @@ import { ThreadsTab } from '../icons/ThreadsTab';
 import { useLegacyColors } from '../theme/useLegacyColors';
 
 const TAB_BAR_SLIDE_DURATION_MS = 200;
+
+const slideOutByOwnHeight = (values: ExitAnimationsValues) => {
+  'worklet';
+  return {
+    animations: {
+      transform: [
+        { translateY: withTiming(values.currentHeight, { duration: TAB_BAR_SLIDE_DURATION_MS }) },
+      ],
+    },
+    initialValues: { transform: [{ translateY: 0 }] },
+  };
+};
 
 const styles = StyleSheet.create({
   notification: {
@@ -157,7 +170,7 @@ export const BottomTabs: React.FC<BottomTabBarProps> = (props) => {
       {hidden ? null : (
         <Animated.View
           entering={SlideInDown.duration(TAB_BAR_SLIDE_DURATION_MS)}
-          exiting={SlideOutDown.duration(TAB_BAR_SLIDE_DURATION_MS)}
+          exiting={slideOutByOwnHeight}
           style={[
             styles.tabListContainer,
             {

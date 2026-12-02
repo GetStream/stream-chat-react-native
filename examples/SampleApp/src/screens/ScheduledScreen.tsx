@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Keyboard, Platform, StyleSheet, View } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -67,10 +67,32 @@ export const ScheduledScreen: React.FC = () => {
   const view = useAllScheduledMessagesView();
   const [editTarget, setEditTarget] = useState<EditTarget>();
   const isEditing = !!editTarget;
+  const [isTabBarHidden, setIsTabBarHidden] = useState(false);
+
+  // On iOS the tab bar hides as the keyboard opens for the edit, so both move together. Android
+  // reports the keyboard only once it is open, so there it hides as the edit starts.
+  useEffect(() => {
+    if (!isEditing) {
+      setIsTabBarHidden(false);
+      return;
+    }
+    const hide = () => setIsTabBarHidden(true);
+    if (Platform.OS !== 'ios' || Keyboard.isVisible()) {
+      hide();
+      return;
+    }
+    const subscription = Keyboard.addListener('keyboardWillShow', hide);
+    // Hides it anyway when no keyboard opens, e.g. with a hardware keyboard.
+    const timeout = setTimeout(hide, 400);
+    return () => {
+      subscription.remove();
+      clearTimeout(timeout);
+    };
+  }, [isEditing]);
 
   useEffect(() => {
-    navigation.setOptions({ tabBarStyle: isEditing ? { display: 'none' } : undefined });
-  }, [isEditing, navigation]);
+    navigation.setOptions({ tabBarStyle: isTabBarHidden ? { display: 'none' } : undefined });
+  }, [isTabBarHidden, navigation]);
 
   const editScheduledMessage = useStableCallback(
     async (scheduledMessage: ScheduledMessageResponse) => {
