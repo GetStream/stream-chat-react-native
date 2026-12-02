@@ -1,5 +1,10 @@
 name: 'Ruby Cache'
 description: 'Cache Ruby dependencies'
+inputs:
+  ruby-version:
+    description: 'The Ruby minor version; the newest patch of it is used'
+    required: false
+    default: '3.3'
 runs:
   using: "composite"
   steps:
@@ -8,7 +13,24 @@ runs:
     - shell: bash
       run: echo "GEM_SPEC_CACHE=${{ runner.temp }}/gem-specs" >> "$GITHUB_ENV"
     - uses: ruby/setup-ruby@v1
+      if: runner.os != 'macOS' || runner.environment != 'self-hosted'
       with:
-        ruby-version: 3.3
+        ruby-version: ${{ inputs.ruby-version }}
         bundler-cache: true
         working-directory: examples/SampleApp
+    # setup-ruby's Ruby is built against a newer OpenSSL than the scaleway-macos image's Homebrew
+    # one and segfaults inside it. The image's own Ruby (mise) is built against the image's
+    # OpenSSL. The runners are fresh VMs, so there is no gem folder to cache.
+    - name: Use the image's Ruby
+      if: runner.os == 'macOS' && runner.environment == 'self-hosted'
+      shell: bash
+      working-directory: examples/SampleApp
+      env:
+        RUBY_VERSION: ${{ inputs.ruby-version }}
+      run: |
+        runtime=$(mise where "ruby@$RUBY_VERSION")
+        echo "$runtime/bin" >> "$GITHUB_PATH"
+        export PATH="$runtime/bin:$PATH"
+        bundle config set --local path vendor/bundle
+        bundle config set --local deployment true
+        bundle install --jobs 4 --retry 3

@@ -45,7 +45,9 @@ jobs:
   ios:
     name: Test iOS ${{ matrix.ios }}
     if: (github.event_name == 'schedule' || inputs.ios) && (inputs.mock_server_branch || 'main') == 'main'
-    runs-on: { group: scaleway-macos }
+    # GitHub's Xcode 27 image, since the scaleway-macos image has none. Needs no allow-listed IP:
+    # its one authenticated GitHub call, Allure's run-details lookup, is unused for cron launches.
+    runs-on: xcode-27
     timeout-minutes: 360
     strategy:
       fail-fast: false
