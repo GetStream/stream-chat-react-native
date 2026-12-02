@@ -1,7 +1,7 @@
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { Channel, ChannelConfig } from 'stream-chat';
 
 import { useChannelOwnCapabilities } from './useChannelOwnCapabilities';
-import { useStateStore } from './useStateStore';
 
 const enabledByConfigSelector = ({ scheduledMessages }: ChannelConfig) => ({
   isEnabledByConfig: scheduledMessages.enabled,

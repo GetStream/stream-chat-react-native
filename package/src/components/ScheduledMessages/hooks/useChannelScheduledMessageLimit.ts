@@ -1,7 +1,7 @@
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { Channel, PaginatorState, ScheduledMessageResponse } from 'stream-chat';
 import { getScheduledMessageLimits } from 'stream-chat';
 
-import { useStateStore } from '../../../hooks/useStateStore';
 import { isPendingScheduledMessage } from '../utils/actions';
 
 const pendingCountSelector = ({ items }: PaginatorState<ScheduledMessageResponse>) => ({

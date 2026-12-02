@@ -1,7 +1,7 @@
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { Notification } from 'stream-chat';
 
 import { useStableCallback } from './useStableCallback';
-import { useStateStore } from './useStateStore';
 
 import type { InAppNotificationsState } from '../state-store/in-app-notifications-store';
 import {

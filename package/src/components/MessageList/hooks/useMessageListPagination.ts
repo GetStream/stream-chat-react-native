@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { MessagePaginator } from 'stream-chat';
 
-import { useStableCallback, useStateStore } from '../../../hooks';
+import { useStableCallback } from '../../../hooks';
 
 const loadingSelector = (state: { isLoading: boolean; items?: unknown[] }) => ({
   hasMessages: (state.items?.length ?? 0) > 0,

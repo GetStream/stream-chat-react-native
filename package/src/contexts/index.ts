@@ -1,4 +1,5 @@
 export * from './accessibilityContext/AccessibilityContext';
+export * from './animationsContext/AnimationsContext';
 export * from './attachmentPickerContext/AttachmentPickerContext';
 export * from './componentsContext/ComponentsContext';
 export * from './bottomSheetContext/BottomSheetContext';

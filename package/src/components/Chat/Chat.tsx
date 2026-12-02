@@ -1,6 +1,7 @@
 import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { OfflineDBState } from 'stream-chat';
 
 import { useAppSettingsGetter } from './hooks/useAppSettingsGetter';
@@ -17,7 +18,6 @@ import {
   DEFAULT_USER_LANGUAGE,
   TranslationProvider,
 } from '../../contexts/translationContext/TranslationContext';
-import { useStateStore } from '../../hooks';
 import { useStreami18n } from '../../hooks/useStreami18n';
 import init from '../../init';
 

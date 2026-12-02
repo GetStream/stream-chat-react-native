@@ -12,6 +12,7 @@ import {
 
 import Animated from 'react-native-reanimated';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import debounce from 'lodash/debounce';
 
 import type { LocalMessage, Thread } from 'stream-chat';
@@ -36,6 +37,7 @@ import {
   MessageListItemWithNeighbours,
 } from './utils/buildMessageListWithNeighbours';
 
+import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
 import {
   AttachmentPickerContextValue,
   useAttachmentPickerContext,
@@ -69,12 +71,10 @@ import { mergeThemes, useTheme } from '../../contexts/themeContext/ThemeContext'
 import { ThreadContextValue, useThreadContext } from '../../contexts/threadContext/ThreadContext';
 
 import { useStableCallback } from '../../hooks';
-import { useStateStore } from '../../hooks/useStateStore';
 import { bumpOverlayLayoutRevision, useHasActiveId } from '../../state-store';
 import { MessageInputHeightState } from '../../state-store/message-input-height-store';
 import { primitives } from '../../theme';
 import type { ViewabilityConfig, ViewToken } from '../../types/react-native-compat';
-import { transitions } from '../../utils/animations/transitions';
 import { useIncomingMessageAnnouncements } from '../Accessibility/hooks/useIncomingMessageAnnouncements';
 import { MarkReadFunctionOptions } from '../Channel/Channel';
 import { MessageWrapper } from '../Message/MessageItemView/MessageWrapper';
@@ -292,6 +292,7 @@ const MessageListWithContext = (props: MessageListPropsWithContext) => {
     UnreadMessagesNotification,
     AutoCompleteSuggestionList,
   } = useComponentsContext();
+  const animations = useAnimationsContext();
   const { theme } = useTheme();
   const styles = useStyles();
   const { bannerHeight, height: messageInputHeight } = useStateStore(
@@ -722,7 +723,8 @@ const MessageListWithContext = (props: MessageListPropsWithContext) => {
     ],
   );
 
-  const ListComponent = animateLayout ? AnimatedList : FlatList;
+  const ListComponent =
+    animateLayout && animations.transitions.messageList.layout ? AnimatedList : FlatList;
 
   const viewportHeightRef = useRef<number>(undefined);
 
@@ -816,8 +818,7 @@ const MessageListWithContext = (props: MessageListPropsWithContext) => {
       ) : (
         <MessageListItemProvider value={messageListItemContextValue}>
           <ListComponent
-            // TODO: Consider hiding this behind a feature flag.
-            layout={transitions.layout200}
+            layout={animations.transitions.messageList.layout}
             contentContainerStyle={flatListContentContainerStyle}
             data={processedMessageListWithNeighbors}
             inverted={inverted}
@@ -865,7 +866,7 @@ const MessageListWithContext = (props: MessageListPropsWithContext) => {
       </View>
       {scrollToBottomButtonVisible ? (
         <Animated.View
-          layout={transitions.layout200}
+          layout={animations.transitions.scrollToBottomButton.layout}
           style={[
             {
               bottom:
@@ -894,12 +895,13 @@ const MessageListWithContext = (props: MessageListPropsWithContext) => {
       ) : null}
       {ScheduledMessagesBanner ? (
         <Animated.View
-          layout={transitions.layout200}
+          layout={animations.transitions.scheduledMessagesBanner.layout}
           pointerEvents='box-none'
           style={[
             { bottom: messageInputFloating ? messageInputHeight + 16 : 0 },
             styles.scheduledMessagesBannerContainer,
           ]}
+          testID='scheduled-messages-banner-container'
         >
           <PortalWhileClosingView
             portalHostName='overlay-scheduled-messages-banner'
@@ -910,7 +912,7 @@ const MessageListWithContext = (props: MessageListPropsWithContext) => {
         </Animated.View>
       ) : null}
       <Animated.View
-        layout={transitions.layout200}
+        layout={animations.transitions.suggestionList.layout}
         style={[
           {
             bottom: messageInputFloating ? messageInputHeight + 16 : 0,

@@ -2,13 +2,14 @@ import React, { useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import Animated, { Extrapolation, interpolate, useAnimatedStyle } from 'react-native-reanimated';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import type { ImageGalleryFooterProps, ImageGalleryVideoControlProps } from './types';
 
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { useImageGalleryContext } from '../../../contexts/imageGalleryContext/ImageGalleryContextBase';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
-import { useStateStore } from '../../../hooks/useStateStore';
 import { isFileSystemAvailable, isShareImageAvailable, NativeHandlers } from '../../../native';
 
 import { ImageGalleryState } from '../../../state-store/image-gallery-state-store';
@@ -62,17 +63,14 @@ export const ImageGalleryFooterWithContext = (props: ImageGalleryFooterProps) =>
   const { imageGalleryStateStore } = useImageGalleryContext();
   const { asset, currentIndex } = useStateStore(imageGalleryStateStore.state, imageGallerySelector);
 
-  const footerStyle = useAnimatedStyle<ViewStyle>(
-    () => ({
-      opacity: opacity.value,
-      transform: [
-        {
-          translateY: interpolate(visible.value, [0, 1], [height, 0], Extrapolation.CLAMP),
-        },
-      ],
-    }),
-    [height],
-  );
+  const footerStyle = useAnimatedStyle<ViewStyle>(() => ({
+    opacity: opacity.value,
+    transform: [
+      {
+        translateY: interpolate(visible.value, [0, 1], [height, 0], Extrapolation.CLAMP),
+      },
+    ],
+  }));
 
   const share = async () => {
     if (shareIsInProgressRef.current) {

@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { ChannelConfig, ChannelStateData, ScheduledMessagesView } from 'stream-chat';
 
 import { useScheduledMessages } from './useScheduledMessages';
 
 import { useChatContext } from '../../../contexts/chatContext/ChatContext';
-import { useStateStore } from '../../../hooks/useStateStore';
 
 const loadConditionsSelector = ({
   initialized,

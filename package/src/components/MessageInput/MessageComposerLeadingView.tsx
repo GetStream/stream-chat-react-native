@@ -3,15 +3,17 @@ import { StyleSheet } from 'react-native';
 
 import Animated from 'react-native-reanimated';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import { InputButtons } from './components/InputButtons';
 import { idleRecordingStateSelector } from './utils/audioRecorderSelectors';
 
+import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
 import { useMessageInputContext } from '../../contexts/messageInputContext/MessageInputContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
-import { useStateStore } from '../../hooks/useStateStore';
-import { transitions } from '../../utils/animations/transitions';
 
 export const MessageComposerLeadingView = () => {
+  const animations = useAnimationsContext();
   const {
     theme: {
       messageComposer: { inputButtonsContainer },
@@ -25,7 +27,7 @@ export const MessageComposerLeadingView = () => {
 
   return isRecordingStateIdle ? (
     <Animated.View
-      layout={transitions.layout200}
+      layout={animations.transitions.composerContent.layout}
       style={[
         styles.inputButtonsContainer,
         messageInputFloating ? styles.shadow : null,

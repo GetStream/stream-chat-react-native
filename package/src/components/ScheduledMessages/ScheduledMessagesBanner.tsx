@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, useColorScheme } from 'react-native';
 
 import Animated from 'react-native-reanimated';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { ChannelLifecycleState } from 'stream-chat';
 import { nsToDate, SCHEDULED_MESSAGE_STATUS } from 'stream-chat';
 
@@ -24,7 +25,6 @@ import { useMessagesContext } from '../../contexts/messagesContext/MessagesConte
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useThreadContext } from '../../contexts/threadContext/ThreadContext';
 import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
-import { useStateStore } from '../../hooks/useStateStore';
 import { components, primitives } from '../../theme';
 import { transitions } from '../../utils/animations/transitions';
 

@@ -19,7 +19,7 @@ export * from './useTranslatedMessage';
 export * from './useViewport';
 export * from './useScreenDimensions';
 export * from './useScreenOrientation';
-export * from './useStateStore';
+export { useStateStore } from '@stream-io/state-store/react-bindings';
 export * from './useChannel';
 export * from './useMessagePaginator';
 export * from './usePendingAttachmentUpload';

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { PaginatorState, Thread } from 'stream-chat';
 
 import { ThreadListItem } from './ThreadListItem';
@@ -13,7 +14,6 @@ import {
   ThreadsProvider,
   useThreadsContext,
 } from '../../contexts/threadsContext/ThreadsContext';
-import { useStateStore } from '../../hooks';
 import { useLazyRef } from '../../hooks/useLazyRef';
 import { generateRandomId } from '../../utils/utils';
 

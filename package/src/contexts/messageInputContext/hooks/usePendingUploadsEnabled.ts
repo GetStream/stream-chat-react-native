@@ -1,8 +1,7 @@
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { MessageComposerConfig } from 'stream-chat';
 
 import { useMessageComposer } from './useMessageComposer';
-
-import { useStateStore } from '../../../hooks/useStateStore';
 
 export const pendingUploadsEnabledSelector = (config: MessageComposerConfig) => ({
   pendingUploadsEnabled: config.attachments.pendingUploadsEnabled,

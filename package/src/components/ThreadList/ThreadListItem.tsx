@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import {
   AttachmentManagerState,
   convertTimestampToDate,
@@ -19,7 +20,6 @@ import {
   useThreadListItemContext,
 } from '../../contexts/threadsContext/ThreadListItemContext';
 import { useThreadsContext } from '../../contexts/threadsContext/ThreadsContext';
-import { useStateStore } from '../../hooks';
 import { getDateString } from '../../i18n/utils';
 import { primitives } from '../../theme';
 import { useChannelPreviewDisplayPresence } from '../ChannelPreview/hooks';

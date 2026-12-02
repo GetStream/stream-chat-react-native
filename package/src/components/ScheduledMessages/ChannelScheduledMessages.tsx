@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { ScheduledMessagesView } from 'stream-chat';
 
 import { useChannelWideScheduledMessagesView } from './hooks/useChannelWideScheduledMessagesView';
@@ -12,7 +13,6 @@ import { useChannelContext } from '../../contexts/channelContext/ChannelContext'
 import { useMessageComposerAPIContext } from '../../contexts/messageComposerContext/MessageComposerAPIContext';
 import { useMessageInputContext } from '../../contexts/messageInputContext/MessageInputContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
-import { useStateStore } from '../../hooks/useStateStore';
 import type { MessageInputHeightState } from '../../state-store/message-input-height-store';
 import { NotificationList } from '../Notifications/NotificationList';
 import { getChannelNotificationHostId } from '../Notifications/notificationTarget';

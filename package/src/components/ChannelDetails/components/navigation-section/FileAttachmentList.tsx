@@ -7,6 +7,7 @@ import {
   View,
 } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { MessageResponse, MessageSearchSource, SearchSourceState } from 'stream-chat';
 
 import { FileAttachmentListLoadingSkeleton } from './FileAttachmentListLoadingSkeleton';
@@ -21,7 +22,6 @@ import { useComponentsContext } from '../../../../contexts/componentsContext/Com
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../../../contexts/translationContext/TranslationContext';
 import { getNotificationErrorOptions } from '../../../../hooks/actions/useChannelActions';
-import { useStateStore } from '../../../../hooks/useStateStore';
 import { primitives } from '../../../../theme';
 import { useNotificationApi } from '../../../Notifications/hooks/useNotificationApi';
 import { NotificationList } from '../../../Notifications/NotificationList';

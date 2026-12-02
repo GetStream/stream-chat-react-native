@@ -1,10 +1,12 @@
 import React, { useCallback, useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import Animated, { LinearTransition } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { MessageComposerState } from 'stream-chat';
 
+import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useMessageComposer } from '../../contexts/messageInputContext/hooks/useMessageComposer';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
@@ -13,7 +15,6 @@ import {
   TranslationContextValue,
   useTranslationContext,
 } from '../../contexts/translationContext/TranslationContext';
-import { useStateStore } from '../../hooks/useStateStore';
 import { primitives } from '../../theme';
 
 const stateSelector = (state: MessageComposerState) => ({
@@ -29,6 +30,7 @@ export type ShowThreadMessageInChannelButtonWithContextProps = Pick<
 export const ShowThreadMessageInChannelButtonWithContext = (
   props: ShowThreadMessageInChannelButtonWithContextProps,
 ) => {
+  const animations = useAnimationsContext();
   const styles = useStyles();
   const { icons } = useComponentsContext();
   const { allowThreadMessagesInChannel, t, thread } = props;
@@ -61,7 +63,7 @@ export const ShowThreadMessageInChannelButtonWithContext = (
 
   return (
     <Animated.View
-      layout={LinearTransition.duration(200)}
+      layout={animations.transitions.composerContent.layout}
       style={[styles.container, container]}
       testID='show-thread-message-in-channel-button'
     >

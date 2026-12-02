@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { ThreadState } from 'stream-chat';
 
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
@@ -10,7 +11,6 @@ import {
   useThreadContext,
 } from '../../../contexts/threadContext/ThreadContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
-import { useStateStore } from '../../../hooks';
 import { primitives } from '../../../theme';
 
 type ThreadFooterComponentPropsWithContext = Pick<ThreadContextValue, 'thread'> & {

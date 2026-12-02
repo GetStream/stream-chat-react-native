@@ -1,12 +1,12 @@
 import React, { useMemo } from 'react';
 import { StyleSheet, View, Text, Pressable } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { TextComposerState } from 'stream-chat';
 
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useMessageComposer } from '../../contexts/messageInputContext/hooks/useMessageComposer';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
-import { useStateStore } from '../../hooks/useStateStore';
 import { primitives } from '../../theme';
 
 const textComposerStateSelector = (state: TextComposerState) => ({

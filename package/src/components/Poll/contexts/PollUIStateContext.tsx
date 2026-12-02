@@ -2,9 +2,10 @@ import React, { PropsWithChildren, useContext, useState } from 'react';
 
 import { StateStore } from '@stream-io/state-store';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../../../contexts/utils/defaultBaseContextValue';
 import { isTestEnvironment } from '../../../contexts/utils/isTestEnvironment';
-import { useStateStore } from '../../../hooks/useStateStore';
 
 export type PollUIState = {
   addCommentOpen: boolean;

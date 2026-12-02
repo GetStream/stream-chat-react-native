@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { UploadManagerState } from 'stream-chat';
-
-import { useStateStore } from './useStateStore';
 
 import { useChatContext } from '../contexts/chatContext/ChatContext';
 

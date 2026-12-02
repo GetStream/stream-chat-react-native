@@ -1754,6 +1754,7 @@ exports[`Thread should match thread snapshot 1`] = `
             },
           ]
         }
+        testID="scheduled-messages-banner-container"
       >
         <View
           name="scheduled-messages-banner"

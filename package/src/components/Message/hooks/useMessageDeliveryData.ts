@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { LocalMessage, UserResponse } from 'stream-chat';
 
 import { useChannelContext } from '../../../contexts/channelContext/ChannelContext';
-import { useStateStore } from '../../../hooks/useStateStore';
 
 const EMPTY_DELIVERED: UserResponse[] = [];
 

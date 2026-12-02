@@ -11,7 +11,7 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import Animated, { LinearTransition, ZoomIn, ZoomOut } from 'react-native-reanimated';
+import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 
 import {
   isLocalAudioAttachment,
@@ -26,6 +26,7 @@ import {
 } from 'stream-chat';
 
 import { useMessageComposer } from '../../../../contexts';
+import { useAnimationsContext } from '../../../../contexts/animationsContext/AnimationsContext';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
 import { useAttachmentManagerState } from '../../../../contexts/messageInputContext/hooks/useAttachmentManagerState';
 import { useMessageInputContext } from '../../../../contexts/messageInputContext/MessageInputContext';
@@ -41,7 +42,6 @@ const TRAILING_SPACER_RELEASE_DELAY = ATTACHMENT_PREVIEW_ANIMATION_DURATION + 80
 const MAX_AUDIO_ATTACHMENTS_CONTAINER_WIDTH = 560;
 const attachmentPreviewEntering = ZoomIn.duration(ATTACHMENT_PREVIEW_ANIMATION_DURATION);
 const attachmentPreviewExiting = ZoomOut.duration(ATTACHMENT_PREVIEW_ANIMATION_DURATION);
-const attachmentPreviewLayout = LinearTransition.duration(ATTACHMENT_PREVIEW_ANIMATION_DURATION);
 
 export type AttachmentUploadListPreviewPropsWithContext = Record<string, never>;
 
@@ -53,17 +53,20 @@ const AttachmentPreviewCell = ({
   children: React.ReactNode;
   onLayout?: (event: LayoutChangeEvent) => void;
   style?: StyleProp<ViewStyle>;
-}) => (
-  <Animated.View
-    entering={attachmentPreviewEntering}
-    exiting={attachmentPreviewExiting}
-    layout={attachmentPreviewLayout}
-    onLayout={onLayout}
-    style={style}
-  >
-    {children}
-  </Animated.View>
-);
+}) => {
+  const animations = useAnimationsContext();
+  return (
+    <Animated.View
+      entering={attachmentPreviewEntering}
+      exiting={attachmentPreviewExiting}
+      layout={animations.transitions.attachmentUploadPreviews.layout}
+      onLayout={onLayout}
+      style={style}
+    >
+      {children}
+    </Animated.View>
+  );
+};
 
 const ItemSeparatorComponent = () => {
   const {
@@ -85,6 +88,7 @@ const getIsAudioAttachmentPreview =
     (soundPackageAvailable && isLocalAudioAttachment(attachment));
 
 const UnMemoizedAttachmentUploadPreviewList = () => {
+  const animations = useAnimationsContext();
   const {
     AudioAttachmentUploadPreview,
     FileAttachmentUploadPreview,
@@ -500,7 +504,7 @@ const UnMemoizedAttachmentUploadPreviewList = () => {
         <Animated.View
           entering={attachmentPreviewEntering}
           exiting={attachmentPreviewExiting}
-          layout={attachmentPreviewLayout}
+          layout={animations.transitions.attachmentUploadPreviews.layout}
           style={[styles.audioAttachmentsContainer, audioAttachmentsContainer]}
         >
           {audioAttachments.map((attachment) => (
@@ -519,7 +523,7 @@ const UnMemoizedAttachmentUploadPreviewList = () => {
         <Animated.View
           entering={attachmentPreviewEntering}
           exiting={attachmentPreviewExiting}
-          layout={attachmentPreviewLayout}
+          layout={animations.transitions.attachmentUploadPreviews.layout}
           style={styles.flatListContainer}
         >
           <ScrollView

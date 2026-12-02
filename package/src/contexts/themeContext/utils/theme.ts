@@ -103,6 +103,7 @@ export type Theme = {
   };
   attachmentPicker: {
     bottomSheetContentContainer: ViewStyle;
+    commandsTitle: TextStyle;
     durationText: TextStyle;
     content: {
       actionContainer: ViewStyle;
@@ -1300,6 +1301,7 @@ export const defaultTheme: Theme = {
   },
   attachmentPicker: {
     bottomSheetContentContainer: {},
+    commandsTitle: {},
     durationText: {},
     content: {
       actionContainer: {},

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type {
   PaginatorState,
   ScheduledMessageResponse,
@@ -10,7 +11,6 @@ import type {
 import { useScheduledMessages } from './useScheduledMessages';
 
 import { useStableCallback } from '../../../hooks/useStableCallback';
-import { useStateStore } from '../../../hooks/useStateStore';
 
 const paginatorSelector = ({
   hasMoreTail,

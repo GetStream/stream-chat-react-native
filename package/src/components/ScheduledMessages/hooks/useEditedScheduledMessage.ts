@@ -1,8 +1,8 @@
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { MessageComposerState } from 'stream-chat';
 import { SCHEDULED_MESSAGE_STATUS } from 'stream-chat';
 
 import { useMessageComposer } from '../../../contexts/messageInputContext/hooks/useMessageComposer';
-import { useStateStore } from '../../../hooks/useStateStore';
 
 const selector = (state: MessageComposerState) => ({
   editedScheduledMessage: state.editedScheduledMessage,

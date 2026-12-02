@@ -11,6 +11,7 @@ import {
   ViewStyle,
 } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import {
   getAttachmentPreviewUrl,
   isFileAttachment,
@@ -35,7 +36,6 @@ import {
 } from '../../contexts/messageContext/MessageContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
-import { useStateStore } from '../../hooks';
 import { primitives } from '../../theme';
 import { FileTypes } from '../../types/types';
 import { checkQuotedMessageEquality } from '../../utils/utils';

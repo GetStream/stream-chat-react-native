@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { LocalMessage } from 'stream-chat';
 
 import { useChannelScheduledMessageLimit } from './hooks/useChannelScheduledMessageLimit';
@@ -29,7 +30,6 @@ import {
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
 import { useStableCallback } from '../../hooks/useStableCallback';
-import { useStateStore } from '../../hooks/useStateStore';
 import { components, primitives } from '../../theme';
 import { BottomSheetModal } from '../UIComponents/BottomSheetModal';
 

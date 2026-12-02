@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { Alert } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { BlockedUsersState, Channel } from 'stream-chat';
 
 import type { ActionItem } from './types';
@@ -20,7 +21,6 @@ import type { TranslationContextValue } from '../../contexts/translationContext/
 import { IconProps } from '../../icons';
 import { useChannelMembershipState } from '../useChannelMembershipState';
 import { useIsDirectChat } from '../useIsDirectChat';
-import { useStateStore } from '../useStateStore';
 
 // Required lazily: a static import of defaultComponents.ts would form a cycle
 // (defaultComponents -> ChannelDetails*/ChannelPreview* -> this file) and corrupt init order.

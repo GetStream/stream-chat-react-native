@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { EditingAuditState, MessageComposerState } from 'stream-chat';
 import { CORE_NOTIFICATION_TYPE, ScheduledMessageBlockReason } from 'stream-chat';
 
@@ -8,7 +9,6 @@ import { RescheduleFailedMessageButton } from './RescheduleFailedMessageButton';
 import { isDeletedQuotedMessage } from './utils/quote';
 
 import { useMessageComposer } from '../../contexts/messageInputContext/hooks/useMessageComposer';
-import { useStateStore } from '../../hooks/useStateStore';
 import { EditButton } from '../MessageInput/components/OutputButtons/EditButton';
 
 const quotedMessageSelector = (state: MessageComposerState) => ({

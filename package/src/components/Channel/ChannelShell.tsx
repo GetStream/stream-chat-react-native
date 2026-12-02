@@ -1,6 +1,7 @@
 import React, { PropsWithChildren, useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type {
   Channel,
   ChannelConfig,
@@ -43,7 +44,6 @@ import {
 import { useStableCallback } from '../../hooks';
 import { useAppStateListener } from '../../hooks/useAppStateListener';
 import { useAttachmentPickerBottomSheet } from '../../hooks/useAttachmentPickerBottomSheet';
-import { useStateStore } from '../../hooks/useStateStore';
 import {
   isDocumentPickerAvailable,
   isImageMediaLibraryAvailable,

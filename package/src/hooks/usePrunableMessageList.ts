@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { MessagePaginator } from 'stream-chat';
 
 import { useStableCallback } from './useStableCallback';
-import { useStateStore } from './useStateStore';
 
 import type { ViewToken } from '../types/react-native-compat';
 

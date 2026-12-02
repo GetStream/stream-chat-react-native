@@ -64,7 +64,7 @@ export const useAnimatedGalleryStyle = ({
         { scaleX: 1 },
       ],
     };
-  }, []);
+  });
 
   const animatedStyles = useAnimatedStyle<ImageStyle>(() => {
     const xScaleOffset = 7 * screenWidth * (0.5 + index);
@@ -79,7 +79,7 @@ export const useAnimatedGalleryStyle = ({
         { scale: oneEighth },
       ],
     };
-  }, [index]);
+  });
 
   return [animatedGalleryStyle, animatedStyles];
 };

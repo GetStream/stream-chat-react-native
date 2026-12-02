@@ -102,23 +102,19 @@ const BottomSheetModalInner = (props: PropsWithChildren<BottomSheetModalProps>) 
   const fixedBaseHeight = Math.min(height, maxHeight);
 
   const contentHeight = useSharedValue<number | undefined>(undefined);
-  const baseHeight = useDerivedValue(
-    () =>
-      getBottomSheetBaseHeight({
-        contentHeight: contentHeight.value,
-        enableDynamicSizing,
-        height,
-        maxHeight,
-      }),
-    [contentHeight, enableDynamicSizing, height, maxHeight],
+  const baseHeight = useDerivedValue(() =>
+    getBottomSheetBaseHeight({
+      contentHeight: contentHeight.value,
+      enableDynamicSizing,
+      height,
+      maxHeight,
+    }),
   );
-  const topSnapIndex = useDerivedValue<number>(
-    () =>
-      getBottomSheetTopSnapIndex({
-        baseHeight: baseHeight.value,
-        maxHeight,
-      }),
-    [baseHeight, maxHeight],
+  const topSnapIndex = useDerivedValue<number>(() =>
+    getBottomSheetTopSnapIndex({
+      baseHeight: baseHeight.value,
+      maxHeight,
+    }),
   );
 
   const sheetTranslateY = useSharedValue(maxHeight);
@@ -321,15 +317,6 @@ const BottomSheetModalInner = (props: PropsWithChildren<BottomSheetModalProps>) 
         },
       );
     },
-    [
-      baseHeight,
-      contentHeight,
-      enableDynamicSizing,
-      isOpening,
-      maxHeight,
-      sheetTranslateY,
-      visible,
-    ],
   );
 
   // Reset the animation state when the modal is hidden.
@@ -391,16 +378,6 @@ const BottomSheetModalInner = (props: PropsWithChildren<BottomSheetModalProps>) 
         easing: Easing.inOut(Easing.ease),
       });
     },
-    [
-      baseHeight,
-      currentSnapIndex,
-      isOpen,
-      isOpening,
-      maxHeight,
-      sheetTranslateY,
-      topSnapIndex,
-      visible,
-    ],
   );
 
   const animateKeyboardOffset = useStableCallback((offset: number) => {
@@ -442,7 +419,7 @@ const BottomSheetModalInner = (props: PropsWithChildren<BottomSheetModalProps>) 
     const threshold = Math.max(1, Math.min(baseHeight.value, maxHeight));
     const progress = Math.min(1, visibleHeight / threshold);
     return { opacity: progress };
-  }, [baseHeight, maxHeight]);
+  });
 
   const panGesture = useMemo(
     () =>

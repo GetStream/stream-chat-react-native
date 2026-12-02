@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 
 import type { Streami18nState } from '@stream-io/i18n';
 
-import { useStateStore } from './useStateStore';
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 
 import type { TranslatorFunctions } from '../contexts/translationContext/types';
 import type { BundledTranslationKey } from '../i18n/keys';

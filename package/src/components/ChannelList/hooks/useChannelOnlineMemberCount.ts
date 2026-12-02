@@ -1,6 +1,5 @@
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { Channel } from 'stream-chat';
-
-import { useStateStore } from '../../../hooks/useStateStore';
 
 const selector = (state: { watcherCount: number }) => ({ watcherCount: state.watcherCount });
 

@@ -117,13 +117,10 @@ export const SwipableMessageWrapper = React.memo(function SwipableMessageWrapper
     ],
   );
 
-  const swipeContentAnimatedStyle = useAnimatedStyle(
-    () => ({
-      opacity: interpolate(translateX.value, [0, SWIPABLE_THRESHOLD], [0, 1]),
-      width: translateX.value,
-    }),
-    [],
-  );
+  const swipeContentAnimatedStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(translateX.value, [0, SWIPABLE_THRESHOLD], [0, 1]),
+    width: translateX.value,
+  }));
 
   return (
     <GestureDetector gesture={swipeGesture}>

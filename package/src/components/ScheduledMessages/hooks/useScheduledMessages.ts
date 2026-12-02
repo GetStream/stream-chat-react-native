@@ -1,12 +1,11 @@
 import { useEffect } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type {
   ScheduledMessageResponse,
   ScheduledMessagesView,
   ScheduledMessagesViewState,
 } from 'stream-chat';
-
-import { useStateStore } from '../../../hooks/useStateStore';
 
 const NO_SCHEDULED_MESSAGES: ScheduledMessageResponse[] = [];
 
