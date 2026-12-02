@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { Notification, NotificationManagerState } from 'stream-chat';
 
 import { useChatContext } from '../../../contexts/chatContext/ChatContext';
-import { useStateStore } from '../../../hooks/useStateStore';
 import { isNotificationForTarget, type NotificationTarget } from '../notificationTarget';
 
 export type UseNotificationsFilter = (notification: Notification) => boolean;

@@ -3,6 +3,8 @@ import { StyleSheet } from 'react-native';
 
 import Animated from 'react-native-reanimated';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import { LinkPreviewList } from './components/LinkPreviewList';
 import { useHasLinkPreviews } from './hooks/useLinkPreviews';
 
@@ -16,7 +18,6 @@ import { useHasAttachments } from '../../contexts/messageInputContext/hooks/useH
 import { useMessageComposer } from '../../contexts/messageInputContext/hooks/useMessageComposer';
 import { useMessageInputContext } from '../../contexts/messageInputContext/MessageInputContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
-import { useStateStore } from '../../hooks/useStateStore';
 import { primitives } from '../../theme';
 import { transitions } from '../../utils/animations/transitions';
 

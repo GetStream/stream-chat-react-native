@@ -1,13 +1,14 @@
 import React, { useCallback, useMemo, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import type { ImageGalleryVideoControlProps } from './types';
 
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
 
 import { useStableCallback } from '../../../hooks/useStableCallback';
-import { useStateStore } from '../../../hooks/useStateStore';
 import { IconProps } from '../../../icons/utils/base';
 import { VideoPlayerState } from '../../../state-store/video-player';
 import { primitives } from '../../../theme';

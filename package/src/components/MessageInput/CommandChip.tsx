@@ -3,11 +3,12 @@ import { StyleSheet } from 'react-native';
 
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import { textComposerStateSelector } from './utils/messageComposerSelectors';
 
 import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
 import { useMessageComposer } from '../../contexts/messageInputContext/hooks/useMessageComposer';
-import { useStateStore } from '../../hooks/useStateStore';
 import { primitives } from '../../theme';
 import { GiphyChip } from '../ui/GiphyChip';
 

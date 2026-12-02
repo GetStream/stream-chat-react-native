@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 
 import { StyleSheet, Text, View } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { ReminderState } from 'stream-chat';
 
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
@@ -9,7 +10,6 @@ import { useMessageContext } from '../../../../contexts/messageContext/MessageCo
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../../../contexts/translationContext/TranslationContext';
 import { useMessageReminder } from '../../../../hooks/useMessageReminder';
-import { useStateStore } from '../../../../hooks/useStateStore';
 import { primitives } from '../../../../theme';
 import { useShouldUseOverlayStyles } from '../../hooks/useShouldUseOverlayStyles';
 

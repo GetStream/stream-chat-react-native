@@ -1,7 +1,7 @@
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { NetworkConnectionState } from 'stream-chat';
 
 import { useChatContext } from '../../../contexts/chatContext/ChatContext';
-import { useStateStore } from '../../../hooks/useStateStore';
 
 const identity = (state: NetworkConnectionState) => state;
 

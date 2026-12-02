@@ -1,7 +1,8 @@
 import { useCallback } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import { useMessagePaginator } from './useMessagePaginator';
-import { useStateStore } from './useStateStore';
 
 type MessageFocusSignalState = { signal: { messageId?: string } | null };
 

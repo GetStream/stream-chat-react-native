@@ -1,6 +1,8 @@
 import React, { PropsWithChildren, useMemo } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import { ChannelConfigProps, ChannelShell } from './ChannelShell';
 
 import { useChannelLifecycle } from './hooks/useChannelLifecycle';
@@ -14,7 +16,6 @@ import {
   TranslationContextValue,
   useTranslationContext,
 } from '../../contexts/translationContext/TranslationContext';
-import { useStateStore } from '../../hooks/useStateStore';
 import { primitives } from '../../theme';
 
 import { getChannelNotificationHostId } from '../Notifications/notificationTarget';

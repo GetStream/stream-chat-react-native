@@ -3,6 +3,7 @@ import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
 import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import dayjs from 'dayjs';
 
 import { Button } from '../../../../components/ui';
@@ -13,7 +14,6 @@ import {
 } from '../../../../contexts/messageInputContext/MessageInputContext';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../../../contexts/translationContext/TranslationContext';
-import { useStateStore } from '../../../../hooks/useStateStore';
 
 import { IconProps } from '../../../../icons/utils/base';
 import { NativeHandlers } from '../../../../native';

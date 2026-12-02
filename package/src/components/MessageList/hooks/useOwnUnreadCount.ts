@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { Channel, ReadState } from 'stream-chat';
 
 import { useChatContext } from '../../../contexts/chatContext/ChatContext';
-import { useStateStore } from '../../../hooks/useStateStore';
 
 /**
  * The current user's unread message count in `channel`, kept current as reads arrive. `undefined`

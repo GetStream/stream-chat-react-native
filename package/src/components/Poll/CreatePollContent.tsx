@@ -5,6 +5,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 import Animated, { useSharedValue } from 'react-native-reanimated';
 
 import { StateStore } from '@stream-io/state-store';
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { PollComposerState } from 'stream-chat';
 
 import { CreatePollOptions, CurrentOptionPositionsCache } from './components';
@@ -24,7 +25,6 @@ import {
 import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useMessageComposer } from '../../contexts/messageInputContext/hooks/useMessageComposer';
-import { useStateStore } from '../../hooks/useStateStore';
 import { primitives } from '../../theme';
 import { useRtlMirrorSwitchStyle } from '../../utils/rtlMirrorSwitchStyle';
 

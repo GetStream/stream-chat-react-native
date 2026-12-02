@@ -5,6 +5,8 @@ import { StyleSheet, Text, View, ViewStyle } from 'react-native';
 import Animated, { Extrapolation, interpolate, useAnimatedStyle } from 'react-native-reanimated';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import type { ImageGalleryHeaderProps } from './types';
 
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
@@ -12,7 +14,6 @@ import { useImageGalleryContext } from '../../../contexts/imageGalleryContext/Im
 import { useOverlayContext } from '../../../contexts/overlayContext/OverlayContext';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
-import { useStateStore } from '../../../hooks/useStateStore';
 
 import { getDateString } from '../../../i18n/utils';
 import { ImageGalleryState } from '../../../state-store/image-gallery-state-store';

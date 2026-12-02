@@ -2,6 +2,7 @@ import React, { useCallback } from 'react';
 
 import { Alert, Image, StyleSheet, Text, View } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import {
   AttachmentManagerState,
   FileReference,
@@ -19,7 +20,6 @@ import { useMessageComposer } from '../../../../contexts/messageInputContext/hoo
 import { useMessageInputContext } from '../../../../contexts/messageInputContext/MessageInputContext';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../../../contexts/translationContext/TranslationContext';
-import { useStateStore } from '../../../../hooks/useStateStore';
 import { useWindowContentWidth } from '../../../../hooks/useWindowContentWidth';
 import { NativeHandlers } from '../../../../native';
 import { primitives } from '../../../../theme';

@@ -5,6 +5,7 @@ import { FlatList } from 'react-native-gesture-handler';
 
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { SearchSourceState, TextComposerState, TextComposerSuggestion } from 'stream-chat';
 
 import { useA11yLabel } from '../../a11y/hooks/useA11yLabel';
@@ -14,7 +15,6 @@ import { useComponentsContext } from '../../contexts/componentsContext/Component
 import { useMessageComposer } from '../../contexts/messageInputContext/hooks/useMessageComposer';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useStableCallback } from '../../hooks';
-import { useStateStore } from '../../hooks/useStateStore';
 import { primitives } from '../../theme';
 import { ClippingFadeBottom } from '../UIComponents/ClippingFadeBottom';
 

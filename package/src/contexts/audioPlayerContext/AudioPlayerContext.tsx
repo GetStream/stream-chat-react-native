@@ -1,6 +1,7 @@
 import React, { createContext, PropsWithChildren, useContext, useEffect, useMemo } from 'react';
 
-import { useStateStore } from '../../hooks/useStateStore';
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import { AudioPlayerPool, AudioPlayerPoolState } from '../../state-store/audio-player-pool';
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';
 

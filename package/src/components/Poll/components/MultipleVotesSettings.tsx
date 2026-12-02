@@ -3,6 +3,7 @@ import { Platform, StyleSheet, Switch, Text, TextInput, View } from 'react-nativ
 
 import Animated, { StretchInY, StretchOutY } from 'react-native-reanimated';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { PollComposerState } from 'stream-chat';
 
 import { useCreatePollContentContext, useTheme, useTranslationContext } from '../../../contexts';
@@ -10,7 +11,6 @@ import { useAnimationsContext } from '../../../contexts/animationsContext/Animat
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { useMessageComposer } from '../../../contexts/messageInputContext/hooks/useMessageComposer';
 import { useStableCallback } from '../../../hooks';
-import { useStateStore } from '../../../hooks/useStateStore';
 import { primitives } from '../../../theme';
 import type { TextInputRef } from '../../../types/react-native-compat';
 import { useRtlMirrorSwitchStyle } from '../../../utils/rtlMirrorSwitchStyle';

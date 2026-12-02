@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { MessagePaginator } from 'stream-chat';
 
 import type { GoToMessage } from '../../../contexts/messageListItemContext/MessageListItemContext';
 import { useMessagesContext } from '../../../contexts/messagesContext/MessagesContext';
 import { useThreadContext } from '../../../contexts/threadContext/ThreadContext';
-import { useStableCallback, useStateStore } from '../../../hooks';
+import { useStableCallback } from '../../../hooks';
 import { useOpenThreadAtMessage } from '../../Message/hooks/useOpenThreadAtMessage';
 
 /** How long, in milliseconds, a message the list jumped to stays highlighted. */

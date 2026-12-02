@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import Animated from 'react-native-reanimated';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { MessageComposerState } from 'stream-chat';
 
 import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
@@ -14,7 +15,6 @@ import {
   TranslationContextValue,
   useTranslationContext,
 } from '../../contexts/translationContext/TranslationContext';
-import { useStateStore } from '../../hooks/useStateStore';
 import { primitives } from '../../theme';
 
 const stateSelector = (state: MessageComposerState) => ({

@@ -1,9 +1,10 @@
 import React, { useCallback } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import { useChannelEditDetailsContext } from '../../../contexts/channelEditDetailsContext/ChannelEditDetailsContext';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
-import { useStateStore } from '../../../hooks/useStateStore';
 import type { EditChannelDetailsState } from '../../../state-store/edit-channel-details-store';
 import { Input } from '../../ui/Input/Input';
 

@@ -10,6 +10,7 @@ import {
 
 import Animated from 'react-native-reanimated';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { MessageComposerConfig, TextComposerState } from 'stream-chat';
 
 import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
@@ -27,7 +28,6 @@ import {
 } from '../../contexts/translationContext/TranslationContext';
 
 import { useStableCallback } from '../../hooks';
-import { useStateStore } from '../../hooks/useStateStore';
 import type { TextInputRef } from '../../types/react-native-compat';
 import { useCooldownRemaining } from '../MessageInput/hooks/useCooldownRemaining';
 
