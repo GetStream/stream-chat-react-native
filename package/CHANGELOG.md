@@ -1,5 +1,17 @@
 # Change Log
 
+## [10.4.0](https://github.com/GetStream/stream-chat-react-native/compare/v10.3.0...v10.4.0) (2026-12-02)
+
+### Bug Fixes
+
+* allow theming the instant commands title in the attachment picker ([#4037](https://github.com/GetStream/stream-chat-react-native/issues/4037)) ([c0f89af](https://github.com/GetStream/stream-chat-react-native/commit/c0f89afadd1d1b6ba781a70bf52bb5d58e7c789d))
+* drop Reanimated hook dependencies that only warn on native ([#4039](https://github.com/GetStream/stream-chat-react-native/issues/4039)) ([ede2abd](https://github.com/GetStream/stream-chat-react-native/commit/ede2abd627d86fde654a62135f8bde8687423ce1))
+* **hooks:** bump @stream-io/state-store to 1.3.1 and use its useStateStore binding ([#4035](https://github.com/GetStream/stream-chat-react-native/issues/4035)) ([ad0344c](https://github.com/GetStream/stream-chat-react-native/commit/ad0344c9eb1e4c7f68a0ee565e100db3f2c8c703))
+
+### Features
+
+* allow overriding layout transitions through WithAnimations ([#4036](https://github.com/GetStream/stream-chat-react-native/issues/4036)) ([c347580](https://github.com/GetStream/stream-chat-react-native/commit/c34758019d12ae5808f2fd0f14cac49c8b2f784f))
+
 ## [10.3.0](https://github.com/GetStream/stream-chat-react-native/compare/v10.2.0...v10.3.0) (2026-11-25)
 
 ### Features
