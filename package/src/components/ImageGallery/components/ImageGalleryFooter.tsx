@@ -62,17 +62,14 @@ export const ImageGalleryFooterWithContext = (props: ImageGalleryFooterProps) =>
   const { imageGalleryStateStore } = useImageGalleryContext();
   const { asset, currentIndex } = useStateStore(imageGalleryStateStore.state, imageGallerySelector);
 
-  const footerStyle = useAnimatedStyle<ViewStyle>(
-    () => ({
-      opacity: opacity.value,
-      transform: [
-        {
-          translateY: interpolate(visible.value, [0, 1], [height, 0], Extrapolation.CLAMP),
-        },
-      ],
-    }),
-    [height],
-  );
+  const footerStyle = useAnimatedStyle<ViewStyle>(() => ({
+    opacity: opacity.value,
+    transform: [
+      {
+        translateY: interpolate(visible.value, [0, 1], [height, 0], Extrapolation.CLAMP),
+      },
+    ],
+  }));
 
   const share = async () => {
     if (shareIsInProgressRef.current) {

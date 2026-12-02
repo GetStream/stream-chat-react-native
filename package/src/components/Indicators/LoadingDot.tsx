@@ -45,12 +45,9 @@ export const LoadingDot = (props: Props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const dotStyle = useAnimatedStyle<ViewStyle>(
-    () => ({
-      opacity: opacity.value,
-    }),
-    [],
-  );
+  const dotStyle = useAnimatedStyle<ViewStyle>(() => ({
+    opacity: opacity.value,
+  }));
 
   return (
     <Animated.View
