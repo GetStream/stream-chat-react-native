@@ -133,10 +133,17 @@ export const AttachmentCommandPicker = () => {
   );
   const { commands } = useStateStore(channel.configState, commandsSelector);
   const styles = useCommandPickerStyle();
+  const {
+    theme: {
+      attachmentPicker: { commandsTitle },
+    },
+  } = useTheme();
 
   return (
     <>
-      <Text style={styles.title}>{t('attachmentPicker.commands.title', 'Instant Commands')}</Text>
+      <Text style={[styles.title, commandsTitle]}>
+        {t('attachmentPicker.commands.title', 'Instant Commands')}
+      </Text>
       <FlatList
         contentContainerStyle={styles.contentContainer}
         renderItem={renderItem}
