@@ -6,7 +6,7 @@ import { SqliteClient } from '../SqliteClient';
 import type { Scalar, TableRow, TableRowJoinedUser } from '../types';
 
 /**
- * Fetches the stored scheduled messages with their messages, earliest `scheduled_at` first, as the
+ * Fetches the stored scheduled messages with their content and users, earliest `scheduled_at` first, as the
  * server and `ScheduledMessagePaginator` order them.
  *
  * @param params.cid Only this channel's, when given.
@@ -22,8 +22,8 @@ export const getScheduledMessages = async ({
   const userColumnNames = Object.keys(tables.users.columns)
     .map((name) => `'${name}', b.${name}`)
     .join(', ');
-  const messageColumnNames = Object.keys(tables.messages.columns)
-    .map((name) => `'${name}', a.${name}`)
+  const contentColumnNames = Object.keys(tables.scheduledMessageContent.columns)
+    .map((name) => `'${name}', c.${name}`)
     .join(', ');
   const scheduledMessageColumnNames = Object.keys(tables.scheduledMessages.columns)
     .map((name) => `'${name}', s.${name}`)
@@ -46,33 +46,30 @@ export const getScheduledMessages = async ({
   const result = await SqliteClient.executeSql(
     `SELECT
       json_object(
-        'messageRow', json_object(
-          'user', json_object(
-            ${userColumnNames}
-          ),
-          ${messageColumnNames}
+        'content', json_object(
+          ${contentColumnNames}
         ),
-        'scheduledMessageRow', json_object(
-          ${scheduledMessageColumnNames}
-        )
+        'user', json_object(
+          ${userColumnNames}
+        ),
+        ${scheduledMessageColumnNames}
       ) as value
     FROM scheduledMessages s
-    JOIN messages a
-    ON a.id = s.id
+    JOIN scheduledMessageContent c
+    ON c.id = s.id
     LEFT JOIN
       users b
-    ON b.id = a.userId
+    ON b.id = s.userId
     ${conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''}
-    ORDER BY a.scheduledAt ASC, s.createdAt ASC, s.id ASC
+    ORDER BY s.scheduledAt ASC, s.createdAt ASC, s.id ASC
     ${limit ? 'LIMIT ?' : ''}`,
     params,
   );
 
   return result.map((row) =>
     mapStorableToScheduledMessage(
-      JSON.parse(row.value) as {
-        messageRow: TableRowJoinedUser<'messages'>;
-        scheduledMessageRow: TableRow<'scheduledMessages'>;
+      JSON.parse(row.value) as TableRowJoinedUser<'scheduledMessages'> & {
+        content: TableRow<'scheduledMessageContent'>;
       },
     ),
   );

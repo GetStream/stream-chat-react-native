@@ -1,12 +1,13 @@
-import type { MessageLabel, ScheduledMessageResponse } from 'stream-chat';
+import type { ScheduledMessageResponse } from 'stream-chat';
 
 import { mapTimestampToStorable } from './mapTimestampToStorable';
 
 import type { TableRow } from '../types';
 
 /**
- * Splits a scheduled message into its message, stored in the messages table and marked by
- * `scheduledAt` so no message list reads it, and its scheduling, in the scheduled messages table.
+ * Splits a scheduled message into its message, for the scheduled message content table, and its
+ * scheduling, for the scheduled messages table. The message's fields without a column of their own
+ * go to `extraData`, so a field added to the message later is stored too.
  */
 export const mapScheduledMessageToStorable = ({
   channel,
@@ -20,24 +21,45 @@ export const mapScheduledMessageToStorable = ({
   updated_at,
   user,
 }: ScheduledMessageResponse): {
-  message: Partial<TableRow<'messages'>>;
+  content: TableRow<'scheduledMessageContent'>;
   scheduledMessage: TableRow<'scheduledMessages'>;
 } => {
-  const { attachments, poll_id, text, type, ...extraData } = message;
+  const {
+    attachments,
+    custom,
+    mentioned_channel,
+    mentioned_group_ids,
+    mentioned_here,
+    mentioned_roles,
+    mentioned_users,
+    parent_id,
+    poll_id,
+    quoted_message_id,
+    show_in_channel,
+    silent,
+    text,
+    type,
+    ...extraData
+  } = message;
 
   return {
-    message: {
-      attachments: JSON.stringify(attachments ?? []),
-      cid,
-      createdAt: mapTimestampToStorable(created_at),
-      extraData: JSON.stringify(extraData),
+    content: {
+      attachments: attachments ? JSON.stringify(attachments) : undefined,
+      custom: custom ? JSON.stringify(custom) : undefined,
+      extraData: Object.keys(extraData).length ? JSON.stringify(extraData) : undefined,
       id,
-      poll_id: poll_id ?? '',
-      scheduledAt: mapTimestampToStorable(scheduled_at),
+      mentionedChannel: mentioned_channel,
+      mentionedGroupIds: mentioned_group_ids ? JSON.stringify(mentioned_group_ids) : undefined,
+      mentionedHere: mentioned_here,
+      mentionedRoles: mentioned_roles ? JSON.stringify(mentioned_roles) : undefined,
+      mentionedUsers: mentioned_users ? JSON.stringify(mentioned_users) : undefined,
+      parentId: parent_id,
+      poll_id,
+      quotedMessageId: quoted_message_id,
+      showInChannel: show_in_channel,
+      silent,
       text,
-      type: (type ?? 'regular') as MessageLabel,
-      updatedAt: mapTimestampToStorable(updated_at),
-      userId: user.id,
+      type,
     },
     scheduledMessage: {
       channel: channel ? JSON.stringify(channel) : undefined,
@@ -45,6 +67,7 @@ export const mapScheduledMessageToStorable = ({
       createdAt: mapTimestampToStorable(created_at),
       failureReason: failure_reason ?? null,
       id,
+      scheduledAt: mapTimestampToStorable(scheduled_at),
       status,
       updatedAt: mapTimestampToStorable(updated_at),
       userId: user.id,

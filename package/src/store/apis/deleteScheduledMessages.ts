@@ -4,17 +4,16 @@ import { createDeleteQuery } from '../sqlite-utils/createDeleteQuery';
 import { SqliteClient } from '../SqliteClient';
 import type { PreparedQueries } from '../types';
 
-/** Deletes scheduled messages with their messages. A message no scheduled message owns stays. */
+/** Deletes scheduled messages with their content. */
 export const deleteScheduledMessages = async ({
   execute = true,
   ids,
 }: DBDeleteScheduledMessagesType) => {
   if (!ids.length) return [];
 
-  const questionMarks = Array(ids.length).fill('?').join(',');
   const queries: PreparedQueries[] = [
     createDeleteQuery('scheduledMessages', { id: ids }),
-    [`DELETE FROM messages WHERE id in (${questionMarks}) AND scheduledAt IS NOT NULL`, ids],
+    createDeleteQuery('scheduledMessageContent', { id: ids }),
   ];
 
   SqliteClient.logger?.('info', 'deleteScheduledMessages', { execute, ids });

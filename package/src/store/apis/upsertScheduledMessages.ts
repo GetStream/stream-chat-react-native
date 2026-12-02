@@ -3,14 +3,13 @@ import type { DBUpsertScheduledMessagesType } from 'stream-chat';
 import { mapScheduledMessageToStorable } from '../mappers/mapScheduledMessageToStorable';
 import { mapUserToStorable } from '../mappers/mapUserToStorable';
 import { createUpsertQuery } from '../sqlite-utils/createUpsertQuery';
-import { createUpsertQueryIfParentExists } from '../sqlite-utils/createUpsertQueryIfParentExists';
 import { SqliteClient } from '../SqliteClient';
 import type { PreparedQueries } from '../types';
 
 /**
- * Stores scheduled messages: each one's message in the messages table, marked by `scheduledAt`, and
- * its scheduling in the scheduled messages table. One whose channel is not stored is skipped, as
- * its message would violate the channel foreign key and abort the whole batch.
+ * Stores scheduled messages: each one's message in the scheduled message content table, and its
+ * scheduling, with the summary of its channel, in the scheduled messages table. Neither needs the
+ * channel, so a scheduled message is stored whether or not its channel is.
  */
 export const upsertScheduledMessages = async ({
   execute = true,
@@ -19,22 +18,11 @@ export const upsertScheduledMessages = async ({
   const queries: PreparedQueries[] = [];
 
   for (const scheduledMessage of scheduledMessages) {
-    const storable = mapScheduledMessageToStorable(scheduledMessage);
+    const { content, scheduledMessage: scheduling } =
+      mapScheduledMessageToStorable(scheduledMessage);
     queries.push(createUpsertQuery('users', mapUserToStorable(scheduledMessage.user)));
-    queries.push(
-      createUpsertQueryIfParentExists('messages', storable.message, {
-        column: 'cid',
-        table: 'channels',
-        value: scheduledMessage.cid,
-      }),
-    );
-    queries.push(
-      createUpsertQueryIfParentExists('scheduledMessages', storable.scheduledMessage, {
-        column: 'id',
-        table: 'messages',
-        value: scheduledMessage.id,
-      }),
-    );
+    queries.push(createUpsertQuery('scheduledMessageContent', content));
+    queries.push(createUpsertQuery('scheduledMessages', scheduling));
   }
 
   SqliteClient.logger?.('info', 'upsertScheduledMessages', {

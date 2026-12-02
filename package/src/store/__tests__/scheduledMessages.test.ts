@@ -15,7 +15,7 @@ import { upsertMessages } from '../apis/upsertMessages';
 import { upsertScheduledMessages } from '../apis/upsertScheduledMessages';
 import { SqliteClient } from '../SqliteClient';
 
-/** Runs against real SQLite: a scheduled message hangs off its message, which hangs off its channel. */
+/** Runs against real SQLite: a scheduled message is its scheduling row and its content row. */
 describe('scheduled messages', () => {
   const cid = 'messaging:scheduled';
   const otherCid = 'messaging:other';
@@ -86,6 +86,22 @@ describe('scheduled messages', () => {
     ]);
   });
 
+  it('keeps a field of the message that has no column of its own', async () => {
+    const message = {
+      custom: {},
+      html: '<p>see you tomorrow</p>',
+      pinned: true,
+      restricted_visibility: ['ben'],
+      some_future_field: { nested: ['kept'] },
+      text: 'see you tomorrow',
+    } as ScheduledMessageResponse['message'];
+
+    await upsertScheduledMessages({ scheduledMessages: [scheduledMessage({ message })] });
+
+    const [stored] = await getScheduledMessages({});
+    expect(stored.message).toEqual(message);
+  });
+
   it('reads earliest first, by channel and status, up to the limit', async () => {
     await storeChannels(otherCid);
     await upsertScheduledMessages({
@@ -105,15 +121,25 @@ describe('scheduled messages', () => {
     expect(ids(await getScheduledMessages({ cid, limit: 2 }))).toEqual(['early', 'failed']);
   });
 
-  it('skips one whose channel is not stored, and stores the rest', async () => {
+  it('stores one whose channel is not stored, with its channel summary', async () => {
+    const summary = {
+      cid: otherCid,
+      id: 'other',
+      member_count: 2,
+      members: [{ user: ava, user_id: 'ava' }],
+      type: 'messaging',
+    };
     await upsertScheduledMessages({
       scheduledMessages: [
-        scheduledMessage({ cid: otherCid, id: 'unknown-channel' }),
+        scheduledMessage({ channel: summary, cid: otherCid, id: 'unknown-channel' }),
         scheduledMessage({ id: 'known-channel' }),
       ],
     });
 
-    expect((await getScheduledMessages({})).map(({ id }) => id)).toEqual(['known-channel']);
+    const stored = await getScheduledMessages({});
+    expect(stored.map(({ id }) => id)).toEqual(['known-channel', 'unknown-channel']);
+    expect(stored[1].channel).toEqual(summary);
+    expect(await BetterSqlite.selectFromTable('channels')).toHaveLength(1);
   });
 
   it('updates the status and clears the failure reason', async () => {
@@ -177,7 +203,7 @@ describe('scheduled messages', () => {
     expect(messages).toEqual([]);
   });
 
-  it('deletes scheduled messages with their messages, and never a sent message', async () => {
+  it('deletes scheduled messages, and never a sent message', async () => {
     await upsertMessages({ messages: [generateMessage({ cid, id: 'sent', user: ava })] });
     await upsertScheduledMessages({
       scheduledMessages: [scheduledMessage({ id: 'a' }), scheduledMessage({ id: 'b' })],
@@ -190,6 +216,6 @@ describe('scheduled messages', () => {
       await BetterSqlite.selectFromTable('messages').then((rows) =>
         rows.map(({ id }: { id: string }) => id).sort(),
       ),
-    ).toEqual(['b', 'sent']);
+    ).toEqual(['sent']);
   });
 });

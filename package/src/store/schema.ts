@@ -205,7 +205,6 @@ export const tables: Tables = {
       ownMarks: 'TEXT',
       poll_id: 'TEXT',
       reactionGroups: 'TEXT',
-      scheduledAt: 'INTEGER',
       shared_location: 'TEXT',
       text: "TEXT DEFAULT ''",
       type: 'TEXT',
@@ -340,6 +339,27 @@ export const tables: Tables = {
     ],
     primaryKey: ['messageId'],
   },
+  scheduledMessageContent: {
+    columns: {
+      attachments: 'TEXT',
+      custom: 'TEXT',
+      extraData: 'TEXT',
+      id: 'TEXT NOT NULL',
+      mentionedChannel: 'BOOLEAN DEFAULT FALSE',
+      mentionedGroupIds: 'TEXT',
+      mentionedHere: 'BOOLEAN DEFAULT FALSE',
+      mentionedRoles: 'TEXT',
+      mentionedUsers: 'TEXT',
+      parentId: 'TEXT',
+      poll_id: 'TEXT',
+      quotedMessageId: 'TEXT',
+      showInChannel: 'BOOLEAN DEFAULT FALSE',
+      silent: 'BOOLEAN DEFAULT FALSE',
+      text: 'TEXT',
+      type: 'TEXT',
+    },
+    primaryKey: ['id'],
+  },
   scheduledMessages: {
     columns: {
       channel: 'TEXT',
@@ -347,6 +367,7 @@ export const tables: Tables = {
       createdAt: 'INTEGER',
       failureReason: 'TEXT',
       id: 'TEXT NOT NULL',
+      scheduledAt: 'INTEGER',
       status: 'TEXT NOT NULL',
       updatedAt: 'INTEGER',
       userId: 'TEXT',
@@ -355,7 +376,7 @@ export const tables: Tables = {
       {
         column: 'id',
         onDeleteAction: 'CASCADE',
-        referenceTable: 'messages',
+        referenceTable: 'scheduledMessageContent',
         referenceTableColumn: 'id',
       },
     ],
@@ -494,8 +515,6 @@ export type Schema = {
     shared_location: string;
     type: MessageLabel;
     updatedAt: number | null;
-    /** Set only on the message of a scheduled message, which no message list shows. */
-    scheduledAt?: number | null;
     text?: string;
     userId?: string;
   };
@@ -570,10 +589,30 @@ export type Schema = {
     updatedAt: number | null;
     userId: string;
   };
+  scheduledMessageContent: {
+    id: string;
+    text: string;
+    attachments?: string;
+    custom?: string;
+    /** The fields of the message that have no column of their own, as JSON. */
+    extraData?: string;
+    mentionedChannel?: boolean;
+    mentionedGroupIds?: string;
+    mentionedHere?: boolean;
+    mentionedRoles?: string;
+    mentionedUsers?: string;
+    parentId?: string;
+    poll_id?: string;
+    quotedMessageId?: string;
+    showInChannel?: boolean;
+    silent?: boolean;
+    type?: string;
+  };
   scheduledMessages: {
     cid: string;
     createdAt: number | null;
     id: string;
+    scheduledAt: number | null;
     status: ScheduledMessageStatus;
     updatedAt: number | null;
     /** The channel as the scheduled message describes it, for a list across channels. */

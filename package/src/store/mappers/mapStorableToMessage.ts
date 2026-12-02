@@ -32,8 +32,6 @@ export const mapStorableToMessage = ({
     ownMarks,
     poll_id,
     reactionGroups,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    scheduledAt,
     shared_location,
     updatedAt,
     user,
