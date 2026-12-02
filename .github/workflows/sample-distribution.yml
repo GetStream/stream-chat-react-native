@@ -29,6 +29,7 @@ env:
 jobs:
   build_and_deploy_ios_testflight_qa:
     name: Build SampleApp iOS and Deploy-${{ github.ref_name == 'develop' || github.ref_name == vars.RC_BRANCH }}
+    # The allow-listed IP: the certificates token and the fastlane match clone call GitHub.
     runs-on: { group: scaleway-macos }
     strategy:
       matrix:
@@ -53,7 +54,9 @@ jobs:
           cache-dependency-path: 'yarn.lock'
       - uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: '27.2' # Update as needed
+          # The newest Xcode on the scaleway-macos image. App Store Connect requires the iOS 27 SDK
+          # from April 2027 (ITMS-90725), so the image needs Xcode 27 before then.
+          xcode-version: '26.3'
       - uses: ./.github/actions/ruby-cache
       - name: Install && Build - SDK and Sample App
         uses: ./.github/actions/install-and-build-sdk
