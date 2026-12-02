@@ -1,5 +1,12 @@
 # Change Log
 
+## [5.3.1](https://github.com/GetStream/stream-chat-react-native/compare/sampleapp@v5.3.0...sampleapp@v5.3.1) (2026-12-02)
+
+### Bug Fixes
+
+* drop Reanimated hook dependencies that only warn on native ([#4039](https://github.com/GetStream/stream-chat-react-native/issues/4039)) ([ede2abd](https://github.com/GetStream/stream-chat-react-native/commit/ede2abd627d86fde654a62135f8bde8687423ce1))
+* **hooks:** bump @stream-io/state-store to 1.3.1 and use its useStateStore binding ([#4035](https://github.com/GetStream/stream-chat-react-native/issues/4035)) ([ad0344c](https://github.com/GetStream/stream-chat-react-native/commit/ad0344c9eb1e4c7f68a0ee565e100db3f2c8c703))
+
 ## [5.3.0](https://github.com/GetStream/stream-chat-react-native/compare/sampleapp@v5.2.0...sampleapp@v5.3.0) (2026-11-25)
 
 ### Features
