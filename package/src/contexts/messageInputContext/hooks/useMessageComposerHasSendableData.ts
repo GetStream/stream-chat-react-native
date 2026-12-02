@@ -1,9 +1,8 @@
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { EditingAuditState } from 'stream-chat';
 
 import { useMessageComposer } from './useMessageComposer';
 import { pendingUploadsEnabledSelector } from './usePendingUploadsEnabled';
-
-import { useStateStore } from '../../../hooks/useStateStore';
 
 const editingAuditStateStateSelector = (state: EditingAuditState) => state;
 

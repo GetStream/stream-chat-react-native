@@ -1,7 +1,7 @@
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { UserMuteResponse } from 'stream-chat';
 
 import { useChatContext } from '../../../contexts';
-import { useStateStore } from '../../../hooks/useStateStore';
 
 const selector = (state: { mutedUsers: UserMuteResponse[] }) => ({ mutedUsers: state.mutedUsers });
 

@@ -54,7 +54,6 @@ export const ProgressControl = (props: ProgressControlProps) => {
     (newProgress) => {
       state.value = newProgress;
     },
-    [progress],
   );
 
   const pan = useMemo(() => {
@@ -84,28 +83,22 @@ export const ProgressControl = (props: ProgressControlProps) => {
     return gesture;
   }, [expandedTouchArea, isRTL, isSeekable, onEndDrag, onStartDrag, state, testID, widthInNumbers]);
 
-  const thumbStyles = useAnimatedStyle(
-    () => ({
-      transform: [
-        {
-          translateX: interpolate(
-            state.value,
-            [0, 1],
-            [0, (widthInNumbers - PROGRESS_THUMB_WIDTH / 2) * thumbDirectionMultiplier],
-          ),
-        },
-      ],
-      position: 'absolute',
-    }),
-    [thumbDirectionMultiplier, widthInNumbers],
-  );
+  const thumbStyles = useAnimatedStyle(() => ({
+    transform: [
+      {
+        translateX: interpolate(
+          state.value,
+          [0, 1],
+          [0, (widthInNumbers - PROGRESS_THUMB_WIDTH / 2) * thumbDirectionMultiplier],
+        ),
+      },
+    ],
+    position: 'absolute',
+  }));
 
-  const animatedFilledStyles = useAnimatedStyle(
-    () => ({
-      width: state.value * widthInNumbers,
-    }),
-    [widthInNumbers],
-  );
+  const animatedFilledStyles = useAnimatedStyle(() => ({
+    width: state.value * widthInNumbers,
+  }));
 
   const progressPercent = Math.round(progress * 100);
   const accessibilityValue = useMemo(

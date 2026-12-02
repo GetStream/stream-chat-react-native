@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { ChannelPaginator, ChannelPaginatorState } from 'stream-chat';
 
 import { useChatContext } from '../../../contexts/chatContext/ChatContext';
-import { useStateStore } from '../../../hooks';
 import { useStableCallback } from '../../../hooks/useStableCallback';
 import { useClientUserId } from '../../Chat/hooks/useClientUserId';
 

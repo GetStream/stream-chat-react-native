@@ -1,8 +1,7 @@
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { AttachmentManagerState } from 'stream-chat';
 
 import { useMessageComposer } from './useMessageComposer';
-
-import { useStateStore } from '../../../hooks/useStateStore';
 
 const stateSelector = (state: AttachmentManagerState) => ({
   hasAttachments: state.attachments.length > 0,

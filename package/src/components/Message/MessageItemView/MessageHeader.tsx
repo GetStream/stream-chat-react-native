@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 
 import { View, ViewStyle } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { Reminder, ReminderState } from 'stream-chat';
 
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
@@ -10,7 +11,6 @@ import {
   useMessageContext,
 } from '../../../contexts/messageContext/MessageContext';
 import { useMessageReminder } from '../../../hooks/useMessageReminder';
-import { useStateStore } from '../../../hooks/useStateStore';
 
 type MessageHeaderPropsWithContext = Pick<MessageContextValue, 'alignment' | 'message'> & {
   reminder?: Reminder;

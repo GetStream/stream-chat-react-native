@@ -1,7 +1,7 @@
 import { StateStore } from '@stream-io/state-store';
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { Channel } from 'stream-chat';
 
-import { useStateStore } from '../hooks/useStateStore';
 import type { File } from '../types/types';
 
 export type EditChannelImagePendingAction = 'camera' | 'library' | 'reset';

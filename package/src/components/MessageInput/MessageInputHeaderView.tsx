@@ -3,23 +3,26 @@ import { StyleSheet } from 'react-native';
 
 import Animated from 'react-native-reanimated';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import { LinkPreviewList } from './components/LinkPreviewList';
 import { useHasLinkPreviews } from './hooks/useLinkPreviews';
 
 import { idleRecordingStateSelector } from './utils/audioRecorderSelectors';
 import { messageComposerStateStoreSelector } from './utils/messageComposerSelectors';
 
+import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useMessageComposerAPIContext } from '../../contexts/messageComposerContext/MessageComposerAPIContext';
 import { useHasAttachments } from '../../contexts/messageInputContext/hooks/useHasAttachments';
 import { useMessageComposer } from '../../contexts/messageInputContext/hooks/useMessageComposer';
 import { useMessageInputContext } from '../../contexts/messageInputContext/MessageInputContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
-import { useStateStore } from '../../hooks/useStateStore';
 import { primitives } from '../../theme';
 import { transitions } from '../../utils/animations/transitions';
 
 export const MessageInputHeaderView = () => {
+  const animations = useAnimationsContext();
   const {
     theme: {
       messageComposer: { contentContainer },
@@ -43,7 +46,7 @@ export const MessageInputHeaderView = () => {
 
   return isRecordingStateIdle ? (
     <Animated.View
-      layout={transitions.layout200}
+      layout={animations.transitions.composerContent.layout}
       style={[
         styles.contentContainer,
         {

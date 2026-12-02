@@ -1,6 +1,7 @@
 import React, { PropsWithChildren } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { TypingUsersState } from 'stream-chat';
 
 import { filterTypingUsers } from './utils/filterTypingUsers';
@@ -9,7 +10,6 @@ import { useChannelContext } from '../../contexts/channelContext/ChannelContext'
 import { ChatContextValue, useChatContext } from '../../contexts/chatContext/ChatContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useThreadContext } from '../../contexts/threadContext/ThreadContext';
-import { useStateStore } from '../../hooks/useStateStore';
 import { primitives } from '../../theme';
 
 const styles = StyleSheet.create({

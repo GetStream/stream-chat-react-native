@@ -197,26 +197,20 @@ export const WaveProgressBar = React.memo(
       [resampledWaveformData],
     );
 
-    const progressOverlayStyles = useAnimatedStyle(
-      () => ({
-        width: clampProgress(visualProgress.value) * maxProgressWidth,
-      }),
-      [maxProgressWidth],
-    );
+    const progressOverlayStyles = useAnimatedStyle(() => ({
+      width: clampProgress(visualProgress.value) * maxProgressWidth,
+    }));
 
-    const thumbStyles = useAnimatedStyle(
-      () => ({
-        position: 'absolute',
-        transform: [
-          {
-            translateX:
-              Math.min(clampProgress(visualProgress.value) * fullWidth, maxThumbTranslateX) *
-              thumbDirectionMultiplier,
-          },
-        ],
-      }),
-      [fullWidth, maxThumbTranslateX, thumbDirectionMultiplier],
-    );
+    const thumbStyles = useAnimatedStyle(() => ({
+      position: 'absolute',
+      transform: [
+        {
+          translateX:
+            Math.min(clampProgress(visualProgress.value) * fullWidth, maxThumbTranslateX) *
+            thumbDirectionMultiplier,
+        },
+      ],
+    }));
 
     return (
       <GestureDetector gesture={pan}>

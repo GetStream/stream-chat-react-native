@@ -2,9 +2,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { StyleSheet, Switch, Text, View } from 'react-native';
 
 import { ScrollView } from 'react-native-gesture-handler';
-import Animated, { LinearTransition, useSharedValue } from 'react-native-reanimated';
+import Animated, { useSharedValue } from 'react-native-reanimated';
 
 import { StateStore } from '@stream-io/state-store';
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { PollComposerState } from 'stream-chat';
 
 import { CreatePollOptions, CurrentOptionPositionsCache } from './components';
@@ -21,9 +22,9 @@ import {
   useTheme,
   useTranslationContext,
 } from '../../contexts';
+import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useMessageComposer } from '../../contexts/messageInputContext/hooks/useMessageComposer';
-import { useStateStore } from '../../hooks/useStateStore';
 import { primitives } from '../../theme';
 import { useRtlMirrorSwitchStyle } from '../../utils/rtlMirrorSwitchStyle';
 
@@ -32,6 +33,7 @@ const pollComposerStateSelector = (state: PollComposerState) => ({
 });
 
 export const CreatePollContent = () => {
+  const animations = useAnimationsContext();
   const [isAnonymousPoll, setIsAnonymousPoll] = useState<boolean>(false);
   const [allowUserSuggestedOptions, setAllowUserSuggestedOptions] = useState<boolean>(false);
   const [allowAnswers, setAllowAnswers] = useState<boolean>(false);
@@ -158,12 +160,12 @@ export const CreatePollContent = () => {
         <NameField />
         <CreatePollOptions currentOptionPositions={currentOptionPositions} />
         <Animated.View
-          layout={LinearTransition.duration(200)}
+          layout={animations.transitions.pollComposer.layout}
           style={[styles.optionCardWrapper, optionCardWrapper]}
         >
           <MultipleAnswersField />
           <Animated.View
-            layout={LinearTransition.duration(200)}
+            layout={animations.transitions.pollComposer.layout}
             style={[styles.optionCardWrapper, optionCardWrapper]}
           >
             <View style={[styles.optionCard, anonymousPoll.wrapper]}>

@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { UserMuteResponse, UserResponse } from 'stream-chat';
 
 import { useChatContext } from '../../../contexts';
-import { useStateStore } from '../../../hooks/useStateStore';
 
 /**
  * Whether `currentUserId` has muted `userId`, according to the given mute list.

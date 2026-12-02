@@ -4,6 +4,7 @@ import { LayoutChangeEvent, ScrollViewProps, StyleSheet, View, useColorScheme } 
 import Animated from 'react-native-reanimated';
 
 import type { FlashListProps, FlashListRef } from '@shopify/flash-list';
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { LocalMessage, Thread } from 'stream-chat';
 
 import { getAttachmentPreviewUrl } from 'stream-chat';
@@ -23,6 +24,7 @@ import { InlineLoadingMoreIndicator } from './InlineLoadingMoreIndicator';
 import { InlineLoadingMoreRecentIndicator } from './InlineLoadingMoreRecentIndicator';
 import { getMessageListItemCacheKey } from './utils/buildMessageListWithNeighbours';
 
+import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
 import {
   AttachmentPickerContextValue,
   useAttachmentPickerContext,
@@ -53,14 +55,13 @@ import {
 import { mergeThemes, useTheme } from '../../contexts/themeContext/ThemeContext';
 import { ThreadContextValue, useThreadContext } from '../../contexts/threadContext/ThreadContext';
 
-import { useStableCallback, useStateStore } from '../../hooks';
+import { useStableCallback } from '../../hooks';
 import { isVideoPlayerAvailable } from '../../native';
 import { bumpOverlayLayoutRevision, useHasActiveId } from '../../state-store';
 import { MessageInputHeightState } from '../../state-store/message-input-height-store';
 import { primitives } from '../../theme';
 import type { ScrollViewRef, ViewabilityConfig, ViewToken } from '../../types/react-native-compat';
 import { FileTypes } from '../../types/types';
-import { transitions } from '../../utils/animations/transitions';
 import { MarkReadFunctionOptions } from '../Channel/Channel';
 import { MessageWrapper } from '../Message/MessageItemView/MessageWrapper';
 import { excludeCanceledUploadNotifications } from '../Notifications/notificationFilters';
@@ -274,6 +275,7 @@ const MessageFlashListWithContext = (props: MessageFlashListPropsWithContext) =>
     TypingIndicatorContainer,
     UnreadMessagesNotification,
   } = useComponentsContext();
+  const animations = useAnimationsContext();
   const flashListRef = useRef<FlashListRef<LocalMessage> | null>(null);
 
   const { height: messageInputHeight } = useStateStore(
@@ -770,7 +772,7 @@ const MessageFlashListWithContext = (props: MessageFlashListPropsWithContext) =>
         ) : null}
       </View>
       <Animated.View
-        layout={transitions.layout200}
+        layout={animations.transitions.scrollToBottomButton.layout}
         style={[
           styles.scrollToBottomButtonContainer,
           {
@@ -795,7 +797,7 @@ const MessageFlashListWithContext = (props: MessageFlashListPropsWithContext) =>
         </View>
       ) : null}
       <Animated.View
-        layout={transitions.layout200}
+        layout={animations.transitions.suggestionList.layout}
         style={[
           {
             bottom: messageInputFloating ? messageInputHeight + 16 : 0,

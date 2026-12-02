@@ -2,6 +2,7 @@ import React, { useCallback, useMemo } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { LocalMessage, UnreadSnapshotState } from 'stream-chat';
 
 import { useMessageDateSeparator } from '../../../components/MessageList/hooks/useMessageDateSeparator';
@@ -15,7 +16,6 @@ import { ThemeProvider, useTheme } from '../../../contexts/themeContext/ThemeCon
 
 import { useIsTargetedMessage } from '../../../hooks/useIsTargetedMessage';
 import { useMessagePaginator } from '../../../hooks/useMessagePaginator';
-import { useStateStore } from '../../../hooks/useStateStore';
 import { primitives } from '../../../theme';
 
 export type MessageWrapperProps = {

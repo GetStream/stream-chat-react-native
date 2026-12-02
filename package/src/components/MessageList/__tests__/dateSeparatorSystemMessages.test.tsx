@@ -1,6 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { cleanup, render, waitFor } from '@testing-library/react-native';
 
 import type { Channel as ChannelType, LocalMessage, TimestampNS } from 'stream-chat';
@@ -9,7 +10,6 @@ import { nsToMs } from 'stream-chat';
 import { useChannelContext } from '../../../contexts/channelContext/ChannelContext';
 import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
 import { OverlayProvider } from '../../../contexts/overlayContext/OverlayProvider';
-import { useStateStore } from '../../../hooks/useStateStore';
 import { getOrCreateChannelApi } from '../../../mock-builders/api/getOrCreateChannel';
 import { useMockedApis } from '../../../mock-builders/api/useMockedApis';
 import { generateChannelResponse } from '../../../mock-builders/generator/channel';

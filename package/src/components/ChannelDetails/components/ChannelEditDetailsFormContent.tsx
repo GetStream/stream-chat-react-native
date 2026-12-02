@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import { useChannelDetailsContext } from '../../../contexts/channelDetailsContext/channelDetailsContext';
 import { useChannelEditDetailsContext } from '../../../contexts/channelEditDetailsContext/ChannelEditDetailsContext';
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
-import { useStateStore } from '../../../hooks/useStateStore';
 import type { EditChannelDetailsState } from '../../../state-store/edit-channel-details-store';
 import { primitives } from '../../../theme';
 import { ChannelAvatar } from '../../ui/Avatar/ChannelAvatar';

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { NetworkConnectionState, WSConnectionConfig, WSConnectionState } from 'stream-chat';
 
 import { useChatContext } from '../../../contexts/chatContext/ChatContext';
-import { useStateStore } from '../../../hooks/useStateStore';
 
 const identity = (state: WSConnectionState) => state;
 const healthSelector = (state: WSConnectionState) => ({

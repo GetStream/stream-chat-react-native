@@ -1,6 +1,7 @@
 import React, { RefObject, useEffect, useMemo } from 'react';
 import { I18nManager, StyleProp, StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
 
@@ -17,7 +18,6 @@ import { PlayPauseButton } from './PlayPauseButton';
 
 import { useChannelContext, useChatConfigContext, useTheme } from '../../../contexts';
 import { useStableCallback } from '../../../hooks';
-import { useStateStore } from '../../../hooks';
 import { useAudioPlayer } from '../../../hooks/useAudioPlayer';
 import {
   NativeHandlers,

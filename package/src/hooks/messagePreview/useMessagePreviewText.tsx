@@ -1,3 +1,4 @@
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import dayjs from 'dayjs';
 import {
   DraftMessage,
@@ -13,7 +14,6 @@ import { useGroupedAttachments } from './useGroupedAttachments';
 
 import { useChatContext } from '../../contexts/chatContext/ChatContext';
 import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
-import { useStateStore } from '../../hooks/useStateStore';
 import { getTranslatedText } from '../../utils/i18n/getTranslatedText';
 
 const selector = (nextValue: PollState) => ({

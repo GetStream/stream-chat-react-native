@@ -3,9 +3,8 @@ import { useCallback, useEffect, useRef } from 'react';
 import { makeMutable, type SharedValue } from 'react-native-reanimated';
 
 import { StateStore } from '@stream-io/state-store';
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { useSyncExternalStore } from 'use-sync-external-store/shim';
-
-import { useStateStore } from '../hooks';
 
 type OverlayState = {
   closingPortalHostBlacklist: string[];

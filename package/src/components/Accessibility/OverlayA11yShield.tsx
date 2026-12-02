@@ -1,10 +1,11 @@
 import React, { PropsWithChildren } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import { useAccessibilityServiceEnabled } from '../../a11y';
 import { useAccessibilityContext } from '../../contexts/accessibilityContext/AccessibilityContext';
 import { useOverlayContext } from '../../contexts/overlayContext/OverlayContext';
-import { useStateStore } from '../../hooks';
 import { overlayStore } from '../../state-store/message-overlay-store';
 
 const messageOverlayActiveSelector = (state: { id: string | undefined }) => ({

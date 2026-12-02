@@ -9,12 +9,13 @@ import {
   ViewStyle,
 } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import { useBottomSheetContext } from '../../../contexts';
 import { useChannelEditDetailsContext } from '../../../contexts/channelEditDetailsContext/ChannelEditDetailsContext';
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
-import { useStateStore } from '../../../hooks/useStateStore';
 import type { IconProps } from '../../../icons/utils/base';
 import type {
   EditChannelDetailsState,

@@ -12,6 +12,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import { AnimatedGalleryImage } from './components/AnimatedGalleryImage';
 import { AnimatedGalleryVideo } from './components/AnimatedGalleryVideo';
 import { ImageGalleryA11yProbe } from './components/ImageGalleryA11yProbe';
@@ -35,7 +37,6 @@ import {
   useOverlayContext,
 } from '../../contexts/overlayContext/OverlayContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
-import { useStateStore } from '../../hooks';
 import { useViewport } from '../../hooks/useViewport';
 import { IconProps } from '../../icons/utils/base';
 import { ImageGalleryState } from '../../state-store/image-gallery-state-store';
@@ -243,7 +244,6 @@ export const ImageGalleryWithContext = (props: ImageGalleryWithContextProps) => 
     (index) => {
       translationX.value = -(fullWindowWidth + MARGIN) * index;
     },
-    [fullWindowWidth],
   );
 
   const { doubleTap, pan, pinch, singleTap } = useImageGalleryGestures({
@@ -273,41 +273,32 @@ export const ImageGalleryWithContext = (props: ImageGalleryWithContextProps) => 
           (translateY.value - ((imageHeight / 2) * scale.value - halfScreenHeight)) /
             quarterScreenHeight
         : 1;
-  }, []);
+  });
 
   // Offsets the pager horizontally to the current slide.
-  const pagerStyle = useAnimatedStyle<ImageStyle>(
-    () => ({
-      transform: [
-        { scaleX: 1 },
-        {
-          translateX: translationX.value,
-        },
-      ],
-    }),
-    [],
-  );
+  const pagerStyle = useAnimatedStyle<ImageStyle>(() => ({
+    transform: [
+      { scaleX: 1 },
+      {
+        translateX: translationX.value,
+      },
+    ],
+  }));
 
   // Background that fades as the image is dragged down.
-  const containerBackground = useAnimatedStyle<ViewStyle>(
-    () => ({
-      backgroundColor: backgroundColor || semantics.backgroundCoreApp,
-      opacity: headerFooterOpacity.value,
-    }),
-    [headerFooterOpacity],
-  );
+  const containerBackground = useAnimatedStyle<ViewStyle>(() => ({
+    backgroundColor: backgroundColor || semantics.backgroundCoreApp,
+    opacity: headerFooterOpacity.value,
+  }));
 
   // Slides the screen in from below the viewport.
-  const showScreenStyle = useAnimatedStyle<ViewStyle>(
-    () => ({
-      transform: [
-        {
-          translateY: screenTranslateY.value,
-        },
-      ],
-    }),
-    [],
-  );
+  const showScreenStyle = useAnimatedStyle<ViewStyle>(() => ({
+    transform: [
+      {
+        translateY: screenTranslateY.value,
+      },
+    ],
+  }));
 
   const closeGridView = () => {
     setIsGridViewVisible(false);

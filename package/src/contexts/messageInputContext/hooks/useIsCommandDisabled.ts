@@ -1,10 +1,9 @@
 import { useMemo } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { CommandSuggestion, MessageComposerState } from 'stream-chat';
 
 import { useMessageComposer } from './useMessageComposer';
-
-import { useStateStore } from '../../../hooks/useStateStore';
 
 const hasQuotedMessageSelector = (state: MessageComposerState) => ({
   hasQuotedMessage: !!state.quotedMessage,

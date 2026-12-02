@@ -2,6 +2,7 @@ import React, { useCallback } from 'react';
 
 import Animated from 'react-native-reanimated';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { TextComposerState } from 'stream-chat';
 
 import { EditButton } from './EditButton';
@@ -19,7 +20,6 @@ import {
   MessageInputContextValue,
   useMessageInputContext,
 } from '../../../../contexts/messageInputContext/MessageInputContext';
-import { useStateStore } from '../../../../hooks/useStateStore';
 import { transitions } from '../../../../utils/animations/transitions';
 import { AIStates, useAIState } from '../../../AITypingIndicatorView';
 import { useSettledWSConnectionHealth } from '../../../Chat/hooks/useWSConnectionState';

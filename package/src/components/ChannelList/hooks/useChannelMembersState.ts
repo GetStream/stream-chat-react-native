@@ -1,8 +1,7 @@
 import { useMemo } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { Channel, ChannelMemberResponse } from 'stream-chat';
-
-import { useStateStore } from '../../../hooks/useStateStore';
 
 type MembersState = { members: Record<string, ChannelMemberResponse> };
 
