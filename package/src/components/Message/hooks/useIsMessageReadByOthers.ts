@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { LocalMessage, MessageReceiptsSnapshot } from 'stream-chat';
 
 import { useChannelContext } from '../../../contexts/channelContext/ChannelContext';
-import { useStateStore } from '../../../hooks/useStateStore';
 
 /**
  * Whether at least one other member has read the message, read from the channel's

@@ -1,4 +1,4 @@
-import { useStateStore } from './useStateStore';
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 
 import { useAttachmentPickerContext } from '../contexts/attachmentPickerContext/AttachmentPickerContext';
 import { AttachmentPickerState } from '../state-store/attachment-picker-store';

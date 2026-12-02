@@ -1,6 +1,5 @@
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { Channel } from 'stream-chat';
-
-import { useStateStore } from './useStateStore';
 
 const selector = (state: { data: Channel['data'] }) => ({
   image: state.data?.custom?.image,

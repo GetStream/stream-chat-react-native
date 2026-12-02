@@ -1,6 +1,5 @@
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { Channel, ChannelMemberResponse } from 'stream-chat';
-
-import { useStateStore } from './useStateStore';
 
 const selector = (state: { membership: ChannelMemberResponse }) => ({
   membership: state.membership,

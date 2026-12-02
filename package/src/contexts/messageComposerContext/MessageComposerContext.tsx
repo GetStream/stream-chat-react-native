@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useMemo, useState } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { LocalMessage, MessageComposer, MessageComposerState } from 'stream-chat';
 
 import {
@@ -9,7 +10,6 @@ import {
 
 import { ChannelProps } from '../../components';
 import { useStableCallback } from '../../hooks/useStableCallback';
-import { useStateStore } from '../../hooks/useStateStore';
 import { useChatContext } from '../chatContext/ChatContext';
 import { ThreadContextValue } from '../threadContext/ThreadContext';
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';

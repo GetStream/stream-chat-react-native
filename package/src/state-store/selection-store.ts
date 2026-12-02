@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 
 import { StateStore } from '@stream-io/state-store';
 
-import { useStateStore } from '../hooks/useStateStore';
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 
 export type SelectionState<T = string> = {
   /** IDs of the currently selected items. */

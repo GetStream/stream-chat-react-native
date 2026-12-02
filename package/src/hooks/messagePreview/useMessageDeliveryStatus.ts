@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import {
   Channel,
   LocalMessage,
@@ -9,7 +10,6 @@ import {
 } from 'stream-chat';
 
 import { useChatContext } from '../../contexts/chatContext/ChatContext';
-import { useStateStore } from '../useStateStore';
 
 export enum MessageDeliveryStatus {
   NOT_SENT_BY_CURRENT_USER = 'not_sent_by_current_user',

@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { LocalMessage, MessagePaginator } from 'stream-chat';
 
-import { useRAFCoalescedValue, useStateStore } from '../../../hooks';
+import { useRAFCoalescedValue } from '../../../hooks';
 import { usePrunableMessageList } from '../../../hooks/usePrunableMessageList';
 
 export type UseMessageListParams = {

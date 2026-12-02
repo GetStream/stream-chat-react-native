@@ -1,7 +1,7 @@
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { LinkPreviewsManager, LinkPreviewsManagerState } from 'stream-chat';
 
 import { useMessageComposer } from '../../../contexts';
-import { useStateStore } from '../../../hooks';
 
 const linkPreviewsManagerStateSelector = (state: LinkPreviewsManagerState) => ({
   linkPreviews: Array.from(state.previews.values()).filter((preview) =>

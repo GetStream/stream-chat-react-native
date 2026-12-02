@@ -1,11 +1,12 @@
 import React, { useMemo } from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+
 import type { ImageGalleryGridProps } from './types';
 
 import { useImageGalleryContext } from '../../../contexts/imageGalleryContext/ImageGalleryContextBase';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
-import { useStateStore } from '../../../hooks/useStateStore';
 import { useWindowContentWidth } from '../../../hooks/useWindowContentWidth';
 import type {
   ImageGalleryAsset,

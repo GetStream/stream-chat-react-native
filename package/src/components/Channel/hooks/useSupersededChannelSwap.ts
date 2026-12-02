@@ -1,6 +1,5 @@
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { Channel, ChannelStateData, EditingAuditState } from 'stream-chat';
-
-import { useStateStore } from '../../../hooks/useStateStore';
 
 const supersededBySelector = ({ supersededBy }: ChannelStateData) => ({ supersededBy });
 const activeSelector = ({ active }: ChannelStateData) => ({ active });

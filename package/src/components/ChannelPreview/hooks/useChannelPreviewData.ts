@@ -1,5 +1,6 @@
 import { useCallback, useEffect } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type {
   Channel,
   LocalMessage,
@@ -10,8 +11,6 @@ import type {
   ReadState,
   StreamChat,
 } from 'stream-chat';
-
-import { useStateStore } from '../../../hooks';
 
 export type LastMessageType = LocalMessage | MessageResponse;
 

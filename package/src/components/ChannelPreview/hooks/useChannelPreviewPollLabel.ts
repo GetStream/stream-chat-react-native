@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 
+import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { PollState } from 'stream-chat';
 
 import { useChatContext } from '../../../contexts/chatContext/ChatContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
-import { useStateStore } from '../../../hooks/useStateStore';
 import { getTranslatedText } from '../../../utils/i18n/getTranslatedText';
 
 export type UseChannelPreviewPollLabelProps = {
