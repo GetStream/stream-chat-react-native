@@ -92,7 +92,7 @@ describe('buildDefaultScheduledMessageActionItems', () => {
     const items = buildDefaultScheduledMessageActionItems({
       actions,
       icons,
-      scheduledMessage: { status: 'scheduled' } as ScheduledMessageResponse,
+      scheduledMessage: { status: 'scheduled' } as LocalScheduledMessage,
       t,
     });
     items.find(({ id }) => id === 'sendNow')?.action();

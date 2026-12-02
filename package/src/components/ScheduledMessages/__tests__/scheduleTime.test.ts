@@ -126,6 +126,7 @@ describe('getScheduleErrorText', () => {
     )) as never;
   const userLimitError = new StreamAPIError('you can schedule at most 100 messages', {
     code: 118,
+    response: undefined,
     status: 400,
   });
 

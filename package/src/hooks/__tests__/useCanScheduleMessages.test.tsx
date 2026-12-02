@@ -1,5 +1,5 @@
 import { act, cleanup, renderHook } from '@testing-library/react-native';
-import type { Channel } from 'stream-chat';
+import type { Channel, ChannelOwnCapability } from 'stream-chat';
 
 import { initiateClientWithChannels } from '../../mock-builders/api/initiateClientWithChannels';
 import { useCanScheduleMessages } from '../useCanScheduleMessages';
@@ -12,7 +12,7 @@ describe('useCanScheduleMessages', () => {
       scheduledMessages: { ...channel.config.scheduledMessages, enabled },
     });
 
-  const setOwnCapabilities = (ownCapabilities: string[]) => {
+  const setOwnCapabilities = (ownCapabilities: ChannelOwnCapability[]) => {
     channel.data = { ...channel.data, own_capabilities: ownCapabilities };
     channel.state.partialNext({ ownCapabilities });
   };

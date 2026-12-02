@@ -97,7 +97,7 @@ let idCounter = 0;
 
 const generateScheduledMessage = (
   channel: ChannelType,
-  overrides: Partial<ScheduledMessageResponse> & {
+  overrides: Omit<Partial<ScheduledMessageResponse>, 'message'> & {
     message?: Partial<ScheduledMessageResponse['message']>;
   } = {},
 ): ScheduledMessageResponse => {
@@ -1250,6 +1250,7 @@ describe('ScheduleMessageSheet', () => {
   it('keeps confirm disabled once the per-user limit is reached', async () => {
     const error = new StreamAPIError('you can schedule at most 100 messages', {
       code: 118,
+      response: undefined,
       status: 400,
     });
     const scheduleSpy = jest

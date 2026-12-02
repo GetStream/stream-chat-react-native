@@ -1,6 +1,7 @@
 import type { ScheduledMessageResponse, TimestampNS } from 'stream-chat';
 
 import { generateChannelResponse } from '../../mock-builders/generator/channel';
+import { generateMember } from '../../mock-builders/generator/member';
 import { generateMessage } from '../../mock-builders/generator/message';
 import { generateUser } from '../../mock-builders/generator/user';
 import { BetterSqlite } from '../../test-utils/BetterSqlite';
@@ -59,10 +60,17 @@ describe('scheduled messages', () => {
 
   it('reads back a scheduled message as it was stored', async () => {
     const stored = scheduledMessage({
-      channel: { cid, id: 'scheduled', name: 'Planning', type: 'messaging' },
+      channel: {
+        cid,
+        id: 'scheduled',
+        member_count: 0,
+        members: [],
+        name: 'Planning',
+        type: 'messaging',
+      },
       failure_reason: 'channel_frozen',
       message: {
-        attachments: [{ image_url: 'https://example.com/a.png', type: 'image' }],
+        attachments: [{ custom: {}, image_url: 'https://example.com/a.png', type: 'image' }],
         custom: { mood: 'sunny' },
         mentioned_users: ['ben'],
         parent_id: 'parent-1',
@@ -126,7 +134,7 @@ describe('scheduled messages', () => {
       cid: otherCid,
       id: 'other',
       member_count: 2,
-      members: [{ user: ava, user_id: 'ava' }],
+      members: [generateMember({ user: ava })],
       type: 'messaging',
     };
     await upsertScheduledMessages({
@@ -214,7 +222,7 @@ describe('scheduled messages', () => {
     expect((await getScheduledMessages({})).map(({ id }) => id)).toEqual(['b']);
     expect(
       await BetterSqlite.selectFromTable('messages').then((rows) =>
-        rows.map(({ id }: { id: string }) => id).sort(),
+        rows.map(({ id }) => String(id)).sort(),
       ),
     ).toEqual(['sent']);
   });
