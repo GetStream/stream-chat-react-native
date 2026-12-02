@@ -1,6 +1,11 @@
 import React, { useMemo } from 'react';
 
-import { Channel, ChannelMemberResponse, UserResponse } from 'stream-chat';
+import {
+  Channel,
+  ChannelMemberResponse,
+  ScheduledMessageChannelResponse,
+  UserResponse,
+} from 'stream-chat';
 
 import { Avatar } from './Avatar';
 
@@ -16,7 +21,7 @@ import { useChannelImage } from '../../../hooks/useChannelImage';
 import { useChannelName } from '../../../hooks/useChannelName';
 import { useDisplayedChannelMemberCount } from '../../../hooks/useDisplayedChannelMemberCount';
 import { CompositeAccessibilityProbe } from '../../Accessibility/CompositeAccessibilityProbe';
-import { useChannelMembersState } from '../../ChannelList/hooks/useChannelMembersState';
+import { useChannelSummaryMembers } from '../../ChannelList/hooks/useChannelMembersState';
 
 const pickAvatarFields = (member: ChannelMemberResponse) => ({
   id: member.user?.id,
@@ -26,6 +31,8 @@ const pickAvatarFields = (member: ChannelMemberResponse) => ({
 
 export type ChannelAvatarProps = {
   channel: Channel;
+  /** Drawn from while the channel's state is not loaded, e.g. a scheduled message's `channel`. */
+  channelSummary?: ScheduledMessageChannelResponse;
   /** Renders `previewUri` in place of the channel's stored image. Defaults to false. */
   isPreview?: boolean;
   /** Image shown when `isPreview` is true. `null` shows the fallback member or user avatar. */
@@ -37,7 +44,7 @@ export type ChannelAvatarProps = {
 
 export const ChannelAvatar = (props: ChannelAvatarProps) => {
   const { client } = useChatContext();
-  const { channel } = props;
+  const { channel, channelSummary } = props;
   const online = useChannelPreviewDisplayPresence(channel);
   const {
     isPreview = false,
@@ -53,10 +60,10 @@ export const ChannelAvatar = (props: ChannelAvatarProps) => {
 
   const avatarBackgroundColor = semantics.avatarBgDefault;
 
-  const channelImage = useChannelImage(channel);
+  const channelImage = useChannelImage(channel) ?? channelSummary?.image;
   const imageToDisplay = isPreview ? previewUri : channelImage;
 
-  const members = useChannelMembersState(channel, pickAvatarFields);
+  const members = useChannelSummaryMembers({ channel, channelSummary, pick: pickAvatarFields });
   const usersForGroup = useMemo(
     () => Object.values(members ?? {}).map((member) => member.user as UserResponse),
     [members],
@@ -66,11 +73,13 @@ export const ChannelAvatar = (props: ChannelAvatarProps) => {
     [usersForGroup, client.user?.id],
   );
 
-  const channelName = useChannelName(channel) ?? channel.cid;
+  const ownName = useChannelName(channel);
+  const channelName = ownName ?? channelSummary?.name ?? channel.cid;
 
-  const memberCount = Object.keys(members).length;
-  const displayedMemberCount = useDisplayedChannelMemberCount(channel) || memberCount;
-  const isGroup = !!channel.data?.custom?.name || memberCount > 2;
+  const memberCount = Object.keys(members ?? {}).length;
+  const displayedMemberCount =
+    useDisplayedChannelMemberCount(channel) || channelSummary?.member_count || memberCount;
+  const isGroup = !!(ownName ?? channelSummary?.name) || memberCount > 2;
   const otherUserName = usersWithoutSelf[0]?.name || usersWithoutSelf[0]?.id;
   const labelParams = useMemo(
     () => ({ count: displayedMemberCount, name: otherUserName ?? '' }),

@@ -1163,6 +1163,81 @@ export type Theme = {
     };
   };
   screenPadding: number;
+  scheduledMessages: {
+    actionsSheet: {
+      container: ViewStyle;
+    };
+    banner: {
+      banner: ViewStyle;
+      container: ViewStyle;
+      label: TextStyle;
+      link: TextStyle;
+    };
+    channelScheduledMessages: {
+      container: ViewStyle;
+      listContainer: ViewStyle;
+    };
+    list: {
+      container: ViewStyle;
+      errorBody: ViewStyle;
+      errorContainer: ViewStyle;
+      errorText: TextStyle;
+      list: ViewStyle;
+      listContent: ViewStyle;
+    };
+    listItem: {
+      channelName: TextStyle;
+      container: ViewStyle;
+      content: ViewStyle;
+      contentContainer: ViewStyle;
+      messageGroup: ViewStyle;
+      preview: TextStyle;
+      previewRow: ViewStyle;
+      row: ViewStyle;
+      status: ViewStyle;
+      statusIcon: ViewStyle;
+      statusText: TextStyle;
+      time: TextStyle;
+    };
+    notice: {
+      action: TextStyle;
+      container: ViewStyle;
+      description: TextStyle;
+      texts: ViewStyle;
+      title: TextStyle;
+    };
+    presetSheet: {
+      container: ViewStyle;
+      option: ViewStyle;
+      optionLabel: TextStyle;
+      options: ViewStyle;
+    };
+    sheetHeader: {
+      container: ViewStyle;
+      side: ViewStyle;
+      title: TextStyle;
+    };
+    timeSheet: {
+      container: ViewStyle;
+      content: ViewStyle;
+      row: ViewStyle;
+      rowLabel: TextStyle;
+      rows: ViewStyle;
+      rowValue: TextStyle;
+    };
+  };
+  scheduledMessageListSkeleton: {
+    animationTime: number;
+    avatar: ViewStyle;
+    body: ViewStyle;
+    container: ViewStyle;
+    content: ViewStyle;
+    list: ViewStyle;
+    message: ViewStyle;
+    textContainer: ViewStyle;
+    time: ViewStyle;
+    title: ViewStyle;
+  };
   selectionCircle: {
     circle: ViewStyle;
     circleSelected: ViewStyle;
@@ -2264,6 +2339,81 @@ export const defaultTheme: Theme = {
     },
   },
   screenPadding: 16,
+  scheduledMessages: {
+    actionsSheet: {
+      container: {},
+    },
+    banner: {
+      banner: {},
+      container: {},
+      label: {},
+      link: {},
+    },
+    channelScheduledMessages: {
+      container: {},
+      listContainer: {},
+    },
+    list: {
+      container: {},
+      errorBody: {},
+      errorContainer: {},
+      errorText: {},
+      list: {},
+      listContent: {},
+    },
+    listItem: {
+      channelName: {},
+      container: {},
+      content: {},
+      contentContainer: {},
+      messageGroup: {},
+      preview: {},
+      previewRow: {},
+      row: {},
+      status: {},
+      statusIcon: {},
+      statusText: {},
+      time: {},
+    },
+    notice: {
+      action: {},
+      container: {},
+      description: {},
+      texts: {},
+      title: {},
+    },
+    presetSheet: {
+      container: {},
+      option: {},
+      optionLabel: {},
+      options: {},
+    },
+    sheetHeader: {
+      container: {},
+      side: {},
+      title: {},
+    },
+    timeSheet: {
+      container: {},
+      content: {},
+      row: {},
+      rowLabel: {},
+      rows: {},
+      rowValue: {},
+    },
+  },
+  scheduledMessageListSkeleton: {
+    animationTime: 1000, // in milliseconds
+    avatar: {},
+    body: {},
+    container: {},
+    content: {},
+    list: {},
+    message: {},
+    textContainer: {},
+    time: {},
+    title: {},
+  },
   selectionCircle: {
     circle: {},
     circleSelected: {},

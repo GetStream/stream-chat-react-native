@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import type { Channel, ChannelMemberResponse } from 'stream-chat';
+import type { Channel, ChannelMemberResponse, ScheduledMessageChannelResponse } from 'stream-chat';
 
 type MembersState = { members: Record<string, ChannelMemberResponse> };
 
@@ -68,3 +68,32 @@ export function useChannelMembersState(channel?: Channel, pick?: ChannelMemberPi
   );
   return useStateStore(channel?.state, membersSelector)?.members;
 }
+
+/**
+ * The channel's members, read reactively from its state like {@link useChannelMembersState}. While
+ * that state holds none, e.g. for a channel that is not loaded, the summary's members stand in, by
+ * user ID like the channel's.
+ *
+ * @param params.channel The channel.
+ * @param params.channelSummary A scheduled message's `channel`, with its name, image and some members.
+ * @param params.pick Picks the member fields the caller reads.
+ * @returns The members by user ID.
+ */
+export const useChannelSummaryMembers = ({
+  channel,
+  channelSummary,
+  pick,
+}: {
+  channel?: Channel;
+  channelSummary?: ScheduledMessageChannelResponse;
+  pick?: ChannelMemberPick;
+}) => {
+  const stateMembers = useChannelMembersState(channel, pick);
+  const summaryMembers = channelSummary?.members;
+  return useMemo(() => {
+    if (!summaryMembers?.length || Object.keys(stateMembers ?? {}).length) return stateMembers;
+    return Object.fromEntries(
+      summaryMembers.map((member) => [member.user?.id ?? member.user_id ?? '', member]),
+    );
+  }, [stateMembers, summaryMembers]);
+};
