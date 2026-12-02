@@ -1,7 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert, FlatList, type FlatListProps, StyleSheet, Text, View } from 'react-native';
 
-import type { ScheduledMessageResponse, ScheduledMessagesView } from 'stream-chat';
+import { useStateStore } from '@stream-io/state-store/react-bindings';
+import type {
+  ChannelDataState,
+  ScheduledMessageResponse,
+  ScheduledMessagesView,
+} from 'stream-chat';
 import { nsToDate, SCHEDULED_MESSAGE_STATUS, toScheduledMessagePreview } from 'stream-chat';
 
 import {
@@ -43,7 +48,10 @@ export type ScheduledMessageListProps = {
   additionalFlatListProps?: Partial<FlatListProps<ScheduledMessageResponse>>;
   /** Customizes the actions offered for a scheduled message. */
   getScheduledMessageActionItems?: GetScheduledMessageActionItems;
-  /** Called when `Edit message` is tapped. Without it, `Edit message` isn't offered. */
+  /**
+   * Called when `Edit message` is tapped. Without it, `Edit message` isn't offered, nor where the
+   * user can't schedule messages in the message's channel, such as a frozen one.
+   */
   onEditScheduledMessage?: (scheduledMessage: ScheduledMessageResponse) => void;
   /** Replaces the default text search, e.g. to also match the channel name. */
   searchFilter?: ScheduledMessageSearchFilter;
@@ -98,6 +106,13 @@ const ScheduledMessageListLoadError = ({ onRetry }: { onRetry: () => void }) => 
   );
 };
 
+// Saving an edit schedules the message, which a frozen channel or a missing grant refuses. Unknown
+// capabilities, as for a channel not loaded, leave editing on.
+const canScheduleSelector = ({ data }: ChannelDataState) => ({
+  canSchedule:
+    !Array.isArray(data?.own_capabilities) || data.own_capabilities.includes('schedule-message'),
+});
+
 const ScheduledMessageListContent = ({
   additionalFlatListProps,
   getScheduledMessageActionItems,
@@ -134,10 +149,15 @@ const ScheduledMessageListContent = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [actionTarget, setActionTarget] = useState<ScheduledMessageResponse>();
   const [rescheduleTarget, setRescheduleTarget] = useState<ScheduledMessageResponse>();
+  const actionTargetChannel = actionTarget
+    ? getScheduledMessageChannel(client, actionTarget)
+    : undefined;
   const actionTargetDisplayName = useChannelPreviewDisplayName(
-    actionTarget ? getScheduledMessageChannel(client, actionTarget) : undefined,
+    actionTargetChannel,
     actionTarget?.channel,
   )?.trim();
+  const { canSchedule: actionTargetCanSchedule } =
+    useStateStore(actionTargetChannel?.state, canScheduleSelector) ?? {};
 
   const visibleItems = useMemo(
     () =>
@@ -187,7 +207,10 @@ const ScheduledMessageListContent = ({
     return {
       copyMessageText: () => copyScheduledMessageText(actionTarget),
       delete: () => confirmDelete(actionTarget),
-      edit: onEditScheduledMessage ? () => onEditScheduledMessage(actionTarget) : undefined,
+      edit:
+        onEditScheduledMessage && actionTargetCanSchedule !== false
+          ? () => onEditScheduledMessage(actionTarget)
+          : undefined,
       reschedule: () => {
         if (!refuseDeletedQuote(actionTarget)) setRescheduleTarget(actionTarget);
       },
@@ -197,6 +220,7 @@ const ScheduledMessageListContent = ({
     };
   }, [
     actionTarget,
+    actionTargetCanSchedule,
     confirmDelete,
     copyScheduledMessageText,
     onEditScheduledMessage,

@@ -237,6 +237,11 @@ describe('ScheduledMessageList', () => {
     const { client: chatClient, channels } = await initiateClientWithChannels();
     client = chatClient;
     channel = channels[0];
+    // the user may schedule here, as wherever the feature is on
+    channel.data = {
+      ...channel.data,
+      own_capabilities: [...(channel.data?.own_capabilities ?? []), 'schedule-message'],
+    };
     jest.spyOn(channel.scheduledMessagesPaginator, 'reload').mockResolvedValue(undefined);
   });
 
@@ -647,6 +652,33 @@ describe('ScheduledMessageList', () => {
     expect(screen.queryByTestId('scheduled-message-action-edit')).toBeNull();
   });
 
+  it("offers no Edit where the user can't schedule, such as a frozen channel", async () => {
+    const scheduledMessage = generateScheduledMessage(channel);
+    renderList();
+    ingest(channel, [scheduledMessage]);
+    act(() => {
+      channel.data = { ...channel.data, frozen: true, own_capabilities: ['read-events'] };
+    });
+
+    await waitFor(() =>
+      expect(screen.getByTestId(`scheduled-message-item-${scheduledMessage.id}`)).toBeTruthy(),
+    );
+    fireEvent.press(screen.getByTestId(`scheduled-message-item-${scheduledMessage.id}`));
+    await waitFor(() =>
+      expect(screen.getByTestId('scheduled-message-action-reschedule')).toBeTruthy(),
+    );
+    expect(screen.queryByTestId('scheduled-message-action-edit')).toBeNull();
+
+    act(() => {
+      channel.data = {
+        ...channel.data,
+        frozen: false,
+        own_capabilities: ['send-message', 'schedule-message'],
+      };
+    });
+    await waitFor(() => expect(screen.getByTestId('scheduled-message-action-edit')).toBeTruthy());
+  });
+
   it('refuses send now and reschedule while the quoted message is deleted', async () => {
     const scheduledMessage = generateScheduledMessage(channel, {
       message: { quoted_message_id: 'gone', text: 'Quotes a deleted message' },
@@ -921,6 +953,14 @@ describe('ScheduledMessageList', () => {
 
     expect(screen.getByText('Loaded')).toBeTruthy();
     expect(screen.queryByText(/Ghost/)).toBeNull();
+  });
+
+  it("offers Edit for a channel that isn't loaded, whose capabilities aren't known", async () => {
+    const scheduledMessage = inUnloadedChannel({ name: 'Team room' }, 'To the team');
+    await renderGlobalList([scheduledMessage], { onEditScheduledMessage: jest.fn() });
+
+    fireEvent.press(screen.getByTestId(`scheduled-message-item-${scheduledMessage.id}`));
+    await waitFor(() => expect(screen.getByTestId('scheduled-message-action-edit')).toBeTruthy());
   });
 
   it('hands editing to the app in a list across channels', async () => {
