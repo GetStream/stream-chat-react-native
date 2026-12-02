@@ -8,11 +8,12 @@ import {
   TextInputSelectionChangeEvent,
 } from 'react-native';
 
-import Animated, { LinearTransition } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { MessageComposerConfig, TextComposerState } from 'stream-chat';
 
+import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
 import {
   ChannelContextValue,
   useChannelContext,
@@ -92,6 +93,7 @@ const commandPlaceHolders: Record<string, string> = {
 };
 
 const AutoCompleteInputWithContext = (props: AutoCompleteInputPropsWithContext) => {
+  const animations = useAnimationsContext();
   const styles = useStyles();
   const {
     // Unused: destructured only to keep the channel out of `...rest`, which is spread onto the
@@ -238,7 +240,7 @@ const AutoCompleteInputWithContext = (props: AutoCompleteInputPropsWithContext) 
   return (
     <AnimatedTextInputRenderer
       TextInputComponent={TextInputComponent}
-      layout={LinearTransition.duration(200)}
+      layout={animations.transitions.composerContent.layout}
       autoFocus={!!command}
       editable={enabled}
       maxLength={maxMessageLength}

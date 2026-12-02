@@ -38,7 +38,6 @@ export const StreamBottomSheetModalFlatList = <ItemT,>({
 
       runOnJS(setNativeScrollEnabled)(value.currentSnapIndex === value.topSnapIndex);
     },
-    [currentSnapIndex, topSnapIndex],
   );
 
   return <FlatList ref={listRef} {...props} scrollEnabled={false} />;

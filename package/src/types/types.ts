@@ -97,6 +97,40 @@ export type UnknownType = Record<string, unknown>;
 
 export type ValueOf<T> = T[keyof T];
 
+/*
+ * The helpers below walk every level of `Shape` that is a plain object type and treat anything else
+ * (class instances, functions, primitives) as a leaf. Declare those levels with `type`, not
+ * `interface`: an interface isn't assignable to `Record<string, unknown>`, so it counts as a leaf.
+ */
+
+/** Overrides for `Shape`: every key is optional at every level, and every leaf also accepts `null`. */
+export type DeepOverrides<Shape> = {
+  [Key in keyof Shape]?: NonNullable<Shape[Key]> extends Record<string, unknown>
+    ? DeepOverrides<NonNullable<Shape[Key]>>
+    : Shape[Key] | null;
+};
+
+/** `Shape` with every leaf set to `null` and every key required. */
+export type DeepNull<Shape> = {
+  [Key in keyof Shape]-?: NonNullable<Shape[Key]> extends Record<string, unknown>
+    ? DeepNull<NonNullable<Shape[Key]>>
+    : null;
+};
+
+/**
+ * `T` with every key that `Shape` doesn't declare typed as `never`, at every level.
+ *
+ * Use it as `value: T & Exact<T, Shape>` with `T extends Shape` to reject unknown keys even on
+ * values that are not fresh object literals.
+ */
+export type Exact<T, Shape> = {
+  [Key in keyof T]: Key extends keyof Shape
+    ? NonNullable<Shape[Key]> extends Record<string, unknown>
+      ? Exact<T[Key], NonNullable<Shape[Key]>>
+      : T[Key]
+    : never;
+};
+
 export enum AndroidOutputFormat {
   DEFAULT = 0,
   THREE_GPP = 1,

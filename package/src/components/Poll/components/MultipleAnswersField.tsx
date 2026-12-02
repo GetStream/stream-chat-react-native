@@ -1,15 +1,17 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, Switch, Text, View } from 'react-native';
 
-import Animated, { LinearTransition } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { MultipleVotesSettings } from './MultipleVotesSettings';
 
 import { useTheme, useTranslationContext } from '../../../contexts';
+import { useAnimationsContext } from '../../../contexts/animationsContext/AnimationsContext';
 import { useMessageComposer } from '../../../contexts/messageInputContext/hooks/useMessageComposer';
 import { primitives } from '../../../theme';
 import { useRtlMirrorSwitchStyle } from '../../../utils/rtlMirrorSwitchStyle';
 export const MultipleAnswersField = () => {
+  const animations = useAnimationsContext();
   const [allowMultipleVotes, setAllowMultipleVotes] = useState<boolean>(false);
   const { t } = useTranslationContext();
   const messageComposer = useMessageComposer();
@@ -36,7 +38,7 @@ export const MultipleAnswersField = () => {
 
   return (
     <Animated.View
-      layout={LinearTransition.duration(200)}
+      layout={animations.transitions.pollComposer.layout}
       style={[styles.multipleAnswersWrapper, multipleAnswers.wrapper]}
     >
       <View style={[styles.optionCard, multipleAnswers.optionCard]}>

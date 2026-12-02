@@ -13,7 +13,6 @@ import {
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   interpolate,
-  LinearTransition,
   runOnJS,
   SharedValue,
   useAnimatedReaction,
@@ -29,6 +28,7 @@ import { POLL_COMPOSER_VALIDATION_CODE, PollComposerOption, PollComposerState } 
 import type { PollComposerValidationCode, PollComposerValidationError } from 'stream-chat';
 
 import { useCreatePollContentContext, useTheme, useTranslationContext } from '../../../contexts';
+import { useAnimationsContext } from '../../../contexts/animationsContext/AnimationsContext';
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { useMessageComposer } from '../../../contexts/messageInputContext/hooks/useMessageComposer';
 import { primitives } from '../../../theme';
@@ -286,6 +286,7 @@ export const CreatePollOption = ({
   onNewOrder,
   onRemoveOption,
 }: CreatePollOptionType) => {
+  const animations = useAnimationsContext();
   const { t } = useTranslationContext();
   const { icons } = useComponentsContext();
   const { createPollOptionGap = 8 } = useCreatePollContentContext();
@@ -517,7 +518,10 @@ export const CreatePollOption = ({
         animatedStyles,
       ]}
     >
-      <Animated.View layout={LayoutTransition} style={[styles.optionContent, optionStyle.content]}>
+      <Animated.View
+        layout={animations.transitions.pollComposerOption.layout}
+        style={[styles.optionContent, optionStyle.content]}
+      >
         <GestureDetector gesture={gesture}>
           <Animated.View>
             <icons.DotGrid height={20} width={20} stroke={semantics.inputTextIcon} />
@@ -562,6 +566,7 @@ export type CreatePollOptionsProps = {
 };
 
 export const CreatePollOptions = ({ currentOptionPositions }: CreatePollOptionsProps) => {
+  const animations = useAnimationsContext();
   const { t } = useTranslationContext();
   const messageComposer = useMessageComposer();
   const { pollComposer } = messageComposer;
@@ -729,7 +734,10 @@ export const CreatePollOptions = ({ currentOptionPositions }: CreatePollOptionsP
   return (
     <View style={[styles.container, container]}>
       <Text style={[styles.title, title]}>{t('poll.createPoll.options.label', 'Options')}</Text>
-      <Animated.View layout={LinearTransition.duration(200)} style={animatedOptionsContainerStyle}>
+      <Animated.View
+        layout={animations.transitions.pollComposer.layout}
+        style={animatedOptionsContainerStyle}
+      >
         {options.map((option, index) => (
           <MemoizedCreatePollOption
             optionsCount={options.length}
@@ -808,5 +816,3 @@ const useStyles = () => {
     });
   }, [semantics]);
 };
-
-const LayoutTransition = LinearTransition.duration(200).springify();

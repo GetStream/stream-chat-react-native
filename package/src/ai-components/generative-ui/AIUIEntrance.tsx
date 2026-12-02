@@ -104,7 +104,7 @@ const useEntrance = (
       // Back in focus as it settles: a blur this small draws nothing.
       ...(CAN_BLUR ? { filter: [{ blur: Math.max(0, 1 - shown) * START_BLUR }] } : {}),
     };
-  }, [reduceMotion]);
+  });
   return { hasShown, style };
 };
 

@@ -11,9 +11,10 @@ import {
 } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import Animated, { LinearTransition, ZoomIn } from 'react-native-reanimated';
+import Animated, { ZoomIn } from 'react-native-reanimated';
 
 import { useTheme, useTranslationContext } from '../../../contexts';
+import { useAnimationsContext } from '../../../contexts/animationsContext/AnimationsContext';
 import { primitives } from '../../../theme';
 import { Button } from '../../ui';
 
@@ -34,6 +35,7 @@ export const PollInputDialog = ({
   title,
   visible,
 }: PollInputDialogProps) => {
+  const animations = useAnimationsContext();
   const { t } = useTranslationContext();
   const [dialogInput, setDialogInput] = useState(initialValue);
 
@@ -57,7 +59,7 @@ export const PollInputDialog = ({
         >
           <Animated.View
             entering={ZoomIn.duration(200)}
-            layout={LinearTransition.duration(200)}
+            layout={animations.transitions.pollComposer.layout}
             style={[styles.container, container]}
           >
             <View style={styles.inputContainer}>

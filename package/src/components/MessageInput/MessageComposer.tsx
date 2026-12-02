@@ -25,6 +25,7 @@ import { audioRecorderSelector } from './utils/audioRecorderSelectors';
 import { useScreenReaderMountFocus } from '../../a11y';
 
 import { useAttachmentPickerContext, useOwnCapabilitiesContext } from '../../contexts';
+import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
 import {
   ChannelContextValue,
   useChannelContext,
@@ -51,7 +52,6 @@ import { useKeyboardVisibility } from '../../hooks/useKeyboardVisibility';
 import { AudioRecorderManagerState } from '../../state-store/audio-recorder-manager';
 import { MessageInputHeightState } from '../../state-store/message-input-height-store';
 import { primitives } from '../../theme';
-import { transitions } from '../../utils/animations/transitions';
 import { type TextInputOverrideComponent } from '../AutoCompleteInput/AutoCompleteInput';
 import { useSettledWSConnectionHealth } from '../Chat/hooks/useWSConnectionState';
 import { PollModal } from '../Poll/components/PollModal';
@@ -185,6 +185,7 @@ const capabilitiesKnownSelector = (state: ChannelDataState) => ({
 });
 
 const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
+  const animations = useAnimationsContext();
   const {
     additionalTextInputProps,
     asyncMessagesLockDistance,
@@ -363,7 +364,7 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
               ]
             : null
         }
-        layout={transitions.layout200}
+        layout={animations.transitions.composer.layout}
       >
         <PortalWhileClosingView portalHostName='overlay-composer' portalName='message-composer'>
           <View
@@ -403,7 +404,7 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
               <View style={[styles.container, container]}>
                 <MessageComposerLeadingView />
                 <Animated.View
-                  layout={transitions.layout200}
+                  layout={animations.transitions.composerContent.layout}
                   style={[
                     styles.inputBoxWrapper,
                     messageInputFloating ? [styles.shadow, inputFloatingContainer] : null,
@@ -422,7 +423,7 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
 
                     <Animated.View
                       style={[styles.inputContainer, inputContainer]}
-                      layout={transitions.layout200}
+                      layout={animations.transitions.composerContent.layout}
                     >
                       {!isRecordingStateIdle ? (
                         <AudioRecorder slideToCancelStyle={slideToCancelAnimatedStyle} />

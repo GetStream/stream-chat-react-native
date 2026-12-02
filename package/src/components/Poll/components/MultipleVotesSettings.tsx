@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 
-import Animated, { LinearTransition, StretchInY, StretchOutY } from 'react-native-reanimated';
+import Animated, { StretchInY, StretchOutY } from 'react-native-reanimated';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { PollComposerState } from 'stream-chat';
 
 import { useCreatePollContentContext, useTheme, useTranslationContext } from '../../../contexts';
+import { useAnimationsContext } from '../../../contexts/animationsContext/AnimationsContext';
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { useMessageComposer } from '../../../contexts/messageInputContext/hooks/useMessageComposer';
 import { useStableCallback } from '../../../hooks';
@@ -95,6 +96,7 @@ const MaxVotesTextInput = () => {
 };
 
 export const MultipleVotesSettings = () => {
+  const animations = useAnimationsContext();
   const [allowMaxVotesPerPerson, setAllowMaxVotesPerPerson] = useState<boolean>(false);
   const { t } = useTranslationContext();
   const { icons } = useComponentsContext();
@@ -142,7 +144,7 @@ export const MultipleVotesSettings = () => {
 
   return (
     <Animated.View
-      layout={LinearTransition.duration(200)}
+      layout={animations.transitions.pollComposer.layout}
       entering={StretchInY.duration(200)}
       exiting={isClosing ? undefined : StretchOutY.duration(200)}
       style={[styles.settingsWrapper, multipleAnswers.settingsWrapper]}

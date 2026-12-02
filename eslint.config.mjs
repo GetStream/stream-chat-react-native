@@ -230,6 +230,21 @@ export default tsEslint.config(
       'react-hooks/rules-of-hooks': 'error',
       'react-native/no-inline-styles': 'off',
       'react/no-unstable-nested-components': 'warn',
+      // Reanimated ignores hook dependencies on native and warns when they're passed.
+      'no-restricted-syntax': [
+        'error',
+        {
+          message:
+            'Reanimated ignores dependencies on native and warns about them. Drop the argument.',
+          selector:
+            'CallExpression[callee.name=/^(useAnimatedStyle|useDerivedValue|useAnimatedProps|useAnimatedScrollHandler)$/][arguments.length>1]:not([arguments.1.value=null])',
+        },
+        {
+          message:
+            'Reanimated ignores dependencies on native and warns about them. Drop the argument.',
+          selector: "CallExpression[callee.name='useAnimatedReaction'][arguments.length>2]",
+        },
+      ],
 
       // -- Hygiene rules previously enabled via @react-native/eslint-config that we
       // kept after dropping the package -- they catch real footguns.

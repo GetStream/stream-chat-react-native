@@ -89,16 +89,13 @@ export const SlideInView = ({
     animatedHeight.value = height;
   };
 
-  const animatedStyle = useAnimatedStyle(
-    () => ({
-      height: withSpring(visible ? animatedHeight.value : 0, {
-        damping: 20,
-        overshootClamping: true,
-      }),
-      opacity: withTiming(visible ? 1 : 0, { duration: 500 }),
+  const animatedStyle = useAnimatedStyle(() => ({
+    height: withSpring(visible ? animatedHeight.value : 0, {
+      damping: 20,
+      overshootClamping: true,
     }),
-    [visible],
-  );
+    opacity: withTiming(visible ? 1 : 0, { duration: 500 }),
+  }));
 
   return (
     <Animated.View style={animatedStyle}>

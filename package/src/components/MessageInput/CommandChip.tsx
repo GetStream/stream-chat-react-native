@@ -1,17 +1,19 @@
 import React, { useEffect } from 'react';
 import { StyleSheet } from 'react-native';
 
-import Animated, { LinearTransition, ZoomIn, ZoomOut } from 'react-native-reanimated';
+import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 
 import { textComposerStateSelector } from './utils/messageComposerSelectors';
 
+import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
 import { useMessageComposer } from '../../contexts/messageInputContext/hooks/useMessageComposer';
 import { primitives } from '../../theme';
 import { GiphyChip } from '../ui/GiphyChip';
 
 export const CommandChip = () => {
+  const animations = useAnimationsContext();
   const messageComposer = useMessageComposer();
   const { textComposer, attachmentManager } = messageComposer;
   const { command } = useStateStore(textComposer.state, textComposerStateSelector);
@@ -26,7 +28,7 @@ export const CommandChip = () => {
     <Animated.View
       entering={ZoomIn.duration(200)}
       exiting={ZoomOut.duration(200)}
-      layout={LinearTransition.duration(200)}
+      layout={animations.transitions.composerContent.layout}
       style={styles.giphyContainer}
     >
       <GiphyChip />

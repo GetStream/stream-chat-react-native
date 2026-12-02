@@ -1,4 +1,5 @@
 import React from 'react';
+import { StyleSheet } from 'react-native';
 
 import { act, cleanup, render, screen } from '@testing-library/react-native';
 import type { Channel, Command, StreamChat } from 'stream-chat';
@@ -43,5 +44,22 @@ describe('AttachmentCommandPicker', () => {
     );
 
     expect(screen.getByText('Giphy')).toBeTruthy();
+  });
+
+  it('applies the commandsTitle theme over the default title style', () => {
+    render(
+      <Chat
+        client={chatClient}
+        style={{ attachmentPicker: { commandsTitle: { fontFamily: 'Inter' } } }}
+      >
+        <MessageComposerProvider value={{ channel, thread: undefined }}>
+          <AttachmentCommandPicker />
+        </MessageComposerProvider>
+      </Chat>,
+    );
+
+    const title = StyleSheet.flatten(screen.getByText('Instant Commands').props.style);
+    expect(title.fontFamily).toBe('Inter');
+    expect(title.fontWeight).toBeDefined();
   });
 });
