@@ -1,5 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Alert, FlatList, type FlatListProps, StyleSheet, Text, View } from 'react-native';
+import {
+  Alert,
+  FlatList,
+  type FlatListProps,
+  Keyboard,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type {
@@ -234,6 +242,9 @@ const ScheduledMessageListContent = ({
         notifyStillSending();
         return;
       }
+      // Closes the keyboard before the sheet takes it, so it doesn't come back at once when the
+      // sheet closes.
+      Keyboard.dismiss();
       setActionTarget(scheduledMessage);
     },
     [notifyStillSending],

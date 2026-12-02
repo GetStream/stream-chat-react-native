@@ -641,6 +641,21 @@ describe('ScheduledMessageList', () => {
     expect(channel.messageComposer.editedScheduledMessage).toBeUndefined();
   });
 
+  it('closes the keyboard before opening the actions sheet', async () => {
+    const scheduledMessage = generateScheduledMessage(channel);
+    const dismissSpy = jest.spyOn(Keyboard, 'dismiss');
+    renderList();
+    ingest(channel, [scheduledMessage]);
+
+    await waitFor(() =>
+      expect(screen.getByTestId(`scheduled-message-item-${scheduledMessage.id}`)).toBeTruthy(),
+    );
+    expect(dismissSpy).not.toHaveBeenCalled();
+    fireEvent.press(screen.getByTestId(`scheduled-message-item-${scheduledMessage.id}`));
+    expect(dismissSpy).toHaveBeenCalled();
+    await waitFor(() => expect(screen.getByTestId('scheduled-message-action-edit')).toBeTruthy());
+  });
+
   it('offers no Edit in a list across channels that has nowhere to edit', async () => {
     const scheduledMessage = generateScheduledMessage(channel);
     await renderGlobalList([scheduledMessage]);
@@ -1439,6 +1454,25 @@ describe('ScheduledMessageEditComposer', () => {
     expect(updateSpy).toHaveBeenCalledWith(scheduledMessage.id, expect.anything());
     expect(scheduleSpy).not.toHaveBeenCalled();
     expect(screen.queryByTestId('schedule-time-sheet')).toBeNull();
+    expect(dismissSpy).toHaveBeenCalled();
+  });
+
+  it('keeps the keyboard open when the edit switches to another message', async () => {
+    const first = generateScheduledMessage(channel, { message: { text: 'First' } });
+    const second = generateScheduledMessage(channel, { message: { text: 'Second' } });
+    const dismissSpy = jest.spyOn(Keyboard, 'dismiss');
+    renderEdit();
+
+    await startEdit(first);
+    await waitFor(() => expect(screen.getByText(`editing ${first.id}`)).toBeTruthy());
+    await startEdit(second);
+    await waitFor(() => expect(screen.getByText(`editing ${second.id}`)).toBeTruthy());
+    expect(dismissSpy).not.toHaveBeenCalled();
+
+    act(() => {
+      currentComposer.cancelScheduledMessageEdit();
+    });
+    await waitFor(() => expect(screen.queryByText(`editing ${second.id}`)).toBeNull());
     expect(dismissSpy).toHaveBeenCalled();
   });
 
