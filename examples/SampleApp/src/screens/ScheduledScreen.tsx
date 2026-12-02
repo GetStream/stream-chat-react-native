@@ -75,9 +75,10 @@ export const ScheduledScreen: React.FC = () => {
   const editScheduledMessage = useStableCallback(
     async (scheduledMessage: ScheduledMessageResponse) => {
       const channel = getScheduledMessageChannel(client, scheduledMessage);
-      // The composer needs the channel's config and the user's capabilities, which a query loads
-      // or the offline DB restores.
-      if (!channel.initialized && !channel.offlineMode) {
+      // Online, the channel's config and the user's capabilities load first, so the composer offers
+      // only what the channel allows. Offline, it opens with the defaults.
+      const isConnected = client.wsConnection.state.getLatestValue().isHealthy;
+      if (isConnected && !channel.initialized && !channel.offlineMode) {
         try {
           await channel.query();
         } catch {
