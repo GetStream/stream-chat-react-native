@@ -5,6 +5,10 @@ import { Pressable, Text } from 'react-native';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { NotificationManager } from 'stream-chat';
 
+import {
+  noTransitions,
+  WithAnimations,
+} from '../../../contexts/animationsContext/AnimationsContext';
 import { ChannelProvider } from '../../../contexts/channelContext/ChannelContext';
 import { ChatProvider } from '../../../contexts/chatContext/ChatContext';
 import {
@@ -17,6 +21,7 @@ import {
   TranslationProvider,
 } from '../../../contexts/translationContext/TranslationContext';
 import type { TranslationContextValue } from '../../../contexts/translationContext/TranslationContext';
+import { transitions } from '../../../utils/animations/transitions';
 import { useNotificationApi } from '../hooks/useNotificationApi';
 import { NotificationList } from '../NotificationList';
 import { NotificationTargetProvider } from '../NotificationTargetContext';
@@ -476,5 +481,33 @@ describe('NotificationList', () => {
 
     expect(screen.getAllByText('Action-scoped notice')).toHaveLength(1);
     expect(notification?.tags).toEqual(['target:channel:channel:messaging:first']);
+  });
+
+  it.each([
+    ['the default transition', undefined, transitions.layout200],
+    ['no transition when turned off', noTransitions, undefined],
+  ])('uses %s from the animations context', async (_, overrides, expectedLayout) => {
+    const manager = new NotificationManager();
+    jest.spyOn(manager, 'startTimeout').mockImplementation();
+    const Wrapper = createWrapper(manager);
+
+    render(<NotificationList panel='channel' />, {
+      wrapper: ({ children }: PropsWithChildren) => (
+        <Wrapper>
+          {overrides ? <WithAnimations overrides={overrides}>{children}</WithAnimations> : children}
+        </Wrapper>
+      ),
+    });
+
+    act(() => {
+      manager.add({
+        message: 'Animated notice',
+        options: { tags: ['target:channel'] },
+        origin: { emitter: 'test' },
+      });
+    });
+
+    await waitFor(() => expect(screen.getByText('Animated notice')).toBeTruthy());
+    expect(screen.getByTestId('notification-list').props.layout).toBe(expectedLayout);
   });
 });

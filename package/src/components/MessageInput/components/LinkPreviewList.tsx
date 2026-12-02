@@ -2,7 +2,7 @@ import React, { useCallback, useMemo } from 'react';
 
 import { View, Text, StyleSheet } from 'react-native';
 
-import Animated, { LinearTransition } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import type { LinkPreview } from 'stream-chat';
 import { LinkPreviewsManager } from 'stream-chat';
@@ -10,6 +10,7 @@ import { LinkPreviewsManager } from 'stream-chat';
 import { AttachmentRemoveControl } from './AttachmentPreview/AttachmentRemoveControl';
 
 import { useMessageComposer, useTheme } from '../../../contexts';
+import { useAnimationsContext } from '../../../contexts/animationsContext/AnimationsContext';
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { components, primitives } from '../../../theme';
 import { useLinkPreviews } from '../hooks/useLinkPreviews';
@@ -37,6 +38,7 @@ type LinkPreviewProps = {
 };
 
 export const LinkPreviewCard = ({ linkPreview }: LinkPreviewProps) => {
+  const animations = useAnimationsContext();
   const styles = useStyles();
   const { icons, ImageComponent } = useComponentsContext();
   const { linkPreviewsManager } = useMessageComposer();
@@ -56,7 +58,7 @@ export const LinkPreviewCard = ({ linkPreview }: LinkPreviewProps) => {
 
   return (
     <Animated.View
-      layout={LinearTransition.duration(200)}
+      layout={animations.transitions.composerContent.layout}
       style={styles.wrapper}
       testID='composer-link-preview'
     >
