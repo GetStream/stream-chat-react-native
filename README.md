@@ -20,6 +20,7 @@
 - [Register](https://getstream.io/chat/trial/) to get an API key for Stream Chat
 - [React Native Chat Tutorial](https://getstream.io/chat/react-native-chat/tutorial/)
 - [AI Agent Skills](#-build-with-ai-agents) for Claude Code, Cursor, and Codex
+- [MCP Server](https://mcp.getstream.io/mcp)
 - [Chat UI Kit](https://getstream.io/chat/ui-kit/)
 - [Documentation](https://getstream.io/chat/docs/sdk/reactnative)
 - [Release Notes](https://github.com/GetStream/stream-chat-react-native/releases)
