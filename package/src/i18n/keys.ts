@@ -532,6 +532,7 @@ export type TranslationCatalog = {
   'scheduledMessages.rescheduleFailed.error': "Couldn't reschedule the message. Try again";
   'scheduledMessages.rescheduleMessage.title': 'Reschedule message';
   'scheduledMessages.rescheduleTooSoon.error': "Pick a later time. Editing can't send a message right away.";
+  'scheduledMessages.saved.text': 'Scheduled message saved';
   'scheduledMessages.scheduleFailed.error': "Couldn't schedule message. Try again";
   'scheduledMessages.scheduleMessage.title': 'Schedule message';
   'scheduledMessages.search.accessibilityLabel': 'Search scheduled messages';

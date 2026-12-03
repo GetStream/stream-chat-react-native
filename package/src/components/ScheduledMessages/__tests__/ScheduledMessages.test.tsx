@@ -641,6 +641,58 @@ describe('ScheduledMessageList', () => {
     expect(channel.messageComposer.editedScheduledMessage).toBeUndefined();
   });
 
+  const openEditFromList = async (scheduledMessage: ScheduledMessageResponse) => {
+    // The mock channel's server config has no scheduled message limits, which turns scheduling off.
+    jest.spyOn(channel, 'scheduledMessagesEnabled', 'get').mockReturnValue(true);
+    renderList();
+    ingest(channel, [scheduledMessage]);
+    await waitFor(() =>
+      expect(screen.getByTestId(`scheduled-message-item-${scheduledMessage.id}`)).toBeTruthy(),
+    );
+    fireEvent.press(screen.getByTestId(`scheduled-message-item-${scheduledMessage.id}`));
+    await waitFor(() => expect(screen.getByTestId('scheduled-message-action-edit')).toBeTruthy());
+    fireEvent.press(screen.getByTestId('scheduled-message-action-edit'));
+    await waitFor(() => expect(screen.getByTestId('send-button')).toBeTruthy());
+  };
+
+  it('says a saved edit is saved, in the list once its composer has closed', async () => {
+    const scheduledMessage = generateScheduledMessage(channel, { message: { text: 'Edit me' } });
+    jest
+      .spyOn(channel.messageOperations, 'updateScheduledMessage')
+      .mockImplementation((id) => Promise.resolve({ ...scheduledMessage, id }));
+    await openEditFromList(scheduledMessage);
+
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('send-button'));
+      await Promise.resolve();
+    });
+
+    await waitFor(() => expect(screen.queryByTestId('send-button')).toBeNull());
+    await waitFor(() => expect(screen.getByText('Scheduled message saved')).toBeTruthy());
+  });
+
+  it('says nothing is saved for an edit queued offline', async () => {
+    const scheduledMessage = generateScheduledMessage(channel, { message: { text: 'Edit me' } });
+    queueRequestsOffline(client);
+    const updateSpy = jest.spyOn(channel.messageOperations, 'updateScheduledMessage');
+    const notify = jest.spyOn(client.notifications, 'add');
+    await openEditFromList(scheduledMessage);
+
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('send-button'));
+      await Promise.resolve();
+    });
+    await waitFor(() => expect(updateSpy).toHaveBeenCalled());
+    await act(async () => {
+      await updateSpy.mock.results[0]?.value.catch(() => undefined);
+    });
+
+    expect(notify).not.toHaveBeenCalledWith(
+      expect.objectContaining({ message: 'Scheduled message saved' }),
+    );
+    expect(screen.queryByText('Scheduled message saved')).toBeNull();
+  });
+
   it('closes the keyboard before opening the actions sheet', async () => {
     const scheduledMessage = generateScheduledMessage(channel);
     const dismissSpy = jest.spyOn(Keyboard, 'dismiss');
