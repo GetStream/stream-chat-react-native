@@ -34,7 +34,7 @@ export const ChannelFilesScreen: React.FC<ChannelFilesScreenProps> = ({
   useTheme();
 
   return (
-    <SafeAreaView edges={['left', 'right']} style={[styles.flex]}>
+    <SafeAreaView edges={['bottom', 'left', 'right']} style={[styles.flex]}>
       <ScreenHeader titleText='Files' />
       <ChannelDetailsContextProvider channel={channel}>
         <View style={styles.flex}>
