@@ -136,8 +136,6 @@ const ChannelDetailsScreenInner = () => {
       }}
     >
       <SafeAreaView edges={['bottom', 'left', 'right']} style={styles.flex}>
-        {/* The toasts are positioned absolutely, which ignores the safe area's padding, so they need
-        a view inside it to keep them above the system navigation bar. */}
         <View style={styles.flex}>
           <ChannelDetails onBack={onBack} />
         </View>

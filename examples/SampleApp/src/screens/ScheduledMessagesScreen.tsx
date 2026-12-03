@@ -47,10 +47,6 @@ export const ScheduledMessagesScreen: React.FC<ScheduledMessagesScreenProps> = (
   );
 };
 
-/**
- * The edit composer keeps itself above the system navigation bar, so the list reserves that space
- * only while no edit is open.
- */
 const ScheduledMessagesContent = ({ view }: Pick<ChannelScheduledMessagesProps, 'view'>) => {
   const { bottom } = useSafeAreaInsets();
   const { editedScheduledMessage } = useEditedScheduledMessage();
