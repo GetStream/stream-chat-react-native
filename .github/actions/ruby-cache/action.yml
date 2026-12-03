@@ -7,8 +7,8 @@ runs:
     # runner can't write to. Ruby 3.1 used ~/.local/share. Keep the spec cache in the job's temp dir.
     - shell: bash
       run: echo "GEM_SPEC_CACHE=${{ runner.temp }}/gem-specs" >> "$GITHUB_ENV"
-    - uses: ruby/setup-ruby@v1
+    - uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
       with:
-        ruby-version: 3.3
+        ruby-version: 3.3.14
         bundler-cache: true
         working-directory: examples/SampleApp
