@@ -1,5 +1,10 @@
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 
-import { sheetStore } from './store';
+import { type BottomSheetState, sheetStore } from './store';
 
-export const useBottomSheetState = () => useStateStore(sheetStore);
+const selector = ({ open, height }: BottomSheetState) => ({
+  open,
+  height,
+});
+
+export const useBottomSheetState = () => useStateStore(sheetStore, selector);

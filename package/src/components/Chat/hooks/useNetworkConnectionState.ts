@@ -3,6 +3,8 @@ import type { NetworkConnectionState } from 'stream-chat';
 
 import { useChatContext } from '../../../contexts/chatContext/ChatContext';
 
+const identity = (state: NetworkConnectionState) => state;
+
 /**
  * The device's network status, as reported by the NetInfo listener `<Chat>` registers on
  * `client.networkConnection`. Unlike {@link useWSConnectionState}, it is not affected by the socket
@@ -17,7 +19,7 @@ import { useChatContext } from '../../../contexts/chatContext/ChatContext';
  */
 export const useNetworkConnectionState = () => {
   const { client } = useChatContext();
-  return useStateStore(client?.networkConnection?.state);
+  return useStateStore(client?.networkConnection?.state, identity);
 };
 
 /**

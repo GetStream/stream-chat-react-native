@@ -5,6 +5,7 @@ import type { NetworkConnectionState, WSConnectionConfig, WSConnectionState } fr
 
 import { useChatContext } from '../../../contexts/chatContext/ChatContext';
 
+const identity = (state: WSConnectionState) => state;
 const healthSelector = (state: WSConnectionState) => ({
   isHealthy: state.isHealthy,
   lastHealthyAt: state.lastHealthyAt,
@@ -28,7 +29,7 @@ const networkSelector = (state: NetworkConnectionState) => ({ isOnline: state.is
  */
 export const useWSConnectionState = () => {
   const { client } = useChatContext();
-  return useStateStore(client?.wsConnection?.state);
+  return useStateStore(client?.wsConnection?.state, identity);
 };
 
 /**
