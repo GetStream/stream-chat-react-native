@@ -14,9 +14,11 @@ runs:
       shell: bash
       run: |
         IPSW_VERSION=3.1.592
+        IPSW_SHA256=ea808b07a5f871f5cc86f86a49d907bc0b6a9e8e92efcacd4adb9e453509b1c4
         FILE="ipsw_${IPSW_VERSION}_macOS_universal.tar.gz"
         if ! command -v ipsw >/dev/null; then
-          wget -q "https://github.com/blacktop/ipsw/releases/download/v${IPSW_VERSION}/${FILE}"
+          wget -q "https://github.com/blacktop/ipsw/releases/download/v${IPSW_VERSION}/${FILE}" -O "$FILE"
+          shasum -a 256 -c - <<< "$IPSW_SHA256  $FILE"
           tar -xzf "$FILE"
           chmod +x ipsw
           sudo mv ipsw /usr/local/bin/
