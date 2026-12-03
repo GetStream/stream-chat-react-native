@@ -25,6 +25,23 @@
 - [Documentation](https://getstream.io/chat/docs/sdk/reactnative)
 - [Release Notes](https://github.com/GetStream/stream-chat-react-native/releases)
 
+## Current Version
+
+**v10** is the current major version, for React Native CLI and Expo apps. Read the [v10 documentation](https://getstream.io/chat/docs/sdk/react-native/), find the latest release on the [releases page](https://github.com/GetStream/stream-chat-react-native/releases), and follow the [upgrade guide](https://getstream.io/chat/docs/sdk/react-native/release-guides/upgrade-to-v10/) to upgrade from v9.
+
+Newer features include:
+
+- **Polls**: create polls, vote and show the results in the message list
+- **Pinned messages**: pin messages and list a channel's pinned messages
+- **Voice messages**: record, send and play back voice recordings
+- **Threads**: reply in threads and browse them in a thread list
+- **Drafts**: keep unsent messages and replies as drafts
+- **Message reminders**: get reminded about a message, or save it for later
+- **Location sharing**: share a static or a live location
+- **Delivery and read receipts**: show when a message was delivered and read
+- **Message translation**: translate messages automatically into each user's language
+- **AI components**: streaming responses, reasoning and tool call steps, and generative UI for AI assistants
+
 ## Contents
 
 - [Official React Native SDK for Stream Chat](#official-react-native-sdk-for-stream-chat)
