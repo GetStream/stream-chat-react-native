@@ -36,3 +36,6 @@ export * from './dropPendingTasks';
 export * from './getDraft';
 export * from './upsertDraft';
 export * from './deleteDraft';
+export * from './deleteScheduledMessages';
+export * from './getScheduledMessages';
+export * from './upsertScheduledMessages';

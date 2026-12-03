@@ -74,7 +74,9 @@ jobs:
   ios:
     needs: check
     if: needs.check.outputs.required == 'true' && github.event_name == 'workflow_dispatch' && inputs.ios
-    runs-on: { group: scaleway-macos }
+    # Needs no allow-listed IP: its one authenticated GitHub call, Allure's run-details lookup,
+    # only names the launch, and the launch step may fail.
+    runs-on: macos-26
     timeout-minutes: 60
     env:
       DETOX_IOS_DEVICE: "iPhone 17 Pro"

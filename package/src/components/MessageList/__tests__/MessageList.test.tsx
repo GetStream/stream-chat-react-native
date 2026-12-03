@@ -7,6 +7,7 @@ import type { LocalMessage, StreamChat as StreamChatClient, UserResponse } from 
 
 import { msToNs, Thread } from 'stream-chat';
 
+import { WithAnimations } from '../../../contexts/animationsContext/AnimationsContext';
 import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
 import { useMessageComposerAPIContext } from '../../../contexts/messageComposerContext/MessageComposerAPIContext';
 import { useMessageComposer } from '../../../contexts/messageInputContext/hooks/useMessageComposer';
@@ -23,6 +24,7 @@ import { generateMessage } from '../../../mock-builders/generator/message';
 import { generateUser } from '../../../mock-builders/generator/user';
 import { getTestClientWithUser } from '../../../mock-builders/mock';
 import { primitives } from '../../../theme';
+import { transitions } from '../../../utils/animations/transitions';
 import { Channel } from '../../Channel/Channel';
 import { Chat } from '../../Chat/Chat';
 import { MessageComposer } from '../../MessageInput/MessageComposer';
@@ -220,6 +222,46 @@ describe('MessageList', () => {
       expect(getByTestId('typing-indicator')).toBeTruthy();
     });
   });
+
+  it.each([
+    ['the default transition', undefined, transitions.layout200],
+    [
+      'its own key turned off',
+      { transitions: { scheduledMessagesBanner: { layout: null } } },
+      undefined,
+    ],
+  ])(
+    'animates the scheduled messages banner with %s from the animations context',
+    async (_, overrides, expectedLayout) => {
+      const mockedChannel = generateChannelResponse({
+        members: [generateMember({ user: generateUser() })],
+        messages: [],
+      });
+      const chatClient = await getTestClientWithUser({ id: 'testID' } as UserResponse);
+      useMockedApis(chatClient, [getOrCreateChannelApi(mockedChannel)]);
+      const channel = chatClient.channel('messaging', mockedChannel.channel.id);
+      await channel.watch();
+
+      const list = (
+        <Channel channel={channel}>
+          <MessageList />
+        </Channel>
+      );
+      const { getByTestId } = render(
+        <OverlayProvider>
+          <Chat client={chatClient}>
+            {overrides ? <WithAnimations overrides={overrides}>{list}</WithAnimations> : list}
+          </Chat>
+        </OverlayProvider>,
+      );
+
+      await waitFor(() =>
+        expect(getByTestId('scheduled-messages-banner-container').props.layout).toBe(
+          expectedLayout,
+        ),
+      );
+    },
+  );
 
   it('should render the EmptyStateIndicator when no messages loaded', async () => {
     const user1 = generateUser();

@@ -28,7 +28,8 @@ permissions:
 jobs:
   build_ios_spm:
     name: Build SampleApp iOS (Swift Package Manager)
-    runs-on: { group: scaleway-macos }
+    # Makes no authenticated GitHub calls, so it needs no allow-listed IP.
+    runs-on: macos-26
     env:
       STREAM_CHAT_SPM_ONLY: '1'
       # `pod deintegrate`, run by `react-native spm add --deintegrate`, needs a UTF-8 locale.

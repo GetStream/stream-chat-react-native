@@ -39,6 +39,9 @@ export const runtimeDefaults = {
   'timestamp.MessageSystem': '{{ timestamp | timestampFormatter(calendar: true) }}',
   'timestamp.MessageTimestamp': '{{ timestamp | timestampFormatter(format: LT) }}',
   'timestamp.PollVote': '{{ timestamp | timestampFormatter(relativeCompact: true) }}',
+  'timestamp.ScheduledMessageDate': '{{ timestamp | timestampFormatter(format: ddd, MMM D) }}',
+  'timestamp.ScheduledMessageTime': '{{ timestamp | timestampFormatter(format: HH:mm) }}',
+  'timestamp.ScheduledMessageWeekday': '{{ timestamp | timestampFormatter(format: dddd) }}',
   'timestamp.StickyHeader': '{{ timestamp | timestampFormatter(calendar: true) }}',
   'timestamp.ThreadListItem':
     '{{ timestamp | timestampFormatter(calendar: true; calendarFormats: {"lastDay":"[Yesterday]", "lastWeek":"dddd", "nextDay":"[Tomorrow]", "nextWeek":"dddd [at] LT", "sameDay":"LT", "sameElse":"L"}) }}',
@@ -79,6 +82,7 @@ export const runtimeDefaults = {
   'channelDetails.navigation.files.label': 'Files',
   'channelDetails.navigation.photosAndVideos.label': 'Photos & Videos',
   'channelDetails.navigation.pinnedMessages.label': 'Pinned Messages',
+  'channelDetails.navigation.scheduledMessages.label': 'Scheduled Messages',
   'channelPreview.deliveryStatus.delivered.accessibilityLabel': 'Delivered, sent by you',
   'channelPreview.deliveryStatus.read.accessibilityLabel': 'Read, sent by you',
   'channelPreview.deliveryStatus.sent.accessibilityLabel': 'Sent by you',
@@ -143,6 +147,7 @@ export const runtimeDefaults = {
   'poll.modalHeader.close.accessibilityLabel': 'Close poll',
   'reply.removeEdit.accessibilityLabel': 'Remove edit',
   'reply.removeReply.accessibilityLabel': 'Remove reply',
+  'scheduledMessages.confirm.accessibilityLabel': 'Schedule',
   'uiComponents.bottomSheetModal.opened.accessibilityLabel':
     'Bottom sheet opened. Activate the close action or use the escape gesture to dismiss.',
 };

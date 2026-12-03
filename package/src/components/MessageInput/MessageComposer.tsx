@@ -219,6 +219,7 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
     MessageComposerTrailingView,
     MessageInputHeaderView,
     MessageInputTrailingView,
+    ScheduleMessageSheet,
   } = useComponentsContext();
 
   const styles = useStyles();
@@ -344,7 +345,7 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
           style={{
             paddingBottom:
               selectedPicker && !isKeyboardVisible
-                ? attachmentPickerBottomSheetHeight - bottomInset
+                ? attachmentPickerBottomSheetHeight + bottomInset
                 : 0,
           }}
         />
@@ -357,7 +358,7 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
                 {
                   bottom:
                     selectedPicker && !isKeyboardVisible
-                      ? attachmentPickerBottomSheetHeight - bottomInset + BOTTOM_OFFSET
+                      ? attachmentPickerBottomSheetHeight + bottomInset + BOTTOM_OFFSET
                       : BOTTOM_OFFSET,
                 },
                 floatingWrapper,
@@ -373,10 +374,12 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
                 layout: { height: newHeight },
               },
             }) => {
+              // Only the docked wrapper pads itself for the open picker. The floating composer is
+              // lifted by a spacer outside this view, so its measured height is already its own.
               messageInputHeightStore.setHeight(
                 newHeight -
-                  (selectedPicker && !isKeyboardVisible
-                    ? attachmentPickerBottomSheetHeight - bottomInset
+                  (!messageInputFloating && selectedPicker && !isKeyboardVisible
+                    ? attachmentPickerBottomSheetHeight + bottomInset
                     : 0),
               );
             }}
@@ -391,12 +394,13 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
                       borderTopColor: semantics.borderCoreSubtle,
                       paddingBottom:
                         selectedPicker && !isKeyboardVisible
-                          ? attachmentPickerBottomSheetHeight - bottomInset + BOTTOM_OFFSET
+                          ? attachmentPickerBottomSheetHeight + bottomInset + BOTTOM_OFFSET
                           : BOTTOM_OFFSET,
                     },
                     wrapper,
                   ]
             }
+            testID='message-composer-measured-view'
           >
             {Input ? (
               <Input additionalTextInputProps={additionalTextInputProps} getUsers={getUsers} />
@@ -470,6 +474,7 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
           />
         </PollModal>
       ) : null}
+      <ScheduleMessageSheet />
     </MicPositionProvider>
   );
 };

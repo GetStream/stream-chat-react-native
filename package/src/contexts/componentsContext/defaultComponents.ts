@@ -172,6 +172,22 @@ import { PollResultsContent } from '../../components/Poll/components/PollResults
 import { PollHeader } from '../../components/Poll/Poll';
 import { Reply } from '../../components/Reply/Reply';
 import {
+  ScheduledMessageActionsSheet,
+  ScheduledMessageActionsSheetContent,
+} from '../../components/ScheduledMessages/ScheduledMessageActionsSheet';
+import { ScheduledMessageListItem } from '../../components/ScheduledMessages/ScheduledMessageListItem';
+import { ScheduledMessageListLoadingSkeleton } from '../../components/ScheduledMessages/ScheduledMessageListLoadingSkeleton';
+import { ScheduledMessagesBanner } from '../../components/ScheduledMessages/ScheduledMessagesBanner';
+import {
+  ScheduleMessageSheet,
+  ScheduleMessageSheetContent,
+} from '../../components/ScheduledMessages/ScheduleMessageSheet';
+import { ScheduleTimePicker } from '../../components/ScheduledMessages/ScheduleTimePicker';
+import {
+  ScheduleTimeSheet,
+  ScheduleTimeSheetContent,
+} from '../../components/ScheduledMessages/ScheduleTimeSheet';
+import {
   DefaultThreadListComponent as ThreadListComponent,
   DefaultThreadListEmptyPlaceholder,
   DefaultThreadListLoadingIndicator,
@@ -190,6 +206,7 @@ import { ArrowUpRight } from '../../icons/arrow-up-right';
 import { Sound } from '../../icons/audio';
 import { Bell } from '../../icons/bell';
 import { Lightning } from '../../icons/bolt';
+import { Calendar } from '../../icons/calendar';
 import { Camera } from '../../icons/camera';
 import { Check, Tick } from '../../icons/checkmark';
 import { Checkmark } from '../../icons/checkmark-1';
@@ -204,6 +221,7 @@ import { Delete } from '../../icons/delete';
 import { Edit } from '../../icons/edit';
 import { Smile } from '../../icons/emoji';
 import { MoreEmojis } from '../../icons/emoji-add-1';
+import { ExclamationCircleOutline } from '../../icons/exclamation-circle';
 import { ExclamationCircle } from '../../icons/exclamation-circle-fill';
 import { Exclamation } from '../../icons/exclamation-mark-fill';
 import { Warning } from '../../icons/exclamation-triangle-fill';
@@ -288,6 +306,7 @@ export const defaultIcons = {
   Bell,
   BlockUser,
   Bookmark,
+  Calendar,
   Camera,
   Check,
   CheckAll,
@@ -309,6 +328,7 @@ export const defaultIcons = {
   Edit,
   Exclamation,
   ExclamationCircle,
+  ExclamationCircleOutline,
   EyeOpen,
   File,
   FilePickerIcon,
@@ -484,6 +504,16 @@ const components = {
   ReactionListItemWrapper,
   ReactionListTop,
   Reply,
+  ScheduledMessageActionsSheet,
+  ScheduledMessageActionsSheetContent,
+  ScheduledMessageListItem,
+  ScheduledMessageListLoadingSkeleton,
+  ScheduledMessagesBanner,
+  ScheduleMessageSheet,
+  ScheduleMessageSheetContent,
+  ScheduleTimePicker,
+  ScheduleTimeSheet,
+  ScheduleTimeSheetContent,
   ScrollToBottomButton,
   SendButton,
   SendMessageDisallowedIndicator,
