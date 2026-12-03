@@ -57,6 +57,17 @@ describe('deleteMessagesForChannelInRange', () => {
     expect(await storedIds(cid)).toEqual(['m3', 'm4']);
   });
 
+  it('keeps the messages in `keepMessageIds`', async () => {
+    await deleteMessagesForChannelInRange({
+      after: at(1),
+      cid,
+      keepMessageIds: [`${cid}-m2`, `${cid}-m4`],
+      upTo: at(4),
+    });
+
+    expect(await storedIds(cid)).toEqual(['m1', 'm2', 'm4']);
+  });
+
   it("leaves other channels' messages", async () => {
     await deleteMessagesForChannelInRange({ after: at(1), cid, upTo: at(4) });
 
