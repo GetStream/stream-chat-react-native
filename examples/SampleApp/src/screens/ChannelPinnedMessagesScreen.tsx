@@ -106,7 +106,7 @@ export const ChannelPinnedMessagesScreen: React.FC<ChannelPinnedMessagesScreenPr
 }) => {
   useTheme();
   return (
-    <SafeAreaView edges={['left', 'right']} style={[styles.flex]}>
+    <SafeAreaView edges={['bottom', 'left', 'right']} style={[styles.flex]}>
       <ScreenHeader titleText='Pinned Messages' />
       <ChannelDetailsContextProvider channel={channel}>
         <View style={styles.flex}>
