@@ -2,6 +2,7 @@ import React, { type ReactElement, useEffect } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import type { LocalMessage, MessageResponse } from 'stream-chat';
 
 import {
   AIConversation,
@@ -717,6 +718,40 @@ describe('fromStreamMessage', () => {
     expect(read({ count: 2, index: 1, of: 'reply', response_id: '' })).not.toHaveProperty(
       'responseId',
     );
+  });
+
+  it('takes a LocalMessage, and hands isAssistant the same type', () => {
+    const local = {
+      attachments: [],
+      created_at: new Date(0),
+      id: 'm3',
+      status: 'received',
+      text: 'From the agent',
+      type: 'regular',
+      updated_at: new Date(0),
+      user: { id: 'juno' },
+    } as unknown as LocalMessage;
+    expect(
+      fromStreamMessage(local, { isAssistant: (message) => message.user?.id === 'juno' }),
+    ).toMatchObject({ role: 'assistant', text: 'From the agent' });
+  });
+
+  it('takes a MessageResponse, such as an event has', () => {
+    const response = {
+      ai_generated: true,
+      attachments: [],
+      created_at: '1970-01-01T00:00:00.000Z',
+      generating: true,
+      id: 'm4',
+      text: 'Writing',
+      type: 'regular',
+      updated_at: '1970-01-01T00:00:00.000Z',
+    } as unknown as MessageResponse;
+    expect(fromStreamMessage(response)).toMatchObject({
+      isGenerating: true,
+      role: 'assistant',
+      text: 'Writing',
+    });
   });
 
   it('adapts the person’s message', () => {
