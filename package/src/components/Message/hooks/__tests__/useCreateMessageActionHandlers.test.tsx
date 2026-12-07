@@ -1,11 +1,22 @@
 import React, { PropsWithChildren } from 'react';
 
+import { Alert } from 'react-native';
+
 import { StateStore } from '@stream-io/state-store';
+
 import { act, renderHook } from '@testing-library/react-native';
-import type { Channel, LocalMessage, StreamChat, UserMuteResponse } from 'stream-chat';
+import { dateToNs } from 'stream-chat';
+import type {
+  Channel,
+  LocalMessage,
+  StreamChat,
+  UserMuteResponse,
+  UserResponse,
+} from 'stream-chat';
 
 import { ChannelProvider } from '../../../../contexts/channelContext/ChannelContext';
 import { ChatProvider } from '../../../../contexts/chatContext/ChatContext';
+import { MessageInputContext } from '../../../../contexts/messageInputContext/MessageInputContext';
 import { NativeHandlers } from '../../../../native';
 import { NotificationTargetProvider } from '../../../Notifications/NotificationTargetContext';
 import { useCreateMessageActionHandlers } from '../useCreateMessageActionHandlers';
@@ -233,5 +244,117 @@ describe('useCreateMessageActionHandlers state read at call time', () => {
 
     expect(client.moderation.mute).toHaveBeenCalledWith({ target_ids: ['message-user-id'] });
     expect(client.moderation.unmute).not.toHaveBeenCalled();
+  });
+});
+
+describe('useCreateMessageActionHandlers edit and delete windows', () => {
+  const createWindowedChannel = () =>
+    ({
+      getClient: () => ({ userId: 'current-user-id' }),
+      serverConfig: { message_delete_window: 30, message_edit_window: 30 },
+      state: { getLatestValue: () => ({ ownCapabilities: [] }) },
+    }) as unknown as Channel & { markUnread: jest.Mock };
+
+  const createOwnMessage = (ageSeconds: number) =>
+    createMessage({
+      created_at: dateToNs(new Date(Date.now() - ageSeconds * 1000)),
+      status: 'received',
+      user: { id: 'current-user-id' } as UserResponse,
+    });
+
+  const renderWithWindows = ({ message }: { message: LocalMessage }) => {
+    const client = createClient();
+    const channel = createWindowedChannel();
+    const setEditingState = jest.fn();
+    const Wrapper = createWrapper(client, channel);
+    const { result } = renderHook(
+      () =>
+        useCreateMessageActionHandlers({
+          channel,
+          client,
+          deleteMessage: jest.fn(),
+          deleteReaction: jest.fn(),
+          message,
+          retrySendMessage: jest.fn(),
+          sendReaction: jest.fn(),
+          setEditingState,
+          setQuotedMessage: jest.fn(),
+        }),
+      {
+        wrapper: ({ children }: PropsWithChildren) => (
+          <Wrapper>
+            <MessageInputContext.Provider value={{ inputBoxRef: { current: null } } as never}>
+              {children}
+            </MessageInputContext.Provider>
+          </Wrapper>
+        ),
+      },
+    );
+    return { client, result, setEditingState };
+  };
+
+  let alertSpy: jest.SpyInstance;
+
+  beforeEach(() => {
+    alertSpy = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+  });
+
+  afterEach(() => {
+    alertSpy.mockRestore();
+  });
+
+  it('starts editing inside the edit window', () => {
+    const message = createOwnMessage(10);
+    const { client, result, setEditingState } = renderWithWindows({ message });
+
+    act(() => result.current.handleEditMessage());
+
+    expect(setEditingState).toHaveBeenCalledWith(message);
+    expect(client.notifications.add).not.toHaveBeenCalled();
+  });
+
+  it('notifies instead of editing past the edit window', () => {
+    const message = createOwnMessage(60);
+    const { client, result, setEditingState } = renderWithWindows({ message });
+
+    act(() => result.current.handleEditMessage());
+
+    expect(setEditingState).not.toHaveBeenCalled();
+    expect(client.notifications.add).toHaveBeenCalledWith({
+      message: 'You can no longer edit this message',
+      options: {
+        severity: 'info',
+        tags: ['target:channel:channel:messaging:general'],
+        type: 'validation:message:edit:window-expired',
+      },
+      origin: { context: { message }, emitter: 'MessageActions' },
+    });
+  });
+
+  it('asks to confirm the delete inside the delete window', () => {
+    const { client, result } = renderWithWindows({ message: createOwnMessage(10) });
+
+    act(() => result.current.handleDeleteMessage());
+
+    expect(alertSpy).toHaveBeenCalled();
+    expect(client.notifications.add).not.toHaveBeenCalled();
+  });
+
+  it('notifies instead of deleting past the delete window', () => {
+    const message = createOwnMessage(60);
+    const { client, result } = renderWithWindows({ message });
+
+    act(() => result.current.handleDeleteMessage());
+
+    expect(alertSpy).not.toHaveBeenCalled();
+    expect(client.notifications.add).toHaveBeenCalledWith({
+      message: 'You can no longer delete this message',
+      options: {
+        severity: 'info',
+        tags: ['target:channel:channel:messaging:general'],
+        type: 'validation:message:delete:window-expired',
+      },
+      origin: { context: { message }, emitter: 'MessageActions' },
+    });
   });
 });

@@ -19,6 +19,7 @@ import {
 import { getTranslatedMessage } from '../../../hooks/useTranslatedMessage';
 import { NativeHandlers } from '../../../native';
 import { useNotificationApi } from '../../Notifications';
+import { isOwnMessageWindowExpired } from '../utils/isOwnMessageWindowExpired';
 
 const getErrorMessage = (error: unknown, fallback: string) =>
   error instanceof Error && error.message ? error.message : fallback;
@@ -140,6 +141,14 @@ export const useCreateMessageActionHandlers = ({
 
   const handleDeleteMessage = useStableCallback(() => {
     if (!message.id) {
+      return;
+    }
+    if (isOwnMessageWindowExpired(channel, message, 'delete')) {
+      addNotification({
+        message: t('message.deleteWindowExpired.text', 'You can no longer delete this message'),
+        options: { severity: 'info', type: 'validation:message:delete:window-expired' },
+        origin: { context: { message }, emitter: 'MessageActions' },
+      });
       return;
     }
     Alert.alert(
@@ -288,8 +297,20 @@ export const useCreateMessageActionHandlers = ({
     }
   });
 
-  const handleEditMessage = useWithPortalKeyboardSafety(() => {
+  const startEditingWhenSettled = useWithPortalKeyboardSafety(() => {
     setEditingState(message);
+  });
+
+  const handleEditMessage = useStableCallback(() => {
+    if (isOwnMessageWindowExpired(channel, message, 'edit')) {
+      addNotification({
+        message: t('message.editWindowExpired.text', 'You can no longer edit this message'),
+        options: { severity: 'info', type: 'validation:message:edit:window-expired' },
+        origin: { context: { message }, emitter: 'MessageActions' },
+      });
+      return;
+    }
+    startEditingWhenSettled();
   });
 
   const handleFlagMessage = useStableCallback(() => {
