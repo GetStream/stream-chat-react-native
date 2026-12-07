@@ -407,6 +407,7 @@
   "notifications.locationShareFailed.error": "Failed to share location",
   "notifications.messageJumpFailed.error": "Failed to jump to the message",
   "notifications.messageJumpToLatestFailed.error": "Failed to jump to the latest message",
+  "notifications.messageTranscribeFailed.error": "Could not transcribe the voice message",
   "notifications.pollCreateFailed.error": "Failed to create the poll",
   "notifications.pollCreateFailed.withReason.error": "Failed to create the poll due to {{reason}}",
   "notifications.pollEndFailed.withReason.error": "Failed to end the poll due to {{reason}}",

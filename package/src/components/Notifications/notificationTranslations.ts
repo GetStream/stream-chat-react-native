@@ -206,6 +206,8 @@ const coreNotificationTranslators: Record<CoreNotificationType, NotificationTran
     t('common.sendMessageFailed.error', 'Send message request failed'),
   [CORE_NOTIFICATION_TYPE.messageUpdateFailed]: ({ t }) =>
     t('common.editMessageFailed.error', 'Edit message request failed'),
+  [CORE_NOTIFICATION_TYPE.messageTranscribeFailed]: ({ t }) =>
+    t('notifications.messageTranscribeFailed.error', 'Could not transcribe the voice message'),
   [CORE_NOTIFICATION_TYPE.pollCastVoteLimit]: ({ t }) =>
     t(
       'notifications.voteLimitReached.error',
