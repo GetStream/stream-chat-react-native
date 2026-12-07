@@ -113,6 +113,7 @@ export * from './Message/MessageItemView/ReactionList/ReactionListClustered';
 export * from './Message/MessageItemView/ReactionList/ReactionListItem';
 export * from './Message/MessageItemView/ReactionList/ReactionListItemWrapper';
 export * from './Message/MessageItemView/utils/renderText';
+export * from './Message/utils/isOwnMessageWindowExpired';
 export * from './Message/utils/messageActions';
 export * from '../utils/removeReservedFields';
 
