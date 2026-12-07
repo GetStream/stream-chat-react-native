@@ -1,6 +1,7 @@
 export * from './FullTranscriptSheet';
 export * from './hooks/useVoiceTranscriptStatus';
 export * from './TranscribingLabel';
+export * from './TranscriptContainer';
 export * from './utils';
 export * from './VoiceRecordingTranscribeButton';
 export * from './VoiceRecordingTranscript';
