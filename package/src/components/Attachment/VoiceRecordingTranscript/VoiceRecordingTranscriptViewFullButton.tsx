@@ -41,11 +41,13 @@ export const VoiceRecordingTranscriptViewFullButton = ({
           {t('attachment.voiceRecording.transcript.viewFull.label', 'View full transcript')}
         </Text>
       </Pressable>
-      <FullTranscriptSheet
-        onClose={close}
-        text={(attachment.voice_transcript?.text ?? '').trim()}
-        visible={isOpen}
-      />
+      {isOpen ? (
+        <FullTranscriptSheet
+          onClose={close}
+          text={(attachment.voice_transcript?.text ?? '').trim()}
+          visible
+        />
+      ) : null}
     </>
   );
 };
