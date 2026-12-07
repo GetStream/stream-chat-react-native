@@ -1,3 +1,5 @@
+import type { ColorValue } from 'react-native';
+
 import type { LocalMessage } from 'stream-chat';
 
 import { isAudioAttachmentPaddingRemoved } from './isAudioAttachmentPaddingRemoved';
@@ -15,7 +17,7 @@ export const getAudioAttachmentBackgroundColor = ({
   message: LocalMessage;
   messageHasOnlySingleAttachment: boolean;
   semantics: Theme['semantics'];
-}) => {
+}): ColorValue => {
   if (messageHasOnlySingleAttachment || isAudioAttachmentPaddingRemoved(message)) {
     return 'transparent';
   }
