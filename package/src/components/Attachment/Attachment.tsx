@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import {
   getAttachmentPreviewUrl,
@@ -17,6 +17,7 @@ import {
 } from 'stream-chat';
 
 import type { AudioAttachmentProps } from './Audio/AudioAttachment';
+import { getAudioAttachmentBackgroundColor } from './utils/getAudioAttachmentBackgroundColor';
 import { isAudioAttachmentPaddingRemoved } from './utils/isAudioAttachmentPaddingRemoved';
 import { useVoiceTranscriptStatus } from './VoiceRecordingTranscript/hooks/useVoiceTranscriptStatus';
 import { isVoiceTranscriptEqual } from './VoiceRecordingTranscript/utils';
@@ -191,12 +192,8 @@ const MessageAudioAttachment = ({
   const { VoiceRecordingTranscript } = useComponentsContext();
   const transcriptStatus = useVoiceTranscriptStatus({ attachment, message });
   const hasTranscript = transcriptStatus !== VOICE_TRANSCRIPT_STATUS.None;
-  const {
-    audioAttachmentStyles,
-    isMyMessage,
-    transcriptBackgroundColor,
-    transcriptContainerStyle,
-  } = useAudioAttachmentStyles({ hasTranscript });
+  const { audioAttachmentStyles, isMyMessage, transcriptBackgroundColor } =
+    useAudioAttachmentStyles();
   const localId = isLocalUploadAttachment(attachment) ? attachment.localMetadata.id : undefined;
   const sourceUrl = getAttachmentPreviewUrl(attachment, attachment.asset_url, attachment.image_url);
   const shouldTrackPendingUpload = !!localId && isLocalUrl(sourceUrl);
@@ -226,7 +223,7 @@ const MessageAudioAttachment = ({
   if (!message || !hasTranscript) return player;
 
   return (
-    <View style={transcriptContainerStyle}>
+    <>
       {player}
       <VoiceRecordingTranscript
         attachment={attachment}
@@ -235,26 +232,25 @@ const MessageAudioAttachment = ({
         message={message}
         status={transcriptStatus}
       />
-    </View>
+    </>
   );
 };
 
-const useAudioAttachmentStyles = ({ hasTranscript }: { hasTranscript: boolean }) => {
+const useAudioAttachmentStyles = () => {
   const {
     theme: { semantics },
   } = useTheme();
   const { isMyMessage, message, messageHasOnlySingleAttachment } = useMessageContext();
 
   const shouldRemoveAudioAttachmentPadding = isAudioAttachmentPaddingRemoved(message);
-  const showBackgroundTransparent =
-    messageHasOnlySingleAttachment || shouldRemoveAudioAttachmentPadding;
+  const backgroundColor = getAudioAttachmentBackgroundColor({
+    isMyMessage,
+    message,
+    messageHasOnlySingleAttachment,
+    semantics,
+  });
 
   return useMemo(() => {
-    const backgroundColor = showBackgroundTransparent
-      ? 'transparent'
-      : isMyMessage
-        ? semantics.chatBgAttachmentOutgoing
-        : semantics.chatBgAttachmentIncoming;
     const audioAttachmentStyles = StyleSheet.create({
       container: {
         paddingVertical: shouldRemoveAudioAttachmentPadding
@@ -265,8 +261,7 @@ const useAudioAttachmentStyles = ({ hasTranscript }: { hasTranscript: boolean })
           ? primitives.spacingXxs
           : primitives.spacingSm,
         borderWidth: 0,
-        // with a transcript, the background moves to the container that holds both
-        backgroundColor: hasTranscript ? 'transparent' : backgroundColor,
+        backgroundColor,
       },
       playPauseButton: {
         borderColor: isMyMessage
@@ -297,13 +292,6 @@ const useAudioAttachmentStyles = ({ hasTranscript }: { hasTranscript: boolean })
       audioAttachmentStyles,
       isMyMessage,
       transcriptBackgroundColor,
-      transcriptContainerStyle: { backgroundColor },
     };
-  }, [
-    hasTranscript,
-    shouldRemoveAudioAttachmentPadding,
-    showBackgroundTransparent,
-    isMyMessage,
-    semantics,
-  ]);
+  }, [backgroundColor, shouldRemoveAudioAttachmentPadding, isMyMessage, semantics]);
 };
