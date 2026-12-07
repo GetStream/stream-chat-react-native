@@ -25,6 +25,7 @@ export * from './play-fill';
 export * from './plus';
 export * from './minus';
 export * from './Retry';
+export * from './sparkle';
 export * from './search';
 export * from './send';
 export * from './share';
