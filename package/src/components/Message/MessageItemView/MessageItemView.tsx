@@ -26,6 +26,7 @@ import { useStableCallback } from '../../../hooks/useStableCallback';
 import { primitives } from '../../../theme';
 import { FileTypes } from '../../../types/types';
 import { checkMessageEquality, checkQuotedMessageEquality } from '../../../utils/utils';
+import { isVoiceTranscriptEqual } from '../../Attachment/VoiceRecordingTranscript/utils';
 import { useMessageData } from '../hooks/useMessageData';
 
 const useStyles = ({ alignment }: { alignment: Alignment }) => {
@@ -347,7 +348,8 @@ const areEqual = (
             attachment.image_url === nextMessageAttachments[index].image_url &&
             attachment.og_scrape_url === nextMessageAttachments[index].og_scrape_url &&
             attachment.thumb_url === nextMessageAttachments[index].thumb_url &&
-            attachment.type === nextMessageAttachments[index].type;
+            attachment.type === nextMessageAttachments[index].type &&
+            isVoiceTranscriptEqual(attachment, nextMessageAttachments[index]);
 
           return attachmentKeysEqual;
         })
