@@ -16,6 +16,7 @@ import {
 } from 'stream-chat';
 
 import type { AudioAttachmentProps } from './Audio/AudioAttachment';
+import { isAudioAttachmentPaddingRemoved } from './utils/isAudioAttachmentPaddingRemoved';
 
 import { AttachmentFileUploadProgressIndicator } from '../../components/Attachment/AttachmentFileUploadProgressIndicator';
 
@@ -219,11 +220,7 @@ const useAudioAttachmentStyles = () => {
   } = useTheme();
   const { isMyMessage, message, messageHasOnlySingleAttachment } = useMessageContext();
 
-  const messageHasSingleAttachment = message.attachments?.length === 1;
-  const messageHasCaption = !!message.text?.trim();
-  const messageIsQuotedReply = !!(message.quoted_message || message.quoted_message_id);
-  const shouldRemoveAudioAttachmentPadding =
-    messageIsQuotedReply && messageHasSingleAttachment && !messageHasCaption;
+  const shouldRemoveAudioAttachmentPadding = isAudioAttachmentPaddingRemoved(message);
   const showBackgroundTransparent =
     messageHasOnlySingleAttachment || shouldRemoveAudioAttachmentPadding;
 
