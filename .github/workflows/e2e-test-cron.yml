@@ -53,7 +53,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - ios: "27.2"
+          # The iOS version of the selected Xcode's simulator SDK.
+          - ios: "latest"
             device: "iPhone 18 Pro"
             setup_runtime: false
           # The oldest runtime the Flutter nightly covers; the runner image doesn't ship it.
@@ -62,9 +63,9 @@ jobs:
             setup_runtime: true
     env:
       DETOX_IOS_DEVICE: ${{ matrix.device }}
-      IOS_VERSION: ${{ matrix.ios }}
-      # Pinned to match the simulator runtimes this job selects.
-      XCODE_VERSION: "27.2"
+      # The newest Xcode 27 on the image, so an image update that replaces the point release keeps
+      # working.
+      XCODE_VERSION: "27.x"
       APP_PATH: examples/E2ETestApp/ios/build/detox/Build/Products/Release-iphonesimulator/E2ETestApp.app
       MOCK_SERVER_BUNDLE_PATH: ${{ github.workspace }}/../mock-server-gems
     steps:
@@ -77,6 +78,14 @@ jobs:
       - uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: ${{ env.XCODE_VERSION }}
+      # The simulator runtime and the cache keys follow the Xcode the range selected.
+      - name: Resolve Xcode and iOS versions
+        id: versions
+        run: |
+          echo "xcode=$(xcodebuild -version | awk 'NR == 1 { print $2 }')" >> "$GITHUB_OUTPUT"
+          ios="${{ matrix.ios }}"
+          if [ "$ios" = latest ]; then ios=$(xcrun --sdk iphonesimulator --show-sdk-version); fi
+          echo "IOS_VERSION=$ios" >> "$GITHUB_ENV"
       - uses: ./.github/actions/ruby-cache
       - uses: ./.github/actions/setup-ios-runtime
         if: matrix.setup_runtime
@@ -122,12 +131,12 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: ${{ env.APP_PATH }}
-          key: e2e-ios-app-xcode${{ env.XCODE_VERSION }}-${{ hashFiles('yarn.lock', 'package/package.json', 'package/src/**', 'package/shared-native/**', 'package/native-package/package.json', 'package/native-package/src/**', 'package/native-package/ios/**', 'package/native-package/*.podspec', 'examples/SampleApp/Gemfile.lock', 'examples/E2ETestApp/*.js', '!examples/E2ETestApp/.detoxrc.js', 'examples/E2ETestApp/*.json', 'examples/E2ETestApp/*.tsx', 'examples/E2ETestApp/src/**', 'examples/E2ETestApp/ios/**', '!examples/E2ETestApp/ios/build/**', '!examples/E2ETestApp/ios/Pods/**') }}
+          key: e2e-ios-app-xcode${{ steps.versions.outputs.xcode }}-${{ hashFiles('yarn.lock', 'package/package.json', 'package/src/**', 'package/shared-native/**', 'package/native-package/package.json', 'package/native-package/src/**', 'package/native-package/ios/**', 'package/native-package/*.podspec', 'examples/SampleApp/Gemfile.lock', 'examples/E2ETestApp/*.js', '!examples/E2ETestApp/.detoxrc.js', 'examples/E2ETestApp/*.json', 'examples/E2ETestApp/*.tsx', 'examples/E2ETestApp/src/**', 'examples/E2ETestApp/ios/**', '!examples/E2ETestApp/ios/build/**', '!examples/E2ETestApp/ios/Pods/**') }}
       - name: Set up ccache
         if: steps.app.outputs.cache-hit != 'true'
         uses: hendrikmuhs/ccache-action@v1.2
         with:
-          key: e2e-ios-xcode${{ env.XCODE_VERSION }}
+          key: e2e-ios-xcode${{ steps.versions.outputs.xcode }}
           max-size: 1500M
       - name: Point the RN ccache wrappers at ccache
         if: steps.app.outputs.cache-hit != 'true'
@@ -165,7 +174,7 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: ~/Library/Detox
-          key: ${{ runner.os }}-detox-framework-xcode${{ env.XCODE_VERSION }}-${{ hashFiles('yarn.lock') }}
+          key: ${{ runner.os }}-detox-framework-xcode${{ steps.versions.outputs.xcode }}-${{ hashFiles('yarn.lock') }}
       # Yarn's `enableScripts: false` skips Detox's postinstall, which would build this.
       - name: Build Detox framework
         if: steps.detox-framework.outputs.cache-hit != 'true'

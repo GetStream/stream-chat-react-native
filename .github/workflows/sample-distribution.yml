@@ -54,9 +54,9 @@ jobs:
           cache-dependency-path: 'yarn.lock'
       - uses: maxim-lobanov/setup-xcode@v1
         with:
-          # The newest Xcode on the scaleway-macos image. App Store Connect requires the iOS 27 SDK
-          # from April 2027 (ITMS-90725), so the image needs Xcode 27 before then.
-          xcode-version: '26.3'
+          # App Store Connect requires the iOS 27 SDK from April 2027 (ITMS-90725). The range keeps
+          # the job working when an update of the scaleway-macos image replaces the point release.
+          xcode-version: '27.x'
       - uses: ./.github/actions/ruby-cache
       - name: Install && Build - SDK and Sample App
         uses: ./.github/actions/install-and-build-sdk
