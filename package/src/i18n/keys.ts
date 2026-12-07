@@ -80,6 +80,12 @@ export type TranslationCatalog = {
   'attachment.gallery.video.accessibilityLabel': 'Gallery video';
   'attachment.giphy.onlyVisibleToYou.text': 'Only visible to you';
   'attachment.unsupported.title': 'Unsupported Attachment';
+  'attachment.voiceRecording.transcript.noSpeech.text': 'No speech detected';
+  'attachment.voiceRecording.transcript.pending.text': 'Transcribing…';
+  'attachment.voiceRecording.transcript.title': 'Transcript';
+  'attachment.voiceRecording.transcript.transcribe.label': 'Transcribe';
+  'attachment.voiceRecording.transcript.unavailable.text': 'Transcript unavailable';
+  'attachment.voiceRecording.transcript.viewFull.label': 'View full transcript';
   'attachmentPicker.camera.denied.description': 'You have not granted access to your camera';
   'attachmentPicker.camera.description': 'Take a photo and share';
   'attachmentPicker.camera.label': 'Open Camera';
@@ -416,6 +422,7 @@ export type TranslationCatalog = {
   'notifications.locationShareFailed.error': 'Failed to share location';
   'notifications.messageJumpFailed.error': 'Failed to jump to the message';
   'notifications.messageJumpToLatestFailed.error': 'Failed to jump to the latest message';
+  'notifications.messageTranscribeFailed.error': 'Could not transcribe the voice message';
   'notifications.pollCreateFailed.error': 'Failed to create the poll';
   'notifications.pollCreateFailed.withReason.error': 'Failed to create the poll due to {{reason}}';
   'notifications.pollEndFailed.withReason.error': 'Failed to end the poll due to {{reason}}';

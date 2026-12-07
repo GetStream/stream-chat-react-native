@@ -2,6 +2,7 @@ export * from './Accessibility';
 
 export * from './Attachment/Attachment';
 export * from './Attachment/Audio';
+export * from './Attachment/VoiceRecordingTranscript';
 export * from './Attachment/UrlPreview';
 export * from './Attachment/FileAttachment';
 export * from './Attachment/FileAttachmentGroup';
