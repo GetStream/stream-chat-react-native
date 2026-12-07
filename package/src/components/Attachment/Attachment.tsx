@@ -19,6 +19,7 @@ import {
 import type { AudioAttachmentProps } from './Audio/AudioAttachment';
 import { isAudioAttachmentPaddingRemoved } from './utils/isAudioAttachmentPaddingRemoved';
 import { useVoiceTranscriptStatus } from './VoiceRecordingTranscript/hooks/useVoiceTranscriptStatus';
+import { isVoiceTranscriptEqual } from './VoiceRecordingTranscript/utils';
 
 import { AttachmentFileUploadProgressIndicator } from '../../components/Attachment/AttachmentFileUploadProgressIndicator';
 
@@ -122,6 +123,7 @@ const areEqual = (prevProps: AttachmentPropsWithContext, nextProps: AttachmentPr
     prevAttachment.image_url === nextAttachment.image_url &&
     prevAttachment.thumb_url === nextAttachment.thumb_url &&
     prevAttachment.type === nextAttachment.type &&
+    isVoiceTranscriptEqual(prevAttachment, nextAttachment) &&
     getAttachmentPreviewUrl(prevAttachment, prevAttachment.asset_url, prevAttachment.image_url) ===
       getAttachmentPreviewUrl(nextAttachment, nextAttachment.asset_url, nextAttachment.image_url);
   if (!attachmentEqual) {
