@@ -297,8 +297,10 @@ export type TranslationCatalog = {
   'message.deleteMessage.label': 'Delete Message';
   'message.deleteMessageConfirm.label': 'Delete';
   'message.deleteMessageConfirm.text': 'Are you sure you want to permanently delete this message?';
+  'message.deleteWindowExpired.text': 'You can no longer delete this message';
   'message.deleted.text': 'Message deleted';
   'message.editMessage.label': 'Edit Message';
+  'message.editWindowExpired.text': 'You can no longer edit this message';
   'message.edited.text': 'Edited';
   'message.flagMessage.error': 'Error adding flag';
   'message.flagMessage.label': 'Flag Message';
