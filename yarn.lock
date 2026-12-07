@@ -6804,7 +6804,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@stream-io/state-store@npm:^1.2.0, @stream-io/state-store@npm:^1.3.1, @stream-io/state-store@npm:^1.4.0":
+"@stream-io/state-store@npm:^1.2.0, @stream-io/state-store@npm:^1.4.0":
   version: 1.4.0
   resolution: "@stream-io/state-store@npm:1.4.0"
   peerDependencies:
@@ -7592,7 +7592,7 @@ __metadata:
     react-native-teleport: "npm:^1.2.5"
     react-native-web: "npm:~0.21.4"
     react-native-worklets: "npm:0.13.0"
-    stream-chat: "npm:^10.5.0"
+    stream-chat: "npm:^10.6.0"
     stream-chat-expo: "workspace:^"
     stream-chat-react-native-core: "workspace:^"
     typescript: "npm:6.0.3"
@@ -10316,7 +10316,7 @@ __metadata:
     react-native-teleport: "npm:^1.2.2"
     react-native-video: "npm:^6.19.3"
     react-native-worklets: "npm:^0.13.0"
-    stream-chat: "npm:^10.5.0"
+    stream-chat: "npm:^10.6.0"
     stream-chat-react-native: "workspace:^"
     typescript: "npm:6.0.3"
   languageName: unknown
@@ -19755,7 +19755,7 @@ __metadata:
     react-native-teleport: "npm:^1.2.5"
     react-native-video: "npm:^6.19.3"
     react-native-worklets: "npm:^0.13.0"
-    stream-chat: "npm:^10.5.0"
+    stream-chat: "npm:^10.6.0"
     stream-chat-react-native: "workspace:^"
     stream-chat-react-native-core: "workspace:^"
     typescript: "npm:6.0.3"
@@ -20611,7 +20611,7 @@ __metadata:
     react-test-renderer: "npm:19.3.0"
     rimraf: "npm:^6.0.1"
     simple-markdown: "npm:^0.7.3"
-    stream-chat: "npm:^10.5.0"
+    stream-chat: "npm:^10.6.0"
     typescript: "npm:6.0.3"
     use-sync-external-store: "npm:^1.7.0"
     uuid: "npm:^11.1.0"
@@ -20705,12 +20705,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"stream-chat@npm:^10.5.0":
-  version: 10.5.0
-  resolution: "stream-chat@npm:10.5.0"
+"stream-chat@npm:^10.6.0":
+  version: 10.6.0
+  resolution: "stream-chat@npm:10.6.0"
   dependencies:
     "@stream-io/logger": "npm:^2.1.0"
-    "@stream-io/state-store": "npm:^1.3.1"
+    "@stream-io/state-store": "npm:^1.4.0"
     axios: "npm:^1.19.0"
     linkifyjs: "npm:^4.3.3"
   dependenciesMeta:
@@ -20718,7 +20718,7 @@ __metadata:
       built: true
     husky:
       built: true
-  checksum: 10c0/a7f48f1bf9b98a26c5b03ff7757d72e835581c191fd40ad5d858bfe2912b76bb194d761846487091e190a19a93987d7cbc43595c44f0743c1be531a8ec3032c6
+  checksum: 10c0/9956555ee8bc7f4e297d74697c62f402e1ee1e0c15b97bd0a2709f8dad4d1bc0d8dfd9372b4a94e9bd1b5f8ab7496f3293b6de1e646856c02a23676f9ed4979d
   languageName: node
   linkType: hard
 
