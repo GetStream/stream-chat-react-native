@@ -1,0 +1,78 @@
+import React, { PropsWithChildren } from 'react';
+import { Text } from 'react-native';
+
+import { renderHook } from '@testing-library/react-native';
+
+import { ComponentOverrides, useComponentsContext, WithComponents } from '../ComponentsContext';
+import { DEFAULT_COMPONENTS } from '../defaultComponents';
+
+const CustomMessage = () => <Text>custom message</Text>;
+const CustomSendButton = () => <Text>custom send button</Text>;
+const InnerMessage = () => <Text>inner message</Text>;
+const CustomMute = () => <Text>custom mute</Text>;
+
+const outerOverrides: ComponentOverrides = { Message: CustomMessage, SendButton: CustomSendButton };
+const innerOverrides: ComponentOverrides = { Message: InnerMessage };
+const iconOverrides: ComponentOverrides = { icons: { Mute: CustomMute } };
+
+const Outer = ({ children }: PropsWithChildren) => (
+  <WithComponents overrides={outerOverrides}>{children}</WithComponents>
+);
+
+const Nested = ({ children }: PropsWithChildren) => (
+  <WithComponents overrides={outerOverrides}>
+    <WithComponents overrides={innerOverrides}>{children}</WithComponents>
+  </WithComponents>
+);
+
+const WithIcon = ({ children }: PropsWithChildren) => (
+  <WithComponents overrides={iconOverrides}>{children}</WithComponents>
+);
+
+const renderTwoConsumers = (wrapper?: React.ComponentType<PropsWithChildren>) =>
+  renderHook(() => ({ first: useComponentsContext(), second: useComponentsContext() }), {
+    wrapper,
+  });
+
+describe('useComponentsContext', () => {
+  it('shares the defaults between consumers without a provider', () => {
+    const { result } = renderTwoConsumers();
+
+    expect(result.current.first).toBe(DEFAULT_COMPONENTS);
+    expect(result.current.second).toBe(result.current.first);
+  });
+
+  it('shares one object between consumers under the same provider', () => {
+    const { result } = renderTwoConsumers(Outer);
+
+    expect(result.current.second).toBe(result.current.first);
+    expect(result.current.first.Message).toBe(CustomMessage);
+    expect(result.current.first.SendButton).toBe(CustomSendButton);
+    expect(result.current.first.TypingIndicator).toBe(DEFAULT_COMPONENTS.TypingIndicator);
+  });
+
+  it('returns the same object across re-renders', () => {
+    const { rerender, result } = renderHook(() => useComponentsContext(), { wrapper: Outer });
+    const first = result.current;
+
+    rerender({});
+
+    expect(result.current).toBe(first);
+  });
+
+  it('merges nested providers with the closest one winning', () => {
+    const { result } = renderHook(() => useComponentsContext(), { wrapper: Nested });
+
+    expect(result.current.Message).toBe(InnerMessage);
+    expect(result.current.SendButton).toBe(CustomSendButton);
+    expect(result.current.TypingIndicator).toBe(DEFAULT_COMPONENTS.TypingIndicator);
+  });
+
+  it('keeps the other default icons when one icon is overridden', () => {
+    const { result } = renderHook(() => useComponentsContext(), { wrapper: WithIcon });
+
+    expect(result.current.icons.Mute).toBe(CustomMute);
+    expect(result.current.icons).toEqual({ ...DEFAULT_COMPONENTS.icons, Mute: CustomMute });
+    expect(DEFAULT_COMPONENTS.icons.Mute).not.toBe(CustomMute);
+  });
+});

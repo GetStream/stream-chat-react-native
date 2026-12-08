@@ -22,7 +22,20 @@ export type ResolvedComponents = Required<Omit<ComponentOverrides, 'icons'>> & {
   icons: import('./defaultComponents').IconsMap;
 };
 
-const ComponentsContext = React.createContext<ComponentOverrides>({});
+// Holds the resolved components, merged once per `WithComponents`. `undefined` means no
+// `WithComponents` above, and the defaults apply.
+const ComponentsContext = React.createContext<ResolvedComponents | undefined>(undefined);
+
+// Required lazily to break a circular import: `defaultComponents` imports components, which import
+// `useComponentsContext` from this file.
+let cachedDefaults: ResolvedComponents | undefined;
+const getDefaults = (): ResolvedComponents => {
+  if (!cachedDefaults) {
+    cachedDefaults = (require('./defaultComponents') as { DEFAULT_COMPONENTS: ResolvedComponents })
+      .DEFAULT_COMPONENTS;
+  }
+  return cachedDefaults;
+};
 
 /**
  * Overrides UI components for the tree below it. Nested providers merge, and the closest wins.
@@ -43,44 +56,23 @@ export const WithComponents = ({
   children,
   overrides,
 }: PropsWithChildren<{ overrides: ComponentOverrides }>) => {
-  const parent = useContext(ComponentsContext);
+  const parent = useContext(ComponentsContext) ?? getDefaults();
   const merged = useMemo(
-    () => ({
-      ...parent,
-      ...overrides,
-      // `icons` is merged one level deeper so overriding one icon keeps the rest.
-      icons: { ...parent.icons, ...overrides.icons },
-    }),
+    () =>
+      ({
+        ...parent,
+        ...overrides,
+        // `icons` is merged one level deeper so overriding one icon keeps the rest.
+        icons: { ...parent.icons, ...overrides.icons },
+      }) as ResolvedComponents,
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally stable: overrides are set once at mount
     [],
   );
   return <ComponentsContext.Provider value={merged}>{children}</ComponentsContext.Provider>;
 };
 
-// Required lazily to break a circular import: `defaultComponents` imports components, which import
-// `useComponentsContext` from this file.
-let cachedDefaults: ComponentOverrides | undefined;
-const getDefaults = (): ComponentOverrides => {
-  if (!cachedDefaults) {
-    cachedDefaults = (require('./defaultComponents') as { DEFAULT_COMPONENTS: ComponentOverrides })
-      .DEFAULT_COMPONENTS;
-  }
-  return cachedDefaults;
-};
-
 /**
  * Returns every overridable component, with the user's overrides merged over the defaults.
  */
-export const useComponentsContext = () => {
-  const overrides = useContext(ComponentsContext);
-  return useMemo(() => {
-    const defaults = getDefaults();
-    return {
-      ...defaults,
-      ...overrides,
-      // `icons` is merged one level deeper so overriding one icon keeps the rest.
-      icons: { ...defaults.icons, ...overrides.icons },
-    } as ResolvedComponents;
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally stable: overrides are set once at mount
-  }, []);
-};
+export const useComponentsContext = (): ResolvedComponents =>
+  useContext(ComponentsContext) ?? getDefaults();
