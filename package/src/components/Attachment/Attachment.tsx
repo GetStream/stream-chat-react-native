@@ -186,13 +186,14 @@ const MessageAudioAttachment = ({
   index,
 }: MessageAudioAttachmentProps) => {
   const { VoiceRecordingTranscript } = useComponentsContext();
-  // From context, not props: the memoized `Attachment` above keeps the message it mounted with,
-  // so a prop would still say `sending` after the server has the message.
-  const { message } = useMessageContext();
+  const { isMyMessage, message, messageHasOnlySingleAttachment } = useMessageContext();
   const transcriptStatus = useVoiceTranscriptStatus({ attachment, message });
   const hasTranscript = transcriptStatus !== VOICE_TRANSCRIPT_STATUS.None;
-  const { audioAttachmentStyles, isMyMessage, transcriptBackgroundColor } =
-    useAudioAttachmentStyles();
+  const { audioAttachmentStyles, transcriptBackgroundColor } = useAudioAttachmentStyles({
+    isMyMessage,
+    message,
+    messageHasOnlySingleAttachment,
+  });
   const localId = isLocalUploadAttachment(attachment) ? attachment.localMetadata.id : undefined;
   const sourceUrl = getAttachmentPreviewUrl(attachment, attachment.asset_url, attachment.image_url);
   const shouldTrackPendingUpload = !!localId && isLocalUrl(sourceUrl);
@@ -235,11 +236,14 @@ const MessageAudioAttachment = ({
   );
 };
 
-const useAudioAttachmentStyles = () => {
+const useAudioAttachmentStyles = ({
+  isMyMessage,
+  message,
+  messageHasOnlySingleAttachment,
+}: Pick<MessageContextValue, 'isMyMessage' | 'message' | 'messageHasOnlySingleAttachment'>) => {
   const {
     theme: { semantics },
   } = useTheme();
-  const { isMyMessage, message, messageHasOnlySingleAttachment } = useMessageContext();
 
   const shouldRemoveAudioAttachmentPadding = isAudioAttachmentPaddingRemoved(message);
   const backgroundColor = getAudioAttachmentBackgroundColor({
@@ -289,7 +293,6 @@ const useAudioAttachmentStyles = () => {
         : backgroundColor;
     return {
       audioAttachmentStyles,
-      isMyMessage,
       transcriptBackgroundColor,
     };
   }, [backgroundColor, shouldRemoveAudioAttachmentPadding, isMyMessage, semantics]);
