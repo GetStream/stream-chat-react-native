@@ -225,6 +225,21 @@ describe('VoiceRecordingTranscript', () => {
     expect(screen.queryByText('Transcribe')).toBeNull();
   });
 
+  it('offers "Transcribe" once a sent voice recording reaches the server', () => {
+    const attachment = voiceRecording();
+    const { rerenderWith } = renderAttachment({
+      attachment,
+      inGroup: true,
+      message: { status: 'sending' },
+    });
+
+    expect(screen.queryByText('Transcribe')).toBeNull();
+
+    rerenderWith(attachment, { status: 'received' });
+
+    expect(screen.getByText('Transcribe')).toBeTruthy();
+  });
+
   it('shows no transcript block for an audio file', () => {
     renderAttachment({ attachment: generateAudioAttachment({ duration: 8 }) });
 

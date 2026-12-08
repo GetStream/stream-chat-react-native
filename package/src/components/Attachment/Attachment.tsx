@@ -13,7 +13,6 @@ import {
   resolveAttachmentFullByteSize,
   VOICE_TRANSCRIPT_STATUS,
   type Attachment as AttachmentType,
-  type LocalMessage,
 } from 'stream-chat';
 
 import type { AudioAttachmentProps } from './Audio/AudioAttachment';
@@ -55,7 +54,7 @@ export type AttachmentPropsWithContext = Pick<
   };
 
 const AttachmentWithContext = (props: AttachmentPropsWithContext) => {
-  const { attachment, index, message, urlPreviewType } = props;
+  const { attachment, index, urlPreviewType } = props;
   const {
     AudioAttachment,
     FileAttachment,
@@ -97,7 +96,6 @@ const AttachmentWithContext = (props: AttachmentPropsWithContext) => {
           AudioAttachment={AudioAttachment}
           attachment={attachment}
           index={index}
-          message={message}
         />
       );
     }
@@ -180,16 +178,17 @@ type MessageAudioAttachmentProps = {
   AudioAttachment: React.ComponentType<AudioAttachmentProps>;
   attachment: AttachmentType;
   index?: number;
-  message: LocalMessage | undefined;
 };
 
 const MessageAudioAttachment = ({
   AudioAttachment: AudioAttachmentComponent,
   attachment,
   index,
-  message,
 }: MessageAudioAttachmentProps) => {
   const { VoiceRecordingTranscript } = useComponentsContext();
+  // From context, not props: the memoized `Attachment` above keeps the message it mounted with,
+  // so a prop would still say `sending` after the server has the message.
+  const { message } = useMessageContext();
   const transcriptStatus = useVoiceTranscriptStatus({ attachment, message });
   const hasTranscript = transcriptStatus !== VOICE_TRANSCRIPT_STATUS.None;
   const { audioAttachmentStyles, isMyMessage, transcriptBackgroundColor } =
