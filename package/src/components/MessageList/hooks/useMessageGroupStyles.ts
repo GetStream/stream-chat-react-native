@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 
 import { LocalMessage } from 'stream-chat';
 
@@ -65,5 +65,14 @@ export const useMessageGroupStyles = ({
     previousMessage,
   ]);
 
-  return groupStyles;
+  const groupStylesRef = useRef(groupStyles);
+  const previousGroupStyles = groupStylesRef.current;
+  if (
+    previousGroupStyles.length !== groupStyles.length ||
+    previousGroupStyles.some((style, index) => style !== groupStyles[index])
+  ) {
+    groupStylesRef.current = groupStyles;
+  }
+
+  return groupStylesRef.current;
 };
