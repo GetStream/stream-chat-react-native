@@ -13,7 +13,6 @@ import {
   resolveAttachmentFullByteSize,
   VOICE_TRANSCRIPT_STATUS,
   type Attachment as AttachmentType,
-  type LocalMessage,
 } from 'stream-chat';
 
 import type { AudioAttachmentProps } from './Audio/AudioAttachment';
@@ -55,7 +54,7 @@ export type AttachmentPropsWithContext = Pick<
   };
 
 const AttachmentWithContext = (props: AttachmentPropsWithContext) => {
-  const { attachment, index, message, urlPreviewType } = props;
+  const { attachment, index, urlPreviewType } = props;
   const {
     AudioAttachment,
     FileAttachment,
@@ -97,7 +96,6 @@ const AttachmentWithContext = (props: AttachmentPropsWithContext) => {
           AudioAttachment={AudioAttachment}
           attachment={attachment}
           index={index}
-          message={message}
         />
       );
     }
@@ -180,20 +178,22 @@ type MessageAudioAttachmentProps = {
   AudioAttachment: React.ComponentType<AudioAttachmentProps>;
   attachment: AttachmentType;
   index?: number;
-  message: LocalMessage | undefined;
 };
 
 const MessageAudioAttachment = ({
   AudioAttachment: AudioAttachmentComponent,
   attachment,
   index,
-  message,
 }: MessageAudioAttachmentProps) => {
   const { VoiceRecordingTranscript } = useComponentsContext();
+  const { isMyMessage, message, messageHasOnlySingleAttachment } = useMessageContext();
   const transcriptStatus = useVoiceTranscriptStatus({ attachment, message });
   const hasTranscript = transcriptStatus !== VOICE_TRANSCRIPT_STATUS.None;
-  const { audioAttachmentStyles, isMyMessage, transcriptBackgroundColor } =
-    useAudioAttachmentStyles();
+  const { audioAttachmentStyles, transcriptBackgroundColor } = useAudioAttachmentStyles({
+    isMyMessage,
+    message,
+    messageHasOnlySingleAttachment,
+  });
   const localId = isLocalUploadAttachment(attachment) ? attachment.localMetadata.id : undefined;
   const sourceUrl = getAttachmentPreviewUrl(attachment, attachment.asset_url, attachment.image_url);
   const shouldTrackPendingUpload = !!localId && isLocalUrl(sourceUrl);
@@ -236,11 +236,14 @@ const MessageAudioAttachment = ({
   );
 };
 
-const useAudioAttachmentStyles = () => {
+const useAudioAttachmentStyles = ({
+  isMyMessage,
+  message,
+  messageHasOnlySingleAttachment,
+}: Pick<MessageContextValue, 'isMyMessage' | 'message' | 'messageHasOnlySingleAttachment'>) => {
   const {
     theme: { semantics },
   } = useTheme();
-  const { isMyMessage, message, messageHasOnlySingleAttachment } = useMessageContext();
 
   const shouldRemoveAudioAttachmentPadding = isAudioAttachmentPaddingRemoved(message);
   const backgroundColor = getAudioAttachmentBackgroundColor({
@@ -290,7 +293,6 @@ const useAudioAttachmentStyles = () => {
         : backgroundColor;
     return {
       audioAttachmentStyles,
-      isMyMessage,
       transcriptBackgroundColor,
     };
   }, [backgroundColor, shouldRemoveAudioAttachmentPadding, isMyMessage, semantics]);
