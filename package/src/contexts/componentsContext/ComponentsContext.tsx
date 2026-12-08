@@ -22,8 +22,7 @@ export type ResolvedComponents = Required<Omit<ComponentOverrides, 'icons'>> & {
   icons: import('./defaultComponents').IconsMap;
 };
 
-// Holds the resolved components, merged once per `WithComponents`. `undefined` means no
-// `WithComponents` above, and the defaults apply.
+// `undefined` means no `WithComponents` above, and the defaults apply.
 const ComponentsContext = React.createContext<ResolvedComponents | undefined>(undefined);
 
 // Required lazily to break a circular import: `defaultComponents` imports components, which import
@@ -35,6 +34,36 @@ const getDefaults = (): ResolvedComponents => {
       .DEFAULT_COMPONENTS;
   }
   return cachedDefaults;
+};
+
+// Keyed by parent and overrides, so providers that pass the same `overrides` object under the same
+// parent (e.g. one per list item) share a single merged value.
+const mergeCache = new WeakMap<
+  ResolvedComponents,
+  WeakMap<ComponentOverrides, ResolvedComponents>
+>();
+
+const mergeComponents = (
+  parent: ResolvedComponents,
+  overrides: ComponentOverrides,
+): ResolvedComponents => {
+  let mergedByOverrides = mergeCache.get(parent);
+  if (!mergedByOverrides) {
+    mergedByOverrides = new WeakMap();
+    mergeCache.set(parent, mergedByOverrides);
+  }
+  const cached = mergedByOverrides.get(overrides);
+  if (cached) {
+    return cached;
+  }
+  const merged = {
+    ...parent,
+    ...overrides,
+    // `icons` is merged one level deeper so overriding one icon keeps the rest.
+    icons: { ...parent.icons, ...overrides.icons },
+  } as ResolvedComponents;
+  mergedByOverrides.set(overrides, merged);
+  return merged;
 };
 
 /**
@@ -58,13 +87,7 @@ export const WithComponents = ({
 }: PropsWithChildren<{ overrides: ComponentOverrides }>) => {
   const parent = useContext(ComponentsContext) ?? getDefaults();
   const merged = useMemo(
-    () =>
-      ({
-        ...parent,
-        ...overrides,
-        // `icons` is merged one level deeper so overriding one icon keeps the rest.
-        icons: { ...parent.icons, ...overrides.icons },
-      }) as ResolvedComponents,
+    () => mergeComponents(parent, overrides),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally stable: overrides are set once at mount
     [],
   );

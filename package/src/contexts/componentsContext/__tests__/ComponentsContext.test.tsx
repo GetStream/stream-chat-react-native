@@ -1,9 +1,14 @@
 import React, { PropsWithChildren } from 'react';
 import { Text } from 'react-native';
 
-import { renderHook } from '@testing-library/react-native';
+import { render, renderHook } from '@testing-library/react-native';
 
-import { ComponentOverrides, useComponentsContext, WithComponents } from '../ComponentsContext';
+import {
+  ComponentOverrides,
+  ResolvedComponents,
+  useComponentsContext,
+  WithComponents,
+} from '../ComponentsContext';
 import { DEFAULT_COMPONENTS } from '../defaultComponents';
 
 const CustomMessage = () => <Text>custom message</Text>;
@@ -74,5 +79,32 @@ describe('useComponentsContext', () => {
     expect(result.current.icons.Mute).toBe(CustomMute);
     expect(result.current.icons).toEqual({ ...DEFAULT_COMPONENTS.icons, Mute: CustomMute });
     expect(DEFAULT_COMPONENTS.icons.Mute).not.toBe(CustomMute);
+  });
+
+  it('shares one merged object between providers with the same overrides and parent', () => {
+    const seen: ResolvedComponents[] = [];
+    const Consumer = () => {
+      seen.push(useComponentsContext());
+      return null;
+    };
+
+    render(
+      <>
+        <WithComponents overrides={outerOverrides}>
+          <Consumer />
+        </WithComponents>
+        <WithComponents overrides={outerOverrides}>
+          <Consumer />
+        </WithComponents>
+        <WithComponents overrides={{ ...outerOverrides }}>
+          <Consumer />
+        </WithComponents>
+      </>,
+    );
+
+    const [first, second, third] = seen;
+    expect(second).toBe(first);
+    expect(third).not.toBe(first);
+    expect(third.Message).toBe(CustomMessage);
   });
 });
