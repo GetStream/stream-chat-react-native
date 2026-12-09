@@ -106,7 +106,7 @@ jobs:
           java-version: '21'
           check-latest: true
       - name: Setup Android SDK
-        uses: amyu/setup-android@3fe49086b1abd7c9ef865120d5d4d486fe55ba98 # v5
+        uses: amyu/setup-android@09345fc2cbed5b3a92beea84d843a22eac6cc841 # v6.0
 
       - uses: ./.github/actions/ruby-cache
       - name: Install && Build - SDK and Sample App
