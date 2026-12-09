@@ -45,7 +45,9 @@ jobs:
           cache-dependency-path: 'yarn.lock'
       - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
         with:
-          xcode-version: '26.2'
+          # The newest Xcode 26 on the image, so an image update that replaces the point release
+          # keeps working.
+          xcode-version: '26.x'
       - uses: ./.github/actions/ruby-cache
       - name: Install && Build - SDK and Sample App
         uses: ./.github/actions/install-and-build-sdk

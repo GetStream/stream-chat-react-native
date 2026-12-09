@@ -1,10 +1,15 @@
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { RouteProp } from '@react-navigation/native';
-import { Channel, ChannelScheduledMessages } from 'stream-chat-react-native';
+import {
+  Channel,
+  ChannelScheduledMessages,
+  type ChannelScheduledMessagesProps,
+  useEditedScheduledMessage,
+} from 'stream-chat-react-native';
 
 import { ScreenHeader } from '../components/ScreenHeader';
 import { useAppContext } from '../context/AppContext';
@@ -36,9 +41,20 @@ export const ScheduledMessagesScreen: React.FC<ScheduledMessagesScreenProps> = (
         messageInputFloating={messageInputFloating}
       >
         <ScreenHeader titleText='Scheduled messages' />
-        <ChannelScheduledMessages view={thread?.scheduledMessages} />
+        <ScheduledMessagesContent view={thread?.scheduledMessages} />
       </Channel>
     </SafeAreaView>
+  );
+};
+
+const ScheduledMessagesContent = ({ view }: Pick<ChannelScheduledMessagesProps, 'view'>) => {
+  const { bottom } = useSafeAreaInsets();
+  const { editedScheduledMessage } = useEditedScheduledMessage();
+
+  return (
+    <View style={[styles.flex, { paddingBottom: editedScheduledMessage ? 0 : bottom }]}>
+      <ChannelScheduledMessages view={view} />
+    </View>
   );
 };
 

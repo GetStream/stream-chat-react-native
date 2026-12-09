@@ -13,24 +13,7 @@ runs:
     - shell: bash
       run: echo "GEM_SPEC_CACHE=${{ runner.temp }}/gem-specs" >> "$GITHUB_ENV"
     - uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
-      if: runner.os != 'macOS' || runner.environment != 'self-hosted'
       with:
         ruby-version: ${{ inputs.ruby-version }}
         bundler-cache: true
         working-directory: examples/SampleApp
-    # setup-ruby's Ruby is built against a newer OpenSSL than the scaleway-macos image's Homebrew
-    # one and segfaults inside it. The image's own Ruby (mise) is built against the image's
-    # OpenSSL. The runners are fresh VMs, so there is no gem folder to cache.
-    - name: Use the image's Ruby
-      if: runner.os == 'macOS' && runner.environment == 'self-hosted'
-      shell: bash
-      working-directory: examples/SampleApp
-      env:
-        RUBY_VERSION: ${{ inputs.ruby-version }}
-      run: |
-        runtime=$(mise where "ruby@$RUBY_VERSION")
-        echo "$runtime/bin" >> "$GITHUB_PATH"
-        export PATH="$runtime/bin:$PATH"
-        bundle config set --local path vendor/bundle
-        bundle config set --local deployment true
-        bundle install --jobs 4 --retry 3

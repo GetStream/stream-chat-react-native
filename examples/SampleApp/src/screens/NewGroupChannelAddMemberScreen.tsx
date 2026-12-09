@@ -115,7 +115,7 @@ export const NewGroupChannelAddMemberScreen: React.FC<Props> = ({ navigation }) 
   }
 
   return (
-    <SafeAreaView edges={['left', 'right']} style={styles.container}>
+    <SafeAreaView edges={['bottom', 'left', 'right']} style={styles.container}>
       <ScreenHeader
         onBack={onBackPress}
         // eslint-disable-next-line react/no-unstable-nested-components

@@ -80,6 +80,12 @@ export type TranslationCatalog = {
   'attachment.gallery.video.accessibilityLabel': 'Gallery video';
   'attachment.giphy.onlyVisibleToYou.text': 'Only visible to you';
   'attachment.unsupported.title': 'Unsupported Attachment';
+  'attachment.voiceRecording.transcript.noSpeech.text': 'No speech detected';
+  'attachment.voiceRecording.transcript.pending.text': 'Transcribing…';
+  'attachment.voiceRecording.transcript.title': 'Transcript';
+  'attachment.voiceRecording.transcript.transcribe.label': 'Transcribe';
+  'attachment.voiceRecording.transcript.unavailable.text': 'Transcript unavailable';
+  'attachment.voiceRecording.transcript.viewFull.label': 'View full transcript';
   'attachmentPicker.camera.denied.description': 'You have not granted access to your camera';
   'attachmentPicker.camera.description': 'Take a photo and share';
   'attachmentPicker.camera.label': 'Open Camera';
@@ -297,8 +303,10 @@ export type TranslationCatalog = {
   'message.deleteMessage.label': 'Delete Message';
   'message.deleteMessageConfirm.label': 'Delete';
   'message.deleteMessageConfirm.text': 'Are you sure you want to permanently delete this message?';
+  'message.deleteWindowExpired.text': 'You can no longer delete this message';
   'message.deleted.text': 'Message deleted';
   'message.editMessage.label': 'Edit Message';
+  'message.editWindowExpired.text': 'You can no longer edit this message';
   'message.edited.text': 'Edited';
   'message.flagMessage.error': 'Error adding flag';
   'message.flagMessage.label': 'Flag Message';
@@ -416,6 +424,7 @@ export type TranslationCatalog = {
   'notifications.locationShareFailed.error': 'Failed to share location';
   'notifications.messageJumpFailed.error': 'Failed to jump to the message';
   'notifications.messageJumpToLatestFailed.error': 'Failed to jump to the latest message';
+  'notifications.messageTranscribeFailed.error': 'Could not transcribe the voice message';
   'notifications.pollCreateFailed.error': 'Failed to create the poll';
   'notifications.pollCreateFailed.withReason.error': 'Failed to create the poll due to {{reason}}';
   'notifications.pollEndFailed.withReason.error': 'Failed to end the poll due to {{reason}}';
@@ -532,6 +541,7 @@ export type TranslationCatalog = {
   'scheduledMessages.rescheduleFailed.error': "Couldn't reschedule the message. Try again";
   'scheduledMessages.rescheduleMessage.title': 'Reschedule message';
   'scheduledMessages.rescheduleTooSoon.error': "Pick a later time. Editing can't send a message right away.";
+  'scheduledMessages.saved.text': 'Scheduled message saved';
   'scheduledMessages.scheduleFailed.error': "Couldn't schedule message. Try again";
   'scheduledMessages.scheduleMessage.title': 'Schedule message';
   'scheduledMessages.search.accessibilityLabel': 'Search scheduled messages';
