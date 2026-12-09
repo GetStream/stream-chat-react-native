@@ -237,7 +237,8 @@ jobs:
   # saved by a pull request is visible to that pull request alone, and one saved on develop to all.
   android-avd:
     name: Android emulator snapshot
-    runs-on: { group: github-public-amd64 }
+    # Makes no authenticated GitHub calls, so it needs no allow-listed IP.
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
@@ -290,7 +291,8 @@ jobs:
   android-build:
     name: Build Android (${{ matrix.coverage && 'coverage' || 'plain' }})
     if: github.event_name == 'schedule' || inputs.android || (inputs.mock_server_branch || 'main') != 'main'
-    runs-on: { group: github-public-amd64 }
+    # Makes no authenticated GitHub calls, so it needs no allow-listed IP.
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -348,7 +350,8 @@ jobs:
   android:
     name: Test Android API ${{ matrix.api-level }}${{ matrix.coverage && format(' coverage ({0})', matrix.batch) || '' }}
     needs: android-build
-    runs-on: { group: github-public-amd64 }
+    # Makes no authenticated GitHub calls, so it needs no allow-listed IP.
+    runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
       fail-fast: false
