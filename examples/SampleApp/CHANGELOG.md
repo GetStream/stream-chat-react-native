@@ -1,5 +1,18 @@
 # Change Log
 
+## [5.4.0](https://github.com/GetStream/stream-chat-react-native/compare/sampleapp@v5.3.1...sampleapp@v5.4.0) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** bump @stream-io/state-store to 1.4.0 ([#4048](https://github.com/GetStream/stream-chat-react-native/issues/4048)) ([e3cfc74](https://github.com/GetStream/stream-chat-react-native/commit/e3cfc74e9017fc3380939ab229afbb27e816312d))
+* **SampleApp:** keep content and snackbars clear of the Android navigation bar ([#4050](https://github.com/GetStream/stream-chat-react-native/issues/4050)) ([6f99961](https://github.com/GetStream/stream-chat-react-native/commit/6f99961fcb98c244784bbd58716913244ad409c9))
+
+### Features
+
+* **Attachment:** show voice note transcripts and let users request them ([#4056](https://github.com/GetStream/stream-chat-react-native/issues/4056)) ([03588f2](https://github.com/GetStream/stream-chat-react-native/commit/03588f24077b0cf7f8a529d54eb6a44f0d6bc2ae)), closes [GetStream/stream-chat-js#2059](https://github.com/GetStream/stream-chat-js/issues/2059)
+* scheduled messages ([#4033](https://github.com/GetStream/stream-chat-react-native/issues/4033)) ([72a34cb](https://github.com/GetStream/stream-chat-react-native/commit/72a34cba741815b5746da168c27e0cdc5e34c313))
+* **ScheduledMessages:** confirm a saved edit of a scheduled message ([#4052](https://github.com/GetStream/stream-chat-react-native/issues/4052)) ([eced179](https://github.com/GetStream/stream-chat-react-native/commit/eced179ceb3bc1adabd1e3ff468760428a568dd3))
+
 ## [5.3.1](https://github.com/GetStream/stream-chat-react-native/compare/sampleapp@v5.3.0...sampleapp@v5.3.1) (2026-12-02)
 
 ### Bug Fixes
