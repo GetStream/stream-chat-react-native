@@ -693,6 +693,7 @@
 					"${PODS_ROOT}/React-FabricComponents/react/renderer/components/textinput/platform/ios",
 					"${PODS_ROOT}/React-FabricComponents/react/renderer/components/switch/iosswitch",
 					"${PODS_ROOT}/React-cxxstableapi",
+					"${PODS_ROOT}/React-debug",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -857,6 +858,7 @@
 					"${PODS_ROOT}/React-FabricComponents/react/renderer/components/textinput/platform/ios",
 					"${PODS_ROOT}/React-FabricComponents/react/renderer/components/switch/iosswitch",
 					"${PODS_ROOT}/React-cxxstableapi",
+					"${PODS_ROOT}/React-debug",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (

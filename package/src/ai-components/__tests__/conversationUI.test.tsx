@@ -1,5 +1,6 @@
 import React, { type ReactElement } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import * as Reanimated from 'react-native-reanimated';
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
@@ -20,6 +21,7 @@ import { forgetCallStates } from '../message-parts/callStates';
 
 // Each test's questions start unanswered, though tests reuse calls.
 afterEach(forgetCallStates);
+afterEach(() => jest.restoreAllMocks());
 
 jest.mock('../services/clipboard-service', () => ({ setClipboardString: jest.fn() }));
 
@@ -92,6 +94,13 @@ const renderConversation = async (ui: ReactElement) => {
 };
 
 // The opacity of the generated UI's stage around `text`.
+// The Reanimated mock doesn't run an animation, so a new shared value each render keeps each one
+// where it starts.
+const showStartsOfAnimations = () =>
+  jest
+    .spyOn(Reanimated, 'useSharedValue')
+    .mockImplementation((init) => Reanimated.makeMutable(init));
+
 const stageOpacityOf = (text: string) => {
   let node = screen.getByText(text).parent;
   while (node) {
@@ -265,8 +274,8 @@ describe('AIConversation with generated UI', () => {
     expect(cards.filter((card) => !shown.includes(card))).toEqual([]);
   }, 30000);
 
-  // The Reanimated mock doesn't run an animation, so only where each one starts shows.
   it('shows a UI from history at once, and brings one being written in', async () => {
+    showStartsOfAnimations();
     await renderConversation(
       <AIConversation
         messages={[
@@ -283,6 +292,7 @@ describe('AIConversation with generated UI', () => {
   });
 
   it('brings in a UI that arrives whole once a reply seen being written finishes', async () => {
+    showStartsOfAnimations();
     const ui = makeHost();
     const { rerender } = await renderConversation(
       <AIConversation
@@ -576,6 +586,7 @@ describe('AIUIView', () => {
   });
 
   it('shows another reply’s UI in the same views, as it would in its own', () => {
+    showStartsOfAnimations();
     const ui = makeHost();
     const view = (messageId: string, content: string, isStreaming: boolean) => (
       <StreamTheme>

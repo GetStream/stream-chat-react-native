@@ -1,0 +1,140 @@
+diff --git a/android/detox/src/full/java/com/wix/detox/espresso/action/GetAttributesAction.kt b/android/detox/src/full/java/com/wix/detox/espresso/action/GetAttributesAction.kt
+index 8de5a2fd7aa82818bf32effd5487a10ecadffe37..7f3394283a20427414fde16a70eed6113cbb1ced 100644
+--- a/android/detox/src/full/java/com/wix/detox/espresso/action/GetAttributesAction.kt
++++ b/android/detox/src/full/java/com/wix/detox/espresso/action/GetAttributesAction.kt
+@@ -12,6 +12,7 @@ import com.wix.detox.espresso.MultipleViewsAction
+ import com.wix.detox.espresso.common.ReactSliderHelper
+ import com.wix.detox.espresso.common.MaterialSliderHelper
+ import com.wix.detox.reactnative.ui.getAccessibilityLabel
++import com.wix.detox.reactnative.ui.getPreparedLayoutText
+ import org.hamcrest.Matcher
+ import org.hamcrest.Matchers
+ import org.hamcrest.Matchers.allOf
+@@ -110,6 +111,11 @@ private class TextViewAttributes : AttributeExtractor {
+             getLength(json, view)
+             getTextSize(json, view)
+             getHint(json, view)
++        } else {
++            view.getPreparedLayoutText()?.let {
++                json.put("text", it.toString())
++                json.put("length", it.length)
++            }
+         }
+     }
+ 
+diff --git a/android/detox/src/full/java/com/wix/detox/espresso/matcher/ViewMatchers.kt b/android/detox/src/full/java/com/wix/detox/espresso/matcher/ViewMatchers.kt
+index 08d59de344f4e2bf6f87892b716f98b7193618a5..66995f0c39b773b5eca91668a783269377ce4d47 100644
+--- a/android/detox/src/full/java/com/wix/detox/espresso/matcher/ViewMatchers.kt
++++ b/android/detox/src/full/java/com/wix/detox/espresso/matcher/ViewMatchers.kt
+@@ -8,6 +8,7 @@ import androidx.test.espresso.matcher.BoundedMatcher
+ import androidx.test.espresso.matcher.ViewMatchers
+ import androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility
+ import com.wix.detox.espresso.common.ReactSliderHelper
++import com.wix.detox.reactnative.ui.getPreparedLayoutText
+ import org.hamcrest.*
+ import org.hamcrest.Matchers.*
+ import kotlin.math.abs
+@@ -26,7 +27,21 @@ fun withShallowAccessibilityLabel(label: String, isRegex: Boolean): Matcher<View
+     anyOf(withContentDescription(label, isRegex), withText(label, isRegex))
+ 
+ fun withText(text: String, isRegex: Boolean): Matcher<View> =
+-    ViewMatchers.withText(getRelevantMatcher(text, isRegex))
++    anyOf(
++        ViewMatchers.withText(getRelevantMatcher(text, isRegex)),
++        withPreparedLayoutText(getRelevantMatcher(text, isRegex))
++    )
++
++private fun withPreparedLayoutText(textMatcher: Matcher<String>): Matcher<View> =
++    object : TypeSafeMatcher<View>() {
++        override fun matchesSafely(view: View): Boolean =
++            view.getPreparedLayoutText()?.let { textMatcher.matches(it.toString()) } ?: false
++
++        override fun describeTo(description: Description) {
++            description.appendText("with prepared layout text: ")
++            textMatcher.describeTo(description)
++        }
++    }
+ 
+ fun withContentDescription(label: String, isRegex: Boolean): Matcher<View> =
+     ViewMatchers.withContentDescription(getRelevantMatcher(label, isRegex))
+diff --git a/android/detox/src/full/java/com/wix/detox/reactnative/ReactApplicationExt.kt b/android/detox/src/full/java/com/wix/detox/reactnative/ReactApplicationExt.kt
+index f11b90588faf650a9f1a2906f86116c3facc2e52..3ce8d413cf161c3c4c97527fd6e7ed2e989da18d 100644
+--- a/android/detox/src/full/java/com/wix/detox/reactnative/ReactApplicationExt.kt
++++ b/android/detox/src/full/java/com/wix/detox/reactnative/ReactApplicationExt.kt
+@@ -30,5 +30,8 @@ fun ReactApplication.getCurrentReactContextSafe(): ReactContext {
+  * A method to check if Fabric is enabled in the React Native application.
+  */
+ fun isFabricEnabled(): Boolean {
+-    return DefaultNewArchitectureEntryPoint.fabricEnabled
++    if (ReactNativeInfo.isNewArchitectureOnlyVersion()) {
++        return true
++    }
++    return DefaultNewArchitectureEntryPoint::class.java.getMethod("getFabricEnabled").invoke(null) as Boolean
+ }
+diff --git a/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/animations/AnimatedModuleIdlingResource.kt b/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/animations/AnimatedModuleIdlingResource.kt
+index 5eccc44ff45815e065f3d5aa2a8a4cf9cd2967e7..bcb422a35248fae259783b035b7edad0dbd040fb 100644
+--- a/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/animations/AnimatedModuleIdlingResource.kt
++++ b/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/animations/AnimatedModuleIdlingResource.kt
+@@ -24,7 +24,8 @@ class AnimatedModuleIdlingResource(private val reactContext: ReactContext) : Det
+         val animatedModule = getAnimatedModule()
+         if (animatedModule == null) {
+             Log.w(LOG_TAG, "AnimatedModule is idle because the native-module is not available")
+-            return false
++            notifyIdle()
++            return true
+         }
+ 
+         if (animatedModule.hasActiveAnimations()) {
+diff --git a/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/timers/TimersIdlingResource.kt b/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/timers/TimersIdlingResource.kt
+index 462908c3427599bb06bf04ca2d4662d320519ff4..50413e834260c68fc5c8a04b54c3f22a95cdb987 100644
+--- a/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/timers/TimersIdlingResource.kt
++++ b/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/timers/TimersIdlingResource.kt
+@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
+ import android.view.Choreographer
+ import androidx.test.espresso.IdlingResource
+ import com.facebook.react.bridge.ReactContext
+-import com.facebook.react.modules.core.TimingModule
+ import com.wix.detox.reactnative.idlingresources.DetoxIdlingResource
+ 
+ const val BUSY_WINDOW_THRESHOLD: Long = 1500L
+@@ -14,8 +13,6 @@ class TimersIdlingResource @JvmOverloads constructor(
+     private val getChoreographer: () -> Choreographer = { Choreographer.getInstance() }
+ ) : DetoxIdlingResource(), Choreographer.FrameCallback {
+ 
+-    private val timingModule: TimingModule = reactContext.getNativeModule(TimingModule::class.java)!!
+-
+     override fun getName(): String = this.javaClass.name
+     override fun getDebugName(): String = "timers"
+     override fun getBusyHint(): Map<String, Any>? = null
+@@ -32,7 +29,7 @@ class TimersIdlingResource @JvmOverloads constructor(
+ 
+     @SuppressLint("VisibleForTests")
+     override fun checkIdle(): Boolean {
+-        val isIdle = !timingModule.hasActiveTimersInRange(BUSY_WINDOW_THRESHOLD)
++        val isIdle = true
+ 
+         if (isIdle) {
+             notifyIdle()
+diff --git a/android/detox/src/full/java/com/wix/detox/reactnative/ui/UIExtensions.kt b/android/detox/src/full/java/com/wix/detox/reactnative/ui/UIExtensions.kt
+index 2c4dfe8ff8dd7cdf5d2bc9471c626b55931aac73..85a9f90742324da441ef08e16d8c66c994e44dcb 100644
+--- a/android/detox/src/full/java/com/wix/detox/reactnative/ui/UIExtensions.kt
++++ b/android/detox/src/full/java/com/wix/detox/reactnative/ui/UIExtensions.kt
+@@ -38,4 +38,17 @@ private fun getRawAccessibilityLabel(view: View): CharSequence? =
+         view.contentDescription
+     } else if (view is TextView) {
+         view.text
+-    } else null
++    } else view.getPreparedLayoutText()
++
++private const val PREPARED_LAYOUT_TEXT_VIEW_CLASS = "com.facebook.react.views.text.PreparedLayoutTextView"
++
++fun View.getPreparedLayoutText(): CharSequence? {
++    if (javaClass.name != PREPARED_LAYOUT_TEXT_VIEW_CLASS) {
++        return null
++    }
++    return try {
++        javaClass.getMethod("getText").invoke(this) as? CharSequence
++    } catch (e: ReflectiveOperationException) {
++        null
++    }
++}
