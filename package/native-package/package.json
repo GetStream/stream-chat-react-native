@@ -99,7 +99,7 @@
   },
   "devDependencies": {
     "@stream-io/typescript-config": "workspace:^",
-    "react-native": "0.88.0",
+    "react-native": "0.89.0",
     "typescript": "6.0.3"
   },
   "codegenConfig": {
