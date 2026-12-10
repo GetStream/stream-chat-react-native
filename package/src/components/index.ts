@@ -2,6 +2,7 @@ export * from './Accessibility';
 
 export * from './Attachment/Attachment';
 export * from './Attachment/Audio';
+export * from './Attachment/VoiceRecordingTranscript';
 export * from './Attachment/UrlPreview';
 export * from './Attachment/FileAttachment';
 export * from './Attachment/FileAttachmentGroup';
@@ -113,6 +114,7 @@ export * from './Message/MessageItemView/ReactionList/ReactionListClustered';
 export * from './Message/MessageItemView/ReactionList/ReactionListItem';
 export * from './Message/MessageItemView/ReactionList/ReactionListItemWrapper';
 export * from './Message/MessageItemView/utils/renderText';
+export * from './Message/utils/isOwnMessageWindowExpired';
 export * from './Message/utils/messageActions';
 export * from '../utils/removeReservedFields';
 
@@ -200,6 +202,8 @@ export * from './UIComponents/EmptyList';
 export * from './UIComponents/EmptySearchResult';
 export * from './UIComponents/SearchInput';
 export * from './UIComponents/SelectionCircle';
+
+export * from './ScheduledMessages';
 
 export * from './Thread/Thread';
 export * from './Thread/components/ThreadFooterComponent';

@@ -11,6 +11,7 @@ exports[`Thread should match thread snapshot 1`] = `
   }
 >
   <View
+    pointerEvents="box-none"
     style={
       {
         "height": "100%",
@@ -1741,6 +1742,31 @@ exports[`Thread should match thread snapshot 1`] = `
       />
       <View
         layout={BaseAnimationMock {}}
+        pointerEvents="box-none"
+        style={
+          [
+            {
+              "bottom": 0,
+            },
+            {
+              "position": "absolute",
+              "width": "100%",
+            },
+          ]
+        }
+        testID="scheduled-messages-banner-container"
+      >
+        <View
+          name="scheduled-messages-banner"
+        >
+          <View
+            collapsable={false}
+            onLayout={[Function]}
+          />
+        </View>
+      </View>
+      <View
+        layout={BaseAnimationMock {}}
         style={
           [
             {
@@ -1792,6 +1818,7 @@ exports[`Thread should match thread snapshot 1`] = `
                 {},
               ]
             }
+            testID="message-composer-measured-view"
           >
             <View
               style={

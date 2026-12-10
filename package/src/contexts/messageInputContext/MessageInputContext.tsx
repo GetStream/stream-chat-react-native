@@ -9,6 +9,7 @@ import React, {
 } from 'react';
 import { Alert, Linking, TextInputProps } from 'react-native';
 
+import { StateStore } from '@stream-io/state-store';
 import { lookup as lookupMimeType } from 'mime-types';
 
 import { useCreateMessageInputContext } from './hooks/useCreateMessageInputContext';
@@ -17,6 +18,7 @@ import { useMessageComposer } from './hooks/useMessageComposer';
 import { dismissKeyboard } from '../../components/KeyboardCompatibleView/KeyboardCompatibleView';
 import { parseLinksFromText } from '../../components/Message/MessageItemView/utils/parseLinks';
 import { useAudioRecorder } from '../../components/MessageInput/hooks/useAudioRecorder';
+import { useNotificationApi } from '../../components/Notifications/hooks';
 import { useStableCallback } from '../../hooks/useStableCallback';
 import { setupVideoAttachmentPreviewMiddleware } from '../../middlewares/attachments';
 
@@ -32,6 +34,8 @@ import { useTranslationContext } from '../translationContext/TranslationContext'
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';
 
 import { isTestEnvironment } from '../utils/isTestEnvironment';
+
+export type ScheduleSheetState = { isOpen: boolean };
 
 export type LocalMessageInputContext = {
   closeAttachmentPicker: () => void;
@@ -53,6 +57,10 @@ export type LocalMessageInputContext = {
   deleteVoiceRecording: () => Promise<void>;
   uploadVoiceRecording: (sendOnComplete: boolean) => Promise<void>;
   stopVoiceRecording: () => Promise<void>;
+  closeScheduleSheet: () => void;
+  /** Opens the sheet that schedules the composer's message, as a long press on send does. */
+  openScheduleSheet: () => void;
+  scheduleSheetStore: StateStore<ScheduleSheetState>;
 };
 
 export type InputBoxRef = TextInputRef & {
@@ -168,12 +176,25 @@ export const MessageInputProvider = ({
   const [audioRecorderManager] = useState(new AudioRecorderManager());
 
   const { t } = useTranslationContext();
+  const { addNotification } = useNotificationApi();
   const inputBoxRef = useRef<InputBoxRef | null>(null);
 
   const [showPollCreationDialog, setShowPollCreationDialog] = useState(false);
 
   const defaultOpenPollCreationDialog = useCallback(() => setShowPollCreationDialog(true), []);
   const closePollCreationDialog = useCallback(() => setShowPollCreationDialog(false), []);
+
+  const [scheduleSheetStore] = useState(
+    () => new StateStore<ScheduleSheetState>({ isOpen: false }),
+  );
+  const openScheduleSheet = useCallback(
+    () => scheduleSheetStore.partialNext({ isOpen: true }),
+    [scheduleSheetStore],
+  );
+  const closeScheduleSheet = useCallback(
+    () => scheduleSheetStore.partialNext({ isOpen: false }),
+    [scheduleSheetStore],
+  );
 
   const { openPollCreationDialog: openPollCreationDialogFromContext } = value;
 
@@ -311,7 +332,24 @@ export const MessageInputProvider = ({
 
     try {
       // Editing a bounced message (type 'error') sends it again as a new message.
-      const { editedMessage } = messageComposer;
+      const { editedMessage, editedScheduledMessage } = messageComposer;
+      if (editedScheduledMessage && editedScheduledMessage.status !== 'failed') {
+        const { status } = await messageComposer.updateScheduledMessage();
+        if (status !== 'scheduled') {
+          inputBoxRef.current?.restoreState(text);
+          return;
+        }
+        addNotification(
+          {
+            message: t('scheduledMessages.saved.text', 'Scheduled message saved'),
+            options: { severity: 'success', type: 'api:scheduled-message:update:success' },
+            origin: { emitter: 'MessageComposer' },
+          },
+          { targetPanels: ['channel-details'] },
+        );
+        return;
+      }
+
       const result =
         editedMessage && editedMessage.type !== 'error'
           ? await messageComposer.update()
@@ -398,6 +436,9 @@ export const MessageInputProvider = ({
     openPollCreationDialog,
     sendMessage,
     showPollCreationDialog,
+    closeScheduleSheet,
+    openScheduleSheet,
+    scheduleSheetStore,
     audioRecorderManager,
     startVoiceRecording,
     deleteVoiceRecording,

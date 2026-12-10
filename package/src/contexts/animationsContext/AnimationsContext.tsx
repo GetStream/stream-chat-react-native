@@ -22,6 +22,8 @@ export type TransitionConfig = {
 export type Transitions = {
   /** The message list itself. */
   messageList: TransitionConfig;
+  /** The container of the scheduled messages banner, above the composer. */
+  scheduledMessagesBanner: TransitionConfig;
   /** The container of the scroll to bottom button. */
   scrollToBottomButton: TransitionConfig;
   /** The container the autocomplete suggestion list is positioned in. */
@@ -64,6 +66,7 @@ export const DEFAULT_ANIMATIONS: Animations = {
     notificationList: { layout: defaultTransitions.layout200 },
     pollComposer: { layout: defaultTransitions.layout200 },
     pollComposerOption: { layout: defaultTransitions.springLayout200 },
+    scheduledMessagesBanner: { layout: defaultTransitions.layout200 },
     scrollToBottomButton: { layout: defaultTransitions.layout200 },
     suggestionList: { layout: defaultTransitions.layout200 },
     suggestionListContent: { layout: defaultTransitions.layout200 },
@@ -80,6 +83,7 @@ export const noTransitions: { transitions: DeepNull<Transitions> } = {
     notificationList: { layout: null },
     pollComposer: { layout: null },
     pollComposerOption: { layout: null },
+    scheduledMessagesBanner: { layout: null },
     scrollToBottomButton: { layout: null },
     suggestionList: { layout: null },
     suggestionListContent: { layout: null },

@@ -20,6 +20,13 @@ import { UnsupportedAttachment } from '../../components/Attachment/UnsupportedAt
 import { URLPreview } from '../../components/Attachment/UrlPreview';
 import { URLPreviewCompact } from '../../components/Attachment/UrlPreview/URLPreviewCompact';
 import { VideoThumbnail } from '../../components/Attachment/VideoThumbnail';
+import { FullTranscriptSheet } from '../../components/Attachment/VoiceRecordingTranscript/FullTranscriptSheet';
+import { VoiceRecordingTranscribeButton } from '../../components/Attachment/VoiceRecordingTranscript/VoiceRecordingTranscribeButton';
+import { VoiceRecordingTranscript } from '../../components/Attachment/VoiceRecordingTranscript/VoiceRecordingTranscript';
+import { VoiceRecordingTranscriptPending } from '../../components/Attachment/VoiceRecordingTranscript/VoiceRecordingTranscriptPending';
+import { VoiceRecordingTranscriptStatus } from '../../components/Attachment/VoiceRecordingTranscript/VoiceRecordingTranscriptStatus';
+import { VoiceRecordingTranscriptText } from '../../components/Attachment/VoiceRecordingTranscript/VoiceRecordingTranscriptText';
+import { VoiceRecordingTranscriptViewFullButton } from '../../components/Attachment/VoiceRecordingTranscript/VoiceRecordingTranscriptViewFullButton';
 import { AttachmentPickerContent } from '../../components/AttachmentPicker/components/AttachmentPickerContent';
 import { AttachmentPickerSelectionBar } from '../../components/AttachmentPicker/components/AttachmentPickerSelectionBar';
 import { ImageOverlaySelectedComponent } from '../../components/AttachmentPicker/components/ImageOverlaySelectedComponent';
@@ -172,6 +179,22 @@ import { PollResultsContent } from '../../components/Poll/components/PollResults
 import { PollHeader } from '../../components/Poll/Poll';
 import { Reply } from '../../components/Reply/Reply';
 import {
+  ScheduledMessageActionsSheet,
+  ScheduledMessageActionsSheetContent,
+} from '../../components/ScheduledMessages/ScheduledMessageActionsSheet';
+import { ScheduledMessageListItem } from '../../components/ScheduledMessages/ScheduledMessageListItem';
+import { ScheduledMessageListLoadingSkeleton } from '../../components/ScheduledMessages/ScheduledMessageListLoadingSkeleton';
+import { ScheduledMessagesBanner } from '../../components/ScheduledMessages/ScheduledMessagesBanner';
+import {
+  ScheduleMessageSheet,
+  ScheduleMessageSheetContent,
+} from '../../components/ScheduledMessages/ScheduleMessageSheet';
+import { ScheduleTimePicker } from '../../components/ScheduledMessages/ScheduleTimePicker';
+import {
+  ScheduleTimeSheet,
+  ScheduleTimeSheetContent,
+} from '../../components/ScheduledMessages/ScheduleTimeSheet';
+import {
   DefaultThreadListComponent as ThreadListComponent,
   DefaultThreadListEmptyPlaceholder,
   DefaultThreadListLoadingIndicator,
@@ -190,6 +213,7 @@ import { ArrowUpRight } from '../../icons/arrow-up-right';
 import { Sound } from '../../icons/audio';
 import { Bell } from '../../icons/bell';
 import { Lightning } from '../../icons/bolt';
+import { Calendar } from '../../icons/calendar';
 import { Camera } from '../../icons/camera';
 import { Check, Tick } from '../../icons/checkmark';
 import { Checkmark } from '../../icons/checkmark-1';
@@ -204,6 +228,7 @@ import { Delete } from '../../icons/delete';
 import { Edit } from '../../icons/edit';
 import { Smile } from '../../icons/emoji';
 import { MoreEmojis } from '../../icons/emoji-add-1';
+import { ExclamationCircleOutline } from '../../icons/exclamation-circle';
 import { ExclamationCircle } from '../../icons/exclamation-circle-fill';
 import { Exclamation } from '../../icons/exclamation-mark-fill';
 import { Warning } from '../../icons/exclamation-triangle-fill';
@@ -254,6 +279,7 @@ import { Search } from '../../icons/search';
 import { SendRight } from '../../icons/send';
 import { Share } from '../../icons/share';
 import { Shield } from '../../icons/shield';
+import { Sparkle } from '../../icons/sparkle';
 import { Stop } from '../../icons/stop-fill';
 import { ThreadReply } from '../../icons/thread';
 import { Unknown } from '../../icons/Unknown';
@@ -288,6 +314,7 @@ export const defaultIcons = {
   Bell,
   BlockUser,
   Bookmark,
+  Calendar,
   Camera,
   Check,
   CheckAll,
@@ -309,6 +336,7 @@ export const defaultIcons = {
   Edit,
   Exclamation,
   ExclamationCircle,
+  ExclamationCircleOutline,
   EyeOpen,
   File,
   FilePickerIcon,
@@ -356,6 +384,7 @@ export const defaultIcons = {
   Shield,
   Smile,
   Sound,
+  Sparkle,
   SpreadSheet,
   Stop,
   ThreadReply,
@@ -409,6 +438,7 @@ const components = {
   FileUploadNotSupportedIndicator,
   FileUploadRetryIndicator,
   FilePreview,
+  FullTranscriptSheet,
   ChannelListFooterLoadingIndicator,
   Gallery,
   Giphy,
@@ -484,6 +514,16 @@ const components = {
   ReactionListItemWrapper,
   ReactionListTop,
   Reply,
+  ScheduledMessageActionsSheet,
+  ScheduledMessageActionsSheetContent,
+  ScheduledMessageListItem,
+  ScheduledMessageListLoadingSkeleton,
+  ScheduledMessagesBanner,
+  ScheduleMessageSheet,
+  ScheduleMessageSheetContent,
+  ScheduleTimePicker,
+  ScheduleTimeSheet,
+  ScheduleTimeSheetContent,
   ScrollToBottomButton,
   SendButton,
   SendMessageDisallowedIndicator,
@@ -502,6 +542,12 @@ const components = {
   URLPreviewCompact,
   VideoAttachmentUploadPreview,
   VideoThumbnail,
+  VoiceRecordingTranscribeButton,
+  VoiceRecordingTranscript,
+  VoiceRecordingTranscriptPending,
+  VoiceRecordingTranscriptStatus,
+  VoiceRecordingTranscriptText,
+  VoiceRecordingTranscriptViewFullButton,
 
   ChannelDetailsHeader,
 

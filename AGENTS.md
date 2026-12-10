@@ -196,6 +196,8 @@ When adding a customizable component: add it to `DEFAULT_COMPONENTS`, then read 
 
 `state-store/` holds `useSyncExternalStore`-based stores consumed with `useStateStore(store, selector)` for fine-grained subscriptions outside the context system. Define selectors at module scope so they stay referentially stable — an inline selector re-subscribes on every render.
 
+**Always pass a selector, and make it declare what the caller reads.** `@stream-io/state-store` 1.4.0 lets `useStateStore(store)` run without one and return the whole state. Do not use that form here. A selector picks the fields the component actually reads (`({ selectedPicker }) => ({ selectedPicker })`), so the subscription says what it depends on and re-renders only when those fields change. Pick specific fields even when the hook returns them to callers. When a caller genuinely needs every change, such as a re-render trigger on `editingAuditState` or a hook whose contract is the whole state, write an explicit identity selector at module scope (`const editingAuditStateSelector = (state: EditingAuditState) => state;`) so the choice is visible in code review.
+
 ### Native module abstraction
 
 `package/src/native.ts` declares TypeScript interfaces for every platform-specific capability (image picking, compression, haptics, audio/video, clipboard, share). Implementations are injected at runtime via `registerNativeHandlers()`: `stream-chat-expo` supplies Expo implementations, `stream-chat-react-native` supplies bare-RN ones. Calling an unregistered handler throws with a message naming the package to import.
@@ -239,7 +241,7 @@ Native pieces live in `package/shared-native/`: the Android-only `PerfText` Fabr
 1. **Edit generated or synced files** (see below) — regenerate them instead.
 2. **Key on `channel.cid` where you mean the channel instance** — depend on `channel` itself. A disposed channel comes back as a new instance under the same cid, so anything bound to the instance (a context value holding it, a `useStateStore` subscription, a listener, `watch()`) must rebuild when `channel` changes. Use `cid` only when you mean the conversation.
 3. **Mutate `channel.state.messages` directly** — go through the `stream-chat` client's state API.
-4. **Inline a `useStateStore` selector** — define it at module scope.
+4. **Inline a `useStateStore` selector, or omit it** — define it at module scope, and always pass one (see [State stores](#state-stores)).
 5. **Use unguarded web-only APIs in shared code** — it runs on Hermes, not a browser.
 6. **Bypass lint or type errors** with broad disables or force merges.
 

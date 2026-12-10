@@ -8,6 +8,7 @@ export const transitions = {
   boundedZoomIn200: boundedZoomTransition200.boundedZoomIn,
   boundedZoomOut200: boundedZoomTransition200.boundedZoomOut,
   fadeIn200: FadeIn.duration(200),
+  fadeOut150: FadeOut.duration(150),
   fadeOut200: FadeOut.duration(200),
   layout200: LinearTransition.duration(200),
   springLayout200: LinearTransition.duration(200).springify(),

@@ -1,12 +1,13 @@
 import React from 'react';
 
-import { Alert } from 'react-native';
+import { Alert, StyleSheet } from 'react-native';
 
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import type { Channel as ChannelType, StreamChat, UserResponse } from 'stream-chat';
 
 import * as AttachmentPickerUtils from '../../../contexts/attachmentPickerContext/AttachmentPickerContext';
 import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
+import { useMessageInputContext } from '../../../contexts/messageInputContext/MessageInputContext';
 import { OverlayProvider } from '../../../contexts/overlayContext/OverlayProvider';
 
 import { initiateClientWithChannels } from '../../../mock-builders/api/initiateClientWithChannels';
@@ -14,6 +15,7 @@ import { generateMember } from '../../../mock-builders/generator/member';
 import { generateUser } from '../../../mock-builders/generator/user';
 
 import { AttachmentPickerStore } from '../../../state-store/attachment-picker-store';
+import type { MessageInputHeightStore } from '../../../state-store/message-input-height-store';
 import { AttachmentPickerContent } from '../../AttachmentPicker/components/AttachmentPickerContent';
 import { AttachmentPickerSelectionBar } from '../../AttachmentPicker/components/AttachmentPickerSelectionBar';
 import type { ChannelProps } from '../../Channel/Channel';
@@ -22,6 +24,7 @@ import { Chat } from '../../Chat/Chat';
 import { MessageComposer } from '../MessageComposer';
 
 jest.spyOn(Alert, 'alert');
+let attachmentPickerContextOverrides: Record<string, unknown> = {};
 jest.spyOn(AttachmentPickerUtils, 'useAttachmentPickerContext').mockImplementation(() => {
   const attachmentPickerStore = new AttachmentPickerStore();
   attachmentPickerStore.setSelectedPicker('images');
@@ -33,6 +36,7 @@ jest.spyOn(AttachmentPickerUtils, 'useAttachmentPickerContext').mockImplementati
     setBottomInset: jest.fn(),
     setTopInset: jest.fn(),
     attachmentPickerStore,
+    ...attachmentPickerContextOverrides,
   } as unknown as ReturnType<typeof AttachmentPickerUtils.useAttachmentPickerContext>;
 });
 
@@ -69,8 +73,62 @@ describe('MessageComposer', () => {
   });
 
   afterEach(() => {
+    attachmentPickerContextOverrides = {};
     act(() => {
       channel.messageComposer.clear();
+    });
+  });
+
+  // The picker is lifted by the bottom inset, so the composer rises above both.
+  it('rises above the picker and the bottom inset', () => {
+    attachmentPickerContextOverrides = { attachmentPickerBottomSheetHeight: 300, bottomInset: 80 };
+    renderComponent({ channelProps: { channel }, client, props: {} });
+
+    const paddings = screen.UNSAFE_root.findAll(
+      (node) => typeof node.type === 'string' && node.props.style !== undefined,
+    ).map((node) => StyleSheet.flatten(node.props.style)?.paddingBottom);
+
+    expect(paddings).toContain(300 + 80 + 16);
+    expect(paddings).not.toContain(300 - 80 + 16);
+  });
+
+  describe('measured height while the picker is open', () => {
+    // Lays out the composer's measured view at `height` and returns the height it stored.
+    const measure = (messageInputFloating: boolean, height: number) => {
+      attachmentPickerContextOverrides = {
+        attachmentPickerBottomSheetHeight: 300,
+        bottomInset: 80,
+      };
+      let heightStore: MessageInputHeightStore | undefined;
+      const HeightProbe = () => {
+        heightStore = useMessageInputContext().messageInputHeightStore;
+        return null;
+      };
+      render(
+        <OverlayProvider>
+          <Chat client={client}>
+            <Channel channel={channel} messageInputFloating={messageInputFloating}>
+              <MessageComposer />
+              <HeightProbe />
+            </Channel>
+          </Chat>
+        </OverlayProvider>,
+      );
+      const layout = {
+        nativeEvent: { layout: { height, width: 400, x: 0, y: 0 } },
+      };
+      const measuredView = screen.getByTestId('message-composer-measured-view');
+      act(() => measuredView.props.onLayout(layout));
+      return heightStore?.store.getLatestValue().height;
+    };
+
+    it('leaves out the picker space the docked composer pads itself with', () => {
+      expect(measure(false, 456)).toBe(456 - 300 - 80);
+    });
+
+    // The floating composer is lifted by a spacer outside the measured view.
+    it('keeps the floating composer at its measured height', () => {
+      expect(measure(true, 76)).toBe(76);
     });
   });
 

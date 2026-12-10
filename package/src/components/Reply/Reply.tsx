@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useContext, useMemo } from 'react';
 import {
   I18nManager,
   Image,
@@ -27,10 +27,13 @@ import { useAnnounceOnShow } from '../../a11y/hooks/useAnnounceOnShow';
 import { useChatContext } from '../../contexts/chatContext/ChatContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import {
+  MessageComposerContext,
+  type MessageComposerContextValue,
+} from '../../contexts/messageComposerContext/MessageComposerContext';
+import {
   MessageContextValue,
   useMessageContext,
 } from '../../contexts/messageContext/MessageContext';
-import { useMessageComposer } from '../../contexts/messageInputContext/hooks/useMessageComposer';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
 import { primitives } from '../../theme';
@@ -102,7 +105,10 @@ export type ReplyPropsWithContext = { ImageComponent: React.ComponentType<ImageP
     isMyMessage: boolean;
     isParentMessageMine?: boolean;
     onDismiss?: () => void;
-    mode: 'reply' | 'edit';
+    /** `editScheduled` is the composer's edit of a scheduled message. */
+    mode: 'reply' | 'edit' | 'editScheduled';
+    /** Replaces the title the mode gives, e.g. `Message to Maya Ross`. */
+    title?: string;
     // Style overrides passed by `MessageContent`.
     styles?: {
       container?: ViewStyle;
@@ -125,6 +131,7 @@ export const ReplyWithContext = (props: ReplyPropsWithContext) => {
     onDismiss,
     quotedMessage,
     styles: stylesProp,
+    title: titleProp,
   } = props;
   const {
     theme: {
@@ -142,14 +149,17 @@ export const ReplyWithContext = (props: ReplyPropsWithContext) => {
 
   const title = useMemo(
     () =>
-      mode === 'edit'
+      titleProp ??
+      (mode === 'edit'
         ? t('message.editMessage.label', 'Edit Message')
-        : isMyMessage
-          ? t('common.you.label', 'You')
-          : quotedMessage?.user?.name
-            ? t('reply.replyTo.title', 'Reply to {{name}}', { name: quotedMessage?.user?.name })
-            : t('message.reply.label', 'Reply'),
-    [mode, isMyMessage, quotedMessage?.user?.name, t],
+        : mode === 'editScheduled'
+          ? t('scheduledMessages.editScheduledMessage.label', 'Edit scheduled message')
+          : isMyMessage
+            ? t('common.you.label', 'You')
+            : quotedMessage?.user?.name
+              ? t('reply.replyTo.title', 'Reply to {{name}}', { name: quotedMessage?.user?.name })
+              : t('message.reply.label', 'Reply')),
+    [mode, isMyMessage, quotedMessage?.user?.name, t, titleProp],
   );
 
   if (!quotedMessage) {
@@ -182,7 +192,7 @@ export const ReplyWithContext = (props: ReplyPropsWithContext) => {
         <View style={[styles.dismissWrapper, dismissWrapper, stylesProp?.dismissWrapper]}>
           <AttachmentRemoveControl
             accessibilityLabelKey={
-              mode === 'edit'
+              mode === 'edit' || mode === 'editScheduled'
                 ? 'reply.removeEdit.accessibilityLabel'
                 : 'reply.removeReply.accessibilityLabel'
             }
@@ -202,6 +212,7 @@ const areEqual = (prevProps: ReplyPropsWithContext, nextProps: ReplyPropsWithCon
     mode: prevMode,
     quotedMessage: prevQuotedMessage,
     onDismiss: prevOnDismiss,
+    title: prevTitle,
   } = prevProps;
   const {
     styles: nextStyles,
@@ -210,6 +221,7 @@ const areEqual = (prevProps: ReplyPropsWithContext, nextProps: ReplyPropsWithCon
     mode: nextMode,
     quotedMessage: nextQuotedMessage,
     onDismiss: nextOnDismiss,
+    title: nextTitle,
   } = nextProps;
 
   if (prevStyles !== nextStyles) {
@@ -230,6 +242,10 @@ const areEqual = (prevProps: ReplyPropsWithContext, nextProps: ReplyPropsWithCon
 
   const modeEqual = prevMode === nextMode;
   if (!modeEqual) {
+    return false;
+  }
+
+  if (prevTitle !== nextTitle) {
     return false;
   }
 
@@ -276,7 +292,7 @@ const ReplyComposerAnnouncer = ({
       : raw;
   }, [message?.text]);
   const announcement = useMemo(() => {
-    if (mode === 'edit') {
+    if (mode === 'edit' || mode === 'editScheduled') {
       return truncatedText
         ? t('reply.editingMessage.withText.accessibilityLabel', 'Editing message: {{text}}', {
             text: truncatedText,
@@ -302,11 +318,12 @@ export const Reply = (props: ReplyProps) => {
   const { client } = useChatContext();
   const { ImageComponent } = useComponentsContext();
 
-  const messageComposer = useMessageComposer();
-  const { quotedMessage: quotedMessageFromComposer } = useStateStore(
-    messageComposer.state,
-    messageComposerStateStoreSelector,
-  );
+  // Read without throwing, as the schedule sheets show a preview outside any `Channel` too.
+  const { messageComposer } = useContext(
+    MessageComposerContext,
+  ) as Partial<MessageComposerContextValue>;
+  const { quotedMessage: quotedMessageFromComposer } =
+    useStateStore(messageComposer?.state, messageComposerStateStoreSelector) ?? {};
 
   const quotedMessage = messageFromContext
     ? (messageFromContext.quoted_message as ReplyPropsWithContext['quotedMessage'])
