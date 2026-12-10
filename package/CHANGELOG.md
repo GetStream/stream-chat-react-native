@@ -1,5 +1,23 @@
 # Change Log
 
+## [10.5.0](https://github.com/GetStream/stream-chat-react-native/compare/v10.4.0...v10.5.0) (2026-12-10)
+
+### Bug Fixes
+
+* **Attachment:** offer "Transcribe" on a voice note once it is sent ([#4063](https://github.com/GetStream/stream-chat-react-native/issues/4063)) ([7c26a58](https://github.com/GetStream/stream-chat-react-native/commit/7c26a58e9322e692f34977cad30ba31a2b276ec9))
+* **deps:** bump @stream-io/state-store to 1.4.0 ([#4048](https://github.com/GetStream/stream-chat-react-native/issues/4048)) ([e3cfc74](https://github.com/GetStream/stream-chat-react-native/commit/e3cfc74e9017fc3380939ab229afbb27e816312d))
+
+### Features
+
+* **Attachment:** show voice note transcripts and let users request them ([#4056](https://github.com/GetStream/stream-chat-react-native/issues/4056)) ([03588f2](https://github.com/GetStream/stream-chat-react-native/commit/03588f24077b0cf7f8a529d54eb6a44f0d6bc2ae)), closes [GetStream/stream-chat-js#2059](https://github.com/GetStream/stream-chat-js/issues/2059)
+* scheduled messages ([#4033](https://github.com/GetStream/stream-chat-react-native/issues/4033)) ([72a34cb](https://github.com/GetStream/stream-chat-react-native/commit/72a34cba741815b5746da168c27e0cdc5e34c313))
+* **ScheduledMessages:** confirm a saved edit of a scheduled message ([#4052](https://github.com/GetStream/stream-chat-react-native/issues/4052)) ([eced179](https://github.com/GetStream/stream-chat-react-native/commit/eced179ceb3bc1adabd1e3ff468760428a568dd3))
+
+### Performance Improvements
+
+* **ComponentsContext:** resolve components once per provider ([#4062](https://github.com/GetStream/stream-chat-react-native/issues/4062)) ([57ca8ae](https://github.com/GetStream/stream-chat-react-native/commit/57ca8ae9eaf38d89c028e09e55399632177d3319))
+* **MessageList:** keep the groupStyles array stable while its styles are unchanged ([#4065](https://github.com/GetStream/stream-chat-react-native/issues/4065)) ([e28b635](https://github.com/GetStream/stream-chat-react-native/commit/e28b635a3459496310586524c140bbd3c6ced866))
+
 ## [10.4.0](https://github.com/GetStream/stream-chat-react-native/compare/v10.3.0...v10.4.0) (2026-12-02)
 
 ### Bug Fixes
