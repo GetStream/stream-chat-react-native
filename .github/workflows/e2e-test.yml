@@ -243,8 +243,7 @@ jobs:
     name: Build Android
     needs: check
     if: needs.check.outputs.required == 'true' && (github.event_name != 'workflow_dispatch' || inputs.android)
-    # Makes no authenticated GitHub calls, so it needs no allow-listed IP.
-    runs-on: ubuntu-latest
+    runs-on: { group: github-public-amd64 }
     timeout-minutes: 60
     env:
       APK_PATHS: |
@@ -337,8 +336,7 @@ jobs:
     name: Test Android
     needs: [check, android-build, android-allure-launch]
     if: ${{ !cancelled() && needs.android-build.result == 'success' }}
-    # Makes no authenticated GitHub calls, so it needs no allow-listed IP.
-    runs-on: ubuntu-latest
+    runs-on: { group: github-public-amd64 }
     timeout-minutes: 60
     strategy:
       matrix:
@@ -448,8 +446,7 @@ jobs:
 
   result:
     name: Test E2E Result
-    # Makes no authenticated GitHub calls, so it needs no allow-listed IP.
-    runs-on: ubuntu-latest
+    runs-on: { group: github-public-amd64 }
     if: always()
     needs:
       - check
