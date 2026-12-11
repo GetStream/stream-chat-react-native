@@ -31,7 +31,7 @@
       "package": "io.getstream.android.expomessagingapp",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundImage": "./assets/adaptive-icon-background.png"
       },
       "permissions": [
         "android.permission.RECORD_AUDIO",
