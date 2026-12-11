@@ -22,8 +22,6 @@ let nonSources: [String] = []
 // The protocols target has the same name in both wrappers, so the shared Swift sources can import it.
 let interfacesTargetName = "StreamChatNativeInterfaces"
 let swiftSources = [
-  "AIAgentModule.swift",
-  "AIDictationModule.swift",
   "StreamMultipartUploadBodyStream.swift",
   "StreamMultipartUploadManager.swift",
   "StreamMultipartUploadModels.swift",
@@ -33,37 +31,6 @@ let swiftSources = [
   "StreamShimmerView.swift",
   "StreamVideoThumbnailGenerator.swift",
 ]
-
-// Dictation (`ai-components` speech-to-text) references the Speech framework, and App Store Connect
-// requires a speech recognition usage description from every app whose binary does. It is therefore
-// only compiled into apps that opt in, through either of (both also work with CocoaPods):
-//   - `"stream-chat": { "enableDictation": true }` in the app's package.json
-//   - the `STREAM_CHAT_ENABLE_DICTATION=1` environment variable
-// The Expo config plugin's `enableDictation` option only reaches CocoaPods.
-// Xcode caches what this manifest decides, so after changing either one, reset the package caches
-// (File > Packages > Reset Package Caches, or delete the DerivedData folder) before building.
-
-// Reads the `stream-chat` section of the closest package.json above this package, which is the app's.
-func appStreamChatConfig() -> [String: Any] {
-  var directory = URL(fileURLWithPath: Context.packageDirectory).standardizedFileURL
-  while directory.path != "/" {
-    let packageJSON = directory.appendingPathComponent("package.json")
-    if let data = FileManager.default.contents(atPath: packageJSON.path),
-      let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-      let config = json["stream-chat"] as? [String: Any]
-    {
-      return config
-    }
-    directory = directory.deletingLastPathComponent()
-  }
-  return [:]
-}
-
-let dictationEnabled =
-  (appStreamChatConfig()["enableDictation"] as? Bool) == true
-  || ["1", "true"].contains(Context.environment["STREAM_CHAT_ENABLE_DICTATION"]?.lowercased() ?? "")
-let dictationSwiftSources = ["AIDictationModule.swift"]
-let dictationObjCSources = ["shared/AIDictation.h", "shared/AIDictation.mm"]
 
 let package = Package(
   name: packageName,
@@ -85,9 +52,7 @@ let package = Package(
       name: swiftTargetName,
       dependencies: [.target(name: interfacesTargetName)],
       path: "ios/shared",
-      sources: swiftSources.filter { dictationEnabled || !dictationSwiftSources.contains($0) },
-      linkerSettings: [.linkedFramework("AuthenticationServices")]
-        + (dictationEnabled ? [.linkedFramework("Speech")] : [])
+      sources: swiftSources
     ),
     .target(
       name: packageName,
@@ -102,8 +67,7 @@ let package = Package(
       path: "ios",
       exclude: nonSources
         + ["shared/interfaces"]
-        + swiftSources.map { "shared/\($0)" }
-        + (dictationEnabled ? [] : dictationObjCSources),
+        + swiftSources.map { "shared/\($0)" },
       // Nothing imports this module (React Native looks the modules and views up by class name), but
       // SwiftPM requires the public headers directory to exist.
       publicHeadersPath: "shared",
