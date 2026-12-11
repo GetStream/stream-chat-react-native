@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   check_pr:
-    runs-on: public
+    runs-on: stream-public-amd64
     strategy:
       matrix:
         node-version: [24.x]
