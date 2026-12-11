@@ -247,8 +247,11 @@ describe('VoiceRecordingTranscript', () => {
   });
 
   it('shows "Transcribing…" from the tap until the transcript arrives', async () => {
-    jest.spyOn(client, 'transcribeMessage').mockResolvedValue({ duration: '1ms' } as never);
     const attachment = voiceRecording();
+    jest.spyOn(client, 'transcribeMessage').mockResolvedValue({
+      duration: '1ms',
+      message: { attachments: [{ ...attachment, voice_transcript: { status: 'pending' } }] },
+    } as never);
     const { rerenderWith } = renderAttachment({ attachment });
 
     fireEvent.press(screen.getByText('Transcribe'));
@@ -268,6 +271,20 @@ describe('VoiceRecordingTranscript', () => {
   it('offers "Transcribe" again after a failed request', async () => {
     jest.spyOn(client, 'transcribeMessage').mockRejectedValue(new Error('offline'));
     renderAttachment({ attachment: voiceRecording() });
+
+    fireEvent.press(screen.getByText('Transcribe'));
+
+    expect(client.transcribeMessage).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.getByText('Transcribe')).toBeTruthy());
+    expect(screen.queryByTestId('voice-recording-transcript-pending')).toBeNull();
+  });
+
+  it('offers "Transcribe" again when the server does not start a transcript', async () => {
+    const attachment = voiceRecording();
+    jest
+      .spyOn(client, 'transcribeMessage')
+      .mockResolvedValue({ duration: '1ms', message: { attachments: [attachment] } } as never);
+    renderAttachment({ attachment });
 
     fireEvent.press(screen.getByText('Transcribe'));
 
