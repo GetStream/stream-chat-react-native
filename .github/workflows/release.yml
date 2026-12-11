@@ -87,3 +87,61 @@ jobs:
           git pull origin develop
           git merge main -m "chore: merge back release [skip ci]"
           git push origin develop
+
+  # Pilot of CHA-7859: a CycloneDX SBOM on the GitHub release. It must not hold up a release yet.
+  # A job of its own, so that the SBOM tool runs without the npm publishing permission.
+  # Only the release from main has a GitHub release. Each of its npm packages gets an SBOM.
+  sbom:
+    name: Attach the SBOMs
+    needs: publish
+    if: github.ref == 'refs/heads/main' && !inputs.dry_run
+    continue-on-error: true
+    runs-on: { group: github-public-amd64 }
+    permissions:
+      contents: write # upload the SBOMs to the GitHub release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Find the release
+        id: release
+        run: |
+          # The release tags a commit that comes after the one this run started from.
+          tag=$(git tag --merged HEAD --no-merged "$GITHUB_SHA" --sort=-v:refname 'v*' | head -n 1)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ -n "$tag" ]; then git checkout -q "$tag"; else echo "No release was tagged."; fi
+
+      - name: Use Node.js 24.x
+        if: steps.release.outputs.tag != ''
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.x
+          cache: 'yarn'
+          cache-dependency-path: 'yarn.lock'
+
+      - name: Install
+        if: steps.release.outputs.tag != ''
+        run: yarn install --immutable
+
+      - name: Generate the SBOMs
+        if: steps.release.outputs.tag != ''
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          mkdir "$RUNNER_TEMP/sbom"
+          for dir in package package/native-package package/expo-package; do
+            name=$(node -p "require('./$dir/package.json').name")
+            test "$(node -p "require('./$dir/package.json').version")" = "${TAG#v}"
+            (cd "$dir" && yarn dlx -q @cyclonedx/yarn-plugin-cyclonedx@3.4.0 --production --spec-version 1.6 --mc-type library \
+              --output-file "$RUNNER_TEMP/sbom/$name-${TAG#v}.cdx.json")
+          done
+
+      - name: Upload the SBOMs
+        if: steps.release.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: gh release upload "$TAG" "$RUNNER_TEMP"/sbom/*.cdx.json --repo "$GITHUB_REPOSITORY" --clobber
