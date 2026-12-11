@@ -20,9 +20,7 @@
     "src",
     "lib",
     "package.json",
-    "README.md",
-    "ai-components",
-    "a2ui"
+    "README.md"
   ],
   "scripts": {
     "shared-native:sync": "bash ./scripts/sync-shared-native.sh all",
@@ -38,7 +36,6 @@
     "test:unit": "TZ=UTC jest",
     "typecheck": "tsc --noEmit -p tsconfig.test.json",
     "validate-translations": "yarn run --silent build-translations && git diff --exit-code -- src/i18n/keys.ts",
-    "validate-entry-isolation": "node bin/validate-entry-isolation.js",
     "get-version": "echo $npm_package_version",
     "version": "bash ./bin/before-tag.sh",
     "bootstrap": "yarn install",
@@ -70,9 +67,7 @@
     ]
   },
   "dependencies": {
-    "@a2ui/web_core": "~0.15.0",
     "@gorhom/bottom-sheet": "^5.2.14",
-    "@legendapp/list": "^3.7.1",
     "@stream-io/i18n": "^1.1.0",
     "@stream-io/state-store": "^1.4.1",
     "@ungap/structured-clone": "^1.3.0",
@@ -86,27 +81,22 @@
     "path": "0.12.7",
     "react-native-markdown-package": "1.8.2",
     "react-native-url-polyfill": "^2.0.0",
-    "react-syntax-highlighter": "^16.1.0",
     "simple-markdown": "^0.7.3",
     "stream-chat": "^10.6.0",
-    "use-sync-external-store": "^1.7.0",
-    "zod": "^4.1.12"
+    "use-sync-external-store": "^1.7.0"
   },
   "peerDependencies": {
     "@emoji-mart/data": ">=1.1.0",
     "@op-engineering/op-sqlite": ">=14.0.0",
     "@react-native-community/netinfo": ">=11.3.1",
     "@shopify/flash-list": ">=2.1.0",
-    "@shopify/react-native-skia": ">=2.0.0",
     "emoji-mart": ">=5.4.0",
     "react-native": ">=0.79.0",
     "react-native-gesture-handler": ">=2.18.0",
-    "react-native-keyboard-controller": ">=1.21.7",
     "react-native-reanimated": ">=3.16.0",
     "react-native-safe-area-context": ">=5.4.1",
     "react-native-svg": ">=15.8.0",
-    "react-native-teleport": ">=0.5.4",
-    "victory-native": ">=41.0.0"
+    "react-native-teleport": ">=0.5.4"
   },
   "peerDependenciesMeta": {
     "@emoji-mart/data": {
@@ -118,16 +108,7 @@
     "@shopify/flash-list": {
       "optional": true
     },
-    "@shopify/react-native-skia": {
-      "optional": true
-    },
     "emoji-mart": {
-      "optional": true
-    },
-    "react-native-keyboard-controller": {
-      "optional": true
-    },
-    "victory-native": {
       "optional": true
     }
   },
@@ -139,7 +120,6 @@
     "@react-native/babel-preset": "0.89.0",
     "@react-native/jest-preset": "0.89.0",
     "@shopify/flash-list": "^2.3.3",
-    "@shopify/react-native-skia": "^2.13.0",
     "@stream-io/typescript-config": "workspace:^",
     "@testing-library/jest-native": "^5.4.3",
     "@testing-library/react-native": "13.2.0",
@@ -151,7 +131,6 @@
     "@types/lodash": "4.17.16",
     "@types/mime-types": "2.1.4",
     "@types/react": "^19.3.0",
-    "@types/react-syntax-highlighter": "^15.5.13",
     "@types/react-test-renderer": "19.1.0",
     "@types/ungap__structured-clone": "^1.2.0",
     "@types/use-sync-external-store": "^1.5.0",
@@ -166,7 +145,6 @@
     "react-native": "0.89.0",
     "react-native-builder-bob": "0.40.11",
     "react-native-gesture-handler": "^3.4.0",
-    "react-native-keyboard-controller": "^1.22.7",
     "react-native-reanimated": "^4.8.1",
     "react-native-safe-area-context": "^5.10.1",
     "react-native-svg": "15.16.1",
@@ -175,8 +153,7 @@
     "react-test-renderer": "19.3.0",
     "rimraf": "^6.0.1",
     "typescript": "6.0.3",
-    "uuid": "^11.1.0",
-    "victory-native": "^42.0.1"
+    "uuid": "^11.1.0"
   },
   "resolutions": {
     "@types/react": "^19.3.0"

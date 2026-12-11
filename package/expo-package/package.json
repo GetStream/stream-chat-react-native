@@ -21,11 +21,7 @@
     "Package.swift",
     "*.podspec",
     "react-native.config.js",
-    "package.json",
-    "ai-components",
-    "a2ui",
-    "app.plugin.js",
-    "plugin"
+    "package.json"
   ],
   "license": "SEE LICENSE IN LICENSE",
   "main": "src/index.js",
@@ -35,7 +31,6 @@
     "stream-chat-react-native-core": "workspace:^"
   },
   "peerDependencies": {
-    "@shopify/react-native-skia": ">=2.0.0",
     "expo": ">=53.0.0",
     "expo-audio": "*",
     "expo-av": "*",
@@ -48,14 +43,9 @@
     "expo-media-library": "*",
     "expo-sharing": "*",
     "expo-video": "*",
-    "react-native": ">=0.79.0",
-    "react-native-keyboard-controller": ">=1.21.7",
-    "victory-native": ">=41.0.0"
+    "react-native": ">=0.79.0"
   },
   "peerDependenciesMeta": {
-    "@shopify/react-native-skia": {
-      "optional": true
-    },
     "expo-audio": {
       "optional": true
     },
@@ -88,12 +78,6 @@
     },
     "expo-video": {
       "optional": true
-    },
-    "react-native-keyboard-controller": {
-      "optional": true
-    },
-    "victory-native": {
-      "optional": true
     }
   },
   "devDependencies": {
@@ -117,7 +101,6 @@
     },
     "ios": {
       "modulesProvider": {
-        "AIAgent": "AIAgent",
         "StreamDateTimePicker": "StreamDateTimePicker",
         "StreamMultipartUploader": "StreamMultipartUploader",
         "StreamVideoThumbnail": "StreamVideoThumbnail"
