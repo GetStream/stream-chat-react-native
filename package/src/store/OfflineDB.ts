@@ -100,6 +100,8 @@ export class OfflineDB extends AbstractOfflineDB {
 
   deleteMessagesForChannel = api.deleteMessagesForChannel;
 
+  deleteMessagesForChannelInRange = api.deleteMessagesForChannelInRange;
+
   dropPendingTasks = api.dropPendingTasks;
 
   hardDeleteMessage = api.deleteMessage;
