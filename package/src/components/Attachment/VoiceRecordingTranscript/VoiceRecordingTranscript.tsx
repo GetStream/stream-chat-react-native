@@ -3,6 +3,7 @@ import type { ColorValue } from 'react-native';
 
 import {
   type Attachment,
+  isVoiceRecordingAttachment,
   type LocalMessage,
   VOICE_TRANSCRIPT_STATUS,
   type VoiceTranscriptStatus,
@@ -43,8 +44,12 @@ export const VoiceRecordingTranscript = ({
   const transcribe = useStableCallback(async () => {
     const { id } = message;
     setRequestedMessageId(id);
-    // `null`: the request failed or never went out, so it can be made again
-    if ((await channel.transcribeMessage({ id })) === null) {
+    const response = await channel.transcribeMessage({ id });
+    // a started request returns every recording with a transcript, so anything else can be made again
+    const isStarted = response?.message.attachments?.every(
+      (item) => !isVoiceRecordingAttachment(item) || item.voice_transcript,
+    );
+    if (!isStarted) {
       setRequestedMessageId((current) => (current === id ? undefined : current));
     }
   });
