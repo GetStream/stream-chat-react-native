@@ -331,18 +331,6 @@ export type NativeShimmerViewProps = ViewProps & {
   gradientColor?: ColorValue;
 };
 
-/**
- * Props of the Android-only native `PerfText` view, which the `ai-components` entry point uses to
- * render syntax-highlighted code as a single native text view with color spans.
- */
-export type NativePerfTextProps = ViewProps & {
-  text: string;
-  colorRanges?: ReadonlyArray<{ color: number; end: number; start: number }>;
-  fontFamily?: string;
-  fontSize?: number;
-  lineHeight?: number;
-};
-
 export type PickDateTimeOptions = {
   mode: 'date' | 'time';
   /** The initial value. Selecting a date preserves its time of day, and the reverse. */
@@ -384,7 +372,6 @@ type Handlers = {
   shareImage?: ShareImage;
   Sound?: SoundType;
   NativeShimmerView?: React.ComponentType<NativeShimmerViewProps>;
-  PerfText?: React.ComponentType<NativePerfTextProps>;
   takePhoto?: TakePhoto;
   triggerHaptic?: TriggerHaptic;
   Video?: React.ComponentType<VideoType>;
@@ -392,7 +379,7 @@ type Handlers = {
 
 export const NativeHandlers: Pick<
   Handlers,
-  'Audio' | 'FlatList' | 'NativeShimmerView' | 'PerfText' | 'pickDateTime' | 'Video' | 'Sound'
+  'Audio' | 'FlatList' | 'NativeShimmerView' | 'pickDateTime' | 'Video' | 'Sound'
 > &
   Required<
     Pick<
@@ -432,7 +419,6 @@ export const NativeHandlers: Pick<
   shareImage: fail,
   Sound: undefined,
   NativeShimmerView: undefined,
-  PerfText: undefined,
   takePhoto: fail,
   triggerHaptic: fail,
   Video: undefined,
@@ -512,10 +498,6 @@ export const registerNativeHandlers = (handlers: Handlers) => {
 
   if (handlers.NativeShimmerView !== undefined) {
     NativeHandlers.NativeShimmerView = handlers.NativeShimmerView;
-  }
-
-  if (handlers.PerfText !== undefined) {
-    NativeHandlers.PerfText = handlers.PerfText;
   }
 
   if (handlers.takePhoto !== undefined) {

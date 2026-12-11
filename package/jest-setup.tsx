@@ -53,17 +53,6 @@ jest.mock('react-native-gesture-handler/lib/module/GestureHandlerRootViewContext
   const React = require('react');
   return { __esModule: true, default: React.createContext(true) };
 });
-// The AI conversation rides the keyboard with react-native-keyboard-controller, which ships a mock.
-jest.mock('react-native-keyboard-controller', () =>
-  require('react-native-keyboard-controller/jest'),
-);
-// The keyboard-aware list waits for its scroll view to report its insets before it shows its rows,
-// which the mocked scroll view never does. Under Jest it is the list it wraps; how it rides the
-// keyboard is checked on devices.
-jest.mock('@legendapp/list/keyboard', () => ({
-  ...jest.requireActual('@legendapp/list/keyboard'),
-  KeyboardAwareLegendList: jest.requireActual('@legendapp/list/reanimated').AnimatedLegendList,
-}));
 
 jest.mock('react-native-reanimated', () => {
   const RNReanimatedmock = require('react-native-reanimated/mock');
@@ -176,61 +165,6 @@ jest.mock('react-native-teleport', () => {
 });
 
 jest.mock('react-native-safe-area-context', () => mockSafeAreaContext);
-
-// Skia and victory-native are optional peers used by the `ai-components` charts and voice
-// visualizations. Skia's JS needs its native module at import time, so both are replaced with inert
-// stand-ins that render plain views.
-jest.mock('@shopify/react-native-skia', () => {
-  const React = require('react');
-  const rn = require('react-native');
-  const Primitive = () => null;
-  const pathBuilder = () => {
-    const commands: Array<[string, number, number]> = [];
-    const builder = {
-      build: () => ({ commands }),
-      lineTo: (x: number, y: number) => {
-        commands.push(['L', x, y]);
-        return builder;
-      },
-      moveTo: (x: number, y: number) => {
-        commands.push(['M', x, y]);
-        return builder;
-      },
-    };
-    return builder;
-  };
-  return {
-    Canvas: ({ children, style }: { children?: unknown; style?: unknown }) =>
-      React.createElement(rn.View, { style, testID: 'skia-canvas' }, children),
-    Fill: ({ children }: { children?: unknown }) => children ?? null,
-    LinearGradient: Primitive,
-    matchFont: () => ({}),
-    Path: Primitive,
-    Shader: Primitive,
-    Skia: {
-      PathBuilder: { Make: pathBuilder },
-      RuntimeEffect: { Make: (source: string) => ({ source }) },
-    },
-    vec: (x: number, y: number) => ({ x, y }),
-  };
-});
-
-jest.mock('victory-native', () => {
-  const React = require('react');
-  const rn = require('react-native');
-  const Primitive = () => null;
-  const Chart = ({ children, testID }: { children?: unknown; testID?: string }) =>
-    React.createElement(rn.View, { testID }, typeof children === 'function' ? null : children);
-  return {
-    Area: Primitive,
-    Bar: Primitive,
-    CartesianChart: (props: object) => Chart({ ...props, testID: 'victory-cartesian-chart' }),
-    Line: Primitive,
-    Pie: { Chart: Primitive },
-    PolarChart: (props: object) => Chart({ ...props, testID: 'victory-polar-chart' }),
-    Scatter: Primitive,
-  };
-});
 
 jest.mock('./src/components/Message/utils/measureInWindow', () => ({
   measureInWindow: jest.fn(async () => ({

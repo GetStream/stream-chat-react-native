@@ -67,7 +67,7 @@
     "release-next": "yarn workspaces foreach -A --topological-dev --include stream-chat-react-native-core --include sampleapp run release-next",
     "extract-changelog": "rm -rf NEXT_RELEASE_CHANGELOG.md && yarn workspaces foreach -A --topological-dev --include stream-chat-react-native-core --include sampleapp run extract-changelog",
     "eslint": "eslint .",
-    "lint": "prettier --list-different . && eslint . --max-warnings 0 && yarn workspace stream-chat-react-native-core validate-translations && yarn workspace stream-chat-react-native-core validate-entry-isolation",
+    "lint": "prettier --list-different . && eslint . --max-warnings 0 && yarn workspace stream-chat-react-native-core validate-translations",
     "lint-fix": "prettier --write . && eslint . --fix --max-warnings 0",
     "prettier": "prettier --list-different .",
     "prettier-fix": "prettier --write .",
@@ -75,9 +75,7 @@
     "build": "yarn workspace stream-chat-react-native-core build",
     "test:coverage": "yarn workspace stream-chat-react-native-core test:coverage",
     "test:unit": "yarn workspace stream-chat-react-native-core test:unit",
-    "minify-bundle": "uglifyjs package/lib/module/*.js package/lib/module/!(ai-components|a2ui)/**/*.js -o package/lib/module/bundle.min.js -c -m",
-    "minify-ai-components-bundle": "uglifyjs package/lib/module/ai-components/**/*.js -o package/lib/ai-components.min.js -c -m",
-    "minify-a2ui-bundle": "uglifyjs package/lib/module/a2ui/**/*.js -o package/lib/a2ui.min.js -c -m"
+    "minify-bundle": "uglifyjs package/lib/module/**/*.js -o package/lib/module/bundle.min.js -c -m"
   },
   "packageManager": "yarn@4.15.0"
 }

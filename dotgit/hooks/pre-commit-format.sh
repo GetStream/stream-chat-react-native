@@ -42,10 +42,9 @@ run_checks() {
       "${lintable[@]}" || return 1
   fi
 
-  # Both validators only read the SDK package, and take about a second each.
+  # The validator only reads the SDK package, and takes about a second.
   if [ "$touches_package" = true ]; then
     yarn workspace stream-chat-react-native-core validate-translations || return 1
-    yarn workspace stream-chat-react-native-core validate-entry-isolation || return 1
   fi
 }
 

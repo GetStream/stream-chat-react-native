@@ -40,7 +40,6 @@ Newer features include:
 - **Location sharing**: share a static or a live location
 - **Delivery and read receipts**: show when a message was delivered and read
 - **Message translation**: translate messages automatically into each user's language
-- **AI components**: streaming responses, reasoning and tool call steps, and generative UI for AI assistants
 
 ## Contents
 
