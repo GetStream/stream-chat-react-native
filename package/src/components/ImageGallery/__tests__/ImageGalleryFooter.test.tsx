@@ -1,16 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import type { SharedValue } from 'react-native-reanimated';
 
 import { render, screen, userEvent, waitFor } from '@testing-library/react-native';
 
-import { Attachment } from 'stream-chat';
+import type { Attachment } from 'stream-chat';
 
 import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
-import {
-  ImageGalleryContext,
-  ImageGalleryContextValue,
-} from '../../../contexts/imageGalleryContext/ImageGalleryContext';
+import type { ImageGalleryContextValue } from '../../../contexts/imageGalleryContext/ImageGalleryContext';
+import { ImageGalleryContext } from '../../../contexts/imageGalleryContext/ImageGalleryContext';
 import { OverlayProvider } from '../../../contexts/overlayContext/OverlayProvider';
 import {
   generateImageAttachment,
@@ -19,7 +17,8 @@ import {
 import { generateMessage } from '../../../mock-builders/generator/message';
 import { NativeHandlers } from '../../../native';
 import { ImageGalleryStateStore } from '../../../state-store/image-gallery-state-store';
-import { ImageGallery, ImageGalleryProps } from '../ImageGallery';
+import type { ImageGalleryProps } from '../ImageGallery';
+import { ImageGallery } from '../ImageGallery';
 
 jest.mock('../../../native.ts', () => {
   const { View } = require('react-native');
@@ -63,7 +62,7 @@ const ImageGalleryComponentVideo = (props: ImageGalleryProps) => {
       accessibility={{ enabled: true }}
       value={{ overlayOpacity: { value: 1 } as SharedValue<number> }}
     >
-      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+      {}
       <WithComponents overrides={{ ImageGalleryHeader: undefined as any }}>
         <ImageGalleryContext.Provider
           value={
@@ -108,7 +107,7 @@ const ImageGalleryComponentImage = (
       accessibility={{ enabled: true }}
       value={{ overlayOpacity: { value: 1 } as SharedValue<number> }}
     >
-      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+      {}
       <WithComponents overrides={{ ImageGalleryHeader: undefined as any }}>
         <ImageGalleryContext.Provider
           value={

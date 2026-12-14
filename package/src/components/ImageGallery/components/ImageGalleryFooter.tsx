@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import type { ViewStyle } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import Animated, { Extrapolation, interpolate, useAnimatedStyle } from 'react-native-reanimated';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
@@ -12,7 +13,7 @@ import { useTheme } from '../../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
 import { isFileSystemAvailable, isShareImageAvailable, NativeHandlers } from '../../../native';
 
-import { ImageGalleryState } from '../../../state-store/image-gallery-state-store';
+import type { ImageGalleryState } from '../../../state-store/image-gallery-state-store';
 import { components, primitives } from '../../../theme';
 import { FileTypes } from '../../../types/types';
 import { Button } from '../../ui/Button/Button';

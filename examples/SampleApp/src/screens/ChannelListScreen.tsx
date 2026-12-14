@@ -1,27 +1,20 @@
-import React, { RefObject, useCallback, useMemo, useRef, useState } from 'react';
-import {
-  FlatList,
-  FlatListProps,
-  I18nManager,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import type { RefObject } from 'react';
+import type React from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import type { FlatList, FlatListProps } from 'react-native';
+import { I18nManager, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { NavigationProp, useNavigation, useScrollToTop } from '@react-navigation/native';
-import { Channel, MessageResponse } from 'stream-chat';
-import {
-  ChannelList,
-  useTheme,
-  useStableCallback,
+import type { NavigationProp } from '@react-navigation/native';
+import { useNavigation, useScrollToTop } from '@react-navigation/native';
+import type { Channel, MessageResponse } from 'stream-chat';
+import type {
   ChannelActionItem,
   GetChannelActionItems,
   TextInputRef,
 } from 'stream-chat-react-native';
+import { ChannelList, useStableCallback, useTheme } from 'stream-chat-react-native';
 
 import { ChatScreenHeader } from '../components/ChatScreenHeader';
 import { MessageSearchList } from '../components/MessageSearch/MessageSearchList';

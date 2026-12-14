@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Platform, StyleSheet, Text } from 'react-native';
 import { Pressable } from 'react-native-gesture-handler';
 

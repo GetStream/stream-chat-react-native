@@ -1,4 +1,4 @@
-import { DraftMessage, LocalMessage, MessageResponse } from 'stream-chat';
+import type { DraftMessage, LocalMessage, MessageResponse } from 'stream-chat';
 
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useGroupedAttachments } from '../../hooks/messagePreview/useGroupedAttachments';

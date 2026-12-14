@@ -1,12 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  GestureResponderEvent,
-  I18nManager,
-  StyleProp,
-  StyleSheet,
-  View,
-  ViewStyle,
-} from 'react-native';
+import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
+import { I18nManager, StyleSheet, View } from 'react-native';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Portal } from 'react-native-teleport';
@@ -22,52 +16,41 @@ import {
 
 import { useCreateMessageActionHandlers } from './hooks/useCreateMessageActionHandlers';
 import { useCreateMessageContext } from './hooks/useCreateMessageContext';
-import { MessageOperations, useMessageOperations } from './hooks/useMessageOperations';
+import type { MessageOperations } from './hooks/useMessageOperations';
+import { useMessageOperations } from './hooks/useMessageOperations';
 import { useProcessReactions } from './hooks/useProcessReactions';
 import { DEFAULT_MESSAGE_OVERLAY_TARGET_ID } from './messageOverlayConstants';
 import { MessageOverlayWrapper } from './MessageOverlayWrapper';
 import { measureInWindow } from './utils/measureInWindow';
 
-import {
-  ChannelContextValue,
-  useChannelContext,
-} from '../../contexts/channelContext/ChannelContext';
+import type { ChannelContextValue } from '../../contexts/channelContext/ChannelContext';
+import { useChannelContext } from '../../contexts/channelContext/ChannelContext';
 import { useChatContext } from '../../contexts/chatContext/ChatContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
+import type { KeyboardContextValue } from '../../contexts/keyboardContext/KeyboardContext';
+import { useKeyboardContext } from '../../contexts/keyboardContext/KeyboardContext';
+import type { MessageComposerAPIContextValue } from '../../contexts/messageComposerContext/MessageComposerAPIContext';
+import { useMessageComposerAPIContext } from '../../contexts/messageComposerContext/MessageComposerAPIContext';
+import type { MessageContextValue } from '../../contexts/messageContext/MessageContext';
 import {
-  KeyboardContextValue,
-  useKeyboardContext,
-} from '../../contexts/keyboardContext/KeyboardContext';
-import {
-  MessageComposerAPIContextValue,
-  useMessageComposerAPIContext,
-} from '../../contexts/messageComposerContext/MessageComposerAPIContext';
-import {
-  MessageContextValue,
   MessageOverlayRuntimeProvider,
   MessageProvider,
 } from '../../contexts/messageContext/MessageContext';
-import {
-  GoToMessage,
-  useMessageListItemContext,
-} from '../../contexts/messageListItemContext/MessageListItemContext';
-import {
-  MessagesContextValue,
-  useMessagesContext,
-} from '../../contexts/messagesContext/MessagesContext';
+import type { GoToMessage } from '../../contexts/messageListItemContext/MessageListItemContext';
+import { useMessageListItemContext } from '../../contexts/messageListItemContext/MessageListItemContext';
+import type { MessagesContextValue } from '../../contexts/messagesContext/MessagesContext';
+import { useMessagesContext } from '../../contexts/messagesContext/MessagesContext';
 import { useOwnCapabilitiesContext } from '../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
-import {
-  TranslationContextValue,
-  useTranslationContext,
-} from '../../contexts/translationContext/TranslationContext';
+import type { TranslationContextValue } from '../../contexts/translationContext/TranslationContext';
+import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
 
 import { useStableCallback } from '../../hooks';
 import { isVideoPlayerAvailable, NativeHandlers } from '../../native';
+import type { Rect } from '../../state-store';
 import {
   closeOverlay,
   openOverlay,
-  Rect,
   setOverlayBottomH,
   setOverlayMessageH,
   setOverlayTopH,
@@ -80,10 +63,10 @@ import { getPlayableVideoUrl } from '../../utils/attachmentUrls';
 import {
   checkMessageEquality,
   generateRandomId,
+  getPlayedCount,
   hasOnlyEmojis,
   isBlockedMessage,
   isBouncedMessage,
-  getPlayedCount,
   MessageStatusTypes,
 } from '../../utils/utils';
 import type { Thumbnail } from '../Attachment/utils/buildGallery/types';

@@ -1,4 +1,4 @@
-import React, { type ComponentType, type ReactNode } from 'react';
+import { type ComponentType, type ReactNode } from 'react';
 import {
   I18nManager,
   Modal,

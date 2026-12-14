@@ -1,8 +1,6 @@
-import React from 'react';
-
 import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg';
 
-import { IconProps } from './utils/base';
+import type { IconProps } from './utils/base';
 
 export const PDF = ({ height, width, ...rest }: IconProps) => (
   <Svg width={width} height={height} viewBox='0 0 40 48' fill='none' {...rest}>

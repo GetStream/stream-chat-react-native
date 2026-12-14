@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import uniqBy from 'lodash/uniqBy';
-import {
-  isVoteAnswer,
+import type {
   PollOptionResponseData,
   PollOptionVotesQueryParams,
   PollVoteResponseData,
 } from 'stream-chat';
+import { isVoteAnswer } from 'stream-chat';
 
 import { useChatContext, usePollContext } from '../../../contexts';
 

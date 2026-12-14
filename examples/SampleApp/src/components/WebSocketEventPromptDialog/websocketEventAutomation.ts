@@ -9,13 +9,14 @@ import type {
 
 import type {
   EventActorMode,
-  SimulationState,
   SimulatedReactionRecord,
+  SimulationState,
   SupportedWebSocketEventType,
   WebSocketEventBuildOptions,
   WebSocketEventPayload,
   WebSocketEventTemplateContext,
 } from './types';
+import type { getEventActor } from './websocketEventTemplates';
 import {
   buildEventBase,
   buildMessage,
@@ -23,7 +24,6 @@ import {
   buildReaction,
   createWebSocketEventTemplateContext,
   getChannelMessages,
-  getEventActor,
   getLatestMessage,
   getNextReactionType,
   getWatcherCount,

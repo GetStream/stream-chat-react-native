@@ -1,6 +1,6 @@
 import { nowNs } from 'stream-chat';
 
-import { TableRow } from '../../../store/types';
+import type { TableRow } from '../../../store/types';
 import { SqliteClient } from '../../SqliteClient';
 
 export const selectActiveLocationsForChannels = async (

@@ -1,7 +1,7 @@
 // Entry point of the Swift Package Manager smoke build (STREAM_CHAT_SPM_ONLY=1, see
 // react-native.config.js). That build links the SDK's native module and nothing else, so this
 // screen only touches the SDK's own native modules and view, not the chat UI.
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AppRegistry, StyleSheet, Text, TurboModuleRegistry, View } from 'react-native';
 
 import StreamShimmerView from 'stream-chat-react-native/src/native/StreamShimmerViewNativeComponent';

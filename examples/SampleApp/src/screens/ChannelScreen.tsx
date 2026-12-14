@@ -1,28 +1,32 @@
-import React, { Profiler, useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import type React from 'react';
+import { Profiler, useCallback, useEffect, useLayoutEffect, useState } from 'react';
 
 import { Pressable, StyleSheet } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { RouteProp, useNavigation } from '@react-navigation/native';
+import type { RouteProp } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import type { LocalMessage, Channel as StreamChatChannel, StreamChat, Thread } from 'stream-chat';
+import type { LocalMessage, StreamChat, Channel as StreamChatChannel, Thread } from 'stream-chat';
+import type {
+  AlsoSentToChannelHeaderPressPayload,
+  MessageActionsParams,
+} from 'stream-chat-react-native';
 import {
   AITypingIndicatorView,
-  AlsoSentToChannelHeaderPressPayload,
   Channel,
   ChannelAvatar,
   DEFAULT_HIGHLIGHT_DURATION,
-  MessageActionsParams,
   MessageComposer,
   MessageFlashList,
   MessageList,
   PortalWhileClosingView,
   useAttachmentPickerContext,
   useChannelPreviewDisplayName,
+  useSettledWSConnectionHealth,
   useTheme,
   useTranslationContext,
-  useSettledWSConnectionHealth,
 } from 'stream-chat-react-native';
 
 import { MessageInfoBottomSheet } from '../components/MessageInfoBottomSheet.tsx';

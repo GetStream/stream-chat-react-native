@@ -1,23 +1,13 @@
 import React, { useCallback, useMemo, useState } from 'react';
 
-import {
-  BlurEvent,
-  FocusEvent,
-  I18nManager,
-  StyleProp,
-  StyleSheet,
-  Text,
-  TextInput,
-  TextInputProps,
-  View,
-  ViewStyle,
-} from 'react-native';
+import type { BlurEvent, FocusEvent, StyleProp, TextInputProps, ViewStyle } from 'react-native';
+import { I18nManager, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { useTheme } from '../../../contexts';
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { primitives } from '../../../theme';
 import type { TextInputRef } from '../../../types/react-native-compat';
-import { IconRenderer } from '../Button';
+import type { IconRenderer } from '../Button';
 
 const inputAccessibilityStates = {
   disabled: { disabled: true, selected: false },

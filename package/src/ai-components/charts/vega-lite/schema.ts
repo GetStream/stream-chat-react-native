@@ -61,7 +61,6 @@ const normalizeMarkName = (m: unknown): string | undefined => {
   return undefined;
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped JSON input, validated by the zod schema below
 const deriveMarkName = (o: any): string | undefined => {
   // spec.mark (string or MarkDef)
   const direct = normalizeMarkName(o?.mark);
@@ -81,11 +80,10 @@ const DRAWN_MARKS = new Set<string>(MarkName.options);
 // A layered chart keeps its encoding, and often its data, in its layers: it is drawn as the first
 // layer that draws data the way this renders, with the chart's data when the layer has none.
 // Other layers, such as a rule marking a threshold or text labels, are left out.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped JSON input, validated by the zod schema below
+
 const withPrimaryLayer = (o: any) => {
   if (o?.encoding || !Array.isArray(o?.layer)) return o;
   const layer = o.layer.find(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- an untyped layer of the input
     (each: any) => each?.encoding && DRAWN_MARKS.has(normalizeMarkName(each.mark) ?? ''),
   );
   return layer
@@ -98,7 +96,6 @@ export const VegaLiteCore = z.discriminatedUnion('type', [VL_XY, VL_PIE]);
 // Injects `type` (`pie` for an `arc` mark or a `theta` encoding, else `xy`), `archetype` and
 // `markName`, then validates against the discriminated union.
 export const VegaLiteSchema = z.preprocess((raw) => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped JSON input, validated by the zod schema below
   const o: any = withPrimaryLayer(raw ?? {});
   const markName = deriveMarkName(o);
   const hasTheta = !!o?.encoding?.theta;

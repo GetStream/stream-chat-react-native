@@ -1,4 +1,5 @@
-import React, { type ComponentType, type ReactNode, useEffect, useMemo, useRef } from 'react';
+import type React from 'react';
+import { type ComponentType, type ReactNode, useEffect, useMemo, useRef } from 'react';
 import { Platform, StyleSheet, TextInput, View } from 'react-native';
 
 import Animated, { FadeIn, FadeOut, LinearTransition } from 'react-native-reanimated';

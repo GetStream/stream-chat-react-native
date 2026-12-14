@@ -1,4 +1,5 @@
-import React, { useCallback, useContext, useEffect, useLayoutEffect, useState } from 'react';
+import type React from 'react';
+import { useCallback, useContext, useEffect, useLayoutEffect, useState } from 'react';
 
 import { Pressable, StyleSheet, View } from 'react-native';
 

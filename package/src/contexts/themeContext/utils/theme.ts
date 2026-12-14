@@ -7,7 +7,7 @@ import {
 } from 'react-native';
 
 import type { IconProps } from '../../../icons/utils/base';
-import { primitives, lightSemantics, darkSemantics } from '../../../theme';
+import { darkSemantics, lightSemantics, primitives } from '../../../theme';
 
 export const DEFAULT_STATUS_ICON_SIZE = 16;
 // TODO: Handle this better later depending on the size of the avatar used

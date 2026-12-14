@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { EditingAuditState, MessageComposerState } from 'stream-chat';

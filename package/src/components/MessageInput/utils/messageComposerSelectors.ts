@@ -1,4 +1,4 @@
-import { MessageComposerState, TextComposerState } from 'stream-chat';
+import type { MessageComposerState, TextComposerState } from 'stream-chat';
 
 export const textComposerStateSelector = (state: TextComposerState) => ({
   command: state.command,

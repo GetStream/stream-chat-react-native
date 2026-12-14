@@ -1,10 +1,10 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { ChannelConfig, LocalMessage, MessageResponse } from 'stream-chat';
+import type { ChannelConfig, LocalMessage, MessageResponse } from 'stream-chat';
 
-import { ChannelPreviewProps } from './ChannelPreview';
+import type { ChannelPreviewProps } from './ChannelPreview';
 
 import { useA11yLabel } from '../../a11y/hooks/useA11yLabel';
 import { useChatContext } from '../../contexts/chatContext/ChatContext';

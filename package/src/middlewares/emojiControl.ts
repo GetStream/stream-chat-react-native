@@ -15,7 +15,7 @@ import {
   replaceWordWithEntity,
 } from 'stream-chat';
 
-import { Emoji, EmojiSearchIndex } from '../types/types';
+import type { Emoji, EmojiSearchIndex } from '../types/types';
 
 export type EmojiSuggestion<T extends Emoji = Emoji> = TextComposerSuggestion<T>;
 

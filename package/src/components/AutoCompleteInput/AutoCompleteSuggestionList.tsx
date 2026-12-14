@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { FlatList } from 'react-native-gesture-handler';
@@ -6,7 +6,7 @@ import { FlatList } from 'react-native-gesture-handler';
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { SearchSourceState, TextComposerState, TextComposerSuggestion } from 'stream-chat';
+import type { SearchSourceState, TextComposerState, TextComposerSuggestion } from 'stream-chat';
 
 import { useA11yLabel } from '../../a11y/hooks/useA11yLabel';
 import { useAnnounceOnShow } from '../../a11y/hooks/useAnnounceOnShow';

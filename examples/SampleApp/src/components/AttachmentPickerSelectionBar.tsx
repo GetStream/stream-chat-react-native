@@ -1,15 +1,15 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import {
   AttachmentTypePickerButton,
-  useAttachmentPickerState,
   CameraPickerButton,
   CommandsPickerButton,
   FilePickerButton,
   MediaPickerButton,
   PollPickerButton,
   useAttachmentPickerContext,
+  useAttachmentPickerState,
   useStableCallback,
   useTheme,
 } from 'stream-chat-react-native';

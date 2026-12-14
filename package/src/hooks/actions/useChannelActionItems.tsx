@@ -1,16 +1,13 @@
-import React, { useMemo } from 'react';
+import type React from 'react';
+import { useMemo } from 'react';
 import { Alert } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { BlockedUsersState, Channel } from 'stream-chat';
 
 import type { ActionItem } from './types';
-import {
-  ChannelActionHandler,
-  ChannelActions,
-  getOtherUserInDirectChannel,
-  useChannelActions,
-} from './useChannelActions';
+import type { ChannelActionHandler, ChannelActions } from './useChannelActions';
+import { getOtherUserInDirectChannel, useChannelActions } from './useChannelActions';
 
 import { useIsChannelMuted } from '../../components/ChannelPreview/hooks/useIsChannelMuted';
 import { useUserMuteActive } from '../../components/Message/hooks/useUserMuteActive';
@@ -18,7 +15,7 @@ import { useTheme, useTranslationContext } from '../../contexts';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import type { IconsMap } from '../../contexts/componentsContext/defaultComponents';
 import type { TranslationContextValue } from '../../contexts/translationContext/TranslationContext';
-import { IconProps } from '../../icons';
+import type { IconProps } from '../../icons';
 import { useChannelMembershipState } from '../useChannelMembershipState';
 import { useIsDirectChat } from '../useIsDirectChat';
 

@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react-native';
 
 import type { Channel as ChannelType, LocalMessage, StreamChat } from 'stream-chat';

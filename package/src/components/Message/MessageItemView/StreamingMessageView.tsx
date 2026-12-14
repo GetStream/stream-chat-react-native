@@ -1,6 +1,5 @@
-import React from 'react';
-
-import { MessageTextContainer, MessageTextContainerProps } from './MessageTextContainer';
+import type { MessageTextContainerProps } from './MessageTextContainer';
+import { MessageTextContainer } from './MessageTextContainer';
 
 import { useMessageContext } from '../../../contexts';
 

@@ -1,12 +1,11 @@
-import React from 'react';
-
 import type { Channel } from 'stream-chat';
 
 import { ChannelSwipableWrapper } from './ChannelSwipableWrapper';
 import { useChannelPreviewData } from './hooks/useChannelPreviewData';
 
 import { useChannelsContext } from '../../contexts/channelsContext/ChannelsContext';
-import { ChatContextValue, useChatContext } from '../../contexts/chatContext/ChatContext';
+import type { ChatContextValue } from '../../contexts/chatContext/ChatContext';
+import { useChatContext } from '../../contexts/chatContext/ChatContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useTranslatedMessage } from '../../hooks/useTranslatedMessage';
 

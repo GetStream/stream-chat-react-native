@@ -1,12 +1,14 @@
-import React, { useCallback, useMemo } from 'react';
-import { StyleSheet, ViewStyle } from 'react-native';
-import Animated, { AnimatedStyle } from 'react-native-reanimated';
+import { useCallback, useMemo } from 'react';
+import type { ViewStyle } from 'react-native';
+import { StyleSheet } from 'react-native';
+import type { AnimatedStyle } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 
 import { useA11yLabel } from '../../../a11y/hooks/useA11yLabel';
 import { useImageGalleryContext } from '../../../contexts/imageGalleryContext/ImageGalleryContext';
-import { ImageGalleryState } from '../../../state-store/image-gallery-state-store';
+import type { ImageGalleryState } from '../../../state-store/image-gallery-state-store';
 
 const a11ySelector = (state: ImageGalleryState) => ({
   assets: state.assets,

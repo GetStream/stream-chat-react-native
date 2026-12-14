@@ -15,18 +15,17 @@ import { useStateStore } from '@stream-io/state-store/react-bindings';
 import { useA11yLabel } from '../../../../a11y/hooks/useA11yLabel';
 import { useActiveAudioPlayer } from '../../../../contexts/audioPlayerContext/AudioPlayerContext';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
-import {
-  MessageInputContextValue,
-  useMessageInputContext,
-} from '../../../../contexts/messageInputContext/MessageInputContext';
+import type { MessageInputContextValue } from '../../../../contexts/messageInputContext/MessageInputContext';
+import { useMessageInputContext } from '../../../../contexts/messageInputContext/MessageInputContext';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../../../contexts/translationContext/TranslationContext';
 import { useStableCallback } from '../../../../hooks';
 import { NativeHandlers } from '../../../../native';
-import { AudioRecorderManagerState } from '../../../../state-store/audio-recorder-manager';
+import type { AudioRecorderManagerState } from '../../../../state-store/audio-recorder-manager';
 import { primitives } from '../../../../theme';
 import { useNotificationApi } from '../../../Notifications';
-import { ButtonStylesConfig, useButtonStyles } from '../../../ui/Button/hooks/useButtonStyles';
+import type { ButtonStylesConfig } from '../../../ui/Button/hooks/useButtonStyles';
+import { useButtonStyles } from '../../../ui/Button/hooks/useButtonStyles';
 import { useMicPositionContext } from '../../contexts/MicPositionContext';
 
 export type AudioRecordingButtonPropsWithContext = Pick<

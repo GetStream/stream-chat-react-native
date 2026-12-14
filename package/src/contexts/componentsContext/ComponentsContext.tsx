@@ -1,4 +1,9 @@
-import React, { PropsWithChildren, useContext, useMemo } from 'react';
+import type { PropsWithChildren } from 'react';
+import React, { useContext, useMemo } from 'react';
+
+// Type-only: erased at build time, so this does not reintroduce the runtime cycle that
+// `getDefaults()` breaks by `require`-ing `defaultComponents` lazily.
+import type { DEFAULT_COMPONENTS, IconsMap, OptionalComponentOverrides } from './defaultComponents';
 
 /**
  * The overridable UI components, derived from `DEFAULT_COMPONENTS` in `defaultComponents.ts`, so a
@@ -6,12 +11,9 @@ import React, { PropsWithChildren, useContext, useMemo } from 'react';
  *
  * `icons` is a partial map: overriding one icon keeps the other defaults.
  */
-export type ComponentOverrides = Omit<
-  Partial<(typeof import('./defaultComponents'))['DEFAULT_COMPONENTS']>,
-  'icons'
-> &
-  import('./defaultComponents').OptionalComponentOverrides & {
-    icons?: Partial<import('./defaultComponents').IconsMap>;
+export type ComponentOverrides = Omit<Partial<typeof DEFAULT_COMPONENTS>, 'icons'> &
+  OptionalComponentOverrides & {
+    icons?: Partial<IconsMap>;
   };
 
 /**
@@ -19,7 +21,7 @@ export type ComponentOverrides = Omit<
  * defined, including each entry of `icons`.
  */
 export type ResolvedComponents = Required<Omit<ComponentOverrides, 'icons'>> & {
-  icons: import('./defaultComponents').IconsMap;
+  icons: IconsMap;
 };
 
 // `undefined` means no `WithComponents` above, and the defaults apply.

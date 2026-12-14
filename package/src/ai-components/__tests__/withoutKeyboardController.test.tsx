@@ -1,10 +1,9 @@
-import React from 'react';
 import { Keyboard, Text } from 'react-native';
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { ComposerView, sheetStore, sheetStoreApi, StreamTheme } from '../index';
-import { dismissKeyboard, KeyboardStickyView, keyboardHeight } from '../internal/keyboard';
+import { dismissKeyboard, keyboardHeight, KeyboardStickyView } from '../internal/keyboard';
 
 jest.mock('react-native-keyboard-controller', () => {
   throw new Error("Cannot find module 'react-native-keyboard-controller'");

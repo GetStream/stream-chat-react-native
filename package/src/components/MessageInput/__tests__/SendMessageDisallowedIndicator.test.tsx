@@ -1,4 +1,4 @@
-import React, { ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 
 import { Alert } from 'react-native';
 
@@ -185,7 +185,6 @@ describe('SendMessageDisallowedIndicator', () => {
           own_capabilities: channel.data!.own_capabilities!.filter(
             (capability: string) => capability !== 'send-message',
           ),
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } as any,
         cid: channel.cid,
         created_at: convertDateToTimestamp(),

@@ -1,6 +1,6 @@
-import { DraftMessage, MessageLabel } from 'stream-chat';
+import type { DraftMessage, MessageLabel } from 'stream-chat';
 
-import { TableRow } from '../types';
+import type { TableRow } from '../types';
 
 export const mapDraftMessageToStorable = ({
   draftMessage,

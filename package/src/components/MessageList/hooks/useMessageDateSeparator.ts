@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { LocalMessage } from 'stream-chat';
+import type { LocalMessage } from 'stream-chat';
 import { nsToDate } from 'stream-chat';
 
 export const getDateSeparatorValue = ({

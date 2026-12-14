@@ -1,8 +1,8 @@
-import React from 'react';
+import type React from 'react';
 import Svg, { Path } from 'react-native-svg';
 
 import { useLegacyColors } from '../theme/useLegacyColors';
-import { IconProps } from '../utils/base';
+import type { IconProps } from '../utils/base';
 
 export const Close: React.FC<IconProps> = ({ fill, height = 24, pathFill, stroke, width = 24 }) => {
   const { black } = useLegacyColors();

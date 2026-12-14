@@ -1,4 +1,4 @@
-import React, { ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 
 import { ActivityIndicator } from 'react-native';
 

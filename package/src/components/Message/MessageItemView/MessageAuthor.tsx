@@ -1,12 +1,11 @@
 import React from 'react';
 import { View } from 'react-native';
 
-import {
-  MessageContextValue,
-  useMessageContext,
-} from '../../../contexts/messageContext/MessageContext';
+import type { MessageContextValue } from '../../../contexts/messageContext/MessageContext';
+import { useMessageContext } from '../../../contexts/messageContext/MessageContext';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
-import { AvatarProps, UserAvatar } from '../../ui';
+import type { AvatarProps } from '../../ui';
+import { UserAvatar } from '../../ui';
 import { avatarSizes } from '../../ui/Avatar/constants';
 
 export type MessageAuthorPropsWithContext = Pick<

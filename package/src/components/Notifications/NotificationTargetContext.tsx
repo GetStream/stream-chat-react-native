@@ -1,4 +1,5 @@
-import React, { createContext, PropsWithChildren, useContext, useMemo } from 'react';
+import type { PropsWithChildren } from 'react';
+import { createContext, useContext, useMemo } from 'react';
 
 import type { NotificationTarget, NotificationTargetPanel } from './notificationTarget';
 

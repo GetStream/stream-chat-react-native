@@ -1,11 +1,13 @@
-import {
-  createNativeMultipartUpload,
-  createNativeMultipartUploader,
+import type {
   NativeMultipartAbortSignal,
+  NativeMultipartUploaderModule,
   NativeMultipartUploadEventEmitter,
   NativeMultipartUploadNativeResponse,
   NativeMultipartUploadProgressEvent,
-  NativeMultipartUploaderModule,
+} from '../nativeMultipartUpload';
+import {
+  createNativeMultipartUpload,
+  createNativeMultipartUploader,
 } from '../nativeMultipartUpload';
 
 const progressEventName = 'streamMultipartUploadProgress';

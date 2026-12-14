@@ -1,7 +1,7 @@
 import { mapStorableToTask } from '../mappers/mapStorableToTask';
 import { createSelectQuery } from '../sqlite-utils/createSelectQuery';
 import { SqliteClient } from '../SqliteClient';
-import { TableRowJoinedUser } from '../types';
+import type { TableRowJoinedUser } from '../types';
 
 export const getPendingTasks = async (conditions: { messageId?: string } = {}) => {
   const query = createSelectQuery('pendingTasks', ['*'], conditions, {

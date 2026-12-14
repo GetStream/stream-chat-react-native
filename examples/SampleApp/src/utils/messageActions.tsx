@@ -1,14 +1,16 @@
 // import React from 'react';
 // import { Alert } from 'react-native';
-import { LocalMessage, StreamChat } from 'stream-chat';
+import type { LocalMessage, StreamChat } from 'stream-chat';
 import {
-  Colors,
   messageActions,
-  MessageActionsParams,
-  TranslationContextValue,
   // Bell,
 } from 'stream-chat-react-native';
-import { Theme } from 'stream-chat-react-native';
+import type {
+  Colors,
+  MessageActionsParams,
+  TranslationContextValue,
+} from 'stream-chat-react-native';
+import type { Theme } from 'stream-chat-react-native';
 
 export function channelMessageActions({
   params,

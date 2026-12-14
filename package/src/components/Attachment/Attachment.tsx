@@ -3,6 +3,7 @@ import React, { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 
 import {
+  type Attachment as AttachmentType,
   getAttachmentPreviewUrl,
   isAudioAttachment,
   isFileAttachment,
@@ -12,7 +13,6 @@ import {
   isVoiceRecordingAttachment,
   resolveAttachmentFullByteSize,
   VOICE_TRANSCRIPT_STATUS,
-  type Attachment as AttachmentType,
 } from 'stream-chat';
 
 import type { AudioAttachmentProps } from './Audio/AudioAttachment';
@@ -25,14 +25,10 @@ import { AttachmentFileUploadProgressIndicator } from '../../components/Attachme
 
 import { useTheme } from '../../contexts';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
-import {
-  MessageContextValue,
-  useMessageContext,
-} from '../../contexts/messageContext/MessageContext';
-import {
-  MessagesContextValue,
-  useMessagesContext,
-} from '../../contexts/messagesContext/MessagesContext';
+import type { MessageContextValue } from '../../contexts/messageContext/MessageContext';
+import { useMessageContext } from '../../contexts/messageContext/MessageContext';
+import type { MessagesContextValue } from '../../contexts/messagesContext/MessagesContext';
+import { useMessagesContext } from '../../contexts/messagesContext/MessagesContext';
 import { usePendingAttachmentUpload } from '../../hooks/usePendingAttachmentUpload';
 import { isSoundPackageAvailable, isVideoPlayerAvailable } from '../../native';
 

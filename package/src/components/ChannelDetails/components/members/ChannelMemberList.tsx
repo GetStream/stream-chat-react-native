@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, type FlatListProps, StyleSheet, View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
@@ -25,7 +25,8 @@ import { useNotificationApi } from '../../../Notifications/hooks/useNotification
 import { NotificationList } from '../../../Notifications/NotificationList';
 import { NotificationTargetProvider } from '../../../Notifications/NotificationTargetContext';
 import { EmptySearchResult } from '../../../UIComponents/EmptySearchResult';
-import { SearchInput, SearchInputProps } from '../../../UIComponents/SearchInput';
+import type { SearchInputProps } from '../../../UIComponents/SearchInput';
+import { SearchInput } from '../../../UIComponents/SearchInput';
 
 const keyExtractor = (member: ChannelMemberResponse) => member.user?.id ?? member.user_id ?? '';
 

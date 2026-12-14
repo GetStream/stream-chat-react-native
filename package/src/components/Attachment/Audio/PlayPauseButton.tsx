@@ -1,5 +1,6 @@
-import React, { useMemo } from 'react';
-import { Pressable, PressableProps, StyleProp, StyleSheet, ViewStyle } from 'react-native';
+import { useMemo } from 'react';
+import type { PressableProps, StyleProp, ViewStyle } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 import { useTheme } from '../../../contexts';
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';

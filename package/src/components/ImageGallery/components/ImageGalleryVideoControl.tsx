@@ -9,8 +9,8 @@ import { useComponentsContext } from '../../../contexts/componentsContext/Compon
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
 
 import { useStableCallback } from '../../../hooks/useStableCallback';
-import { IconProps } from '../../../icons/utils/base';
-import { VideoPlayerState } from '../../../state-store/video-player';
+import type { IconProps } from '../../../icons/utils/base';
+import type { VideoPlayerState } from '../../../state-store/video-player';
 import { primitives } from '../../../theme';
 import { getDurationLabelFromDuration } from '../../../utils/utils';
 import { ProgressControl } from '../../ProgressControl/ProgressControl';

@@ -7,7 +7,6 @@ export const TextUI = ({ children, styles, state }: MarkdownComponentProps) => {
   // Text in a heading or inline code takes that one's size rather than the body's.
   const usesBodySize = !state.withinHeading && !state.withinInlineCode;
   const textStyle = useMemo(() => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- left out to inherit the wrapper's size
     const { fontSize, lineHeight, ...unsized } = StyleSheet.flatten(styles.text) ?? {};
     const style = [usesBodySize ? styles.text : unsized, state.style];
 

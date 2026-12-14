@@ -1,4 +1,4 @@
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import { Text } from 'react-native';
 
 import { render, screen } from '@testing-library/react-native';

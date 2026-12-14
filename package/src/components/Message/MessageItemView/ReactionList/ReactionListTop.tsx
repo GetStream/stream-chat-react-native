@@ -1,16 +1,12 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useTheme } from '../../../../contexts';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
-import {
-  MessageContextValue,
-  useMessageContext,
-} from '../../../../contexts/messageContext/MessageContext';
-import {
-  MessagesContextValue,
-  useMessagesContext,
-} from '../../../../contexts/messagesContext/MessagesContext';
+import type { MessageContextValue } from '../../../../contexts/messageContext/MessageContext';
+import { useMessageContext } from '../../../../contexts/messageContext/MessageContext';
+import type { MessagesContextValue } from '../../../../contexts/messagesContext/MessagesContext';
+import { useMessagesContext } from '../../../../contexts/messagesContext/MessagesContext';
 
 import { primitives } from '../../../../theme';
 

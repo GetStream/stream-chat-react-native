@@ -1,4 +1,5 @@
-import React, { PropsWithChildren, useContext, useState } from 'react';
+import type { PropsWithChildren } from 'react';
+import React, { useContext, useState } from 'react';
 
 import { StateStore } from '@stream-io/state-store';
 

@@ -1,5 +1,5 @@
-import React from 'react';
-import Svg, { Path, PathProps, SvgProps } from 'react-native-svg';
+import type { PathProps, SvgProps } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 
 export type IconProps = Partial<SvgProps> &
   Omit<RootPathProps, 'd'> & {

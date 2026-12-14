@@ -1,4 +1,4 @@
-import { Channel } from 'stream-chat';
+import type { Channel } from 'stream-chat';
 
 import { getOtherUserInDirectChannel } from './actions/useChannelActions';
 

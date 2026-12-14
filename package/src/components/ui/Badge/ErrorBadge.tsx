@@ -1,5 +1,6 @@
-import React, { useMemo } from 'react';
-import { StyleProp, StyleSheet, View, ViewProps, ViewStyle } from 'react-native';
+import { useMemo } from 'react';
+import type { StyleProp, ViewProps, ViewStyle } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';

@@ -1,12 +1,4 @@
-import React, {
-  memo,
-  type ReactNode,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { memo, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   I18nManager,
   type NativeScrollEvent,
@@ -329,6 +321,7 @@ export const AIReasoning = ({
     setShownStep(stepKey);
     setChoice(null);
     setOpen(opensFirst());
+    // eslint-disable-next-line react-hooks/purity -- TODO(js-config): `Date.now()` is read during render
     setThinkingSince(since ?? Date.now());
     setThoughtFor(undefined);
     setShowsFinished(showsWhenFinished());

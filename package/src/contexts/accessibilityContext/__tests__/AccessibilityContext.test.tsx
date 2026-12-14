@@ -1,12 +1,11 @@
-import React from 'react';
+import type React from 'react';
 
 import { render, renderHook } from '@testing-library/react-native';
 
+import type { AccessibilityConfig, ResolvedAccessibilityConfig } from '../AccessibilityContext';
 import {
-  AccessibilityConfig,
-  AccessibilityProvider,
-  ResolvedAccessibilityConfig,
   accessibilityContextDefaultValue,
+  AccessibilityProvider,
   useAccessibilityContext,
 } from '../AccessibilityContext';
 

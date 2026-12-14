@@ -1,6 +1,7 @@
 import { PixelRatio } from 'react-native';
 
-import { getResizedImageUrl, GetResizedImageUrlParams } from '../getResizedImageUrl';
+import type { GetResizedImageUrlParams } from '../getResizedImageUrl';
+import { getResizedImageUrl } from '../getResizedImageUrl';
 
 const TEST_URL_1 =
   'http://us-east.stream-io-cdn.com/blah?sig=34k23n4k23nk423&oh=300&ow=200&h=*&w=*&resize=*';

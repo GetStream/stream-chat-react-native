@@ -1,14 +1,13 @@
 import { useMemo } from 'react';
 
+import type { Attachment, VoiceRecordingAttachment } from 'stream-chat';
 import {
-  Attachment,
-  isImageAttachment,
   isAudioAttachment,
-  isGiphyAttachment,
-  isVideoAttachment,
   isFileAttachment,
+  isGiphyAttachment,
+  isImageAttachment,
+  isVideoAttachment,
   isVoiceRecordingAttachment,
-  VoiceRecordingAttachment,
 } from 'stream-chat';
 
 type GroupedAttachments = {

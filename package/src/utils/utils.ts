@@ -4,8 +4,8 @@ import dayjs from 'dayjs';
 import EmojiRegex from 'emoji-regex';
 import type { AttachmentLoadingState, LocalMessage, MessageResponse } from 'stream-chat';
 
-import { IconProps } from '../../src/icons/utils/base';
-import { ValueOf } from '../types/types';
+import type { IconProps } from '../../src/icons/utils/base';
+import type { ValueOf } from '../types/types';
 
 export type ReactionData = {
   Icon: React.ComponentType<IconProps>;
@@ -144,7 +144,7 @@ export const hasOnlyEmojis = (text: string) => {
     return (
       emojiOnlyString.length !== 0 && emojiOnlyString.length === originalTextWithNoSpaces.length
     );
-  } catch (e) {
+  } catch {
     return false;
   }
 };

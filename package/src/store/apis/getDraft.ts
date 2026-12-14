@@ -4,7 +4,7 @@ import { selectMessageForId } from './queries/selectMessageById';
 import { mapStorableToDraft } from '../mappers/mapStorableToDraft';
 import { createSelectQuery } from '../sqlite-utils/createSelectQuery';
 import { SqliteClient } from '../SqliteClient';
-import { TableRow } from '../types';
+import type { TableRow } from '../types';
 
 export const getDraft = async ({
   cid,

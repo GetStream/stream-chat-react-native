@@ -6,14 +6,10 @@ import type { Attachment } from 'stream-chat';
 import { GiphyImage } from './GiphyImage';
 
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
-import {
-  MessageContextValue,
-  useMessageContext,
-} from '../../../contexts/messageContext/MessageContext';
-import {
-  MessagesContextValue,
-  useMessagesContext,
-} from '../../../contexts/messagesContext/MessagesContext';
+import type { MessageContextValue } from '../../../contexts/messageContext/MessageContext';
+import { useMessageContext } from '../../../contexts/messageContext/MessageContext';
+import type { MessagesContextValue } from '../../../contexts/messagesContext/MessagesContext';
+import { useMessagesContext } from '../../../contexts/messagesContext/MessagesContext';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
 

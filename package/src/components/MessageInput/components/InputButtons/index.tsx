@@ -9,13 +9,11 @@ import Animated, {
   ZoomOut,
 } from 'react-native-reanimated';
 
-import { OwnCapabilitiesContextValue } from '../../../../contexts';
+import type { OwnCapabilitiesContextValue } from '../../../../contexts';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
 import { useActiveCommand } from '../../../../contexts/messageInputContext/hooks/useActiveCommand';
-import {
-  MessageInputContextValue,
-  useMessageInputContext,
-} from '../../../../contexts/messageInputContext/MessageInputContext';
+import type { MessageInputContextValue } from '../../../../contexts/messageInputContext/MessageInputContext';
+import { useMessageInputContext } from '../../../../contexts/messageInputContext/MessageInputContext';
 import { useOwnCapabilitiesContext } from '../../../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { useAttachmentPickerState } from '../../../../hooks/useAttachmentPickerState';

@@ -1,4 +1,4 @@
-import React, { type ReactElement } from 'react';
+import { type ReactElement } from 'react';
 import { I18nManager, Text } from 'react-native';
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';

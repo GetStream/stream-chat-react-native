@@ -1,7 +1,5 @@
-import {
-  MessageContextValue,
-  useMessageContext,
-} from '../../../contexts/messageContext/MessageContext';
+import type { MessageContextValue } from '../../../contexts/messageContext/MessageContext';
+import { useMessageContext } from '../../../contexts/messageContext/MessageContext';
 
 import { MessageStatusTypes } from '../../../utils/utils';
 

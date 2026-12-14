@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-import { FlatListProps } from 'react-native';
+import { useRef } from 'react';
+import type { FlatListProps } from 'react-native';
 
 import { FlatList } from 'react-native-gesture-handler';
 import { runOnJS, useAnimatedReaction } from 'react-native-reanimated';

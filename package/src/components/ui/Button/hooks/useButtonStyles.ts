@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import { ColorValue } from 'react-native';
+import type { ColorValue } from 'react-native';
 
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
-import { ButtonProps } from '../Button';
+import type { ButtonProps } from '../Button';
 
 export type ButtonStyleCategory =
   | 'primarySolid'

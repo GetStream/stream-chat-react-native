@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { PerfText } from '../../components';
 import { flattenRowsToTextAndColorRanges } from '../utils';
 

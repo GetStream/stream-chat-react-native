@@ -1,4 +1,5 @@
-import React, { PropsWithChildren, useContext, useMemo, useState } from 'react';
+import type { PropsWithChildren } from 'react';
+import React, { useContext, useMemo, useState } from 'react';
 
 import { NotificationTargetProvider } from '../../components/Notifications/NotificationTargetContext';
 import { useChannelActions } from '../../hooks/actions/useChannelActions';

@@ -1,5 +1,7 @@
-import React, { useMemo } from 'react';
-import { StyleProp, StyleSheet, Text, TextStyle, View } from 'react-native';
+import type React from 'react';
+import { useMemo } from 'react';
+import type { StyleProp, TextStyle } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { Pressable } from 'react-native-gesture-handler';
 

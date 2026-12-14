@@ -247,6 +247,7 @@ describe('parseMessageParts', () => {
     expect(signInWithUrl('https://user@router.example.com/launch')).toBeDefined();
     expect(signInWithUrl('https://')).toBeUndefined();
     expect(signInWithUrl('https:///launch')).toBeUndefined();
+    // eslint-disable-next-line no-script-url -- asserts that a script URL is rejected
     expect(signInWithUrl('javascript:alert(1)')).toBeUndefined();
     expect(signInWithUrl('router.example.com/launch')).toBeUndefined();
   });

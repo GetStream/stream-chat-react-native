@@ -1,14 +1,10 @@
-import React from 'react';
-
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
 
-import {
-  ImageGalleryContext,
-  ImageGalleryContextValue,
-} from '../../../../contexts/imageGalleryContext/ImageGalleryContext';
+import type { ImageGalleryContextValue } from '../../../../contexts/imageGalleryContext/ImageGalleryContext';
+import { ImageGalleryContext } from '../../../../contexts/imageGalleryContext/ImageGalleryContext';
 import { ThemeProvider } from '../../../../contexts/themeContext/ThemeContext';
 import { defaultTheme } from '../../../../contexts/themeContext/utils/theme';
 import { ImageGalleryStateStore } from '../../../../state-store/image-gallery-state-store';

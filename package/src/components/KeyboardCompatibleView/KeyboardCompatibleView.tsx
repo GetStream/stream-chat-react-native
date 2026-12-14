@@ -1,17 +1,19 @@
 import React from 'react';
-import {
-  AccessibilityInfo,
-  AppState,
+import type {
   AppStateStatus,
-  Dimensions,
   EmitterSubscription,
-  Keyboard,
   KeyboardAvoidingViewProps,
   KeyboardEvent,
   KeyboardMetrics,
   LayoutChangeEvent,
   LayoutRectangle,
   NativeEventSubscription,
+} from 'react-native';
+import {
+  AccessibilityInfo,
+  AppState,
+  Dimensions,
+  Keyboard,
   Platform,
   StatusBar,
   StyleSheet,
@@ -257,14 +259,14 @@ export class KeyboardCompatibleView extends React.Component<
     });
   };
 
-  componentDidUpdate(_: KeyboardAvoidingViewProps, prevState: State): void {
+  override componentDidUpdate(_: KeyboardAvoidingViewProps, prevState: State): void {
     const enabled = this.props.enabled ?? true;
     if (enabled && this._bottom !== prevState.bottom) {
       this.setState({ bottom: this._bottom });
     }
   }
 
-  componentDidMount() {
+  override componentDidMount() {
     if (!Keyboard.isVisible()) {
       this._keyboardEvent = null;
       this._setBottom(0);
@@ -274,14 +276,14 @@ export class KeyboardCompatibleView extends React.Component<
     this.setKeyboardListeners();
   }
 
-  componentWillUnmount() {
+  override componentWillUnmount() {
     // `removeEventListener` fallback for RN versions whose subscription has no `remove()`.
     if (this._appStateSubscription?.remove) {
       this._appStateSubscription?.remove();
     }
-    // @ts-ignore
+    // @ts-expect-error -- `removeEventListener` is gone from the RN types
     else if (AppState.removeEventListener) {
-      // @ts-ignore
+      // @ts-expect-error -- `removeEventListener` is gone from the RN types
       AppState.removeEventListener('change', this._handleAppStateChange);
     }
     this.unsetKeyboardListeners();
@@ -289,7 +291,7 @@ export class KeyboardCompatibleView extends React.Component<
 
   keyboardContextValue = { dismissKeyboard: this.dismissKeyboard };
 
-  render() {
+  override render() {
     const { behavior, children, contentContainerStyle, enabled, style, ...props } = this.props;
     const bottomHeight = enabled ? this.state.bottom : 0;
     switch (behavior) {

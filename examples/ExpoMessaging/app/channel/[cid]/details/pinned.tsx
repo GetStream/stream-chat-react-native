@@ -1,12 +1,12 @@
-import React, { useCallback, useContext } from 'react';
+import { useCallback, useContext } from 'react';
 import { Pressable } from 'react-native';
 
 import { Stack, useRouter } from 'expo-router';
 
+import type { PinnedMessageItemProps } from 'stream-chat-expo';
 import {
   ChannelDetailsContextProvider,
   PinnedMessageItem,
-  PinnedMessageItemProps,
   PinnedMessageList,
   useTheme,
   WithComponents,

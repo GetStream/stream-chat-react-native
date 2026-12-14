@@ -1,9 +1,6 @@
 import type { Emoji } from '../../types/types';
-import {
-  createTextComposerEmojiMiddleware,
-  EmojiMiddleware,
-  EmojiSuggestion,
-} from '../emojiControl';
+import type { EmojiMiddleware, EmojiSuggestion } from '../emojiControl';
+import { createTextComposerEmojiMiddleware } from '../emojiControl';
 
 type OnChangeParams = Parameters<EmojiMiddleware['handlers']['onChange']>[0];
 

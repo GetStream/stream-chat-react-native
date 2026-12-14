@@ -1,8 +1,8 @@
-import React from 'react';
+import type React from 'react';
 import Svg, { Path } from 'react-native-svg';
 
 import { useLegacyColors } from '../theme/useLegacyColors';
-import { IconProps } from '../utils/base';
+import type { IconProps } from '../utils/base';
 
 export const MentionsTab: React.FC<IconProps> = ({ active, height = 24, width = 24 }) => {
   const { black, grey } = useLegacyColors();

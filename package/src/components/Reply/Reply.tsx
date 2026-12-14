@@ -1,24 +1,14 @@
 import React, { useContext, useMemo } from 'react';
-import {
-  I18nManager,
-  Image,
-  ImageProps,
-  Platform,
-  StyleSheet,
-  Text,
-  TextStyle,
-  View,
-  ViewStyle,
-} from 'react-native';
+import type { ImageProps, TextStyle, ViewStyle } from 'react-native';
+import { I18nManager, Image, Platform, StyleSheet, Text, View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
+import type { LocalMessage, MessageComposerState } from 'stream-chat';
 import {
   getAttachmentPreviewUrl,
   isFileAttachment,
   isImageAttachment,
   isVideoAttachment,
-  LocalMessage,
-  MessageComposerState,
 } from 'stream-chat';
 
 import { ReplyMessageView } from './ReplyMessageView';
@@ -30,10 +20,8 @@ import {
   MessageComposerContext,
   type MessageComposerContextValue,
 } from '../../contexts/messageComposerContext/MessageComposerContext';
-import {
-  MessageContextValue,
-  useMessageContext,
-} from '../../contexts/messageContext/MessageContext';
+import type { MessageContextValue } from '../../contexts/messageContext/MessageContext';
+import { useMessageContext } from '../../contexts/messageContext/MessageContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
 import { primitives } from '../../theme';

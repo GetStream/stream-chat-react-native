@@ -1,4 +1,4 @@
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 
 import { act, cleanup, render, renderHook } from '@testing-library/react-native';
 import type { Channel, LocalMessage, StreamChat } from 'stream-chat';

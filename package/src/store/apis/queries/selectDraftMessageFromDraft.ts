@@ -1,6 +1,6 @@
 import { tables } from '../../schema';
 import { SqliteClient } from '../../SqliteClient';
-import { TableRowJoinedDraftMessage } from '../../types';
+import type { TableRowJoinedDraftMessage } from '../../types';
 
 export const selectDraftMessageFromDraft = async ({
   cid,

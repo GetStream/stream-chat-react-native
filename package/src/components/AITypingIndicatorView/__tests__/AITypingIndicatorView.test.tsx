@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 import { render } from '@testing-library/react-native';
 import type { Channel } from 'stream-chat';

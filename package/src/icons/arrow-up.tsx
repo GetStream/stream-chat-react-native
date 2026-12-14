@@ -1,7 +1,6 @@
-import React from 'react';
 import Svg, { Path } from 'react-native-svg';
 
-import { IconProps } from './utils/base';
+import type { IconProps } from './utils/base';
 
 export const ArrowUp = ({ height, size, width, ...rest }: IconProps) => (
   <Svg height={height ?? size} viewBox={'0 0 20 20'} fill='none' width={width ?? size}>

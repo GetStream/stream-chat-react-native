@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { cleanup, render, screen, userEvent, waitFor } from '@testing-library/react-native';
 
 import { ThemeProvider } from '../../../../contexts/themeContext/ThemeContext';

@@ -1,11 +1,14 @@
-import React, { RefObject, useMemo, useRef } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import type { RefObject } from 'react';
+import type React from 'react';
+import { useMemo, useRef } from 'react';
+import type { FlatList } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useScrollToTop } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { MessageResponse } from 'stream-chat';
+import type { MessageResponse } from 'stream-chat';
 import { useTheme } from 'stream-chat-react-native';
 
 import { ChatScreenHeader } from '../components/ChatScreenHeader';

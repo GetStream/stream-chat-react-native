@@ -1,4 +1,5 @@
-import { Attachment, FileReference, isLocalUploadAttachment, LocalAttachment } from 'stream-chat';
+import type { Attachment, FileReference, LocalAttachment } from 'stream-chat';
+import { isLocalUploadAttachment } from 'stream-chat';
 
 const localFileUri = (attachment: Attachment | LocalAttachment) =>
   isLocalUploadAttachment(attachment)

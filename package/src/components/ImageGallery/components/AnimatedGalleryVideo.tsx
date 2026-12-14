@@ -1,7 +1,9 @@
-import React, { RefObject, useCallback, useEffect, useRef, useState } from 'react';
-import { StyleSheet, View, ViewStyle } from 'react-native';
-import type { StyleProp } from 'react-native';
-import Animated, { SharedValue } from 'react-native-reanimated';
+import type { RefObject } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
+import type { SharedValue } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 
@@ -9,20 +11,19 @@ import { useChatConfigContext } from '../../../contexts/chatConfigContext/ChatCo
 import { useImageGalleryContext } from '../../../contexts/imageGalleryContext/ImageGalleryContext';
 import { useStableCallback } from '../../../hooks';
 
-import {
-  isVideoPlayerAvailable,
-  NativeHandlers,
+import type {
   PlaybackStatus,
   VideoPayloadData,
   VideoProgressData,
   VideoType,
 } from '../../../native';
+import { isVideoPlayerAvailable, NativeHandlers } from '../../../native';
 
-import {
+import type {
   ImageGalleryAsset,
   ImageGalleryState,
 } from '../../../state-store/image-gallery-state-store';
-import { VideoPlayerState } from '../../../state-store/video-player';
+import type { VideoPlayerState } from '../../../state-store/video-player';
 import { ONE_SECOND_IN_MILLISECONDS } from '../../../utils/constants';
 import { getUrlOfImageAttachment } from '../../../utils/getUrlOfImageAttachment';
 import { defaultHandlePlaybackStarted, markPlayedMessage } from '../../../utils/markPlayedMessage';

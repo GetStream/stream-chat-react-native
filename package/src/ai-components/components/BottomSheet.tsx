@@ -1,4 +1,4 @@
-import React, { type PropsWithChildren, useEffect, useMemo, useRef, useState } from 'react';
+import { type PropsWithChildren, useEffect, useMemo, useRef, useState } from 'react';
 import { Dimensions, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 import {
   Gesture,

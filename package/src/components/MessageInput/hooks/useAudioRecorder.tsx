@@ -1,10 +1,10 @@
 import { useCallback, useEffect } from 'react';
 
-import { LocalVoiceRecordingAttachment } from 'stream-chat';
+import type { LocalVoiceRecordingAttachment } from 'stream-chat';
 
 import { useMessageComposer } from '../../../contexts/messageInputContext/hooks/useMessageComposer';
 
-import { MessageInputContextValue } from '../../../contexts/messageInputContext/MessageInputContext';
+import type { MessageInputContextValue } from '../../../contexts/messageInputContext/MessageInputContext';
 import type { File } from '../../../types/types';
 import { FileTypes } from '../../../types/types';
 import { generateRandomId } from '../../../utils/utils';

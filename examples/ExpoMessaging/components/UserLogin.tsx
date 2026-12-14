@@ -1,7 +1,7 @@
-import React, { useCallback } from 'react';
-import { View, Text, FlatList, Image, StyleSheet, Pressable } from 'react-native';
+import { useCallback } from 'react';
+import { FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { ClientUser } from 'stream-chat';
+import type { ClientUser } from 'stream-chat';
 
 import { USERS } from '../constants/ChatUsers';
 import { useUserContext } from '../context/UserContext';

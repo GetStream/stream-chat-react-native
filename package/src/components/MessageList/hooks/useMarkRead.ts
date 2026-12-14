@@ -4,7 +4,7 @@ import { nowNs } from 'stream-chat';
 
 import { useChatContext } from '../../../contexts/chatContext/ChatContext';
 import { useStableCallback } from '../../../hooks';
-import { MarkReadFunctionOptions } from '../../Channel/Channel';
+import type { MarkReadFunctionOptions } from '../../Channel/Channel';
 
 /**
  * Returns a stable `markRead` callback for the channel.

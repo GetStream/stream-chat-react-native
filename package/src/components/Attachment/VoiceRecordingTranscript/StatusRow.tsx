@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { type ColorValue, StyleSheet, View } from 'react-native';
 
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';

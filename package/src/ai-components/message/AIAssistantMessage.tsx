@@ -1,4 +1,4 @@
-import React, { type ComponentType } from 'react';
+import { type ComponentType } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import {

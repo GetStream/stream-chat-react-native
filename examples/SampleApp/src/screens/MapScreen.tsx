@@ -1,31 +1,27 @@
-import { useMemo, useCallback, useRef } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import {
+  Image,
   Platform,
   Pressable,
-  useWindowDimensions,
   StyleSheet,
-  View,
-  Image,
   Text,
+  useWindowDimensions,
+  View,
 } from 'react-native';
 
-import MapView, { MapMarker, Marker } from 'react-native-maps';
+import type { MapMarker } from 'react-native-maps';
+import MapView, { Marker } from 'react-native-maps';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { RouteProp } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import {
-  convertTimestampToDate,
-  nowNs,
-  SharedLocationResponse,
-  SharedLocationResponseData,
-  StreamChat,
-} from 'stream-chat';
+import type { RouteProp } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { SharedLocationResponse, SharedLocationResponseData, StreamChat } from 'stream-chat';
+import { convertTimestampToDate, nowNs } from 'stream-chat';
 import { useChatContext, useHandleLiveLocationEvents, useTheme } from 'stream-chat-react-native';
 
 import { useStreamChatContext } from '../context/StreamChatContext';
 import { useLegacyColors } from '../theme/useLegacyColors';
-import { StackNavigatorParamList } from '../types';
+import type { StackNavigatorParamList } from '../types';
 
 export type MapScreenNavigationProp = NativeStackNavigationProp<
   StackNavigatorParamList,

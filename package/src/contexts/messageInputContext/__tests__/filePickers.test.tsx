@@ -1,4 +1,5 @@
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
+import type React from 'react';
 import { Alert } from 'react-native';
 
 import { cleanup, renderHook, waitFor } from '@testing-library/react-native';
@@ -11,13 +12,11 @@ import { generateFileReference } from '../../../mock-builders/attachments';
 import { NativeHandlers } from '../../../native';
 
 import { AttachmentPickerProvider } from '../../attachmentPickerContext/AttachmentPickerContext';
-import { ChannelContextValue, ChannelProvider } from '../../channelContext/ChannelContext';
+import type { ChannelContextValue } from '../../channelContext/ChannelContext';
+import { ChannelProvider } from '../../channelContext/ChannelContext';
 import { MessageComposerProvider } from '../../messageComposerContext/MessageComposerContext';
-import {
-  InputMessageInputContextValue,
-  MessageInputProvider,
-  useMessageInputContext,
-} from '../MessageInputContext';
+import type { InputMessageInputContextValue } from '../MessageInputContext';
+import { MessageInputProvider, useMessageInputContext } from '../MessageInputContext';
 
 jest.spyOn(Alert, 'alert');
 

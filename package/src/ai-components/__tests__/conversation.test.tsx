@@ -1,4 +1,4 @@
-import React, { type ReactElement, useEffect } from 'react';
+import { type ReactElement, useEffect } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
 import type { ReactTestInstance } from 'react-test-renderer';

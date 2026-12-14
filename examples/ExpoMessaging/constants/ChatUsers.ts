@@ -1,4 +1,4 @@
-import { ClientUser } from 'stream-chat';
+import type { ClientUser } from 'stream-chat';
 
 export const STREAM_API_KEY = 'yjrt5yxw77ev';
 

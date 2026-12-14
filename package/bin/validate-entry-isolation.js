@@ -1,4 +1,3 @@
-/* global __dirname, process, require */
 /**
  * Keeps the `ai-components` entry point isolated from the main SDK entry point, in both directions.
  *

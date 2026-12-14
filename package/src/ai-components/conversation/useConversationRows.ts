@@ -158,7 +158,8 @@ export const useConversationRows = ({
           ? undefined
           : stepsKey === gap?.stepsKey
             ? gap.since
-            : Date.now(),
+            : // eslint-disable-next-line react-hooks/purity -- TODO(js-config): `Date.now()` is read during render
+              Date.now(),
       stepsKey,
       textLength,
     });

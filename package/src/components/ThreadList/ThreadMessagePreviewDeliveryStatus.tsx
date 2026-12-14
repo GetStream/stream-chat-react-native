@@ -1,8 +1,8 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { Channel, ChannelConfig, LocalMessage } from 'stream-chat';
+import type { Channel, ChannelConfig, LocalMessage } from 'stream-chat';
 
 import { useChatContext } from '../../contexts/chatContext/ChatContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';

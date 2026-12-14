@@ -1,14 +1,15 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FlatList, type FlatListProps, StyleSheet, Text, View } from 'react-native';
 
-import { convertTimestampToDate, PollVoteResponseData } from 'stream-chat';
+import type { PollVoteResponseData } from 'stream-chat';
+import { convertTimestampToDate } from 'stream-chat';
 
-import { PollButtonProps } from './Button';
+import type { PollButtonProps } from './Button';
 import { PollInputDialog } from './PollInputDialog';
 
+import type { PollContextValue } from '../../../contexts';
 import {
   PollContextProvider,
-  PollContextValue,
   useChatContext,
   usePollContext,
   useTheme,

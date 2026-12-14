@@ -3,12 +3,12 @@ import React, { useCallback } from 'react';
 import Animated from 'react-native-reanimated';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { TextComposerState } from 'stream-chat';
+import type { TextComposerState } from 'stream-chat';
 
 import { EditButton } from './EditButton';
 
+import type { ChannelContextValue } from '../../../../contexts';
 import {
-  ChannelContextValue,
   useChannelContext,
   useMessageComposerHasSendableData,
   useTheme,
@@ -16,10 +16,8 @@ import {
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
 import { useHasAttachments } from '../../../../contexts/messageInputContext/hooks/useHasAttachments';
 import { useMessageComposer } from '../../../../contexts/messageInputContext/hooks/useMessageComposer';
-import {
-  MessageInputContextValue,
-  useMessageInputContext,
-} from '../../../../contexts/messageInputContext/MessageInputContext';
+import type { MessageInputContextValue } from '../../../../contexts/messageInputContext/MessageInputContext';
+import { useMessageInputContext } from '../../../../contexts/messageInputContext/MessageInputContext';
 import { transitions } from '../../../../utils/animations/transitions';
 import { AIStates, useAIState } from '../../../AITypingIndicatorView';
 import { useSettledWSConnectionHealth } from '../../../Chat/hooks/useWSConnectionState';

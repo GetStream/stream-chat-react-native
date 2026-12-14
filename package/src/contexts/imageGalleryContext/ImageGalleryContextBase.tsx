@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 
 import type { Attachment } from 'stream-chat';
 
-import { ImageGalleryStateStore } from '../../state-store/image-gallery-state-store';
+import type { ImageGalleryStateStore } from '../../state-store/image-gallery-state-store';
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';
 
 import { isTestEnvironment } from '../utils/isTestEnvironment';

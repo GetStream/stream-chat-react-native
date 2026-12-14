@@ -1,8 +1,8 @@
 import {
   addOrUpdateDayjsLocale,
+  Streami18n as CoreStreami18n,
   DEFAULT_LANGUAGE,
   isDayjsLike,
-  Streami18n as CoreStreami18n,
 } from '@stream-io/i18n';
 // `languageNameDefaults` (the names of the languages the API can auto-translate into) is Chat API
 // metadata, so it comes from `stream-chat` rather than the generic i18n package.

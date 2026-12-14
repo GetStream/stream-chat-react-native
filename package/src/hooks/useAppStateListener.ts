@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { AppState, AppStateStatus } from 'react-native';
+import type { AppStateStatus } from 'react-native';
+import { AppState } from 'react-native';
 
 export const useAppStateListener = (onForeground?: () => void, onBackground?: () => void) => {
   // `AppState.currentState` is `string | null | undefined` from React Native 0.87 and
@@ -39,9 +40,9 @@ export const useAppStateListener = (onForeground?: () => void, onBackground?: ()
       if (subscription?.remove) {
         subscription.remove();
       } else {
-        // @ts-ignore
+        // @ts-expect-error -- `removeEventListener` is gone from the RN types
         if (AppState.removeEventListener) {
-          // @ts-ignore
+          // @ts-expect-error -- `removeEventListener` is gone from the RN types
           AppState.removeEventListener('change', handleAppStateChange);
         }
       }

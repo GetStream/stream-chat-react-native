@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
@@ -11,7 +11,7 @@ import { useComponentsContext } from '../../contexts/componentsContext/Component
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
 import { primitives } from '../../theme';
-import { MarkReadFunctionOptions } from '../Channel/Channel';
+import type { MarkReadFunctionOptions } from '../Channel/Channel';
 import { useNotificationApi } from '../Notifications';
 import { Button } from '../ui';
 

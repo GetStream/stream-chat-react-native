@@ -1,12 +1,13 @@
 import React from 'react';
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import { NavigationProp, useNavigation } from '@react-navigation/native';
+import type { NavigationProp } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import dayjs from 'dayjs';
 import calendar from 'dayjs/plugin/calendar';
 import { convertTimestampToDate } from 'stream-chat';
 import type { SearchResultMessage } from 'stream-chat';
-import { Spinner, useTheme, useViewport, UserAvatar } from 'stream-chat-react-native';
+import { Spinner, UserAvatar, useTheme, useViewport } from 'stream-chat-react-native';
 
 import { useLegacyColors } from '../../theme/useLegacyColors';
 

@@ -1,11 +1,6 @@
 import type React from 'react';
-import {
-  ColorValue,
-  FlatList as DefaultFlatList,
-  StyleProp,
-  ViewProps,
-  ViewStyle,
-} from 'react-native';
+import type { ColorValue, StyleProp, ViewProps, ViewStyle } from 'react-native';
+import { FlatList as DefaultFlatList } from 'react-native';
 
 import type { NativeMultipartUpload } from './nativeMultipartUpload';
 import type { File } from './types/types';

@@ -1,5 +1,7 @@
-import React, { type ComponentProps, useContext, useEffect } from 'react';
-import { AppState, AppStateStatus, View } from 'react-native';
+import type React from 'react';
+import { type ComponentProps, useContext, useEffect } from 'react';
+import type { AppStateStatus } from 'react-native';
+import { AppState, View } from 'react-native';
 
 import { act, cleanup, render, waitFor } from '@testing-library/react-native';
 import type { Channel as ChannelType, StreamChat as StreamChatType } from 'stream-chat';

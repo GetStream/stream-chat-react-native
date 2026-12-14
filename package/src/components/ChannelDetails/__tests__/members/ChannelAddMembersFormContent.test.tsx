@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { StateStore } from '@stream-io/state-store';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import type { SearchSourceState, UserResponse } from 'stream-chat';

@@ -1,8 +1,8 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { ThreadManagerState } from 'stream-chat';
+import type { ThreadManagerState } from 'stream-chat';
 
 import { useChatContext, useTheme, useTranslationContext } from '../../contexts';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';

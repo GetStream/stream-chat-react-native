@@ -1,8 +1,6 @@
-import React from 'react';
-
 import { Path, Svg } from 'react-native-svg';
 
-import { IconProps } from './utils/base';
+import type { IconProps } from './utils/base';
 
 export const Warning = ({ fill, height, pathFill, size, stroke, width, ...rest }: IconProps) => {
   const color = fill ?? stroke ?? pathFill ?? 'black';

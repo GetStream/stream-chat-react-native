@@ -1,17 +1,17 @@
-import React, { type ComponentProps } from 'react';
+import { type ComponentProps } from 'react';
 import { Text } from 'react-native';
 
 import { render, screen } from '@testing-library/react-native';
 import type { Channel } from 'stream-chat';
 
-import { ThemeProvider, defaultTheme } from '../../../contexts';
+import { defaultTheme, ThemeProvider } from '../../../contexts';
 import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
 import type { ChannelActionItem } from '../../../hooks/actions/useChannelActionItems';
 import { initiateClientWithChannels } from '../../../mock-builders/api/initiateClientWithChannels';
 import { generateMember } from '../../../mock-builders/generator/member';
 import { generateUser } from '../../../mock-builders/generator/user';
 import { Chat } from '../../Chat/Chat';
-import { StreamBottomSheetModalFlatList } from '../../UIComponents/StreamBottomSheetModalFlatList';
+import type { StreamBottomSheetModalFlatList } from '../../UIComponents/StreamBottomSheetModalFlatList';
 import type { ChannelDetailsHeaderProps } from '../ChannelDetailsBottomSheet';
 import { ChannelDetailsBottomSheet, ChannelDetailsHeader } from '../ChannelDetailsBottomSheet';
 

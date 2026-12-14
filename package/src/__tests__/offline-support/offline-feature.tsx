@@ -1,24 +1,23 @@
 /* eslint-disable no-underscore-dangle */
 
-import React from 'react';
 import { Text, View } from 'react-native';
 
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react-native';
 
 import type {
-  Channel as ChannelLLC,
   ChannelFilters,
+  Channel as ChannelLLC,
   ChannelMemberResponse,
-  SortParamRequest,
   Event,
   LocalMessage,
   MessageResponse,
   ReactionResponse,
+  SortParamRequest,
   StreamChat,
   TimestampNS,
   UserResponse,
 } from 'stream-chat';
-import { ChannelPaginator, asTimestampNS, dateToNs, nowNs, nsToMs } from 'stream-chat';
+import { asTimestampNS, ChannelPaginator, dateToNs, nowNs, nsToMs } from 'stream-chat';
 import { v4 as uuidv4 } from 'uuid';
 
 // Tests exercise internal APIs on StreamChat (private sync manager, legacy `wsConnection`).

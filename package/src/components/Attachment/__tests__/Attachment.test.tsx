@@ -1,4 +1,4 @@
-import React, { ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { ReactTestInstance } from 'react-test-renderer';

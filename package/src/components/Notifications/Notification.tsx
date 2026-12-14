@@ -1,9 +1,10 @@
-import React, { type ComponentType, useMemo } from 'react';
+import type React from 'react';
+import { type ComponentType, useMemo } from 'react';
 import { StyleSheet, Text, useColorScheme, View } from 'react-native';
 
 import { Pressable } from 'react-native-gesture-handler';
 
-import type { Notification as NotificationType, NotificationSeverity } from 'stream-chat';
+import type { NotificationSeverity, Notification as NotificationType } from 'stream-chat';
 
 import { useNotificationApi } from './hooks/useNotificationApi';
 import { getNotificationDisplayMessage } from './notificationTranslations';
@@ -11,7 +12,7 @@ import { getNotificationDisplayMessage } from './notificationTranslations';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
-import { IconProps } from '../../icons/utils/base';
+import type { IconProps } from '../../icons/utils/base';
 import { primitives } from '../../theme';
 import { Button } from '../ui/Button';
 

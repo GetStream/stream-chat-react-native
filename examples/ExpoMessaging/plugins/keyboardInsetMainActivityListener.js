@@ -63,7 +63,7 @@ const withCustomMainActivity = (config) => {
       onCreateMethodRegex.test(contents) &&
       !contents.includes('ViewCompat.setOnApplyWindowInsetsListener')
     ) {
-      contents = contents.replace(onCreateMethodRegex, (match, body) => {
+      contents = contents.replace(onCreateMethodRegex, (_match, body) => {
         // Inject after super.onCreate(null)
         const modifiedBody = body.replace(
           /super\.onCreate\(null\);?/,

@@ -14,7 +14,7 @@ type AIUIErrorBoundaryState = { hasError: boolean; resetKey: unknown };
  * didn't expect, from taking what is around it down with it. It shows nothing and says so.
  */
 export class AIUIErrorBoundary extends Component<AIUIErrorBoundaryProps, AIUIErrorBoundaryState> {
-  state: AIUIErrorBoundaryState = { hasError: false, resetKey: this.props.resetKey };
+  override state: AIUIErrorBoundaryState = { hasError: false, resetKey: this.props.resetKey };
 
   static getDerivedStateFromError() {
     return { hasError: true };
@@ -29,11 +29,11 @@ export class AIUIErrorBoundary extends Component<AIUIErrorBoundaryProps, AIUIErr
       : { hasError: false, resetKey: props.resetKey };
   }
 
-  componentDidCatch(error: unknown) {
+  override componentDidCatch(error: unknown) {
     this.props.onError(error);
   }
 
-  render() {
+  override render() {
     return this.state.hasError ? null : this.props.children;
   }
 }

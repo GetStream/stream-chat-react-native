@@ -3,7 +3,7 @@ import React, { useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { LocalMessage, UnreadSnapshotState } from 'stream-chat';
+import type { LocalMessage, UnreadSnapshotState } from 'stream-chat';
 
 import { useMessageDateSeparator } from '../../../components/MessageList/hooks/useMessageDateSeparator';
 import { useMessageGroupStyles } from '../../../components/MessageList/hooks/useMessageGroupStyles';

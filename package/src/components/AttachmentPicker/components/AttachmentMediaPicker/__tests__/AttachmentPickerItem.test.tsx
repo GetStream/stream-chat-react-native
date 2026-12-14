@@ -1,4 +1,4 @@
-import React, { Profiler } from 'react';
+import { Profiler } from 'react';
 
 import { act, cleanup, render } from '@testing-library/react-native';
 import type { Channel, LocalImageAttachment, LocalVideoAttachment, StreamChat } from 'stream-chat';

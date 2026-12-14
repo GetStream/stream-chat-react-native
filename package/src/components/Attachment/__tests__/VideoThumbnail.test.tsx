@@ -1,5 +1,5 @@
-import React from 'react';
-import { ImageProps, View } from 'react-native';
+import type { ImageProps } from 'react-native';
+import { View } from 'react-native';
 
 import { fireEvent, render, screen } from '@testing-library/react-native';
 

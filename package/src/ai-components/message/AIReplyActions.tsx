@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, Share, StyleSheet, View } from 'react-native';
 
 import { type AIBranchSwitch, AIBranchSwitcher } from './AIBranchSwitcher';

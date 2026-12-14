@@ -1,4 +1,4 @@
-import React, { createContext, type PropsWithChildren, type ReactNode, useContext } from 'react';
+import { createContext, type PropsWithChildren, type ReactNode, useContext } from 'react';
 
 import type { AIToolCallPart } from '../message-parts/types';
 

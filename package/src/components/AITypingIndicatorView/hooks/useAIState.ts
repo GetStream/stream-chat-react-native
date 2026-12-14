@@ -1,5 +1,6 @@
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { AIState, AIStates, Channel } from 'stream-chat';
+import type { AIState, Channel } from 'stream-chat';
+import { AIStates } from 'stream-chat';
 
 // Re-exports `AIStates` from `stream-chat` so it can be imported from this module.
 export { AIStates };

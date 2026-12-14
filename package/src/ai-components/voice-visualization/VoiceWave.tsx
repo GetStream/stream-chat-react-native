@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { useDerivedValue } from 'react-native-reanimated';
 
 import { Canvas, LinearGradient, Path, vec } from '@shopify/react-native-skia';

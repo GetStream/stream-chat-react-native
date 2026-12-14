@@ -1,4 +1,4 @@
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import { Alert } from 'react-native';
 
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react-native';
@@ -11,17 +11,11 @@ import { initiateClientWithChannels } from '../../../mock-builders/api/initiateC
 import { generateMessage } from '../../../mock-builders/generator/message';
 import { useMessageComposerAPIContext } from '../../messageComposerContext/MessageComposerAPIContext';
 import { MessageComposerProvider } from '../../messageComposerContext/MessageComposerContext';
-import {
-  OwnCapabilitiesContextValue,
-  OwnCapabilitiesProvider,
-} from '../../ownCapabilitiesContext/OwnCapabilitiesContext';
+import type { OwnCapabilitiesContextValue } from '../../ownCapabilitiesContext/OwnCapabilitiesContext';
+import { OwnCapabilitiesProvider } from '../../ownCapabilitiesContext/OwnCapabilitiesContext';
 import { useMessageComposer } from '../hooks/useMessageComposer';
-import {
-  InputMessageInputContextValue,
-  MessageInputProvider,
-  useMessageInputContext,
-} from '../MessageInputContext';
-import type { InputBoxRef } from '../MessageInputContext';
+import { MessageInputProvider, useMessageInputContext } from '../MessageInputContext';
+import type { InputBoxRef, InputMessageInputContextValue } from '../MessageInputContext';
 
 const t = ((key: string, defaultValue?: string) => defaultValue ?? key) as StreamTFunction;
 

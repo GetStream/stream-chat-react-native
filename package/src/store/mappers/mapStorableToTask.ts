@@ -1,4 +1,4 @@
-import { PendingTask } from 'stream-chat';
+import type { PendingTask } from 'stream-chat';
 
 import type { TableRowJoinedUser } from '../types';
 

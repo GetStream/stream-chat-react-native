@@ -1,5 +1,6 @@
-import React from 'react';
-import Svg, { Path, PathProps, SvgProps } from 'react-native-svg';
+import type React from 'react';
+import type { PathProps, SvgProps } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 
 import { useLegacyColors } from '../theme/useLegacyColors';
 

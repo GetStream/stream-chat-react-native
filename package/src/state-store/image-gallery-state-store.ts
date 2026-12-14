@@ -1,8 +1,10 @@
-import { makeMutable, SharedValue } from 'react-native-reanimated';
+import type { SharedValue } from 'react-native-reanimated';
+import { makeMutable } from 'react-native-reanimated';
 
-import { StateStore, Unsubscribe } from '@stream-io/state-store';
-import type { Channel } from 'stream-chat';
-import { Attachment, convertTimestampToDate, LocalMessage, UserResponse } from 'stream-chat';
+import type { Unsubscribe } from '@stream-io/state-store';
+import { StateStore } from '@stream-io/state-store';
+import type { Attachment, Channel, LocalMessage, UserResponse } from 'stream-chat';
+import { convertTimestampToDate } from 'stream-chat';
 
 import { VideoPlayerPool } from './video-player-pool';
 

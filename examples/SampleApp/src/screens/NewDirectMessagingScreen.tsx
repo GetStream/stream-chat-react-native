@@ -7,15 +7,15 @@ import { useFocusEffect } from '@react-navigation/native';
 import type { RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { ChannelStateData, Channel as StreamChatChannel } from 'stream-chat';
+import type { TextInputRef } from 'stream-chat-react-native';
 import {
   Channel,
   MessageComposer,
   MessageList,
-  UserAdd,
   useChannelContext,
+  UserAdd,
   useStateStore,
   useTheme,
-  TextInputRef,
 } from 'stream-chat-react-native';
 
 import { ChannelHeader } from './ChannelScreen';

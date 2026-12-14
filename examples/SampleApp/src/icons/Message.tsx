@@ -1,7 +1,6 @@
-import React from 'react';
 import { Path, Svg } from 'react-native-svg';
 
-import { IconProps } from '../utils/base';
+import type { IconProps } from '../utils/base';
 
 export const Message = ({ fill, height, pathFill, scale, stroke, width, ...rest }: IconProps) => {
   const color = pathFill ?? fill ?? stroke ?? 'black';

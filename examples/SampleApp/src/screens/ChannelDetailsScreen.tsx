@@ -1,25 +1,28 @@
-import React, { useCallback } from 'react';
+import type React from 'react';
+import { useCallback } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useNavigation, type RouteProp } from '@react-navigation/native';
+import { type RouteProp, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
+import type {
+  ChannelDetailsActionsSectionProps,
+  ChannelDetailsNavigationSectionType,
+  GetChannelDetailsNavigationItems,
+  GetChannelMemberActionItems,
+} from 'stream-chat-react-native';
 import {
   asDynamicKey,
   ChannelDetails,
   ChannelDetailsActionsSection,
-  ChannelDetailsNavigationSection,
-  GetChannelDetailsNavigationItems,
-  GetChannelMemberActionItems,
   ChannelDetailsContextProvider,
-  ChannelDetailsNavigationSectionType,
+  ChannelDetailsNavigationSection,
   ChannelMemberActionsSheet,
-  WithComponents,
-  ChannelDetailsActionsSectionProps,
   useChannelDetailsContext,
+  WithComponents,
 } from 'stream-chat-react-native';
 
 import { SendDirectMessage } from '../icons/SendDirectMessage';

@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 
-import { PaginatedUsers, usePaginatedUsers } from '../hooks/usePaginatedUsers';
+import type { PaginatedUsers } from '../hooks/usePaginatedUsers';
+import { usePaginatedUsers } from '../hooks/usePaginatedUsers';
 
 export type UserSearchContextValue = PaginatedUsers;
 

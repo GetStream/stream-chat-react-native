@@ -1,10 +1,12 @@
-import React, { useCallback, useRef } from 'react';
+import type React from 'react';
+import { useCallback, useRef } from 'react';
 import { FlatList, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Search, TextInputRef, useTheme } from 'stream-chat-react-native';
+import type { TextInputRef } from 'stream-chat-react-native';
+import { Search, useTheme } from 'stream-chat-react-native';
 
 import { ScreenHeader } from '../components/ScreenHeader';
 import { UserGridItem } from '../components/UserSearch/UserGridItem';

@@ -1,7 +1,7 @@
 // A2UI's DateTimeInput: the date, the time or both, picked in a sheet of the app's own views, so
 // an app needs no native date picker. What the person picks is written at once; the sheet's Close
 // puts it away.
-import React, { useMemo, useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import {
   I18nManager,
   Modal,

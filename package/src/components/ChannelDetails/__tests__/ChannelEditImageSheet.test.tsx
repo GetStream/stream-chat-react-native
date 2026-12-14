@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { Text } from 'react-native';
 
 import { fireEvent, render, screen } from '@testing-library/react-native';
@@ -15,7 +15,6 @@ import type { ChannelDetailsActionItemProps } from '../components/ChannelDetails
 import { ChannelEditImageSheet } from '../components/ChannelEditImageSheet';
 
 jest.mock('../../UIComponents/BottomSheetModal', () => {
-  const React = require('react');
   const {
     BottomSheetProvider,
   } = require('../../../contexts/bottomSheetContext/BottomSheetContext');

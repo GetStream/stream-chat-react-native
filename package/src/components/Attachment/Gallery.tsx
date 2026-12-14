@@ -7,10 +7,8 @@ import { LoadableGalleryImage } from './GalleryImage';
 import { buildGallery } from './utils/buildGallery/buildGallery';
 
 import type { Thumbnail } from './utils/buildGallery/types';
-import {
-  GalleryImageBorderRadius,
-  getGalleryImageBorderRadius,
-} from './utils/getGalleryImageBorderRadius';
+import type { GalleryImageBorderRadius } from './utils/getGalleryImageBorderRadius';
+import { getGalleryImageBorderRadius } from './utils/getGalleryImageBorderRadius';
 
 import { openUrlSafely } from './utils/openUrlSafely';
 
@@ -19,22 +17,14 @@ import { useTranslationContext } from '../../contexts';
 import { useChannelContext } from '../../contexts/channelContext/ChannelContext';
 import { useChatConfigContext } from '../../contexts/chatConfigContext/ChatConfigContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
-import {
-  ImageGalleryContextValue,
-  useImageGalleryContext,
-} from '../../contexts/imageGalleryContext/ImageGalleryContext';
-import {
-  MessageContextValue,
-  useMessageContext,
-} from '../../contexts/messageContext/MessageContext';
-import {
-  MessagesContextValue,
-  useMessagesContext,
-} from '../../contexts/messagesContext/MessagesContext';
-import {
-  OverlayContextValue,
-  useOverlayContext,
-} from '../../contexts/overlayContext/OverlayContext';
+import type { ImageGalleryContextValue } from '../../contexts/imageGalleryContext/ImageGalleryContext';
+import { useImageGalleryContext } from '../../contexts/imageGalleryContext/ImageGalleryContext';
+import type { MessageContextValue } from '../../contexts/messageContext/MessageContext';
+import { useMessageContext } from '../../contexts/messageContext/MessageContext';
+import type { MessagesContextValue } from '../../contexts/messagesContext/MessagesContext';
+import { useMessagesContext } from '../../contexts/messagesContext/MessagesContext';
+import type { OverlayContextValue } from '../../contexts/overlayContext/OverlayContext';
+import { useOverlayContext } from '../../contexts/overlayContext/OverlayContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 
 import { isVideoPlayerAvailable } from '../../native';

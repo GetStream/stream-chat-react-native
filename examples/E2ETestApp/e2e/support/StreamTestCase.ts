@@ -3,8 +3,8 @@ import {
   afterEach,
   beforeAll,
   beforeEach,
-  expect as jestExpect,
   it,
+  expect as jestExpect,
 } from '@jest/globals';
 
 import { dismissAnrDialog } from './AndroidSystemDialogs';

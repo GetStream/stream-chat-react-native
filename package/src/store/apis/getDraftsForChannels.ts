@@ -1,4 +1,4 @@
-import { DraftResponse } from 'stream-chat';
+import type { DraftResponse } from 'stream-chat';
 
 import { selectDraftMessageFromDraftForChannels } from './queries/selectDraftMessageFromDraftForChannels';
 import { selectMessageForId } from './queries/selectMessageById';
@@ -6,7 +6,7 @@ import { selectMessageForId } from './queries/selectMessageById';
 import { mapStorableToDraft } from '../mappers/mapStorableToDraft';
 import { createSelectQuery } from '../sqlite-utils/createSelectQuery';
 import { SqliteClient } from '../SqliteClient';
-import { TableRow } from '../types';
+import type { TableRow } from '../types';
 
 export const getDraftForChannels = async ({
   channelIds,

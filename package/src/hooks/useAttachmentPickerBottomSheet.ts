@@ -1,7 +1,7 @@
 import { useCallback, useRef } from 'react';
 
-import BottomSheet from '@gorhom/bottom-sheet';
-import { BottomSheetMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
+import type BottomSheet from '@gorhom/bottom-sheet';
+import type { BottomSheetMethods } from '@gorhom/bottom-sheet/lib/typescript/types';
 
 /**
  * Manages the attachment picker bottom sheet: a ref to the sheet plus `openPicker` and

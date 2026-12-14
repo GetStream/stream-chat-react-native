@@ -1,4 +1,5 @@
-import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
+import type { PropsWithChildren } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import {
   ImageGalleryContext,

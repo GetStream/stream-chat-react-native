@@ -8,9 +8,9 @@ import {
   getNotificationTargetTag,
   hasNotificationTargetTag,
   isNotificationForTarget,
-  registerNotificationActionTarget,
   type NotificationTarget,
   type NotificationTargetPanel,
+  registerNotificationActionTarget,
 } from '../notificationTarget';
 import { useNotificationTargetContext } from '../NotificationTargetContext';
 

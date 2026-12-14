@@ -1,4 +1,4 @@
-import React, { type ComponentType, useMemo } from 'react';
+import { type ComponentType, useMemo } from 'react';
 
 import { decodeAIUIArguments } from './AIUIArguments';
 import type { AIUIComponentDefinition } from './AIUIComponentDefinition';

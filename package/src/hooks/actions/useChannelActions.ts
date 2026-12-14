@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
 
-import { Channel } from 'stream-chat';
+import type { Channel } from 'stream-chat';
 
 import type { ActionHandler, ActionOptions } from './types';
 
 import { useNotificationApi } from '../../components/Notifications/hooks';
 import { useChatContext, useTranslationContext } from '../../contexts';
-import { File, GlobalFileUploadRequest } from '../../types/types';
+import type { File, GlobalFileUploadRequest } from '../../types/types';
 import { useStableCallback } from '../useStableCallback';
 
 export type ChannelActionOptions = ActionOptions;

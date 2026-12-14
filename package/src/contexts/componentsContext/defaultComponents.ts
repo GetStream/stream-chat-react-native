@@ -1,5 +1,5 @@
-import React from 'react';
-import { TextInputProps } from 'react-native';
+import type React from 'react';
+import type { TextInputProps } from 'react-native';
 
 import type { LocalMessage, UserResponse } from 'stream-chat';
 
@@ -43,13 +43,13 @@ import {
   ChannelAddMembersForm,
   ChannelAddMembersFormContent,
   ChannelAddMembersFormHeader,
-  ChannelDetailsActionsSection,
   ChannelDetailsActionItem,
+  ChannelDetailsActionsSection,
+  ChannelDetailsEditButton,
   ChannelDetailsMemberSection,
+  ChannelDetailsNavHeader,
   ChannelDetailsNavigationSection,
   ChannelDetailsProfile,
-  ChannelDetailsEditButton,
-  ChannelDetailsNavHeader,
   ChannelEditDetailsForm,
   ChannelEditDetailsFormContent,
   ChannelEditDetailsFormHeader,
@@ -195,10 +195,10 @@ import {
   ScheduleTimeSheetContent,
 } from '../../components/ScheduledMessages/ScheduleTimeSheet';
 import {
-  DefaultThreadListComponent as ThreadListComponent,
   DefaultThreadListEmptyPlaceholder,
   DefaultThreadListLoadingIndicator,
   DefaultThreadListLoadingNextIndicator,
+  DefaultThreadListComponent as ThreadListComponent,
 } from '../../components/ThreadList/ThreadList';
 import { ThreadListItemComponent as ThreadListItem } from '../../components/ThreadList/ThreadListItem';
 import { ThreadListItemMessagePreview } from '../../components/ThreadList/ThreadListItemMessagePreview';

@@ -1,12 +1,13 @@
 import { useRef } from 'react';
 import { Platform } from 'react-native';
-import { Gesture, GestureType } from 'react-native-gesture-handler';
+import type { GestureType } from 'react-native-gesture-handler';
+import { Gesture } from 'react-native-gesture-handler';
+import type { SharedValue } from 'react-native-reanimated';
 import {
   cancelAnimation,
   Easing,
   ReduceMotion,
   runOnJS,
-  SharedValue,
   useSharedValue,
   withDecay,
   withTiming,

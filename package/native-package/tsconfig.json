@@ -1,5 +1,8 @@
 {
-  "extends": "@stream-io/typescript-config/library.json",
+  "extends": [
+    "@stream-io/js-config/tsconfig/library-rn.json",
+    "@stream-io/js-config/tsconfig/strictest.json"
+  ],
   "compilerOptions": {
     // React Native 0.87's Strict TypeScript API removes types for `react-native/Libraries/*` deep
     // imports. `src/native/StreamShimmerViewNativeComponent.ts` must keep importing

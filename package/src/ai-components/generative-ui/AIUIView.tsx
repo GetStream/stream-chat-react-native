@@ -1,4 +1,4 @@
-import React, { type ReactNode, useSyncExternalStore } from 'react';
+import { type ReactNode, useSyncExternalStore } from 'react';
 import { StyleSheet } from 'react-native';
 
 import type { AIUIDocument } from './AIUIDocument';

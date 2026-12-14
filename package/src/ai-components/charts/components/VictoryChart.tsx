@@ -1,4 +1,3 @@
-import React from 'react';
 import { Platform, View } from 'react-native';
 
 import { LinearGradient, matchFont, vec } from '@shopify/react-native-skia';
@@ -54,7 +53,7 @@ export const VictoryChart = (props: VictoryChartProps) => {
   let minY = 0;
 
   // Normalize data into one row per x, with columns y0,y1,... for each series
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- victory-native rows are keyed by dynamic series names
+
   const rowsMap = new Map<string | number, Record<string, any>>();
   for (const s of seriesNames) {
     const keyIndex = seriesNames.indexOf(s);
@@ -127,7 +126,6 @@ export const VictoryChart = (props: VictoryChartProps) => {
           <>
             {/* One primitive per series */}
             {yKeys.map((yk) => {
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any -- victory-native types points per static key, ours are dynamic
               const pts = (points as Record<string, any[]>)[yk]!;
               switch (spec.type) {
                 case 'bar':

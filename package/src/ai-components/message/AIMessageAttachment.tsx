@@ -1,4 +1,3 @@
-import React from 'react';
 import { Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useAITranslation, useTheme } from '../contexts';

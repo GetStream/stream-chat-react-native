@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 import { Platform } from 'react-native';
 
 import { Stack } from 'expo-router';

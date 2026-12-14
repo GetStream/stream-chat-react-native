@@ -3,11 +3,11 @@ import { Alert } from 'react-native';
 
 import type { Channel, LocalMessage, StreamChat, UserResponse } from 'stream-chat';
 
-import { MessageOperations } from './useMessageOperations';
+import type { MessageOperations } from './useMessageOperations';
 import { isUserMuted } from './useUserMuteActive';
 
 import { useScreenReaderEnabled } from '../../../a11y/hooks/useScreenReaderEnabled';
-import { MessageComposerAPIContextValue } from '../../../contexts/messageComposerContext/MessageComposerAPIContext';
+import type { MessageComposerAPIContextValue } from '../../../contexts/messageComposerContext/MessageComposerAPIContext';
 import { useMessageInputContext } from '../../../contexts/messageInputContext/MessageInputContext';
 
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';

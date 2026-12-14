@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { type IconProps, RootPath, RootSvg } from './utils/base';
 
 export const Close = (props: IconProps) => (

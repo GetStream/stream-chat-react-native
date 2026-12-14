@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, type PathProps, type SvgProps } from 'react-native-svg';
 
 export type IconProps = Partial<SvgProps> &

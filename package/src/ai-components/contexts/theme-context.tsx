@@ -1,4 +1,4 @@
-import React, { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
+import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
 
 import merge from 'lodash/merge';
 

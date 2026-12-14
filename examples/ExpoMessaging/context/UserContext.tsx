@@ -1,7 +1,8 @@
-import { createContext, PropsWithChildren, useContext, useEffect, useState } from 'react';
+import type { PropsWithChildren } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { ClientUser } from 'stream-chat';
+import type { ClientUser } from 'stream-chat';
 
 export type UserContextValue = {
   user: ClientUser | null;

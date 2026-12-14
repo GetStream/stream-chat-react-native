@@ -1,18 +1,18 @@
 // The basic catalog's components, drawn natively in the AI components' spacing, radii, type and
 // colors.
-import React, { createContext, useContext, useMemo, useRef } from 'react';
+import { createContext, useContext, useMemo, useRef } from 'react';
 import {
   type DimensionValue,
   I18nManager,
   Image,
-  type ImageStyle,
   type ImageResizeMode,
+  type ImageStyle,
   Modal as NativeModal,
+  Text as NativeText,
   PanResponder,
   Pressable,
   ScrollView,
   StyleSheet,
-  Text as NativeText,
   TextInput,
   type TextStyle,
   View,

@@ -1,9 +1,10 @@
-import React, { type ComponentType } from 'react';
+import { type ComponentType } from 'react';
 import { Keyboard, View } from 'react-native';
 
+import type * as KeyboardControllerModule from 'react-native-keyboard-controller';
 import type { KeyboardStickyViewProps } from 'react-native-keyboard-controller';
 
-type KeyboardControllerPackage = typeof import('react-native-keyboard-controller');
+type KeyboardControllerPackage = typeof KeyboardControllerModule;
 
 let keyboardController: KeyboardControllerPackage | undefined;
 

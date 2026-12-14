@@ -43,14 +43,13 @@
     "@react-native/metro-config": "0.88.0",
     "@react-native/typescript-config": "0.88.0",
     "@rnx-kit/metro-config": "^2.2.6",
-    "@stream-io/typescript-config": "workspace:^",
     "@types/react": "^19.3.0",
     "babel-jest": "30.0.0",
     "detox": "^20.51.4",
     "jest": "^30.4.2",
     "jest-allure2-reporter": "^2.3.0",
     "jest-metadata": "^1.6.0",
-    "typescript": "6.0.3"
+    "typescript": "^6.0.3"
   },
   "engines": {
     "node": ">= 22.11.0"

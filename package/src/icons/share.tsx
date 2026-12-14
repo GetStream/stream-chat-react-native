@@ -1,8 +1,6 @@
-import React from 'react';
-
 import Svg, { Path } from 'react-native-svg';
 
-import { IconProps } from './utils/base';
+import type { IconProps } from './utils/base';
 
 export const Share = ({ height, width, ...rest }: IconProps) => (
   <Svg fill={'none'} height={height} viewBox={'0 0 20 20'} width={width} {...rest}>

@@ -1,7 +1,7 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { LocalAttachmentUploadMetadata } from 'stream-chat';
+import type { LocalAttachmentUploadMetadata } from 'stream-chat';
 
 import { AttachmentFileUploadProgressIndicator } from '../../../../components/Attachment/AttachmentFileUploadProgressIndicator';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';

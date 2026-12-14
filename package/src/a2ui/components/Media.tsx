@@ -1,7 +1,8 @@
 // A2UI's Video and AudioPlayer, played in place with the player the app registered for the chat
 // SDK's own video and voice messages (expo-video, react-native-video, expo-audio, …). An app with
 // none of them, or an AI-only app, gets a link that opens where the device plays it.
-import React, { useContext, useEffect, useRef } from 'react';
+import type React from 'react';
+import { useContext, useEffect, useRef } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import Svg, { Path } from 'react-native-svg';

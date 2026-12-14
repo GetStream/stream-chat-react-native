@@ -1,7 +1,10 @@
-import React, { useMemo } from 'react';
-import { I18nManager, StyleProp, StyleSheet, ViewStyle, Text, View } from 'react-native';
+import type React from 'react';
+import { useMemo } from 'react';
+import type { StyleProp, ViewStyle } from 'react-native';
+import { I18nManager, StyleSheet, Text, View } from 'react-native';
 
-import { Pressable, PressableProps } from 'react-native-gesture-handler';
+import type { PressableProps } from 'react-native-gesture-handler';
+import { Pressable } from 'react-native-gesture-handler';
 
 import { buttonPadding, buttonSizes } from './constants';
 import { useButtonStyles } from './hooks/useButtonStyles';
@@ -9,7 +12,7 @@ import { useButtonStyles } from './hooks/useButtonStyles';
 import { useA11yLabel } from '../../../a11y/hooks/useA11yLabel';
 import { useAccessibilityActivateAction } from '../../../a11y/hooks/useAccessibilityActivateAction';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
-import { IconProps } from '../../../icons/utils/base';
+import type { IconProps } from '../../../icons/utils/base';
 import { primitives } from '../../../theme';
 
 export type IconRenderer = (props: IconProps) => React.ReactNode;

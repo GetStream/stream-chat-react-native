@@ -1,24 +1,20 @@
-import React, {
-  PropsWithChildren,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
-import {
+import type { PropsWithChildren } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type {
   AccessibilityActionEvent,
   EventSubscription,
-  Keyboard,
   KeyboardEvent,
   LayoutChangeEvent,
+} from 'react-native';
+import {
+  Keyboard,
   Modal,
+  type ModalProps,
   Platform,
   Pressable,
   StyleSheet,
   useWindowDimensions,
   View,
-  type ModalProps,
 } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, {

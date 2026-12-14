@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, StyleSheet } from 'react-native';
 
 import { renderAttachmentPickerItem } from './AttachmentPickerItem';
@@ -13,8 +13,8 @@ import { useStableCallback } from '../../../../hooks';
 import { NativeHandlers } from '../../../../native';
 import { BottomSheetFlatList } from '../../../BottomSheetCompatibility/BottomSheetFlatList';
 import {
-  AttachmentPickerGenericContent,
   type AttachmentPickerContentProps,
+  AttachmentPickerGenericContent,
 } from '../AttachmentPickerGenericContent';
 
 const keyExtractor = (item: PhotoContentItemType) => item.uri;
@@ -103,7 +103,7 @@ export const AttachmentMediaPicker = (props: AttachmentPickerContentProps) => {
           return prevPhotos.slice(0, assets.length);
         });
         hasNextPageRef.current = !!results.hasNextPage;
-      } catch (error) {
+      } catch {
         setPhotoError(true);
       }
       loadingPhotosRef.current = false;

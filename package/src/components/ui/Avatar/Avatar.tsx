@@ -1,5 +1,7 @@
-import React, { useCallback, useMemo, useState } from 'react';
-import { ColorValue, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
+import type React from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import type { ColorValue, StyleProp, ViewStyle } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { avatarSizes } from './constants';
 

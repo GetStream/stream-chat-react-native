@@ -1,16 +1,13 @@
-import React, { useMemo } from 'react';
-import { ScrollViewProps, StyleSheet, Text, View } from 'react-native';
+import { useMemo } from 'react';
+import type { ScrollViewProps } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { ScrollView } from 'react-native-gesture-handler';
 
 import { PollResultsItem } from './PollResultItem';
 
-import {
-  PollContextProvider,
-  PollContextValue,
-  useTheme,
-  useTranslationContext,
-} from '../../../../contexts';
+import type { PollContextValue } from '../../../../contexts';
+import { PollContextProvider, useTheme, useTranslationContext } from '../../../../contexts';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
 import { primitives } from '../../../../theme';
 import { usePollState } from '../../hooks/usePollState';

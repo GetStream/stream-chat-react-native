@@ -1,6 +1,6 @@
 import { upsertStatementParts } from './createUpsertQuery';
 
-import { Schema } from '../schema';
+import type { Schema } from '../schema';
 import type { PreparedQueries, TableColumnNames, TableRow } from '../types';
 
 /** The row this write depends on: the parent side of a foreign key declared in {@link Schema}. */

@@ -1,4 +1,4 @@
-import React, { type PropsWithChildren, useMemo } from 'react';
+import { type PropsWithChildren, useMemo } from 'react';
 import { Platform, type ProcessedColorValue } from 'react-native';
 
 import './prism-config';

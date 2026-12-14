@@ -14,17 +14,17 @@ export const mapMessageToStorable = (
     deleted_at,
     deleted_for_me,
     id,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
     latest_reactions,
     mark_groups,
     message_text_updated_at,
     own_marks,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
     own_reactions,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
     poll,
     poll_id,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
     reminder,
     reaction_groups,
     shared_location,

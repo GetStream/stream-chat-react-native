@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Pressable } from 'react-native-gesture-handler';
@@ -9,7 +9,8 @@ import { useTranslationContext } from '../../contexts/translationContext/Transla
 import { primitives } from '../../theme';
 import type { TextInputRef } from '../../types/react-native-compat';
 import type { IconRenderer } from '../ui/Button/Button';
-import { Input, InputProps } from '../ui/Input/Input';
+import type { InputProps } from '../ui/Input/Input';
+import { Input } from '../ui/Input/Input';
 
 export type SearchInputProps = Partial<InputProps>;
 

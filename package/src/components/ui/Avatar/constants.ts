@@ -1,9 +1,9 @@
-import { TextStyle } from 'react-native';
+import type { TextStyle } from 'react-native';
 
-import { UserAvatarProps } from './UserAvatar';
+import type { UserAvatarProps } from './UserAvatar';
 
 import { primitives } from '../../../theme';
-import { OnlineIndicatorProps } from '../Badge';
+import type { OnlineIndicatorProps } from '../Badge';
 
 const avatarSizes = {
   '2xl': {

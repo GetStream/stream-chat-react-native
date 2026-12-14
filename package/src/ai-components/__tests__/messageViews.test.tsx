@@ -1,4 +1,4 @@
-import React, { type ReactElement } from 'react';
+import { type ReactElement } from 'react';
 import { Linking, Share, Text } from 'react-native';
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
@@ -95,6 +95,7 @@ describe('AIMessageAttachment', () => {
 
   it("doesn't open anything but a web URL", () => {
     renderWithTheme(
+      // eslint-disable-next-line no-script-url -- asserts that a script URL is rejected
       <AIMessageAttachment attachment={{ kind: 'file', name: 'x', url: 'javascript:alert(1)' }} />,
     );
     expect(screen.queryByRole('link')).toBeNull();

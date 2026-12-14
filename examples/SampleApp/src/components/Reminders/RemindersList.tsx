@@ -9,8 +9,8 @@ import {
   View,
 } from 'react-native';
 
-import { ReminderResponseData } from 'stream-chat';
-import { useChatContext, useTheme, useQueryReminders } from 'stream-chat-react-native';
+import type { ReminderResponseData } from 'stream-chat';
+import { useChatContext, useQueryReminders, useTheme } from 'stream-chat-react-native';
 
 import { ReminderItem } from './ReminderItem';
 
@@ -90,6 +90,7 @@ export const RemindersList = () => {
         <ActivityIndicator size={'small'} color={accent_blue} style={{ marginVertical: 16 }} />
       );
     }
+    return undefined;
   }, [accent_blue, isLoading]);
 
   return (

@@ -1,4 +1,4 @@
-import { SharedLocationResponseData } from 'stream-chat';
+import type { SharedLocationResponseData } from 'stream-chat';
 
 import { mapStorableToRequiredTimestamp, mapStorableToTimestamp } from './mapStorableToTimestamp';
 

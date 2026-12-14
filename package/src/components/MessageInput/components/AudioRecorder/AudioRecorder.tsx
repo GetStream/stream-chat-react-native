@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo } from 'react';
-import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 
@@ -8,16 +9,14 @@ import dayjs from 'dayjs';
 
 import { Button } from '../../../../components/ui';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
-import {
-  MessageInputContextValue,
-  useMessageInputContext,
-} from '../../../../contexts/messageInputContext/MessageInputContext';
+import type { MessageInputContextValue } from '../../../../contexts/messageInputContext/MessageInputContext';
+import { useMessageInputContext } from '../../../../contexts/messageInputContext/MessageInputContext';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../../../contexts/translationContext/TranslationContext';
 
-import { IconProps } from '../../../../icons/utils/base';
+import type { IconProps } from '../../../../icons/utils/base';
 import { NativeHandlers } from '../../../../native';
-import { AudioRecorderManagerState } from '../../../../state-store/audio-recorder-manager';
+import type { AudioRecorderManagerState } from '../../../../state-store/audio-recorder-manager';
 import { primitives } from '../../../../theme';
 import { useNotificationApi } from '../../../Notifications';
 

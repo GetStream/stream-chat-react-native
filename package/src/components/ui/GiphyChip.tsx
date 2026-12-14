@@ -1,8 +1,8 @@
-import React, { useMemo } from 'react';
-import { StyleSheet, View, Text, Pressable } from 'react-native';
+import { useMemo } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { TextComposerState } from 'stream-chat';
+import type { TextComposerState } from 'stream-chat';
 
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useMessageComposer } from '../../contexts/messageInputContext/hooks/useMessageComposer';

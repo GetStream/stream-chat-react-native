@@ -1,4 +1,4 @@
-import { Unsubscribe } from '@stream-io/state-store';
+import type { Unsubscribe } from '@stream-io/state-store';
 
 /**
  * @private

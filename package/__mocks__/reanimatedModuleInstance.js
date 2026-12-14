@@ -1,5 +1,3 @@
-/* global require, module, __dirname */
-
 /**
  * Test-environment shim for Reanimated's `ReanimatedModule` singleton.
  *

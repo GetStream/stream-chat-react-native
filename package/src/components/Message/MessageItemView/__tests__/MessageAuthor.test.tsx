@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { cleanup, render, screen, waitFor } from '@testing-library/react-native';
 import type { StreamChat, UserResponse } from 'stream-chat';
 

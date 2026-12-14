@@ -3,12 +3,8 @@ import { Platform } from 'react-native';
 import { StateStore } from '@stream-io/state-store';
 
 import { normalizeAudioLevel } from '../components/MessageInput/utils/normalizeAudioLevel';
-import {
-  AudioRecordingReturnType,
-  AudioReturnType,
-  NativeHandlers,
-  RecordingStatus,
-} from '../native';
+import type { AudioRecordingReturnType, AudioReturnType, RecordingStatus } from '../native';
+import { NativeHandlers } from '../native';
 
 export type RecordingStatusStates = 'idle' | 'recording' | 'stopped';
 

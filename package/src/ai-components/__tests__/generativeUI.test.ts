@@ -8,11 +8,12 @@ import {
   aiUIActionJSON,
   aiUIActionProblem,
   AIUICascade,
+  aiUIClientToolJSON,
   aiUIComponentDefinitionJSON,
   AIUIHost,
-  AIUIToolError,
   AIUIParameterType,
   type AIUIRenderer,
+  AIUIToolError,
   decodeAIUIArguments,
   defineAIUIComponent,
   fromStreamMessage,
@@ -20,7 +21,6 @@ import {
   parseAIUIComponentDefinition,
   parseAIUIDocument,
   requiredAIUIParameter,
-  aiUIClientToolJSON,
 } from '../index';
 
 import type { AIMessage } from '../index';

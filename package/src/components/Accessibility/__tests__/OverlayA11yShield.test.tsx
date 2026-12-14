@@ -1,4 +1,3 @@
-import React from 'react';
 import { AccessibilityInfo, Platform, Text } from 'react-native';
 
 import { act, render, screen, waitFor } from '@testing-library/react-native';

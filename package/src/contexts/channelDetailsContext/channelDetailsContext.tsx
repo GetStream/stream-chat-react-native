@@ -1,4 +1,5 @@
-import React, { PropsWithChildren, useCallback, useContext, useMemo, useState } from 'react';
+import type { PropsWithChildren } from 'react';
+import React, { useCallback, useContext, useMemo, useState } from 'react';
 
 import type { Channel } from 'stream-chat';
 

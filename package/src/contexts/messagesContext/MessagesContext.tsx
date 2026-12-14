@@ -1,6 +1,7 @@
-import React, { PropsWithChildren, useContext } from 'react';
+import type { PropsWithChildren } from 'react';
+import React, { useContext } from 'react';
 
-import { PressableProps, ViewProps } from 'react-native';
+import type { PressableProps, ViewProps } from 'react-native';
 
 import type { Attachment, Channel, LocalMessage, Thread } from 'stream-chat';
 
@@ -12,7 +13,7 @@ import type {
   MessageGroupStylesParams,
 } from '../../components/MessageList/utils/getGroupStyles';
 import type { MessageActionType } from '../../components/MessageMenu/MessageActionListItem';
-import { NativeHandlers } from '../../native';
+import type { NativeHandlers } from '../../native';
 
 import type { ReactionData } from '../../utils/utils';
 import type { Alignment } from '../messageContext/MessageContext';

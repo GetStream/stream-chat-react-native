@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { Alert } from 'react-native';
 
 import { useMessageActionHandlers } from './useMessageActionHandlers';

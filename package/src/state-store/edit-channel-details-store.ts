@@ -1,6 +1,6 @@
 import { StateStore } from '@stream-io/state-store';
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { Channel } from 'stream-chat';
+import type { Channel } from 'stream-chat';
 
 import type { File } from '../types/types';
 

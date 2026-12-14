@@ -1,8 +1,8 @@
 import {
   BOTTOM_SHEET_HANDLE_TOTAL_HEIGHT,
   getBottomSheetBaseHeight,
-  getBottomSheetSnapPointTranslateY,
   getBottomSheetSnapPoints,
+  getBottomSheetSnapPointTranslateY,
   getBottomSheetTopSnapIndex,
 } from '../BottomSheetModal.utils';
 

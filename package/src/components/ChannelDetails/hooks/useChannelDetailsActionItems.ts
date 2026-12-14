@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
 
 import { useChannelDetailsContext } from '../../../contexts/channelDetailsContext/channelDetailsContext';
-import {
+import type {
   ChannelActionItem,
   GetChannelActionItems,
-  useChannelActionItems,
 } from '../../../hooks/actions/useChannelActionItems';
+import { useChannelActionItems } from '../../../hooks/actions/useChannelActionItems';
 
 export const useChannelDetailsActionItems = ({
   getChannelActionItems,

@@ -1,16 +1,12 @@
-import React, { useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { FlatList, type FlatListProps, StyleSheet, Text, View } from 'react-native';
 
-import { PollOptionResponseData, PollVoteResponseData as PollVoteClass } from 'stream-chat';
+import type { PollOptionResponseData, PollVoteResponseData as PollVoteClass } from 'stream-chat';
 
 import { PollVote } from './PollVote';
 
-import {
-  PollContextProvider,
-  PollContextValue,
-  useTheme,
-  useTranslationContext,
-} from '../../../../contexts';
+import type { PollContextValue } from '../../../../contexts';
+import { PollContextProvider, useTheme, useTranslationContext } from '../../../../contexts';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
 
 import { primitives } from '../../../../theme';

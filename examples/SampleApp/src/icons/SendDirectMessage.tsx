@@ -1,9 +1,8 @@
-import React from 'react';
 import { I18nManager } from 'react-native';
 
 import Svg, { G, Path } from 'react-native-svg';
 
-import { IconProps } from 'stream-chat-react-native';
+import type { IconProps } from 'stream-chat-react-native';
 
 export const SendDirectMessage = ({
   fill,

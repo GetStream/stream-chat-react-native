@@ -1,7 +1,7 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { PollOptionResponseData as PollOptionClass } from 'stream-chat';
+import type { PollOptionResponseData as PollOptionClass } from 'stream-chat';
 
 import { PollOption, ShowAllOptionsButton } from './components';
 import { PollUIStateProvider } from './contexts/PollUIStateContext';
@@ -10,12 +10,8 @@ import { useIsPollCreatedByCurrentUser } from './hook/useIsPollCreatedByCurrentU
 import { usePollState } from './hooks/usePollState';
 import { usePollTextTranslation } from './hooks/usePollTextTranslation';
 
-import {
-  PollContextProvider,
-  PollContextValue,
-  useTheme,
-  useTranslationContext,
-} from '../../contexts';
+import type { PollContextValue } from '../../contexts';
+import { PollContextProvider, useTheme, useTranslationContext } from '../../contexts';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 
 import { primitives } from '../../theme';

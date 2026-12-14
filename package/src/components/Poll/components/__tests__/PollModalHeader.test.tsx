@@ -1,6 +1,5 @@
-import React from 'react';
-
-import { Platform, StyleProp, StyleSheet, ViewStyle } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 import { render, screen } from '@testing-library/react-native';
 

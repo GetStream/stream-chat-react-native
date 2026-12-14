@@ -1,9 +1,9 @@
-import { LocalMessage, MessageResponse, ReactionResponse } from 'stream-chat';
+import type { LocalMessage, MessageResponse, ReactionResponse } from 'stream-chat';
 
 import { createDeleteQuery } from '../sqlite-utils/createDeleteQuery';
 import { createUpdateQuery } from '../sqlite-utils/createUpdateQuery';
 import { SqliteClient } from '../SqliteClient';
-import { PreparedQueries } from '../types';
+import type { PreparedQueries } from '../types';
 
 export const deleteReaction = async ({
   execute = true,

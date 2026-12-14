@@ -1,4 +1,4 @@
-import React, { type ReactNode, useMemo, useRef } from 'react';
+import { type ReactNode, useMemo, useRef } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { Easing, Keyframe, useAnimatedStyle } from 'react-native-reanimated';
 

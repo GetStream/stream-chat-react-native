@@ -1,8 +1,8 @@
-import React, { useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import { Platform } from 'react-native';
 
-import { PressableProps } from 'react-native-gesture-handler';
+import type { PressableProps } from 'react-native-gesture-handler';
 
 import { AttachmentCommandPicker } from './AttachmentPickerContent';
 
@@ -16,8 +16,9 @@ import {
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { useStableCallback } from '../../../hooks';
 import { useAttachmentPickerState } from '../../../hooks/useAttachmentPickerState';
-import { IconProps } from '../../../icons';
-import { Button, ButtonProps } from '../../ui';
+import type { IconProps } from '../../../icons';
+import type { ButtonProps } from '../../ui';
+import { Button } from '../../ui';
 import { BottomSheetModal } from '../../UIComponents';
 
 export type AttachmentTypePickerButtonProps = Pick<ButtonProps, 'selected' | 'onPress'> & {

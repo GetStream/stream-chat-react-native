@@ -1,4 +1,5 @@
-import React, { PropsWithChildren, ReactNode, useMemo } from 'react';
+import type { PropsWithChildren, ReactNode } from 'react';
+import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';

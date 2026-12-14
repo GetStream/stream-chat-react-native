@@ -1,5 +1,5 @@
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { TextComposerState } from 'stream-chat';
+import type { TextComposerState } from 'stream-chat';
 
 import { useMessageComposer } from './useMessageComposer';
 

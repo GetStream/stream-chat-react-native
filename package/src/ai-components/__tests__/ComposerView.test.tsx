@@ -1,4 +1,3 @@
-import React from 'react';
 import { Image, Pressable, Text } from 'react-native';
 import { KeyboardController } from 'react-native-keyboard-controller';
 

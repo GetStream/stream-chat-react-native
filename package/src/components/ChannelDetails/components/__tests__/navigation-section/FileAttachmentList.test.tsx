@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 import { StateStore } from '@stream-io/state-store';
 import { render, screen } from '@testing-library/react-native';
@@ -13,8 +13,8 @@ import {
 import { ThemeProvider } from '../../../../../contexts/themeContext/ThemeContext';
 import { defaultTheme } from '../../../../../contexts/themeContext/utils/theme';
 import {
-  TranslationProvider,
   type TranslationContextValue,
+  TranslationProvider,
 } from '../../../../../contexts/translationContext/TranslationContext';
 import { generateFileAttachment } from '../../../../../mock-builders/generator/attachment';
 import { generateMessage } from '../../../../../mock-builders/generator/message';

@@ -1,4 +1,4 @@
-import { AbstractOfflineDB, StreamChat } from 'stream-chat';
+import { AbstractOfflineDB } from 'stream-chat';
 import type {
   DBGetAppSettingsType,
   DBGetChannelsForQueryType,
@@ -6,6 +6,7 @@ import type {
   DBGetLastSyncedAtType,
   DBUpsertAppSettingsType,
   DBUpsertUserSyncStatusType,
+  StreamChat,
 } from 'stream-chat';
 
 import * as api from './apis';

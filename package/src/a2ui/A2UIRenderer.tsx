@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useMemo, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useMemo, useSyncExternalStore } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import {

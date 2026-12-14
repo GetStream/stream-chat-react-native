@@ -1,4 +1,4 @@
-import {
+import type {
   DefaultAttachmentData,
   DefaultChannelData,
   DefaultEventData,
@@ -12,8 +12,6 @@ import {
 } from 'stream-chat-react-native';
 
 declare module 'stream-chat' {
-  /* eslint-disable @typescript-eslint/no-empty-object-type */
-
   interface CustomAttachmentData extends DefaultAttachmentData {
     id?: string;
   }
@@ -37,6 +35,4 @@ declare module 'stream-chat' {
   interface CustomReactionData extends DefaultReactionData {}
 
   interface CustomThreadData extends DefaultThreadData {}
-
-  /* eslint-enable @typescript-eslint/no-empty-object-type */
 }

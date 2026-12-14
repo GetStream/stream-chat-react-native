@@ -1,4 +1,5 @@
-import React, { PropsWithChildren, useContext, useEffect, useMemo, useState } from 'react';
+import type { PropsWithChildren } from 'react';
+import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
 import { useAccessibilityContext } from '../accessibilityContext/AccessibilityContext';
