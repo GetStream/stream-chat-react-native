@@ -750,4 +750,103 @@ describe('useChannelActions', () => {
       }),
     );
   });
+
+  describe('markRead and markUnread', () => {
+    const createReadChannel = (client: ReturnType<typeof createClient>) => {
+      const unreadStateSnapshot = {
+        getLatestValue: jest.fn(() => ({
+          firstUnreadMessageId: 'first-unread',
+          lastReadAt: 1,
+          lastReadMessageId: 'last-read',
+          unreadCount: 3,
+        })),
+        next: jest.fn(),
+      };
+      const channel = {
+        ...createChannel(client),
+        markReadViaReporter: jest.fn().mockResolvedValue({}),
+        markUnread: jest.fn().mockResolvedValue({}),
+        messagePaginator: {
+          latestMessage: { id: 'latest' },
+          latestMessageAt: 5,
+          unreadStateSnapshot,
+        },
+      } as unknown as Channel;
+      return { channel, unreadStateSnapshot };
+    };
+
+    it('marks read through the reporter and clears the unread snapshot, without a notification', async () => {
+      const client = createClient();
+      const { channel, unreadStateSnapshot } = createReadChannel(client);
+      const onSuccess = jest.fn();
+      const { result } = renderHook(() => useChannelActions(channel), {
+        wrapper: createWrapper(client),
+      });
+
+      await act(async () => {
+        await result.current.markRead({ onSuccess });
+      });
+
+      expect(channel.markReadViaReporter).toHaveBeenCalledTimes(1);
+      expect(unreadStateSnapshot.next).toHaveBeenCalledWith({
+        firstUnreadMessageId: null,
+        lastReadAt: 5,
+        lastReadMessageId: 'latest',
+        unreadCount: 0,
+      });
+      expect(onSuccess).toHaveBeenCalledTimes(1);
+      expect(client.notifications.add).not.toHaveBeenCalled();
+    });
+
+    it('marks the channel unread without a message, without a notification', async () => {
+      const client = createClient();
+      const { channel } = createReadChannel(client);
+      const { result } = renderHook(() => useChannelActions(channel), {
+        wrapper: createWrapper(client),
+      });
+
+      await act(async () => {
+        await result.current.markUnread();
+      });
+
+      expect(channel.markUnread).toHaveBeenCalledWith();
+      expect(client.notifications.add).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      [
+        'markRead',
+        'markReadViaReporter',
+        'Failed to mark channel as read',
+        'api:channel:markRead:failed',
+      ],
+      [
+        'markUnread',
+        'markUnread',
+        'Failed to mark channel as unread',
+        'api:channel:markUnread:failed',
+      ],
+    ] as const)('notifies when %s fails', async (action, method, message, type) => {
+      const error = new Error('request failed');
+      const client = createClient();
+      const { channel, unreadStateSnapshot } = createReadChannel(client);
+      jest.mocked(channel[method]).mockRejectedValue(error);
+      const onFailure = jest.fn();
+      const { result } = renderHook(() => useChannelActions(channel), {
+        wrapper: createWrapper(client),
+      });
+
+      await act(async () => {
+        await result.current[action]({ onFailure });
+      });
+
+      expect(unreadStateSnapshot.next).not.toHaveBeenCalled();
+      expect(onFailure).toHaveBeenCalledWith(error);
+      expect(client.notifications.add).toHaveBeenCalledWith({
+        message,
+        options: { originalError: error, severity: 'error', type },
+        origin: { context: { channel }, emitter: 'ChannelActions' },
+      });
+    });
+  });
 });

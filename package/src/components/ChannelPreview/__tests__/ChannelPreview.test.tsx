@@ -42,6 +42,7 @@ type ChannelPreviewUIComponentProps = {
   lastMessage: LastMessageType;
   unread: number;
   muted: boolean;
+  softUnread: boolean;
 };
 
 const mockChannelSwipableWrapper = jest.fn(({ children }: React.PropsWithChildren) => (
@@ -58,6 +59,7 @@ const ChannelPreviewUIComponent = (props: ChannelPreviewUIComponentProps) => {
     <>
       <Text testID='channel-id'>{props.channel.id}</Text>
       <Text testID='unread-count'>{props.unread}</Text>
+      <Text testID='soft-unread'>{String(props.softUnread)}</Text>
       <Text testID='latest-message'>{props.lastMessage?.text}</Text>
     </>
   );
@@ -314,6 +316,45 @@ describe('ChannelPreview', () => {
       await waitFor(() => {
         expect(getByTestId('unread-count')).toHaveTextContent('5');
       });
+    });
+  });
+
+  describe('marked unread without a message', () => {
+    const dispatchOwnEvent = (fields: Partial<Event>) =>
+      act(() => {
+        chatClient.dispatchEvent({
+          cid: channel?.cid,
+          user: { id: clientUser.id },
+          ...fields,
+        } as Event);
+      });
+
+    it('passes softUnread while the flag is set, and clears it on notification.soft_unread_cleared', async () => {
+      channel = await initChannelFromData(chatClient);
+      const { getByTestId } = render(<TestComponent />);
+      await waitFor(() => expect(getByTestId('soft-unread')).toHaveTextContent('false'));
+
+      dispatchOwnEvent({ soft_unread: true, type: 'notification.mark_unread', unread_messages: 0 });
+      await waitFor(() => expect(getByTestId('soft-unread')).toHaveTextContent('true'));
+      expect(getByTestId('unread-count')).toHaveTextContent('0');
+
+      dispatchOwnEvent({ type: 'notification.soft_unread_cleared' });
+      await waitFor(() => expect(getByTestId('soft-unread')).toHaveTextContent('false'));
+    });
+
+    it('passes no softUnread for a muted channel', async () => {
+      channel = await initChannelFromData(chatClient);
+      act(() => {
+        channel?.state.partialNext({
+          muteStatus: { createdAt: null, expiresAt: null, muted: true },
+        });
+      });
+      dispatchOwnEvent({ soft_unread: true, type: 'notification.mark_unread', unread_messages: 0 });
+      expect(channel.state.softUnread).toBe(true);
+
+      const { getByTestId } = render(<TestComponent />);
+
+      await waitFor(() => expect(getByTestId('soft-unread')).toHaveTextContent('false'));
     });
   });
 

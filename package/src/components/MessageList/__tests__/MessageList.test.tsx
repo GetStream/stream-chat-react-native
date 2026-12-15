@@ -13,6 +13,7 @@ import { useMessageComposerAPIContext } from '../../../contexts/messageComposerC
 import { useMessageComposer } from '../../../contexts/messageInputContext/hooks/useMessageComposer';
 import { useMessageInputContext } from '../../../contexts/messageInputContext/MessageInputContext';
 import { OverlayProvider } from '../../../contexts/overlayContext/OverlayProvider';
+import { type ChannelActions, useChannelActions } from '../../../hooks/actions/useChannelActions';
 import { getOrCreateChannelApi } from '../../../mock-builders/api/getOrCreateChannel';
 
 import { useMockedApis } from '../../../mock-builders/api/useMockedApis';
@@ -561,6 +562,64 @@ describe('MessageList', () => {
 
     await waitFor(() => {
       expect(queryByLabelText('Inline unread indicator')).toBeTruthy();
+    });
+  });
+
+  it('clears the unread separator of an open channel marked read from its channel actions', async () => {
+    const user1 = generateUser();
+    const user2 = generateUser();
+    const base = new Date('2020-01-01T00:00:00.000Z').getTime();
+    const messages = Array.from({ length: 10 }, (_, i) =>
+      generateMessage({ id: `${i}`, text: `message-${i}`, timestamp: new Date(base + i * 1000) }),
+    );
+    const mockedChannel = generateChannelResponse({
+      members: [generateMember({ user: user1 }), generateMember({ user: user2 })],
+      messages,
+      read: [
+        {
+          user: user1,
+          last_read: msToNs(base + 5000),
+          last_read_message_id: '5',
+          unread_messages: 4,
+        },
+      ] as unknown as NonNullable<Parameters<typeof generateChannelResponse>[0]>['read'],
+    });
+
+    const chatClient = await getTestClientWithUser({ id: user1.id } as UserResponse);
+    useMockedApis(chatClient, [getOrCreateChannelApi(mockedChannel)]);
+    const channel = chatClient.channel('messaging', mockedChannel.channel.id);
+    await channel.watch();
+    // The read request resolves without its read event, so only the action can clear the separator,
+    // as when a channel list next to the open channel marks it read.
+    jest.spyOn(channel, 'markReadViaReporter').mockResolvedValue(null);
+
+    const channelActions: { current?: ChannelActions } = {};
+    const ChannelActionsProbe = () => {
+      channelActions.current = useChannelActions(channel);
+      return null;
+    };
+
+    const { queryByLabelText } = render(
+      <OverlayProvider>
+        <Chat client={chatClient}>
+          <ChannelActionsProbe />
+          <Channel channel={channel}>
+            <MessageList />
+          </Channel>
+        </Chat>
+      </OverlayProvider>,
+    );
+
+    await waitFor(() => {
+      expect(queryByLabelText('Inline unread indicator')).toBeTruthy();
+    });
+
+    await act(async () => {
+      await channelActions.current?.markRead();
+    });
+
+    await waitFor(() => {
+      expect(queryByLabelText('Inline unread indicator')).toBeNull();
     });
   });
 
