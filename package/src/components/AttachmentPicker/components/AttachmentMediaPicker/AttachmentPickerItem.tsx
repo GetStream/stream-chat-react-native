@@ -29,6 +29,11 @@ import { VideoAttachmentMetadataPill } from '../../../MessageInput/components/At
 
 type AttachmentPickerItemType = {
   asset: File;
+  /**
+   * Tile size computed once by `AttachmentMediaPicker`. Optional so cells rendered directly
+   * through `renderAttachmentPickerItem` (without a picker width) size themselves as before.
+   */
+  tileSize?: number;
 };
 
 /**
@@ -45,7 +50,7 @@ const useSelectedIndex = (isAsset: (attachment: LocalAttachment) => boolean) => 
 };
 
 const AttachmentVideo = (props: AttachmentPickerItemType) => {
-  const { asset } = props;
+  const { asset, tileSize } = props;
   const { numberOfAttachmentPickerImageColumns } = useAttachmentPickerContext();
   const { ImageOverlaySelectedComponent } = useComponentsContext();
   const contentWidth = useWindowContentWidth();
@@ -70,7 +75,7 @@ const AttachmentVideo = (props: AttachmentPickerItemType) => {
 
   const { duration: videoDuration, thumb_url } = asset;
 
-  const size = contentWidth / (numberOfAttachmentPickerImageColumns || 3) - 2;
+  const size = tileSize ?? contentWidth / (numberOfAttachmentPickerImageColumns || 3) - 2;
   const selected = selectedIndex !== -1;
   const accessibilityLabel = useA11yLabel(
     selected
@@ -119,7 +124,7 @@ const AttachmentVideo = (props: AttachmentPickerItemType) => {
 };
 
 const AttachmentImage = (props: AttachmentPickerItemType) => {
-  const { asset } = props;
+  const { asset, tileSize } = props;
   const { numberOfAttachmentPickerImageColumns } = useAttachmentPickerContext();
   const { ImageOverlaySelectedComponent } = useComponentsContext();
   const {
@@ -141,7 +146,7 @@ const AttachmentImage = (props: AttachmentPickerItemType) => {
   );
   const selectedIndex = useSelectedIndex(isAsset);
 
-  const size = contentWidth / (numberOfAttachmentPickerImageColumns || 3) - 2;
+  const size = tileSize ?? contentWidth / (numberOfAttachmentPickerImageColumns || 3) - 2;
   const selected = selectedIndex !== -1;
   const accessibilityLabel = useA11yLabel(
     selected
@@ -190,12 +195,12 @@ const AttachmentImage = (props: AttachmentPickerItemType) => {
   );
 };
 
-const AttachmentIosLimited = () => {
+const AttachmentIosLimited = ({ tileSize }: { tileSize?: number }) => {
   const { numberOfAttachmentPickerImageColumns } = useAttachmentPickerContext();
   const { icons } = useComponentsContext();
   const contentWidth = useWindowContentWidth();
   const { t } = useTranslationContext();
-  const size = contentWidth / (numberOfAttachmentPickerImageColumns || 3) - 2;
+  const size = tileSize ?? contentWidth / (numberOfAttachmentPickerImageColumns || 3) - 2;
   const styles = useStyles();
   return (
     <BottomSheetTouchableOpacity
@@ -216,19 +221,25 @@ const AttachmentIosLimited = () => {
   );
 };
 
-export const renderAttachmentPickerItem = ({ item }: { item: PhotoContentItemType }) => {
+export const renderAttachmentPickerItem = ({
+  item,
+  tileSize,
+}: {
+  item: PhotoContentItemType;
+  tileSize?: number;
+}) => {
   if (isIosLimited(item)) {
-    return <AttachmentIosLimited />;
+    return <AttachmentIosLimited tileSize={tileSize} />;
   }
   // `type` is a MIME type on native Android (such as `video/mp4`), `image` or `video` on native
   // iOS, and `photo` or `video` with Expo.
   const isVideoType = item.type?.includes('video');
 
   if (isVideoType) {
-    return <AttachmentVideo asset={item} />;
+    return <AttachmentVideo asset={item} tileSize={tileSize} />;
   }
 
-  return <AttachmentImage asset={item} />;
+  return <AttachmentImage asset={item} tileSize={tileSize} />;
 };
 
 const useStyles = () => {

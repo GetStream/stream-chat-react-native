@@ -6,6 +6,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import type { Channel as ChannelType, StreamChat } from 'stream-chat';
 
 import { OverlayProvider } from '../../../contexts';
+import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
 import { useAttachmentPickerState } from '../../../hooks/useAttachmentPickerState';
 
 import { initiateClientWithChannels } from '../../../mock-builders/api/initiateClientWithChannels';
@@ -297,6 +298,26 @@ describe('AttachButton', () => {
       expect(screen.queryByTestId('attach-button')).toBeTruthy();
     });
 
+    expect(screen.queryByTestId('upload-file-touchable')).toBeNull();
+  });
+
+  it('renders a custom AttachmentPicker from WithComponents instead of the default sheet', async () => {
+    const CustomPicker = () => <Text>Custom attachment picker</Text>;
+    render(
+      <WithComponents overrides={{ AttachmentPicker: CustomPicker }}>
+        <OverlayProvider>
+          <Chat client={client}>
+            <Channel channel={channel} attachmentPickerPresentationStyle='modal'>
+              <AttachButton />
+            </Channel>
+          </Chat>
+        </OverlayProvider>
+      </WithComponents>,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('Custom attachment picker')).toBeTruthy();
+    });
     expect(screen.queryByTestId('upload-file-touchable')).toBeNull();
   });
 });

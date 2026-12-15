@@ -16,6 +16,15 @@ export type AttachmentPickerIconProps = {
   selectedPicker: SelectedPickerType;
 };
 
+/**
+ * How the attachment picker relates to the composer it sits above. `'inline'` (the default) is
+ * the SDK's bottom sheet, which occupies layout space above the composer. `'modal'` is for a
+ * custom `AttachmentPicker` (see the `AttachmentPicker` component slot) that presents over the
+ * composer instead, such as a native sheet: the composer does not reserve space for it. Set via
+ * the `attachmentPickerPresentationStyle` prop on `Channel` (and `Thread`).
+ */
+export type AttachmentPickerPresentationStyle = 'inline' | 'modal';
+
 export type AttachmentPickerContextValue = Pick<
   MessageInputContextValue,
   'attachmentSelectionBarHeight' | 'attachmentPickerBottomSheetHeight'
@@ -26,6 +35,12 @@ export type AttachmentPickerContextValue = Pick<
    * this much. Set via the `bottomInset` prop on `Channel`.
    */
   bottomInset: number;
+  /**
+   * Ref the picker attaches its sheet to. `openPicker`/`closePicker` drive it through
+   * `snapToIndex(0)`/`close`, so a custom `AttachmentPicker` (see the `AttachmentPicker`
+   * component slot) must attach an object with those methods here, and keep
+   * `attachmentPickerStore.selectedPicker` in sync with its open state (`'images'` when open).
+   */
   bottomSheetRef: React.RefObject<BottomSheet | null>;
   closePicker: () => void;
   openPicker: () => void;
@@ -47,6 +62,12 @@ export type AttachmentPickerContextValue = Pick<
    * it or override its action with `handleAttachButtonPress`.
    */
   shouldRenderAttachmentPicker?: boolean;
+  /**
+   * Whether a custom `AttachmentPicker` presents inline above the composer or as a modal over
+   * it. Defaults to `'inline'`, which reserves composer space for the picker. Set via the
+   * `attachmentPickerPresentationStyle` prop on `Channel`.
+   */
+  attachmentPickerPresentationStyle?: AttachmentPickerPresentationStyle;
   attachmentPickerStore: AttachmentPickerStore;
   numberOfAttachmentPickerImageColumns?: number;
   numberOfAttachmentImagesToLoadPerCall?: number;

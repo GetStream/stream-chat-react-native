@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Linking, StyleSheet } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Linking, StyleSheet, type ListRenderItemInfo } from 'react-native';
 
 import { renderAttachmentPickerItem } from './AttachmentPickerItem';
 
@@ -9,9 +9,9 @@ import { useAttachmentPickerContext, useTheme, useTranslationContext } from '../
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
 
 import { useStableCallback } from '../../../../hooks';
+import { useWindowContentWidth } from '../../../../hooks/useWindowContentWidth';
 
 import { NativeHandlers } from '../../../../native';
-import { BottomSheetFlatList } from '../../../BottomSheetCompatibility/BottomSheetFlatList';
 import {
   AttachmentPickerGenericContent,
   type AttachmentPickerContentProps,
@@ -48,7 +48,8 @@ export const AttachmentMediaPicker = (props: AttachmentPickerContentProps) => {
   const { t } = useTranslationContext();
   const { numberOfAttachmentImagesToLoadPerCall, numberOfAttachmentPickerImageColumns } =
     useAttachmentPickerContext();
-  const { height } = props;
+  const { AttachmentMediaPickerList } = useComponentsContext();
+  const { height, width } = props;
 
   const {
     theme: {
@@ -58,6 +59,15 @@ export const AttachmentMediaPicker = (props: AttachmentPickerContentProps) => {
   const styles = useMediaPickerStyles();
 
   const numberOfColumns = numberOfAttachmentPickerImageColumns ?? 3;
+  const contentWidth = useWindowContentWidth(width);
+  // Computed once here (from the picker's width, which may be narrower than the window) and
+  // passed to every cell, instead of each cell re-deriving it from the window width.
+  const tileSize = contentWidth / numberOfColumns - 2;
+  const renderItem = useCallback(
+    ({ item }: ListRenderItemInfo<PhotoContentItemType>) =>
+      renderAttachmentPickerItem({ item, tileSize }),
+    [tileSize],
+  );
 
   const endCursorRef = useRef<string>(undefined);
   const [photoError, setPhotoError] = useState(false);
@@ -165,14 +175,14 @@ export const AttachmentMediaPicker = (props: AttachmentPickerContentProps) => {
       )}
     />
   ) : (
-    <BottomSheetFlatList
+    <AttachmentMediaPickerList
       contentContainerStyle={[styles.container, bottomSheetContentContainer]}
       data={photos}
       keyExtractor={keyExtractor}
       key={numberOfColumns}
       numColumns={numberOfColumns}
       onEndReached={photoError ? undefined : getMorePhotos}
-      renderItem={renderAttachmentPickerItem}
+      renderItem={renderItem}
       showsVerticalScrollIndicator={false}
       testID={'attachment-picker-list'}
       updateCellsBatchingPeriod={16}
