@@ -2,7 +2,7 @@ export * from './deleteChannel';
 export * from './deleteMember';
 export * from './deleteMessage';
 export * from './deleteMessagesForChannel';
-export * from './deleteMessagesForChannelInRange';
+export * from './deleteMessagesForChannelInRanges';
 export * from './getAllChannelIds';
 export * from './getAppSettings';
 export * from './getChannelMessages';
