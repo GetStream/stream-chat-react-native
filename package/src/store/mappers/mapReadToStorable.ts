@@ -18,6 +18,7 @@ export const mapReadToStorable = ({
     last_read_message_id,
     last_delivered_at,
     last_delivered_message_id,
+    soft_unread,
   } = read;
 
   return {
@@ -27,6 +28,9 @@ export const mapReadToStorable = ({
     // `0` is the epoch sentinel of `stream-chat`; the column is `INTEGER NOT NULL`.
     lastRead: last_read ?? 0,
     lastReadMessageId: last_read_message_id,
+    // The server leaves the flag out of a read row that is not soft unread, so a row without it
+    // clears a stored one.
+    softUnread: soft_unread ?? false,
     unreadMessages: unread_messages,
     userId: user?.id,
   };

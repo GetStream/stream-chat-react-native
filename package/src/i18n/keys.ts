@@ -90,6 +90,10 @@ export type TranslationCatalog = {
   'channel.leaveFailed.error': 'Failed to leave channel';
   'channel.leaveGroup.label': 'Leave Group';
   'channel.left.text': 'Left channel';
+  'channel.markRead.label': 'Mark as Read';
+  'channel.markReadFailed.error': 'Failed to mark channel as read';
+  'channel.markUnread.label': 'Mark as Unread';
+  'channel.markUnreadFailed.error': 'Failed to mark channel as unread';
   'channel.membersAdded.text_one': '{{count}} member added';
   'channel.membersAdded.text_other': '{{count}} members added';
   'channel.membersRemoved.text_one': '{{count}} member removed';
@@ -184,6 +188,7 @@ export type TranslationCatalog = {
   'channelPreview.pinned.accessibilityLabel': 'Pinned';
   'channelPreview.pollVote.byYou.label': 'You voted: {{ option }}';
   'channelPreview.pollVote.withUser.label': '{{ user }} voted: {{ option }}';
+  'channelPreview.softUnread.accessibilityLabel': 'Marked as unread';
   'channelPreview.typing.label': 'Typing';
   'channelPreview.typing.withTwoUsers.label': '{{ firstUser }} and {{ secondUser }} are typing';
   'channelPreview.typing.withUser.label': '{{ user }} is typing';
@@ -572,6 +577,7 @@ export type BundledTranslationKey =
   | 'channelPreview.lastMessage.accessibilityLabel'
   | 'channelPreview.muted.accessibilityLabel'
   | 'channelPreview.pinned.accessibilityLabel'
+  | 'channelPreview.softUnread.accessibilityLabel'
   | 'common.close.accessibilityLabel'
   | 'common.messageOverlay.swipeHint.accessibilityLabel'
   | 'duration.messageReminder'
