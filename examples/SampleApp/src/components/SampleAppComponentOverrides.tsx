@@ -6,6 +6,8 @@ import type { ComponentOverrides } from 'stream-chat-react-native';
 import { useTheme } from 'stream-chat-react-native';
 
 import { CustomAttachmentPickerContent } from './AttachmentPickerContent';
+import { CollectionRefsComposerHeader } from './CollectionRefs/CollectionRefsComposerHeader';
+import { MessageCollectionCards } from './CollectionRefs/MessageCollectionCards';
 import { FastImageAdapter } from './FastImageAdapter';
 import { MessageLocation } from './LocationSharing/MessageLocation';
 import type { MessageOverlayBackdropConfigItem } from './SecretMenu';
@@ -46,6 +48,8 @@ export const useSampleAppComponentOverrides = (
       AttachmentPickerContent: CustomAttachmentPickerContent,
       ChannelListHeaderNetworkDownIndicator: RenderNull,
       ImageComponent: FastImageAdapter,
+      MessageContentBottomView: MessageCollectionCards,
+      MessageInputHeaderView: CollectionRefsComposerHeader,
       MessageLocation,
       NetworkDownIndicator: RenderNull,
       ...(messageOverlayBackdrop === 'blurview'
