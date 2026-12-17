@@ -496,7 +496,7 @@ jobs:
     needs: android
     # Failed tests keep their previous coverage; only a batch that never finished blocks the map.
     if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.android) && (inputs.mock_server_branch || 'main') == 'main' }}
-    runs-on: { group: github-public-amd64 }
+    runs-on: { group: stream-public-amd64, labels: public-amd64-2core }
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -522,7 +522,7 @@ jobs:
 
   slack:
     name: Slack Report
-    runs-on: { group: github-public-amd64 }
+    runs-on: { group: stream-public-amd64, labels: public-amd64-small }
     timeout-minutes: 10
     needs: [ios, android-build, android, coverage_map]
     # always(): a job that hit its timeout is `cancelled`, which failure() alone doesn't see.
