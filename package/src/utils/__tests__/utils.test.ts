@@ -1,4 +1,14 @@
-import { formatMsToMinSec, getInitialsFromName, getUrlWithoutParams } from '../utils';
+import { type EnrichedCollectionResponse, type MessageResponse, msToNs } from 'stream-chat';
+
+import {
+  checkCollectionsEquality,
+  checkMessageEquality,
+  checkQuotedMessageEquality,
+  formatMsToMinSec,
+  getInitialsFromName,
+  getUrlWithoutParams,
+  stringifyMessage,
+} from '../utils';
 
 describe('getInitialsFromName', () => {
   it('should return the uppercased first letter of the first two words', () => {
@@ -76,5 +86,97 @@ describe('formatMsToMinSec', () => {
     expect(formatMsToMinSec(3_600_000)).toBe('1h');
     expect(formatMsToMinSec(3_661_000)).toBe('1h');
     expect(formatMsToMinSec(7_200_000)).toBe('2h');
+  });
+});
+
+describe('checkCollectionsEquality', () => {
+  type Collections = Pick<MessageResponse, 'collection_refs' | 'collections'>;
+  type Status = EnrichedCollectionResponse['status'];
+  const dune = (updatedAt: number, status: Status = 'ok'): EnrichedCollectionResponse => ({
+    custom: { title: 'Dune' },
+    id: 'dune',
+    name: 'movies',
+    status,
+    updated_at: msToNs(updatedAt),
+  });
+  const withDune = (updatedAt: number, status: Status = 'ok'): Collections => ({
+    collection_refs: ['movies:dune'],
+    collections: { 'movies:dune': dune(updatedAt, status) },
+  });
+
+  it('treats two reads of unchanged collections as equal', () => {
+    expect(checkCollectionsEquality(withDune(1), withDune(1))).toBe(true);
+    expect(checkCollectionsEquality({}, { collection_refs: [] })).toBe(true);
+  });
+
+  it('tells apart a collection that changed while the message did not', () => {
+    expect(checkCollectionsEquality(withDune(1), withDune(2))).toBe(false);
+    expect(checkCollectionsEquality(withDune(1), withDune(1, 'notfound'))).toBe(false);
+  });
+
+  it('tells apart added, removed and reordered references', () => {
+    const both: Collections = {
+      collection_refs: ['movies:dune', 'movies:alien'],
+      collections: {},
+    };
+    expect(checkCollectionsEquality(withDune(1), both)).toBe(false);
+    expect(
+      checkCollectionsEquality(both, { ...both, collection_refs: ['movies:alien', 'movies:dune'] }),
+    ).toBe(false);
+    expect(checkCollectionsEquality(withDune(1), {})).toBe(false);
+  });
+
+  it('tells apart a copy whose collections arrived from one still waiting for them', () => {
+    expect(checkCollectionsEquality({ collection_refs: ['movies:dune'] }, withDune(1))).toBe(false);
+    expect(
+      checkCollectionsEquality({ collection_refs: ['movies:dune'], collections: {} }, withDune(1)),
+    ).toBe(false);
+  });
+
+  it('is part of message and quoted message equality', () => {
+    const message = { id: 'm', text: 'hi', type: 'regular', updated_at: 5 } as MessageResponse;
+    expect(
+      checkMessageEquality({ ...message, ...withDune(1) }, { ...message, ...withDune(2) }),
+    ).toBe(false);
+    expect(
+      checkQuotedMessageEquality({ ...message, ...withDune(1) }, { ...message, ...withDune(2) }),
+    ).toBe(false);
+    expect(
+      checkMessageEquality({ ...message, ...withDune(1) }, { ...message, ...withDune(1) }),
+    ).toBe(true);
+  });
+});
+
+describe('stringifyMessage', () => {
+  const message = {
+    collection_refs: ['movies:dune'],
+    collections: {
+      'movies:dune': { id: 'dune', name: 'movies', status: 'ok', updated_at: 1 },
+    },
+    id: 'm',
+    text: 'hi',
+    type: 'regular',
+    updated_at: 5,
+  } as unknown as MessageResponse;
+
+  it('changes when a referenced collection changes while the message does not', () => {
+    const updated = {
+      ...message,
+      collections: { 'movies:dune': { ...message.collections?.['movies:dune'], updated_at: 2 } },
+    } as unknown as MessageResponse;
+    expect(stringifyMessage({ message: updated })).not.toBe(stringifyMessage({ message }));
+    expect(stringifyMessage({ includeReactions: false, message: updated })).not.toBe(
+      stringifyMessage({ includeReactions: false, message }),
+    );
+  });
+
+  it('changes when the references change or their collections arrive', () => {
+    const { collections: _collections, ...withoutCollections } = message;
+    expect(stringifyMessage({ message: withoutCollections as MessageResponse })).not.toBe(
+      stringifyMessage({ message }),
+    );
+    expect(
+      stringifyMessage({ message: { ...message, collection_refs: ['movies:alien'] } }),
+    ).not.toBe(stringifyMessage({ message }));
   });
 });
