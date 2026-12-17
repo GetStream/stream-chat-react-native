@@ -243,6 +243,9 @@ jobs:
     name: Build Android
     needs: check
     if: needs.check.outputs.required == 'true' && (github.event_name != 'workflow_dispatch' || inputs.android)
+    # Stays on GitHub-hosted runners: it needs the Android SDK, which the
+    # self-hosted runner image doesn't include, and it feeds the emulator jobs,
+    # which can't run there (no KVM).
     runs-on: { group: github-public-amd64 }
     timeout-minutes: 60
     env:
@@ -336,6 +339,9 @@ jobs:
     name: Test Android
     needs: [check, android-build, android-allure-launch]
     if: ${{ !cancelled() && needs.android-build.result == 'success' }}
+    # Stays on GitHub-hosted runners: the Android emulator needs KVM, which the
+    # self-hosted runners (Kata VMs) don't expose. Exposing it would need nested
+    # virtualization, which would let pull request code reach the host's KVM.
     runs-on: { group: github-public-amd64 }
     timeout-minutes: 60
     strategy:
