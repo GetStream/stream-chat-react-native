@@ -143,7 +143,7 @@ export const useChannelLifecycle = ({
         }
       }
 
-      if (unreadCount > 0 && markReadOnMount) {
+      if ((unreadCount > 0 || channel.state.softUnread) && markReadOnMount) {
         // Keeps the unread banner stable.
         await markRead({ updateChannelUnreadState: false });
       }

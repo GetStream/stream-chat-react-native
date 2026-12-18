@@ -26,7 +26,7 @@ permissions:
 jobs:
   sdk_size:
     name: Metrics
-    runs-on: { group: github-public-amd64 }
+    runs-on: { group: stream-public-amd64, labels: public-amd64-2core }
     steps:
       # Short-lived token for pushing the size benchmark to stream-internal-metrics.
       - name: Create metrics token

@@ -1,8 +1,8 @@
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { Alert } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import type { BlockedUsersState, Channel } from 'stream-chat';
+import type { BlockedUsersState, Channel, ChannelConfig, ReadState } from 'stream-chat';
 
 import type { ActionItem } from './types';
 import {
@@ -35,7 +35,7 @@ const getDefaultIcons = (): IconsMap => {
 };
 
 export type ChannelActionItem = ActionItem<
-  'mute' | 'muteUser' | 'block' | 'leave' | 'deleteChannel' | 'pin' | string
+  'mute' | 'muteUser' | 'block' | 'leave' | 'deleteChannel' | 'pin' | 'markUnread' | string
 > & {
   /**
    * Where the item shows in a channel preview: `'swipe'` (swipe-row chips only), `'sheet'` (the
@@ -61,11 +61,17 @@ export type ChannelActionItemsParams = {
   actions: ChannelActions;
   channel: Channel;
   channelMuteActive: boolean;
+  /** Whether the channel is unread for the current user, by a count or `channel.state.softUnread`. */
+  hasUnread?: boolean;
   icons: IconsMap;
   isArchived: boolean;
   isBlocked: boolean | undefined;
   isDirectChat: boolean;
+  /** Whether the current user is a member of the channel. */
+  isMember?: boolean;
   isPinned: boolean;
+  /** Whether the channel accepts read events from the current user (`channel.readEventsEnabled`). */
+  readEventsEnabled?: boolean;
   surface?: ChannelActionSurface;
   t: TranslationContextValue['t'];
   userMuteActive: boolean;
@@ -310,6 +316,59 @@ export const buildDefaultChannelActionItems: BuildDefaultChannelActionItems = (
   return actionItems;
 };
 
+/**
+ * Builds the "Mark as Unread" item for a read channel, or "Mark as Read" for one with a count or
+ * marked unread. Not in the default items: add it through `getChannelActionItems`. Returns
+ * `undefined` for a non-member or a channel without read events, which the server would ignore,
+ * and when `isMember` or `readEventsEnabled` is left out.
+ * Without the feature enabled for the app, every mark unread fails with the
+ * `api:channel:markUnread:failed` notification.
+ *
+ * @example
+ * const getChannelActionItems: GetChannelActionItems = ({ context, defaultItems }) => {
+ *   const markUnreadItem = buildMarkUnreadChannelActionItem(context);
+ *   if (!markUnreadItem) return defaultItems;
+ *   // Right after Pin Chat, where the design places it.
+ *   const pinIndex = defaultItems.findIndex((item) => item.id === 'pin');
+ *   return [
+ *     ...defaultItems.slice(0, pinIndex + 1),
+ *     markUnreadItem,
+ *     ...defaultItems.slice(pinIndex + 1),
+ *   ];
+ * };
+ */
+export const buildMarkUnreadChannelActionItem = (
+  channelActionItemsParams: Omit<ChannelActionItemsParams, 'icons'> & { icons?: IconsMap },
+): ChannelActionItem | undefined => {
+  const {
+    actions: { markRead, markUnread },
+    hasUnread,
+    icons = getDefaultIcons(),
+    isMember,
+    readEventsEnabled,
+    t,
+  } = channelActionItemsParams;
+
+  if (!isMember || !readEventsEnabled) {
+    return undefined;
+  }
+
+  // The server ignores a mark unread on a channel that is already unread, so it is never offered
+  // there. Follows the real state, so a muted channel, which shows neither, can still be marked read.
+  return {
+    action: hasUnread ? markRead : markUnread,
+    Icon: (props) => (
+      <ChannelActionsIcon Icon={hasUnread ? icons.SquareCheck : icons.UnreadIndicator} {...props} />
+    ),
+    id: 'markUnread',
+    label: hasUnread
+      ? t('channel.markRead.label', 'Mark as Read')
+      : t('channel.markUnread.label', 'Mark as Unread'),
+    placement: 'sheet',
+    type: 'standard',
+  };
+};
+
 export type GetChannelActionItems = (params: {
   context: ChannelActionItemsParams;
   defaultItems: ChannelActionItem[];
@@ -326,6 +385,10 @@ type UseChannelActionItemsParams = {
 const blockedUsersStateSelector = (state: BlockedUsersState) =>
   ({ userIds: state.userIds }) as const;
 
+const readEventsEnabledSelector = ({ readEvents }: ChannelConfig) => ({
+  readEventsEnabled: readEvents.enabled,
+});
+
 export const useChannelActionItems = ({
   channel,
   surface,
@@ -338,6 +401,23 @@ export const useChannelActionItems = ({
   const isDirectChat = useIsDirectChat(channel);
   const isPinned = membership?.pinned_at != null;
   const isArchived = membership?.archived_at != null;
+  const isMember = membership?.user !== undefined;
+
+  const ownUserId = channel.getClient().userId;
+  const hasUnreadSelector = useCallback(
+    (state: ReadState) => {
+      const ownRead = ownUserId ? state.read[ownUserId] : undefined;
+      return {
+        hasUnread: (ownRead?.unread_messages ?? 0) > 0 || (ownRead?.soft_unread ?? false),
+      };
+    },
+    [ownUserId],
+  );
+  const { hasUnread } = useStateStore(channel.state, hasUnreadSelector);
+  // Subscribed so a change to `readEvents.enabled` in the client config re-renders. The channel
+  // type's setting and the `read-events` capability come with `channel.data`.
+  useStateStore(channel.configState, readEventsEnabledSelector);
+  const readEventsEnabled = channel.readEventsEnabled;
 
   const { muted: channelMuteActive } = useIsChannelMuted(channel);
   const otherUser = isDirectChat ? getOtherUserInDirectChannel(channel)?.user : undefined;
@@ -357,11 +437,14 @@ export const useChannelActionItems = ({
       actions: channelActions,
       channel,
       channelMuteActive,
+      hasUnread,
       icons,
       isArchived,
       isBlocked,
       isDirectChat,
+      isMember,
       isPinned,
+      readEventsEnabled,
       surface,
       t,
       userMuteActive,
@@ -370,11 +453,14 @@ export const useChannelActionItems = ({
       channel,
       channelActions,
       channelMuteActive,
+      hasUnread,
       icons,
       isArchived,
       isBlocked,
       isDirectChat,
+      isMember,
       isPinned,
+      readEventsEnabled,
       surface,
       t,
       userMuteActive,

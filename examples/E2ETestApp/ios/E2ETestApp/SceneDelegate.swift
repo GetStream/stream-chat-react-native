@@ -54,3 +54,9 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
     #endif
   }
 }
+
+extension RCTAppDelegate {
+  @objc func newArchEnabled() -> Bool {
+    true
+  }
+}

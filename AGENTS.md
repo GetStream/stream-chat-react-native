@@ -15,6 +15,17 @@ Stream Chat React Native SDK monorepo. The core UI SDK lives in `package/` (publ
 
 Targets iOS and Android.
 
+## Public repository
+
+This repository is public. Every commit, and every pull request, even a closed one, can be read by anyone, and removing content once it was pushed needs GitHub Support. Never add details of Stream's private backend or internal tooling, in code, docs, scripts, agent instructions or skills:
+- database names, schemas, tables and columns;
+- service names, ports, topology and internal hostnames;
+- names, paths and layout of private repositories, and their binaries and flags;
+- internal environment variables, feature flags, test profiles and credentials;
+- logs, configs or command output from those systems.
+
+The public API, as the SDK uses it, is fine. Tooling and agent skills that need backend internals, such as running the backend locally, belong in a private repository. If a change needs such details, stop and ask instead of committing them.
+
 ## Tech & toolchain
 
 - **Languages:** TypeScript + React Native
@@ -41,7 +52,7 @@ Respect repo-specific rules. Do not suppress lint rules broadly; justify and sco
   - `native-package/` — bare RN wrapper (`stream-chat-react-native`)
   - `expo-package/` — Expo wrapper (`stream-chat-expo`)
   - `shared-native/{ios,android}` — native source shared by both wrappers; synced into them, never edited in place
-- `examples/` — `SampleApp` (full-featured), `E2ETestApp` (minimal app for the Detox e2e suite), `ExpoMessaging`. The AI components samples live in Vision-Agents (`examples/voice_agents/react_native_assistant`, `examples/voice_agents/crew_assistant/app`)
+- `examples/` — `SampleApp` (full-featured), `E2ETestApp` (minimal app for the Detox e2e suite), `ExpoMessaging`
 - `configs/typescript-config/` — shared `tsconfig` presets
 - `ai-docs/` — agent-facing deep dives (see [References](#references))
 - `perf/` — on-device performance toolkit (see [Accessibility, RTL & performance](#accessibility-rtl--performance))
@@ -62,7 +73,6 @@ Respect repo-specific rules. Do not suppress lint rules broadly; justify and sco
 - `icons/` — SVG icon components
 - `mock-builders/` — test fixtures and fakes (also aliased as `mock-builders` in Jest)
 - `native.ts` — native-capability interfaces + `registerNativeHandlers()`
-- `ai-components/` — the AI components (markdown, syntax highlighting, charts, AI composer, dictation), published as the separate entry point `stream-chat-react-native/ai-components` (`stream-chat-expo/ai-components`). See [AI components entry point](#ai-components-entry-point).
 
 Use the closest folder's patterns and conventions when editing.
 
@@ -98,7 +108,6 @@ cd package && yarn test:typecheck                     # SDK src + tests + mock-b
 # Lint / format
 yarn lint                     # prettier --list-different + eslint --max-warnings 0 + validate-translations
 yarn lint-fix                 # ALWAYS run this before committing
-yarn workspace stream-chat-react-native-core validate-entry-isolation   # main and ai-components entry points stay apart (part of yarn lint)
 yarn eslint <path>            # eslint a single path
 
 # Translations
@@ -213,19 +222,6 @@ Both wrappers are thin. They:
 3. re-export everything: `export * from 'stream-chat-react-native-core'`
 
 Native code shared by both wrappers lives in `package/shared-native/{ios,android}` and is copied into each wrapper by `shared-native:sync`. **Edit `shared-native/`, never the synced copies.**
-
-### AI components entry point
-
-`package/src/ai-components/` (ported 1:1 from the deprecated `@stream-io/chat-react-native-ai`) is reachable only through the `ai-components` subpath, implemented as physical folders (`package/ai-components/package.json`, `package/{native,expo}-package/ai-components/`) rather than an `exports` map, which would break deep imports. Metro does not tree-shake, so `package/bin/validate-entry-isolation.js` (run by `yarn lint`) enforces both directions:
-
-- the main entry points must never reach `src/ai-components` or the AI-only packages (`react-syntax-highlighter`, `@khanacademy/simple-markdown`, `zod`, `victory-native`, Skia). `@stream-io/state-store` and `lodash` are shared: the main entry imports them too (the stores in `state-store/`, the Poll contexts);
-- the AI entry points may only reach `src/ai-components` plus an explicit allowlist (`src/native.ts`, the native shimmer). The wrappers' `ai-components/index.js` registers the native pieces the AI code needs itself and must never import the wrappers' `src/index.js`.
-
-`AIConversation` and its list sit behind a third entry point, `ai-components/conversation` (`package/ai-components/conversation/`, `package/{native,expo}-package/ai-components/conversation/`), because `@legendapp/list/keyboard` requires `react-native-keyboard-controller` unguarded. The isolation check keeps the `ai-components` and `a2ui` entry points from reaching `src/ai-components/conversation` or `@legendapp/list/keyboard`, and lets them load keyboard-controller only through the guarded `src/ai-components/internal/keyboard.tsx`. The conversation's state layer (`AIConversationController`, its types, `useAIConversationState`) lives in `src/ai-components/conversation-state` and stays in the plain entry.
-
-Do not add AI slots to `DEFAULT_COMPONENTS`; core `require`s the defaults, which would break isolation. Skia and `victory-native` are optional peers (native libraries must be owned by the app); the JS-only AI dependencies are regular dependencies.
-
-Native pieces live in `package/shared-native/`: the Android-only `PerfText` Fabric view (Kotlin plus a C++ shadow node in `shared-native/android/jni`, built through each wrapper's `android/src/main/jni/CMakeLists.txt`, registered with `cmakeListsPath`/`componentDescriptors` in `react-native.config.js`) and the `AIDictation` TurboModule. **The iOS dictation sources are excluded from the pod unless the app opts in** (`$StreamChatEnableDictation = true` in the Podfile, or the `stream-chat-expo` config plugin in `package/expo-package/plugin`), because referencing the Speech framework makes App Store Connect demand a speech recognition usage description from every app. Never declare `RECORD_AUDIO` in a library manifest. The dictation codegen spec is duplicated into each wrapper's `src/native/` (codegen only reads a package's own `jsSrcsDir`); the isolation check keeps the copies identical.
 
 ## Critical architectural patterns
 
@@ -426,7 +422,7 @@ Prettier: single quotes, trailing commas, 100-char width (120 for Markdown) — 
 ### Git hooks
 
 - `.husky/commit-msg` → `commitlint --edit` (Conventional Commits enforced)
-- `.husky/pre-commit` → `dotgit/hooks/pre-commit-format.sh && dotgit/hooks/pre-commit-reject-binaries.py` (the format hook checks only the staged files with Prettier and ESLint, plus the SDK validators when `package/` is staged; CI runs the full `yarn lint`)
+- `.husky/pre-commit` → `dotgit/hooks/pre-commit-format.sh && dotgit/hooks/pre-commit-reject-binaries.py` (the format hook checks only the staged files with Prettier and ESLint, plus the SDK translation check when `package/` is staged; CI runs the full `yarn lint`)
 - Root `postinstall` runs `husky`
 
 ### Commits
@@ -481,7 +477,7 @@ New public feature: update at least one sample app. Breaking change: provide a m
 
 ### Security
 
-Never commit API keys or real user data. Example code must use obvious placeholders. Scripts must fail closed on missing env vars. Avoid introducing unmaintained dependencies. See `SECURITY.md`.
+Never commit API keys or real user data. Never commit details of Stream's private backend or internal tooling (see "Public repository"). Example code must use obvious placeholders. Scripts must fail closed on missing env vars. Avoid introducing unmaintained dependencies. See `SECURITY.md`.
 
 ## Quick agent checklist (per change)
 

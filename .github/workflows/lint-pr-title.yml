@@ -9,7 +9,7 @@ on:
 
 jobs:
   lint_pr_title:
-    runs-on: { group: github-public-amd64 }
+    runs-on: { group: stream-public-amd64, labels: public-amd64-small }
     permissions:
       pull-requests: read
     steps:

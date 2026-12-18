@@ -31,6 +31,7 @@ export const useChannelPreviewData = (channel: Channel, client: StreamChat) => {
     (state: MembershipState & MuteStatusState & ReadState) => ({
       muteStatus: state.muteStatus,
       pinned: state.membership?.pinned_at != null,
+      softUnread: userId ? (state.read[userId]?.soft_unread ?? false) : false,
       unread: userId ? (state.read[userId]?.unread_messages ?? 0) : 0,
     }),
     [userId],
@@ -38,17 +39,19 @@ export const useChannelPreviewData = (channel: Channel, client: StreamChat) => {
   const {
     muteStatus,
     pinned = false,
+    softUnread: reactiveSoftUnread,
     unread: reactiveUnread,
   } = useStateStore(channel.state, previewStateSelector) ?? {};
 
   const muted = muteStatus?.muted ?? false;
-  // Muted channels show no unread count.
+  // Muted channels show no unread count, and no dot for a channel marked unread without a message.
   const unread = muted ? 0 : (reactiveUnread ?? 0);
+  const softUnread = !muted && (reactiveSoftUnread ?? false);
 
   useEffect(() => {
     const unsubscribe = channel.messageComposer.registerDraftEventSubscriptions();
     return () => unsubscribe();
   }, [channel.messageComposer]);
 
-  return { lastMessage, muted, pinned, unread };
+  return { lastMessage, muted, pinned, softUnread, unread };
 };

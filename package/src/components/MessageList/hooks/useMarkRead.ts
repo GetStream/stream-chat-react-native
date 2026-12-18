@@ -1,10 +1,9 @@
 import type { Channel } from 'stream-chat';
 
-import { nowNs } from 'stream-chat';
-
 import { useChatContext } from '../../../contexts/chatContext/ChatContext';
 import { useStableCallback } from '../../../hooks';
 import { MarkReadFunctionOptions } from '../../Channel/Channel';
+import { clearUnreadStateSnapshot } from '../utils/clearUnreadStateSnapshot';
 
 /**
  * Returns a stable `markRead` callback for the channel.
@@ -50,23 +49,13 @@ export const useMarkRead = (channel: Channel) => {
     // handler registered through `client.config.set({ channel: { requestHandlers } })`.
     client.messageDeliveryReporter.throttledMarkRead(channel);
 
-    // Reset the paginator's unread snapshot so the "N new messages" banner and the unread separator
-    // clear once caught up. The client bumps `unreadCount` on every `message.new` but never clears
-    // it on `message.read`, and `throttledMarkRead` returns no response, so the boundary advances
-    // to the latest message.
+    // `throttledMarkRead` returns no response, so the boundary advances to the latest message.
     //
     // The mark-read-on-mount call passes `updateChannelUnreadState: false`, so a channel opened
     // with unreads keeps its unread separator until the user catches up.
     const { updateChannelUnreadState = true } = options ?? {};
     if (updateChannelUnreadState) {
-      const { latestMessage, latestMessageAt, unreadStateSnapshot } = channel.messagePaginator;
-      const previous = unreadStateSnapshot.getLatestValue();
-      unreadStateSnapshot.next({
-        firstUnreadMessageId: null,
-        lastReadAt: latestMessageAt ?? nowNs(),
-        lastReadMessageId: latestMessage?.id ?? previous.lastReadMessageId,
-        unreadCount: 0,
-      });
+      clearUnreadStateSnapshot(channel);
     }
   });
 

@@ -53,5 +53,6 @@ export * from './command';
 export * from './bell';
 export * from './save';
 export * from './checkmark-1';
+export * from './check-square';
 export * from './chevron-left';
 export * from './chevron-right';
