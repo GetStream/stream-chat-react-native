@@ -1,11 +1,13 @@
 import type { LocalMessage, MessageResponse } from 'stream-chat';
 
+import { mapCollectionsToStorable } from '../mappers/mapCollectionsToStorable';
 import { mapMarkGroupsToStorable } from '../mappers/mapMarkGroupsToStorable';
 import { mapMessageToStorable } from '../mappers/mapMessageToStorable';
 import { mapReactionToStorable } from '../mappers/mapReactionToStorable';
 import { mapUserToStorable } from '../mappers/mapUserToStorable';
 import { createSelectQuery } from '../sqlite-utils/createSelectQuery';
 import { createUpdateQuery } from '../sqlite-utils/createUpdateQuery';
+import { createUpsertCollectionQuery } from '../sqlite-utils/createUpsertCollectionQuery';
 import { createUpsertQuery } from '../sqlite-utils/createUpsertQuery';
 import { SqliteClient } from '../SqliteClient';
 import type { PreparedQueries } from '../types';
@@ -71,7 +73,13 @@ export const updateMessage = async ({
     queries.push(createUpsertQuery('messageMarks', storableMark)),
   );
 
+  const storableCollections = mapCollectionsToStorable(message);
+  storableCollections.forEach((storableCollection) =>
+    queries.push(createUpsertCollectionQuery(storableCollection)),
+  );
+
   SqliteClient.logger?.('info', 'updateMessage', {
+    collections: storableCollections,
     marks: storableMarks,
     message: storableMessage,
     reactions: storableReactions,

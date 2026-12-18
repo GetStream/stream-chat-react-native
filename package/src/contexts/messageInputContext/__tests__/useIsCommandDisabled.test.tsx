@@ -20,6 +20,7 @@ type TestMessageComposerStateStore = {
 
 const createMessageComposerState = (): TestMessageComposerStateStore => {
   let value: MessageComposerState = {
+    collectionRefs: [],
     draftId: null,
     editedMessage: null,
     editedScheduledMessage: null,

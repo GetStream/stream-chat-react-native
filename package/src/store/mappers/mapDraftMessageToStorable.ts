@@ -9,6 +9,7 @@ export const mapDraftMessageToStorable = ({
 }): TableRow<'draftMessage'> => {
   const {
     id,
+    collection_refs,
     custom,
     text,
     attachments,
@@ -27,6 +28,7 @@ export const mapDraftMessageToStorable = ({
 
   return {
     attachments: attachments ? JSON.stringify(attachments) : undefined,
+    collectionRefs: collection_refs?.length ? JSON.stringify(collection_refs) : null,
     custom: custom ? JSON.stringify(custom) : undefined,
     id,
     mentionedChannel: mentioned_channel,

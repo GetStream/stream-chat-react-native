@@ -23,6 +23,7 @@ export const mapStorableToMessage = ({
   reminderRow?: TableRow<'reminders'>;
 }): MessageResponse => {
   const {
+    collectionRefs,
     createdAt,
     deletedAt,
     deletedForMe,
@@ -44,6 +45,7 @@ export const mapStorableToMessage = ({
   return {
     ...rest,
     attachments: messageRow.attachments ? JSON.parse(messageRow.attachments) : [],
+    ...(collectionRefs ? { collection_refs: JSON.parse(collectionRefs) } : {}),
     created_at: mapStorableToRequiredTimestamp(createdAt),
     deleted_at: mapStorableToTimestamp(deletedAt),
     deleted_for_me: deletedForMe,

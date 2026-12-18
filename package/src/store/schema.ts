@@ -94,6 +94,7 @@ export const tables: Tables = {
   draftMessage: {
     columns: {
       attachments: 'TEXT',
+      collectionRefs: 'TEXT',
       custom: 'TEXT',
       id: 'TEXT NOT NULL',
       mentionedChannel: 'BOOLEAN DEFAULT FALSE',
@@ -195,6 +196,7 @@ export const tables: Tables = {
     columns: {
       attachments: 'TEXT',
       cid: 'TEXT NOT NULL',
+      collectionRefs: 'TEXT',
       createdAt: 'INTEGER',
       deletedAt: 'INTEGER',
       deletedForMe: 'BOOLEAN DEFAULT FALSE',
@@ -239,6 +241,20 @@ export const tables: Tables = {
       threadId: 'TEXT',
       type: 'TEXT',
     },
+  },
+  // One row per collection reference (`name:id`), shared by every stored message that references it.
+  collections: {
+    columns: {
+      createdAt: 'INTEGER',
+      custom: 'TEXT',
+      id: 'TEXT NOT NULL',
+      name: 'TEXT NOT NULL',
+      ref: 'TEXT NOT NULL',
+      status: 'TEXT NOT NULL',
+      updatedAt: 'INTEGER',
+      userId: 'TEXT',
+    },
+    primaryKey: ['ref'],
   },
   poll: {
     columns: {
@@ -343,6 +359,7 @@ export const tables: Tables = {
   scheduledMessageContent: {
     columns: {
       attachments: 'TEXT',
+      collectionRefs: 'TEXT',
       custom: 'TEXT',
       extraData: 'TEXT',
       id: 'TEXT NOT NULL',
@@ -464,6 +481,7 @@ export type Schema = {
   draftMessage: {
     id: string;
     attachments?: string;
+    collectionRefs?: string | null;
     custom?: string;
     mentionedChannel?: boolean;
     mentionedGroupIds?: string;
@@ -503,6 +521,7 @@ export type Schema = {
   messages: {
     attachments: string;
     cid: string;
+    collectionRefs?: string | null;
     createdAt: number | null;
     deletedAt: number | null;
     deletedForMe?: boolean;
@@ -528,6 +547,16 @@ export type Schema = {
     threadId: string;
     payload: string;
     type: ValueOf<PendingTaskTypes>;
+  };
+  collections: {
+    createdAt: number | null;
+    custom: string | null;
+    id: string;
+    name: string;
+    ref: string;
+    status: string;
+    updatedAt: number | null;
+    userId: string | null;
   };
   poll: {
     answers_count: number;
@@ -595,6 +624,7 @@ export type Schema = {
     id: string;
     text: string;
     attachments?: string;
+    collectionRefs?: string | null;
     custom?: string;
     /** The fields of the message that have no column of their own, as JSON. */
     extraData?: string;

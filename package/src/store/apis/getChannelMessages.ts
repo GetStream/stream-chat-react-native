@@ -1,9 +1,14 @@
 import type { MessageResponse } from 'stream-chat';
 
+import { selectCollectionsForRefs } from './queries/selectCollectionsForRefs';
 import { selectMessagesForChannels } from './queries/selectMessagesForChannels';
 
 import { selectReactionsForMessages } from './queries/selectReactionsForMessages';
 
+import {
+  collectionRefsOfMessage,
+  mapStorableToCollections,
+} from '../mappers/mapStorableToCollections';
 import { mapStorableToMessage } from '../mappers/mapStorableToMessage';
 import { createSelectQuery } from '../sqlite-utils/createSelectQuery';
 import { SqliteClient } from '../SqliteClient';
@@ -75,21 +80,28 @@ export const getChannelMessages = async ({
     messageIdsVsLocations[location.messageId] = location;
   });
 
+  const messages = messageRows.map((m) =>
+    mapStorableToMessage({
+      userId,
+      messageRow: m,
+      pollRow: messageIdsVsPolls[m.poll_id],
+      reactionRows: messageIdVsReactions[m.id],
+      reminderRow: messageIdsVsReminders[m.id],
+    }),
+  );
+
+  const collectionsByRef = await selectCollectionsForRefs(
+    messages.flatMap((message) => collectionRefsOfMessage(message)),
+  );
+
   const cidVsMessages: Record<string, MessageResponse[]> = {};
-  messageRows.forEach((m) => {
-    if (!cidVsMessages[m.cid]) {
-      cidVsMessages[m.cid] = [];
+  messages.forEach((message, index) => {
+    const { cid } = messageRows[index];
+    if (!cidVsMessages[cid]) {
+      cidVsMessages[cid] = [];
     }
 
-    cidVsMessages[m.cid].push(
-      mapStorableToMessage({
-        userId,
-        messageRow: m,
-        pollRow: messageIdsVsPolls[m.poll_id],
-        reactionRows: messageIdVsReactions[m.id],
-        reminderRow: messageIdsVsReminders[m.id],
-      }),
-    );
+    cidVsMessages[cid].push(mapStorableToCollections(message, collectionsByRef));
   });
 
   return cidVsMessages;

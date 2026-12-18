@@ -1,5 +1,6 @@
 import type { LocalMessage, MessageResponse } from 'stream-chat';
 
+import { mapCollectionsToStorable } from '../mappers/mapCollectionsToStorable';
 import { mapMarkGroupsToStorable } from '../mappers/mapMarkGroupsToStorable';
 import { mapMessageToStorable } from '../mappers/mapMessageToStorable';
 import { mapPollToStorable } from '../mappers/mapPollToStorable';
@@ -7,6 +8,7 @@ import { mapReactionToStorable } from '../mappers/mapReactionToStorable';
 import { mapReminderToStorable } from '../mappers/mapReminderToStorable';
 import { mapSharedLocationToStorable } from '../mappers/mapSharedLocationToStorable';
 import { mapUserToStorable } from '../mappers/mapUserToStorable';
+import { createUpsertCollectionQuery } from '../sqlite-utils/createUpsertCollectionQuery';
 import { createUpsertQuery } from '../sqlite-utils/createUpsertQuery';
 import { SqliteClient } from '../SqliteClient';
 
@@ -24,6 +26,7 @@ export const upsertMessages = async ({
   const storableReminders: Array<ReturnType<typeof mapReminderToStorable>> = [];
   const storableLocations: Array<ReturnType<typeof mapSharedLocationToStorable>> = [];
   const storableMarks: ReturnType<typeof mapMarkGroupsToStorable> = [];
+  const storableCollections: ReturnType<typeof mapCollectionsToStorable> = [];
 
   messages?.forEach((message: MessageResponse | LocalMessage) => {
     if (message.parent_id && !message.show_in_channel) {
@@ -31,6 +34,7 @@ export const upsertMessages = async ({
     }
     storableMessages.push(mapMessageToStorable(message));
     storableMarks.push(...mapMarkGroupsToStorable(message));
+    storableCollections.push(...mapCollectionsToStorable(message));
     if (message.user) {
       storableUsers.push(mapUserToStorable(message.user));
     }
@@ -65,9 +69,13 @@ export const upsertMessages = async ({
       createUpsertQuery('locations', storableLocation),
     ),
     ...storableMarks.map((storableMark) => createUpsertQuery('messageMarks', storableMark)),
+    ...storableCollections.map((storableCollection) =>
+      createUpsertCollectionQuery(storableCollection),
+    ),
   ];
 
   SqliteClient.logger?.('info', 'upsertMessages', {
+    collections: storableCollections,
     execute,
     locations: storableLocations,
     marks: storableMarks,
