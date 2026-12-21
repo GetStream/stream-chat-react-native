@@ -38,8 +38,10 @@ export type AttachmentPickerContextValue = Pick<
   /**
    * Ref the picker attaches its sheet to. `openPicker`/`closePicker` drive it through
    * `snapToIndex(0)`/`close`, so a custom `AttachmentPicker` (see the `AttachmentPicker`
-   * component slot) must attach an object with those methods here, and keep
-   * `attachmentPickerStore.selectedPicker` in sync with its open state (`'images'` when open).
+   * component slot) must attach an object with those methods here. Opening already sets
+   * `attachmentPickerStore.selectedPicker`; when the user dismisses the sheet themselves (a swipe,
+   * a backdrop tap, the Android back button), the picker must clear it with
+   * `attachmentPickerStore.setSelectedPicker(undefined)`.
    */
   bottomSheetRef: React.RefObject<BottomSheet | null>;
   closePicker: () => void;
