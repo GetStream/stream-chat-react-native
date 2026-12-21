@@ -13,6 +13,7 @@ export const mapStorableToRead = (row: TableRowJoinedUser<'reads'>): ReadStateRe
     lastReadMessageId,
     lastDeliveredAt,
     lastDeliveredMessageId,
+    softUnread,
   } = row;
 
   return {
@@ -20,6 +21,8 @@ export const mapStorableToRead = (row: TableRowJoinedUser<'reads'>): ReadStateRe
     last_delivered_message_id: lastDeliveredMessageId,
     last_read: mapStorableToRequiredTimestamp(lastRead),
     last_read_message_id: lastReadMessageId,
+    // SQLite stores booleans as 0 and 1.
+    soft_unread: Boolean(softUnread),
     unread_messages: unreadMessages ?? 0,
     user: mapStorableToUser(user),
   };

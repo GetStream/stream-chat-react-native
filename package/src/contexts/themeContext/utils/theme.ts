@@ -375,6 +375,10 @@ export type Theme = {
       username: TextStyle;
     };
     lowerRow: ViewStyle;
+    softUnreadIndicator: {
+      container: ViewStyle;
+      dot: ViewStyle;
+    };
     title: TextStyle;
     unreadContainer: ViewStyle;
     unreadText: TextStyle;
@@ -1595,6 +1599,10 @@ export const defaultTheme: Theme = {
     mutedStatus: {},
     pinnedStatus: {},
     lowerRow: {},
+    softUnreadIndicator: {
+      container: {},
+      dot: {},
+    },
     title: {},
     unreadContainer: {},
     unreadText: {},

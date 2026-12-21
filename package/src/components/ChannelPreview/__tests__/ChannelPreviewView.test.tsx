@@ -96,6 +96,61 @@ describe('ChannelPreviewView', () => {
     );
   });
 
+  describe('unread indicator', () => {
+    it('shows a dot for a channel marked unread without a message', async () => {
+      await initializeChannel(generateChannelResponse());
+
+      render(getComponent({ softUnread: true, unread: 0 }));
+
+      await waitFor(() =>
+        expect(screen.getByTestId('channel-preview-soft-unread-indicator')).toBeTruthy(),
+      );
+      expect(screen.queryByTestId('channel-preview-unread-count')).toBeNull();
+    });
+
+    it('shows the count instead of the dot when there are unread messages', async () => {
+      await initializeChannel(generateChannelResponse());
+
+      render(getComponent({ softUnread: true, unread: 3 }));
+
+      await waitFor(() => expect(screen.getByTestId('channel-preview-unread-count')).toBeTruthy());
+      expect(screen.queryByTestId('channel-preview-soft-unread-indicator')).toBeNull();
+    });
+
+    it('shows nothing for a read channel', async () => {
+      await initializeChannel(generateChannelResponse());
+
+      render(getComponent({ unread: 0 }));
+
+      await waitFor(() => screen.getByTestId('channel-preview-button'));
+      expect(screen.queryByTestId('channel-preview-soft-unread-indicator')).toBeNull();
+      expect(screen.queryByTestId('channel-preview-unread-count')).toBeNull();
+    });
+
+    it('announces the dot as marked unread', async () => {
+      await initializeChannel(generateChannelResponse());
+
+      render(
+        <OverlayProvider accessibility={{ enabled: true }}>
+          <Chat client={chatClient}>
+            <ChannelPreviewView
+              channel={channel as ChannelType}
+              onSelect={jest.fn()}
+              softUnread
+              unread={0}
+            />
+          </Chat>
+        </OverlayProvider>,
+      );
+
+      await waitFor(() =>
+        expect(
+          screen.getByTestId('channel-preview-soft-unread-indicator').props.accessibilityLabel,
+        ).toBe('Marked as unread'),
+      );
+    });
+  });
+
   it('should render name of channel', async () => {
     const channelName = Date.now().toString();
     await initializeChannel(

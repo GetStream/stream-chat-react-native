@@ -215,6 +215,7 @@ import { Bell } from '../../icons/bell';
 import { Lightning } from '../../icons/bolt';
 import { Calendar } from '../../icons/calendar';
 import { Camera } from '../../icons/camera';
+import { SquareCheck } from '../../icons/check-square';
 import { Check, Tick } from '../../icons/checkmark';
 import { Checkmark } from '../../icons/checkmark-1';
 import { CheckAll } from '../../icons/checks';
@@ -386,6 +387,7 @@ export const defaultIcons = {
   Sound,
   Sparkle,
   SpreadSheet,
+  SquareCheck,
   Stop,
   ThreadReply,
   Tick,

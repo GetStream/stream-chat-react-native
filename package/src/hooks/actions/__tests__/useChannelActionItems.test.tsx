@@ -1,12 +1,13 @@
 import type { AlertButton } from 'react-native';
 import { Alert } from 'react-native';
 
-import { renderHook } from '@testing-library/react-native';
+import { render, renderHook } from '@testing-library/react-native';
 import type { Channel, UserMuteResponse } from 'stream-chat';
 
 import * as useMutedUsersModule from '../../../components/ChannelList/hooks/useMutedUsers';
 import * as useIsChannelMutedModule from '../../../components/ChannelPreview/hooks/useIsChannelMuted';
 import { defaultIcons } from '../../../contexts/componentsContext/defaultComponents';
+import { ThemeProvider } from '../../../contexts/themeContext/ThemeContext';
 import type { TranslationContextValue } from '../../../contexts/translationContext/TranslationContext';
 import * as TranslationContext from '../../../contexts/translationContext/TranslationContext';
 import * as useChannelMembershipStateModule from '../../useChannelMembershipState';
@@ -14,6 +15,7 @@ import * as useIsDirectChatModule from '../../useIsDirectChat';
 import type { GetChannelActionItems } from '../useChannelActionItems';
 import {
   buildDefaultChannelActionItems,
+  buildMarkUnreadChannelActionItem,
   getChannelActionItems,
   useChannelActionItems,
 } from '../useChannelActionItems';
@@ -26,6 +28,8 @@ const createChannelActions = (): useChannelActionsModule.ChannelActions => ({
   blockUser: jest.fn(),
   deleteChannel: jest.fn(),
   leave: jest.fn(),
+  markRead: jest.fn(),
+  markUnread: jest.fn(),
   muteChannel: jest.fn(),
   muteUser: jest.fn(),
   pin: jest.fn(),
@@ -41,14 +45,22 @@ const createChannelActions = (): useChannelActionsModule.ChannelActions => ({
 const createChannelMock = (params?: {
   blockedUserIds?: string[];
   createdById?: string;
+  ownRead?: { soft_unread?: boolean; unread_messages?: number };
   ownUserId?: string;
+  readEventsEnabled?: boolean;
 }): Channel => {
   const {
     blockedUserIds = [],
     createdById = 'current-user-id',
+    ownRead = { unread_messages: 0 },
     ownUserId = 'current-user-id',
+    readEventsEnabled = true,
   } = params ?? {};
   return {
+    configState: {
+      getLatestValue: () => ({ readEvents: { enabled: readEventsEnabled } }),
+      subscribeWithSelector: () => () => {},
+    },
     data: {
       created_by: {
         id: createdById,
@@ -61,11 +73,14 @@ const createChannelMock = (params?: {
       },
       userId: ownUserId,
     }),
+    readEventsEnabled,
     state: {
+      getLatestValue: () => ({ read: { [ownUserId]: ownRead } }),
       members: {
         own: { user: { id: ownUserId } },
         other: { user: { id: 'other-user-id' } },
       },
+      subscribeWithSelector: () => () => {},
     },
   } as unknown as Channel;
 };
@@ -217,10 +232,13 @@ describe('useChannelActionItems', () => {
         actions: channelActions,
         channel,
         channelMuteActive: false,
+        hasUnread: false,
         isArchived: false,
         isBlocked: undefined,
         isDirectChat: false,
+        isMember: false,
         isPinned: false,
+        readEventsEnabled: true,
         surface: 'list',
         icons: defaultIcons,
         t: expect.any(Function),
@@ -570,5 +588,145 @@ describe('getChannelActionItems', () => {
     expect(channelActions.deleteChannel).toHaveBeenCalledWith({ onSuccess });
 
     alertSpy.mockRestore();
+  });
+});
+
+describe('buildMarkUnreadChannelActionItem', () => {
+  const t = ((value: string, d?: unknown) =>
+    typeof d === 'string' ? d : value) as TranslationContextValue['t'];
+  const buildParams = (overrides: {
+    hasUnread?: boolean;
+    isMember?: boolean;
+    readEventsEnabled?: boolean;
+  }) => ({
+    actions: createChannelActions(),
+    channel: createChannelMock(),
+    channelMuteActive: false,
+    hasUnread: false,
+    icons: defaultIcons,
+    isArchived: false,
+    isBlocked: undefined,
+    isDirectChat: false,
+    isMember: true,
+    isPinned: false,
+    readEventsEnabled: true,
+    t,
+    userMuteActive: false,
+    ...overrides,
+  });
+
+  it('offers to mark a read channel unread', () => {
+    const params = buildParams({ hasUnread: false });
+
+    const item = buildMarkUnreadChannelActionItem(params);
+
+    expect(item).toMatchObject({
+      action: params.actions.markUnread,
+      id: 'markUnread',
+      label: 'Mark as Unread',
+      placement: 'sheet',
+      type: 'standard',
+    });
+  });
+
+  it('offers to mark an unread channel read', () => {
+    const params = buildParams({ hasUnread: true });
+
+    const item = buildMarkUnreadChannelActionItem(params);
+
+    expect(item).toMatchObject({ action: params.actions.markRead, label: 'Mark as Read' });
+  });
+
+  it.each([
+    [false, 'UnreadIndicator', 'SquareCheck'],
+    [true, 'SquareCheck', 'UnreadIndicator'],
+  ] as const)('draws the icon of the design when hasUnread is %s', (hasUnread, shown, hidden) => {
+    const item = buildMarkUnreadChannelActionItem(buildParams({ hasUnread }));
+    if (!item) throw new Error('expected the mark unread item');
+    const { Icon } = item;
+
+    const screen = render(
+      <ThemeProvider>
+        <Icon />
+      </ThemeProvider>,
+    );
+
+    expect(screen.UNSAFE_queryByType(defaultIcons[shown])).not.toBeNull();
+    expect(screen.UNSAFE_queryByType(defaultIcons[hidden])).toBeNull();
+  });
+
+  it.each([
+    ['a non-member', { isMember: false }],
+    ['a channel without read events', { readEventsEnabled: false }],
+    [
+      'params without membership or read events',
+      { isMember: undefined, readEventsEnabled: undefined },
+    ],
+  ])('offers nothing to %s', (_, overrides) => {
+    expect(buildMarkUnreadChannelActionItem(buildParams(overrides))).toBeUndefined();
+  });
+
+  it('is not one of the default items', () => {
+    const items = buildDefaultChannelActionItems(buildParams({}));
+
+    expect(items.map((item) => item.id)).not.toContain('markUnread');
+  });
+
+  describe('context from useChannelActionItems', () => {
+    beforeEach(() => {
+      jest
+        .spyOn(TranslationContext, 'useTranslationContext')
+        .mockImplementation(() => ({ t }) as unknown as TranslationContextValue);
+      jest.spyOn(useIsChannelMutedModule, 'useIsChannelMuted').mockReturnValue({
+        createdAt: null,
+        expiresAt: null,
+        muted: false,
+      });
+      jest.spyOn(useMutedUsersModule, 'useMutedUsers').mockReturnValue([] as UserMuteResponse[]);
+      jest.spyOn(useIsDirectChatModule, 'useIsDirectChat').mockReturnValue(false);
+      jest
+        .spyOn(useChannelActionsModule, 'useChannelActions')
+        .mockReturnValue(createChannelActions());
+    });
+
+    afterEach(() => {
+      jest.restoreAllMocks();
+    });
+
+    const renderContext = (
+      channel: Channel,
+      membership: { user?: { id: string } } = { user: { id: 'current-user-id' } },
+    ) => {
+      jest
+        .spyOn(useChannelMembershipStateModule, 'useChannelMembershipState')
+        .mockReturnValue(membership as never);
+      const getItems = jest.fn<
+        ReturnType<GetChannelActionItems>,
+        Parameters<GetChannelActionItems>
+      >(({ defaultItems }) => defaultItems);
+      renderHook(() =>
+        useChannelActionItems({ channel, getChannelActionItems: getItems, surface: 'list' }),
+      );
+      return getItems.mock.calls.at(-1)?.[0].context;
+    };
+
+    it.each([
+      ['a count', { unread_messages: 2 }, true],
+      ['the mark without a message', { soft_unread: true, unread_messages: 0 }, true],
+      ['neither', { unread_messages: 0 }, false],
+    ])('reports hasUnread from %s', (_, ownRead, hasUnread) => {
+      expect(renderContext(createChannelMock({ ownRead }))?.hasUnread).toBe(hasUnread);
+    });
+
+    it('reports membership and read events', () => {
+      expect(renderContext(createChannelMock())).toMatchObject({
+        isMember: true,
+        readEventsEnabled: true,
+      });
+      expect(renderContext(createChannelMock({ readEventsEnabled: false }), {})).toMatchObject({
+        isMember: false,
+        readEventsEnabled: false,
+      });
+    });
   });
 });

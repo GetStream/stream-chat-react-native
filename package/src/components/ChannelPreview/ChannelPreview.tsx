@@ -23,7 +23,7 @@ export const ChannelPreview = (props: ChannelPreviewProps) => {
 
   const client = propClient || contextClient;
 
-  const { muted, pinned, unread, lastMessage } = useChannelPreviewData(channel, client);
+  const { muted, pinned, softUnread, unread, lastMessage } = useChannelPreviewData(channel, client);
 
   const translatedLastMessage = useTranslatedMessage(lastMessage);
 
@@ -35,6 +35,7 @@ export const ChannelPreview = (props: ChannelPreviewProps) => {
         channel={channel}
         muted={muted}
         pinned={pinned}
+        softUnread={softUnread}
         unread={unread}
         lastMessage={message}
       />
@@ -47,6 +48,7 @@ export const ChannelPreview = (props: ChannelPreviewProps) => {
         channel={channel}
         muted={muted}
         pinned={pinned}
+        softUnread={softUnread}
         unread={unread}
         lastMessage={message}
       />

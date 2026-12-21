@@ -4,6 +4,7 @@ import type { Channel } from 'stream-chat';
 
 import type { ActionHandler, ActionOptions } from './types';
 
+import { clearUnreadStateSnapshot } from '../../components/MessageList/utils/clearUnreadStateSnapshot';
 import { useNotificationApi } from '../../components/Notifications/hooks';
 import { useChatContext, useTranslationContext } from '../../contexts';
 import type { File, GlobalFileUploadRequest } from '../../types/types';
@@ -19,6 +20,10 @@ export type ChannelActions = {
   archive: ChannelActionHandler;
   deleteChannel: ChannelActionHandler;
   leave: ChannelActionHandler;
+  /** Marks the channel read and clears its unread separator. */
+  markRead: ChannelActionHandler;
+  /** Marks the whole channel unread without picking a message (`channel.state.softUnread`). */
+  markUnread: ChannelActionHandler;
   pin: ChannelActionHandler;
   unarchive: ChannelActionHandler;
   unpin: ChannelActionHandler;
@@ -542,6 +547,51 @@ export const useChannelActions = (channel: Channel) => {
     }
   });
 
+  // No success notification for either: the dot or count changing is the confirmation.
+  const markRead = useStableCallback(async (options?: ChannelActionOptions) => {
+    try {
+      if (!channel) {
+        return;
+      }
+      // Through the reporter, so a `markReadRequest` handler and the local unread count apply.
+      await channel.markReadViaReporter();
+      clearUnreadStateSnapshot(channel);
+      options?.onSuccess?.();
+    } catch (error) {
+      addNotification({
+        message: t('channel.markReadFailed.error', 'Failed to mark channel as read'),
+        options: {
+          ...getNotificationErrorOptions(error),
+          severity: 'error',
+          type: 'api:channel:markRead:failed',
+        },
+        origin: { context: { channel }, emitter: 'ChannelActions' },
+      });
+      options?.onFailure?.(error);
+    }
+  });
+
+  const markUnread = useStableCallback(async (options?: ChannelActionOptions) => {
+    try {
+      if (!channel) {
+        return;
+      }
+      await channel.markUnread();
+      options?.onSuccess?.();
+    } catch (error) {
+      addNotification({
+        message: t('channel.markUnreadFailed.error', 'Failed to mark channel as unread'),
+        options: {
+          ...getNotificationErrorOptions(error),
+          severity: 'error',
+          type: 'api:channel:markUnread:failed',
+        },
+        origin: { context: { channel }, emitter: 'ChannelActions' },
+      });
+      options?.onFailure?.(error);
+    }
+  });
+
   return useMemo<ChannelActions>(
     () => ({
       addMembers,
@@ -552,6 +602,8 @@ export const useChannelActions = (channel: Channel) => {
       unarchive,
       leave,
       deleteChannel,
+      markRead,
+      markUnread,
       updateName,
       updateImage,
       muteUser,
@@ -570,6 +622,8 @@ export const useChannelActions = (channel: Channel) => {
       unarchive,
       leave,
       deleteChannel,
+      markRead,
+      markUnread,
       updateName,
       updateImage,
       muteUser,

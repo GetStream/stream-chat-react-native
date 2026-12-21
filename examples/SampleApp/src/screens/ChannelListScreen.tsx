@@ -14,7 +14,12 @@ import type {
   GetChannelActionItems,
   TextInputRef,
 } from 'stream-chat-react-native';
-import { ChannelList, useStableCallback, useTheme } from 'stream-chat-react-native';
+import {
+  buildMarkUnreadChannelActionItem,
+  ChannelList,
+  useStableCallback,
+  useTheme,
+} from 'stream-chat-react-native';
 
 import { ChatScreenHeader } from '../components/ChatScreenHeader';
 import { MessageSearchList } from '../components/MessageSearch/MessageSearchList';
@@ -122,7 +127,8 @@ export const ChannelListScreen: React.FC = () => {
   );
 
   const getChannelActionItems = useStableCallback(
-    ({ context: { channel }, defaultItems }: Parameters<GetChannelActionItems>[0]) => {
+    ({ context, defaultItems }: Parameters<GetChannelActionItems>[0]) => {
+      const { channel } = context;
       const viewInfo = () => {
         if (!channel) {
           return;
@@ -142,7 +148,18 @@ export const ChannelListScreen: React.FC = () => {
         placement: 'sheet',
         type: 'standard',
       };
-      return [viewInfoItem, ...defaultItems];
+      const markUnreadItem = buildMarkUnreadChannelActionItem(context);
+      if (!markUnreadItem) {
+        return [viewInfoItem, ...defaultItems];
+      }
+      // Right after Pin Chat, as in the design, or first among the defaults without a pin item.
+      const pinIndex = defaultItems.findIndex((item) => item.id === 'pin');
+      return [
+        viewInfoItem,
+        ...defaultItems.slice(0, pinIndex + 1),
+        markUnreadItem,
+        ...defaultItems.slice(pinIndex + 1),
+      ];
     },
   );
 

@@ -90,6 +90,7 @@ export const runtimeDefaults = {
   'channelPreview.lastMessage.accessibilityLabel': 'Last message {{date}}',
   'channelPreview.muted.accessibilityLabel': 'Muted',
   'channelPreview.pinned.accessibilityLabel': 'Pinned',
+  'channelPreview.softUnread.accessibilityLabel': 'Marked as unread',
   'channelPreview.unreadCount.accessibilityLabel_one': '{{count}} unread message',
   'channelPreview.unreadCount.accessibilityLabel_other': '{{count}} unread messages',
   'common.close.accessibilityLabel': 'Close',
