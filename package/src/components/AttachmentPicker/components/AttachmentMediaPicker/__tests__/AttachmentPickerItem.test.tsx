@@ -90,13 +90,13 @@ describe('AttachmentPickerItem', () => {
     expect(getByText('0:12')).toBeTruthy();
   });
 
-  it('sizes a cell from the tileSize computed by the media picker', () => {
+  it('sizes a cell from the container width passed by the media picker', () => {
     render(
       <Chat client={chatClient}>
         <MessageComposerProvider value={{ channel, thread: undefined }}>
           {renderAttachmentPickerItem({
             item: { name: 'photo.jpg', size: 1024, type: 'image/jpeg', uri: 'file://photo.jpg' },
-            tileSize: 42,
+            containerWidth: 132,
           })}
         </MessageComposerProvider>
       </Chat>,

@@ -9,7 +9,6 @@ import { useAttachmentPickerContext, useTheme, useTranslationContext } from '../
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
 
 import { useStableCallback } from '../../../../hooks';
-import { useWindowContentWidth } from '../../../../hooks/useWindowContentWidth';
 
 import { NativeHandlers } from '../../../../native';
 import {
@@ -59,14 +58,10 @@ export const AttachmentMediaPicker = (props: AttachmentPickerContentProps) => {
   const styles = useMediaPickerStyles();
 
   const numberOfColumns = numberOfAttachmentPickerImageColumns ?? 3;
-  const contentWidth = useWindowContentWidth(width);
-  // Computed once here (from the picker's width, which may be narrower than the window) and
-  // passed to every cell, instead of each cell re-deriving it from the window width.
-  const tileSize = contentWidth / numberOfColumns - 2;
   const renderItem = useCallback(
     ({ item }: ListRenderItemInfo<PhotoContentItemType>) =>
-      renderAttachmentPickerItem({ item, tileSize }),
-    [tileSize],
+      renderAttachmentPickerItem({ containerWidth: width, item }),
+    [width],
   );
 
   const endCursorRef = useRef<string>(undefined);
