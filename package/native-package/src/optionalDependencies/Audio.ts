@@ -159,7 +159,11 @@ class _Audio {
         ios: 'sound.aac',
       });
       const recording = await audioRecorderPlayer.startRecorder(
-        AudioRecorderPackageAudioRecorderPlayer ? path : undefined,
+        AudioRecorderPackageAudioRecorderPlayer
+          ? path
+          : Platform.OS === 'ios'
+            ? `${RNBlobUtil.fs.dirs.CacheDir}/sound_${Date.now()}.aac`
+            : undefined,
         this.audioRecordingConfiguration.options.audioSet,
         this.audioRecordingConfiguration.options.isMeteringEnabled,
       );
