@@ -57,6 +57,10 @@ export type LocalMessageInputContext = {
   deleteVoiceRecording: () => Promise<void>;
   uploadVoiceRecording: (sendOnComplete: boolean) => Promise<void>;
   stopVoiceRecording: () => Promise<void>;
+  /** Pauses the voice recording in progress. */
+  pauseVoiceRecording: () => Promise<void>;
+  /** Continues a paused voice recording. */
+  resumeVoiceRecording: () => Promise<void>;
   closeScheduleSheet: () => void;
   /** Opens the sheet that schedules the composer's message, as a long press on send does. */
   openScheduleSheet: () => void;
@@ -85,6 +89,12 @@ export type InputMessageInputContextValue = {
   asyncMessagesSlideToCancelDistance: number;
   /** Whether voice message recording is enabled. Defaults to false. */
   audioRecordingEnabled: boolean;
+  /**
+   * Whether a locked voice recording can be paused and resumed. When true, the stop button of a
+   * locked recording becomes a pause button, and a paused recording can be previewed and resumed.
+   * Needs an audio library that supports pausing. Defaults to false.
+   */
+  audioRecordingPauseEnabled: boolean;
   /**
    * Height of the attachment picker bottom sheet when open.
    * @type number
@@ -419,8 +429,17 @@ export const MessageInputProvider = ({
     defaultOpenPollCreationDialog();
   });
 
-  const { deleteVoiceRecording, startVoiceRecording, stopVoiceRecording, uploadVoiceRecording } =
-    useAudioRecorder({ audioRecorderManager, sendMessage });
+  const {
+    deleteVoiceRecording,
+    pauseVoiceRecording,
+    resumeVoiceRecording,
+    startVoiceRecording,
+    stopVoiceRecording,
+    uploadVoiceRecording,
+  } = useAudioRecorder({
+    audioRecorderManager,
+    sendMessage,
+  });
 
   const messageInputContext = useCreateMessageInputContext({
     closeAttachmentPicker,
@@ -444,6 +463,8 @@ export const MessageInputProvider = ({
     deleteVoiceRecording,
     uploadVoiceRecording,
     stopVoiceRecording,
+    pauseVoiceRecording,
+    resumeVoiceRecording,
   });
   return (
     <MessageInputContext.Provider
