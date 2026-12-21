@@ -7,7 +7,7 @@ export type { ResizeFormat, ResizeMode, Response } from './types';
 // eslint-disable-next-line no-underscore-dangle
 const isTurboModuleEnabled = global.__turboModuleProxy != null;
 
-const ImageResizer = isTurboModuleEnabled
+const StreamChatReactNativeModule = isTurboModuleEnabled
   ? require('./NativeStreamChatReactNative').default
   : NativeModules.StreamChatReactNative;
 
@@ -52,7 +52,7 @@ async function createResizedImage(
     processedBackgroundColor = (processed | 0xff000000) >>> 0;
   }
 
-  return await ImageResizer.createResizedImage(
+  return await StreamChatReactNativeModule.createResizedImage(
     uri,
     width,
     height,
@@ -67,7 +67,7 @@ async function createResizedImage(
 }
 
 function activateRecordingAudioSession(mode: string): Promise<void> {
-  return ImageResizer.activateRecordingAudioSession(mode);
+  return StreamChatReactNativeModule.activateRecordingAudioSession(mode);
 }
 
 export default {
