@@ -227,7 +227,7 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
   const { attachmentPickerBottomSheetHeight, attachmentPickerPresentationStyle, bottomInset } =
     useAttachmentPickerContext();
   // A modal picker presents over the composer, so only an inline one displaces it.
-  const isInlinePickerOpen = !!selectedPicker && attachmentPickerPresentationStyle !== 'modal';
+  const isInlinePickerOpen = selectedPicker && attachmentPickerPresentationStyle !== 'modal';
   const messageComposer = useMessageComposer();
 
   const { height } = useStateStore(messageInputHeightStore.store, messageInputHeightStoreSelector);
