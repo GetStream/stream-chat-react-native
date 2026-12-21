@@ -409,6 +409,8 @@ export const defaultIcons = {
 /** The type of `defaultIcons`, which types the `icons` override slot. */
 export type IconsMap = typeof defaultIcons;
 
+const AttachmentMediaPickerList: AttachmentMediaPickerListComponent = BottomSheetFlatList;
+
 const components = {
   icons: defaultIcons,
   Attachment,
@@ -416,7 +418,7 @@ const components = {
   AttachButton,
   AttachmentPicker,
   AttachmentPickerContent,
-  AttachmentMediaPickerList: BottomSheetFlatList,
+  AttachmentMediaPickerList,
   AttachmentPickerSelectionBar,
   AttachmentUploadPreviewList,
   AudioAttachment,
@@ -643,9 +645,4 @@ export type AttachmentMediaPickerListComponent = React.ComponentType<
 >;
 
 /** The default component for every overridable slot, typed through `NormalizeComponents`. */
-export const DEFAULT_COMPONENTS: Omit<
-  NormalizeComponents<typeof components>,
-  'AttachmentMediaPickerList'
-> & {
-  AttachmentMediaPickerList: AttachmentMediaPickerListComponent;
-} = components;
+export const DEFAULT_COMPONENTS: NormalizeComponents<typeof components> = components;
