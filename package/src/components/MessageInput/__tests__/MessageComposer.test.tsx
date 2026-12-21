@@ -167,6 +167,23 @@ describe('MessageComposer', () => {
     expect(getUsers().map((user) => user.id)).toContain(newcomer.id);
   });
 
+  it('shows the send button instead of audio recording when only collection references are composed', async () => {
+    renderComponent({
+      channelProps: { audioRecordingEnabled: true, channel },
+      client,
+      props: {},
+    });
+
+    await waitFor(() => expect(screen.queryByTestId('auto-complete-text-input')).toBeTruthy());
+    expect(screen.queryByTestId('send-button')).toBeNull();
+
+    act(() => {
+      channel.messageComposer.addCollectionRef('movies:dune');
+    });
+
+    await waitFor(() => expect(screen.queryByTestId('send-button')).toBeTruthy());
+  });
+
   it('should render MessageComposer', async () => {
     const channelProps = { channel };
 
