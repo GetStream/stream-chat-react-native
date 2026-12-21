@@ -12,6 +12,8 @@ import {
   RNCLIRecordingOptions as RecordingOptions,
 } from 'stream-chat-react-native-core';
 
+import StreamChatReactNative from '../native';
+
 let AudioRecorderPackage;
 let AudioRecorderPackageAudioRecorderPlayer;
 let AudioRecorderPackageNitroSound;
@@ -183,6 +185,17 @@ class _Audio {
       audioRecorderPlayer._hasPausedRecord = false;
       return { accessGranted: false, recording: null };
     }
+  };
+  pauseRecording = async () => {
+    await audioRecorderPlayer.pauseRecorder();
+  };
+  resumeRecording = async () => {
+    if (Platform.OS === 'ios') {
+      await StreamChatReactNative.activateRecordingAudioSession(
+        this.audioRecordingConfiguration.options?.audioSet?.AVModeIOS ?? '',
+      );
+    }
+    await audioRecorderPlayer.resumeRecorder();
   };
   stopPlayer = async () => {
     try {

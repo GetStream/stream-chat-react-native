@@ -66,6 +66,11 @@ async function createResizedImage(
   );
 }
 
+function activateRecordingAudioSession(mode: string): Promise<void> {
+  return ImageResizer.activateRecordingAudioSession(mode);
+}
+
 export default {
+  activateRecordingAudioSession,
   createResizedImage,
 };
