@@ -148,6 +148,8 @@ type MessageFlashListPropsWithContext = Pick<
     /**
      * Tunes autoscroll for live-streaming scenarios, where many messages arrive in a short time.
      * Defaults to false.
+     *
+     * @experimental
      */
     isLiveStreaming?: boolean;
   };
@@ -894,7 +896,12 @@ const FlashListFooterTypingAdapter = ({
 
 export type MessageFlashListProps = Partial<MessageFlashListPropsWithContext>;
 
-/** A `MessageList` built on `@shopify/flash-list` for performance. */
+/**
+ * A `MessageList` built on `@shopify/flash-list` for performance. The implementation is subject to
+ * change.
+ *
+ * @experimental
+ */
 export const MessageFlashList = (props: MessageFlashListProps) => {
   const { closePicker, attachmentPickerStore } = useAttachmentPickerContext();
   const {

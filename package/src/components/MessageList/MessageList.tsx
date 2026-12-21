@@ -227,6 +227,8 @@ type MessageListPropsWithContext = Pick<
     /**
      * Tunes autoscroll for live-streaming scenarios, where many messages arrive in a short time.
      * Defaults to false.
+     *
+     * @experimental
      */
     isLiveStreaming?: boolean;
     animateLayout?: boolean;
