@@ -43,11 +43,12 @@ RCT_REMAP_METHOD(activateRecordingAudioSession, mode:(NSString *)mode resolve:(R
 #endif
     AVAudioSession *session = [AVAudioSession sharedInstance];
     NSError *error = nil;
-    BOOL activated = [session setCategory:AVAudioSessionCategoryPlayAndRecord
-                                     mode:audioSessionModeFromString(mode)
-                                  options:AVAudioSessionCategoryOptionDefaultToSpeaker | bluetoothOption
-                                    error:&error]
-        && [session setActive:YES error:&error];
+    BOOL canRecord = [session.category isEqualToString:AVAudioSessionCategoryPlayAndRecord]
+        || [session setCategory:AVAudioSessionCategoryPlayAndRecord
+                           mode:audioSessionModeFromString(mode)
+                        options:AVAudioSessionCategoryOptionDefaultToSpeaker | bluetoothOption
+                          error:&error];
+    BOOL activated = canRecord && [session setActive:YES error:&error];
     if (!activated) {
         reject(@"audio_session_error", error.localizedDescription, error);
         return;
