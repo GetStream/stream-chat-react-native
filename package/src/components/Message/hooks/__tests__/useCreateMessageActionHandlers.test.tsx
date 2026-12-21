@@ -266,13 +266,14 @@ describe('useCreateMessageActionHandlers edit and delete windows', () => {
     const client = createClient();
     const channel = createWindowedChannel();
     const setEditingState = jest.fn();
+    const deleteMessage = jest.fn();
     const Wrapper = createWrapper(client, channel);
     const { result } = renderHook(
       () =>
         useCreateMessageActionHandlers({
           channel,
           client,
-          deleteMessage: jest.fn(),
+          deleteMessage,
           deleteReaction: jest.fn(),
           message,
           retrySendMessage: jest.fn(),
@@ -290,7 +291,7 @@ describe('useCreateMessageActionHandlers edit and delete windows', () => {
         ),
       },
     );
-    return { client, result, setEditingState };
+    return { client, deleteMessage, result, setEditingState };
   };
 
   let alertSpy: jest.SpyInstance;
@@ -300,7 +301,7 @@ describe('useCreateMessageActionHandlers edit and delete windows', () => {
   });
 
   afterEach(() => {
-    alertSpy.mockRestore();
+    jest.restoreAllMocks();
   });
 
   it('starts editing inside the edit window', () => {
@@ -338,6 +339,25 @@ describe('useCreateMessageActionHandlers edit and delete windows', () => {
 
     expect(alertSpy).toHaveBeenCalled();
     expect(client.notifications.add).not.toHaveBeenCalled();
+  });
+
+  it('notifies instead of deleting when the window passes while the confirmation is open', async () => {
+    const message = createOwnMessage(25);
+    const { client, deleteMessage, result } = renderWithWindows({ message });
+
+    act(() => result.current.handleDeleteMessage());
+    const [, , buttons] = alertSpy.mock.calls[0];
+    const confirm = buttons.find((button: { style?: string }) => button.style === 'destructive');
+
+    jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 10_000);
+    await act(() => confirm.onPress());
+
+    expect(deleteMessage).not.toHaveBeenCalled();
+    expect(client.notifications.add).toHaveBeenCalledWith(
+      expect.objectContaining({
+        options: expect.objectContaining({ type: 'validation:message:delete:window-expired' }),
+      }),
+    );
   });
 
   it('notifies instead of deleting past the delete window', () => {

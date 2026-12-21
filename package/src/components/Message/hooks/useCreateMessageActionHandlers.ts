@@ -139,16 +139,19 @@ export const useCreateMessageActionHandlers = ({
     });
   });
 
+  const notifyDeleteWindowExpired = () =>
+    addNotification({
+      message: t('message.deleteWindowExpired.text', 'You can no longer delete this message'),
+      options: { severity: 'info', type: 'validation:message:delete:window-expired' },
+      origin: { context: { message }, emitter: 'MessageActions' },
+    });
+
   const handleDeleteMessage = useStableCallback(() => {
     if (!message.id) {
       return;
     }
     if (isOwnMessageWindowExpired(channel, message, 'delete')) {
-      addNotification({
-        message: t('message.deleteWindowExpired.text', 'You can no longer delete this message'),
-        options: { severity: 'info', type: 'validation:message:delete:window-expired' },
-        origin: { context: { message }, emitter: 'MessageActions' },
-      });
+      notifyDeleteWindowExpired();
       return;
     }
     Alert.alert(
@@ -161,6 +164,10 @@ export const useCreateMessageActionHandlers = ({
         { style: 'cancel', text: t('common.cancel.label', 'Cancel') },
         {
           onPress: async () => {
+            if (isOwnMessageWindowExpired(channel, message, 'delete')) {
+              notifyDeleteWindowExpired();
+              return;
+            }
             try {
               await deleteMessage(message);
               addNotification({
