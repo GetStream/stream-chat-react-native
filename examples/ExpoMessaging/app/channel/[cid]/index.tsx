@@ -119,6 +119,7 @@ export default function ChannelScreen() {
       />
       <Channel
         audioRecordingEnabled={true}
+        audioRecordingPauseEnabled={true}
         channel={channel}
         onPressMessage={onPressMessage}
         keyboardVerticalOffset={headerHeight}

@@ -16,7 +16,7 @@ import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../../../contexts/translationContext/TranslationContext';
 
 import { IconProps } from '../../../../icons/utils/base';
-import { NativeHandlers } from '../../../../native';
+import { isAudioRecordingPauseAvailable, NativeHandlers } from '../../../../native';
 import { AudioRecorderManagerState } from '../../../../state-store/audio-recorder-manager';
 import { primitives } from '../../../../theme';
 import { useNotificationApi } from '../../../Notifications';
@@ -24,7 +24,10 @@ import { useNotificationApi } from '../../../Notifications';
 type AudioRecorderPropsWithContext = Pick<
   MessageInputContextValue,
   | 'audioRecorderManager'
+  | 'audioRecordingPauseEnabled'
   | 'audioRecordingSendOnComplete'
+  | 'pauseVoiceRecording'
+  | 'resumeVoiceRecording'
   | 'stopVoiceRecording'
   | 'deleteVoiceRecording'
   | 'uploadVoiceRecording'
@@ -61,6 +64,70 @@ const StopRecording = ({
       size='sm'
       onPress={onStopVoiceRecording}
       LeadingIcon={StopIcon}
+      iconOnly
+    />
+  );
+};
+
+const PauseRecording = ({
+  pauseVoiceRecordingHandler,
+}: {
+  pauseVoiceRecordingHandler: () => Promise<void>;
+}) => {
+  const { icons } = useComponentsContext();
+  const {
+    theme: { semantics },
+  } = useTheme();
+  const onPauseVoiceRecording = () => {
+    NativeHandlers.triggerHaptic('impactMedium');
+    pauseVoiceRecordingHandler();
+  };
+
+  const PauseIcon = useCallback(
+    (props: IconProps) => <icons.Pause {...props} fill={semantics.buttonDestructiveBg} />,
+    [icons, semantics.buttonDestructiveBg],
+  );
+
+  return (
+    <Button
+      accessibilityLabelKey='messageInput.audioRecorder.pause.accessibilityLabel'
+      variant='destructive'
+      type='outline'
+      size='sm'
+      onPress={onPauseVoiceRecording}
+      LeadingIcon={PauseIcon}
+      iconOnly
+    />
+  );
+};
+
+const ResumeRecording = ({
+  resumeVoiceRecordingHandler,
+}: {
+  resumeVoiceRecordingHandler: () => Promise<void>;
+}) => {
+  const { icons } = useComponentsContext();
+  const {
+    theme: { semantics },
+  } = useTheme();
+  const onResumeVoiceRecording = () => {
+    NativeHandlers.triggerHaptic('impactMedium');
+    resumeVoiceRecordingHandler();
+  };
+
+  const MicIcon = useCallback(
+    (props: IconProps) => <icons.MicFill {...props} fill={semantics.buttonDestructiveBg} />,
+    [icons, semantics.buttonDestructiveBg],
+  );
+
+  return (
+    <Button
+      accessibilityLabelKey='messageInput.audioRecorder.resume.accessibilityLabel'
+      variant='destructive'
+      type='outline'
+      size='sm'
+      onPress={onResumeVoiceRecording}
+      LeadingIcon={MicIcon}
       iconOnly
     />
   );
@@ -124,9 +191,12 @@ const DeleteRecording = ({
 
 const AudioRecorderWithContext = (props: AudioRecorderPropsWithContext) => {
   const {
+    audioRecordingPauseEnabled,
     audioRecordingSendOnComplete,
     slideToCancelStyle,
     deleteVoiceRecording,
+    pauseVoiceRecording,
+    resumeVoiceRecording,
     stopVoiceRecording,
     uploadVoiceRecording,
     micLocked,
@@ -158,11 +228,26 @@ const AudioRecorderWithContext = (props: AudioRecorderPropsWithContext) => {
           />
         </View>
       );
+    } else if (status === 'paused') {
+      return (
+        <View style={styles.container}>
+          <DeleteRecording deleteVoiceRecordingHandler={deleteVoiceRecording} />
+          <ResumeRecording resumeVoiceRecordingHandler={resumeVoiceRecording} />
+          <UploadRecording
+            audioRecordingSendOnComplete={audioRecordingSendOnComplete}
+            uploadVoiceRecordingHandler={uploadVoiceRecording}
+          />
+        </View>
+      );
     } else {
       return (
         <View style={styles.container}>
           <DeleteRecording deleteVoiceRecordingHandler={deleteVoiceRecording} />
-          <StopRecording stopVoiceRecordingHandler={stopVoiceRecording} />
+          {audioRecordingPauseEnabled && isAudioRecordingPauseAvailable() ? (
+            <PauseRecording pauseVoiceRecordingHandler={pauseVoiceRecording} />
+          ) : (
+            <StopRecording stopVoiceRecordingHandler={stopVoiceRecording} />
+          )}
           <UploadRecording
             audioRecordingSendOnComplete={audioRecordingSendOnComplete}
             uploadVoiceRecordingHandler={uploadVoiceRecording}
@@ -213,7 +298,10 @@ const audioRecorderSelector = (state: AudioRecorderManagerState) => ({
 export const AudioRecorder = (props: AudioRecorderProps) => {
   const {
     audioRecorderManager,
+    audioRecordingPauseEnabled,
     audioRecordingSendOnComplete,
+    pauseVoiceRecording,
+    resumeVoiceRecording,
     stopVoiceRecording,
     deleteVoiceRecording,
     uploadVoiceRecording,
@@ -228,7 +316,10 @@ export const AudioRecorder = (props: AudioRecorderProps) => {
     <MemoizedAudioRecorder
       {...{
         audioRecorderManager,
+        audioRecordingPauseEnabled,
         audioRecordingSendOnComplete,
+        pauseVoiceRecording,
+        resumeVoiceRecording,
         stopVoiceRecording,
         deleteVoiceRecording,
         uploadVoiceRecording,

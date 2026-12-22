@@ -293,6 +293,7 @@ import type { IconProps } from '../../icons/utils/base';
 import { VideoIcon } from '../../icons/video';
 import { Recorder } from '../../icons/video-fill';
 import { Mic } from '../../icons/voice';
+import { MicFill } from '../../icons/voice-fill';
 import { XCircle } from '../../icons/x-circle';
 import { NewClose } from '../../icons/xmark';
 import { Cross } from '../../icons/xmark-1';
@@ -358,6 +359,7 @@ export const defaultIcons = {
   MessageBubbleEmpty,
   MessageFlag,
   Mic,
+  MicFill,
   Minus,
   MoreEmojis,
   Mute,
