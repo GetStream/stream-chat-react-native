@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 import dayjs from 'dayjs';
 
+import { useAudioPlayerContext } from '../../../../contexts/audioPlayerContext/AudioPlayerContext';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
 import { useMessageInputContext } from '../../../../contexts/messageInputContext/MessageInputContext';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
@@ -71,12 +72,14 @@ export const AudioRecordingPreview = () => {
     audioPlayerSelector,
   );
 
+  const { audioPlayerPool } = useAudioPlayerContext();
+
   // Removes the player from the pool on unmount.
   useEffect(
     () => () => {
-      audioPlayer.onRemove();
+      audioPlayerPool.removePlayer(audioPlayer.id);
     },
-    [audioPlayer],
+    [audioPlayer, audioPlayerPool],
   );
 
   const {

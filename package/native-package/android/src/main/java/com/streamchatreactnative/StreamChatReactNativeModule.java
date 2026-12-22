@@ -34,6 +34,11 @@ public class StreamChatReactNativeModule extends StreamChatReactNativeSpec {
   }
 
   @ReactMethod
+  public void activateRecordingAudioSession(String mode, Promise promise) {
+    promise.resolve(null);
+  }
+
+  @ReactMethod
   public void createResizedImage(String uri, double width, double height, String format, double quality, String mode, boolean onlyScaleDown, Double rotation, @Nullable String outputPath, @Nullable Double backgroundColor, Promise promise) {
     WritableMap options = Arguments.createMap();
     options.putString("mode", mode);

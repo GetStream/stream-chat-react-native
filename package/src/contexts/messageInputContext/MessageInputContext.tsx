@@ -17,6 +17,7 @@ import { useMessageComposer } from './hooks/useMessageComposer';
 
 import { dismissKeyboard } from '../../components/KeyboardCompatibleView/KeyboardCompatibleView';
 import { parseLinksFromText } from '../../components/Message/MessageItemView/utils/parseLinks';
+import { isOwnMessageWindowExpired } from '../../components/Message/utils/isOwnMessageWindowExpired';
 import { useAudioRecorder } from '../../components/MessageInput/hooks/useAudioRecorder';
 import { useNotificationApi } from '../../components/Notifications/hooks';
 import { useStableCallback } from '../../hooks/useStableCallback';
@@ -57,6 +58,10 @@ export type LocalMessageInputContext = {
   deleteVoiceRecording: () => Promise<void>;
   uploadVoiceRecording: (sendOnComplete: boolean) => Promise<void>;
   stopVoiceRecording: () => Promise<void>;
+  /** Pauses the voice recording in progress. */
+  pauseVoiceRecording: () => Promise<void>;
+  /** Continues a paused voice recording. */
+  resumeVoiceRecording: () => Promise<void>;
   closeScheduleSheet: () => void;
   /** Opens the sheet that schedules the composer's message, as a long press on send does. */
   openScheduleSheet: () => void;
@@ -85,6 +90,12 @@ export type InputMessageInputContextValue = {
   asyncMessagesSlideToCancelDistance: number;
   /** Whether voice message recording is enabled. Defaults to false. */
   audioRecordingEnabled: boolean;
+  /**
+   * Whether a locked voice recording can be paused and resumed. When true, the stop button of a
+   * locked recording becomes a pause button, and a paused recording can be previewed and resumed.
+   * Needs an audio library that supports pausing. Defaults to false.
+   */
+  audioRecordingPauseEnabled: boolean;
   /**
    * Height of the attachment picker bottom sheet when open.
    * @type number
@@ -328,11 +339,24 @@ export const MessageInputProvider = ({
       return;
     }
 
+    const { editedMessage, editedScheduledMessage } = messageComposer;
+    if (
+      editedMessage &&
+      isOwnMessageWindowExpired(messageComposer.channel, editedMessage, 'edit')
+    ) {
+      addNotification({
+        message: t('message.editWindowExpired.text', 'You can no longer edit this message'),
+        options: { severity: 'info', type: 'validation:message:edit:window-expired' },
+        origin: { context: { message: editedMessage }, emitter: 'MessageComposer' },
+      });
+      inputBoxRef.current?.clearState();
+      messageComposer.clear();
+      return;
+    }
+
     inputBoxRef.current?.clearState();
 
     try {
-      // Editing a bounced message (type 'error') sends it again as a new message.
-      const { editedMessage, editedScheduledMessage } = messageComposer;
       if (editedScheduledMessage && editedScheduledMessage.status !== 'failed') {
         const { status } = await messageComposer.updateScheduledMessage();
         if (status !== 'scheduled') {
@@ -350,6 +374,7 @@ export const MessageInputProvider = ({
         return;
       }
 
+      // Editing a bounced message (type 'error') sends it again as a new message.
       const result =
         editedMessage && editedMessage.type !== 'error'
           ? await messageComposer.update()
@@ -419,8 +444,17 @@ export const MessageInputProvider = ({
     defaultOpenPollCreationDialog();
   });
 
-  const { deleteVoiceRecording, startVoiceRecording, stopVoiceRecording, uploadVoiceRecording } =
-    useAudioRecorder({ audioRecorderManager, sendMessage });
+  const {
+    deleteVoiceRecording,
+    pauseVoiceRecording,
+    resumeVoiceRecording,
+    startVoiceRecording,
+    stopVoiceRecording,
+    uploadVoiceRecording,
+  } = useAudioRecorder({
+    audioRecorderManager,
+    sendMessage,
+  });
 
   const messageInputContext = useCreateMessageInputContext({
     closeAttachmentPicker,
@@ -444,6 +478,8 @@ export const MessageInputProvider = ({
     deleteVoiceRecording,
     uploadVoiceRecording,
     stopVoiceRecording,
+    pauseVoiceRecording,
+    resumeVoiceRecording,
   });
   return (
     <MessageInputContext.Provider

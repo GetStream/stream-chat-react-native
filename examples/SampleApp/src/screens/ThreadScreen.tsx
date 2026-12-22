@@ -179,6 +179,7 @@ export const ThreadScreen: React.FC<ThreadScreenProps> = ({ navigation, route })
     >
       <Thread
         audioRecordingEnabled={true}
+        audioRecordingPauseEnabled={true}
         setInputRef={setInputRef}
         keyboardVerticalOffset={0}
         messageActions={messageActions}

@@ -10,7 +10,8 @@ jobs:
   dependency-review:
     name: Dependency Review
     runs-on:
-      group: github-public-amd64
+      group: stream-public-amd64
+      labels: public-amd64-small
     timeout-minutes: 5
     steps:
       - name: Dependency Review

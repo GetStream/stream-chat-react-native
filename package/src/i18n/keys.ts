@@ -312,8 +312,10 @@ export type TranslationCatalog = {
   'messageInput.attachmentUpload.tooLarge.error': 'File too large';
   'messageInput.audioRecorder.delete.accessibilityLabel': 'Delete voice recording';
   'messageInput.audioRecorder.holdToRecord.text': 'Hold to record. Release to save.';
+  'messageInput.audioRecorder.pause.accessibilityLabel': 'Pause voice recording';
   'messageInput.audioRecorder.permissionDenied.text': 'Please allow Audio permissions in settings.';
   'messageInput.audioRecorder.recordingDeleted.text': 'Voice message deleted';
+  'messageInput.audioRecorder.resume.accessibilityLabel': 'Resume voice recording';
   'messageInput.audioRecorder.send.accessibilityLabel': 'Send voice recording';
   'messageInput.audioRecorder.slideToCancel.text': 'Slide to Cancel';
   'messageInput.audioRecorder.start.accessibilityLabel': 'Start voice recording';
@@ -597,6 +599,8 @@ export type BundledTranslationKey =
   | 'message.status.sent.accessibilityLabel'
   | 'messageInput.addAttachment.accessibilityLabel'
   | 'messageInput.audioRecorder.delete.accessibilityLabel'
+  | 'messageInput.audioRecorder.pause.accessibilityLabel'
+  | 'messageInput.audioRecorder.resume.accessibilityLabel'
   | 'messageInput.audioRecorder.send.accessibilityLabel'
   | 'messageInput.audioRecorder.start.accessibilityLabel'
   | 'messageInput.audioRecorder.stop.accessibilityLabel'

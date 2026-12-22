@@ -1,5 +1,16 @@
 # Change Log
 
+## [10.6.0](https://github.com/GetStream/stream-chat-react-native/compare/v10.5.0...v10.6.0) (2026-12-18)
+
+### Bug Fixes
+
+* **deps:** bump @stream-io/state-store to 1.4.1 ([#4074](https://github.com/GetStream/stream-chat-react-native/issues/4074)) ([14f59c0](https://github.com/GetStream/stream-chat-react-native/commit/14f59c015ad3f990dc51ffcfb921fbbd4e1d82f2))
+* **VoiceRecordingTranscript:** offer Transcribe again when the server starts no transcription ([#4075](https://github.com/GetStream/stream-chat-react-native/issues/4075)) ([4df42d3](https://github.com/GetStream/stream-chat-react-native/commit/4df42d39f6bd776855847a6ee51cb8c42bec7c82))
+
+### Features
+
+* **ChannelPreview:** mark a channel unread without a message (soft unread) ([#4087](https://github.com/GetStream/stream-chat-react-native/issues/4087)) ([92db355](https://github.com/GetStream/stream-chat-react-native/commit/92db355bf8ebef4543530ab45ff8100593d5fc05)), closes [#2068](https://github.com/GetStream/stream-chat-react-native/issues/2068)
+
 ## [10.5.0](https://github.com/GetStream/stream-chat-react-native/compare/v10.4.0...v10.5.0) (2026-12-10)
 
 ### Bug Fixes

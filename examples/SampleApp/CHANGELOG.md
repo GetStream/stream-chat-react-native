@@ -1,5 +1,15 @@
 # Change Log
 
+## [5.5.0](https://github.com/GetStream/stream-chat-react-native/compare/sampleapp@v5.4.0...sampleapp@v5.5.0) (2026-12-18)
+
+### Bug Fixes
+
+* **deps:** bump @stream-io/state-store to 1.4.1 ([#4074](https://github.com/GetStream/stream-chat-react-native/issues/4074)) ([14f59c0](https://github.com/GetStream/stream-chat-react-native/commit/14f59c015ad3f990dc51ffcfb921fbbd4e1d82f2))
+
+### Features
+
+* **ChannelPreview:** mark a channel unread without a message (soft unread) ([#4087](https://github.com/GetStream/stream-chat-react-native/issues/4087)) ([92db355](https://github.com/GetStream/stream-chat-react-native/commit/92db355bf8ebef4543530ab45ff8100593d5fc05)), closes [#2068](https://github.com/GetStream/stream-chat-react-native/issues/2068)
+
 ## [5.4.0](https://github.com/GetStream/stream-chat-react-native/compare/sampleapp@v5.3.1...sampleapp@v5.4.0) (2026-12-10)
 
 ### Bug Fixes
