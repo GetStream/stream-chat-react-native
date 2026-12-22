@@ -29,7 +29,7 @@
     "react-native-teleport": "^1.2.2",
     "react-native-video": "^6.19.3",
     "react-native-worklets": "^0.14.1",
-    "stream-chat": "^10.7.0",
+    "stream-chat": "^10.8.1",
     "stream-chat-react-native": "workspace:^"
   },
   "devDependencies": {
