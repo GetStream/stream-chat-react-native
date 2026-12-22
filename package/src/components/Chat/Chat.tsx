@@ -2,6 +2,7 @@ import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
+import { ChannelSearchSource, SearchController } from 'stream-chat';
 import type { OfflineDBState } from 'stream-chat';
 
 import { useAppSettingsGetter } from './hooks/useAppSettingsGetter';
@@ -32,6 +33,11 @@ init();
 
 export type ChatProps = Pick<ChatContextValue, 'client'> &
   Partial<Pick<ChatContextValue, 'isMessageAIGenerated'>> & {
+    /**
+     * The `SearchController` that `ChatSearch` uses. Defaults to one that searches channels only. Keep
+     * the instance stable between renders. The app registers and disposes the one it passes.
+     */
+    searchController?: SearchController;
     /**
      * Whether to close the WebSocket connection while the app is in the background and reopen it in
      * the foreground. Push notifications are only delivered while no connection is active. Defaults
@@ -145,6 +151,7 @@ const ChatWithContext = (props: PropsWithChildren<ChatProps>) => {
     i18nInstance,
     isMessageAIGenerated = isNeverAIGenerated,
     maxSyncEventsLimit = DEFAULT_MAX_SYNC_EVENTS_LIMIT,
+    searchController: customSearchController,
     style,
     useNativeMultipartUpload = false,
   } = props;
@@ -236,7 +243,26 @@ const ChatWithContext = (props: PropsWithChildren<ChatProps>) => {
     userId,
   });
 
-  const chatContext = useCreateChatContext({ client, getAppSettings, isMessageAIGenerated });
+  const searchController = useMemo(
+    () =>
+      customSearchController ??
+      new SearchController({ client, sources: [new ChannelSearchSource(client)] }),
+    [client, customSearchController],
+  );
+
+  useEffect(() => {
+    if (customSearchController) return;
+
+    searchController.registerSubscriptions();
+    return () => searchController.dispose();
+  }, [customSearchController, searchController]);
+
+  const chatContext = useCreateChatContext({
+    client,
+    getAppSettings,
+    isMessageAIGenerated,
+    searchController,
+  });
 
   if (userId && enableOfflineSupport && !initialisedDatabase) {
     // Hold rendering until the offline database is initialized for this user.
