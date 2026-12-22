@@ -17,6 +17,7 @@ import { useMessageComposer } from './hooks/useMessageComposer';
 
 import { dismissKeyboard } from '../../components/KeyboardCompatibleView/KeyboardCompatibleView';
 import { parseLinksFromText } from '../../components/Message/MessageItemView/utils/parseLinks';
+import { isOwnMessageWindowExpired } from '../../components/Message/utils/isOwnMessageWindowExpired';
 import { useAudioRecorder } from '../../components/MessageInput/hooks/useAudioRecorder';
 import { useNotificationApi } from '../../components/Notifications/hooks';
 import { useStableCallback } from '../../hooks/useStableCallback';
@@ -328,11 +329,24 @@ export const MessageInputProvider = ({
       return;
     }
 
+    const { editedMessage, editedScheduledMessage } = messageComposer;
+    if (
+      editedMessage &&
+      isOwnMessageWindowExpired(messageComposer.channel, editedMessage, 'edit')
+    ) {
+      addNotification({
+        message: t('message.editWindowExpired.text', 'You can no longer edit this message'),
+        options: { severity: 'info', type: 'validation:message:edit:window-expired' },
+        origin: { context: { message: editedMessage }, emitter: 'MessageComposer' },
+      });
+      inputBoxRef.current?.clearState();
+      messageComposer.clear();
+      return;
+    }
+
     inputBoxRef.current?.clearState();
 
     try {
-      // Editing a bounced message (type 'error') sends it again as a new message.
-      const { editedMessage, editedScheduledMessage } = messageComposer;
       if (editedScheduledMessage && editedScheduledMessage.status !== 'failed') {
         const { status } = await messageComposer.updateScheduledMessage();
         if (status !== 'scheduled') {
@@ -350,6 +364,7 @@ export const MessageInputProvider = ({
         return;
       }
 
+      // Editing a bounced message (type 'error') sends it again as a new message.
       const result =
         editedMessage && editedMessage.type !== 'error'
           ? await messageComposer.update()
