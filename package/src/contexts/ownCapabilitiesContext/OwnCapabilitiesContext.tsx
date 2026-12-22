@@ -20,6 +20,7 @@ export const allOwnCapabilities = {
   sendReaction: 'send-reaction',
   sendReply: 'send-reply',
   sendTypingEvents: 'send-typing-events',
+  transcribeVoiceMessage: 'transcribe-voice-message',
   updateAnyMessage: 'update-any-message',
   updateChannelMembers: 'update-channel-members',
   updateOwnMessage: 'update-own-message',

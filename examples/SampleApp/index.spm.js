@@ -8,13 +8,7 @@ import StreamShimmerView from 'stream-chat-react-native/src/native/StreamShimmer
 
 import { name as appName } from './app.json';
 
-const MODULES = [
-  'StreamChatReactNative',
-  'StreamVideoThumbnail',
-  'StreamMultipartUploader',
-  'AIAgent',
-  'AIDictation',
-];
+const MODULES = ['StreamChatReactNative', 'StreamVideoThumbnail', 'StreamMultipartUploader'];
 
 const SpmSmokeTest = () => {
   const [lines, setLines] = useState([]);

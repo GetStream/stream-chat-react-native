@@ -301,6 +301,7 @@ export const tables: Tables = {
       lastDeliveredMessageId: 'TEXT',
       lastRead: 'INTEGER NOT NULL DEFAULT 0',
       lastReadMessageId: 'TEXT',
+      softUnread: 'BOOLEAN DEFAULT FALSE',
       unreadMessages: 'INTEGER DEFAULT 0',
       userId: 'TEXT',
     },
@@ -565,6 +566,7 @@ export type Schema = {
     cid: string;
     lastRead: number;
     lastReadMessageId?: string;
+    softUnread?: boolean;
     unreadMessages?: number;
     userId?: string;
     lastDeliveredAt?: number | null;

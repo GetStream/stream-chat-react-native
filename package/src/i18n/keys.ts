@@ -15,62 +15,6 @@ export type TranslationCatalog = {
   'a11y.connection.reconnecting.accessibilityLabel': 'Reconnecting';
   'a11y.newMessage.withUser.accessibilityLabel': 'New message from {{user}}';
   'a11y.newMessages.withCount.accessibilityLabel': '{{count}} new messages';
-  'a2ui.choicePicker.search.placeholder': 'Search';
-  'a2ui.dateTimeInput.close.accessibilityLabel': 'Close';
-  'a2ui.dateTimeInput.close.label': 'Close';
-  'a2ui.media.pause.accessibilityLabel': 'Pause';
-  'a2ui.media.play.accessibilityLabel': 'Play';
-  'a2ui.modal.close.label': 'Close';
-  'aiComponents.attachmentPreview.removeAttachment.accessibilityLabel': 'Remove attachment';
-  'aiComponents.branchSwitcher.next.accessibilityLabel': 'Next version';
-  'aiComponents.branchSwitcher.previous.accessibilityLabel': 'Previous version';
-  'aiComponents.branchSwitcher.versions.accessibilityLabel': 'Version {{ index }} of {{ total }}';
-  'aiComponents.chatOptions.removeOption.accessibilityLabel': 'Remove option: {{ option }}';
-  'aiComponents.conversation.loadingOlderMessages.accessibilityLabel': 'Loading older messages';
-  'aiComponents.conversation.scrollToLatest.accessibilityLabel': 'Scroll to latest';
-  'aiComponents.editingMessage.cancel.accessibilityLabel': 'Cancel editing';
-  'aiComponents.editingMessage.editing.label': 'Editing';
-  'aiComponents.messageAttachment.file.text': 'File';
-  'aiComponents.messageAttachment.image.text': 'Image';
-  'aiComponents.messageComposer.textInput.placeholder': 'Ask anything';
-  'aiComponents.messageParts.unsupportedStep.text': "A step this app version can't show";
-  'aiComponents.reasoning.thinking.title': 'Thinking...';
-  'aiComponents.reasoning.thinkingFor.title': 'Thinking... {{ duration }}';
-  'aiComponents.reasoning.thoughtFor.title': 'Thought for {{ duration }}';
-  'aiComponents.reasoning.thoughtProcess.title': 'Thought process';
-  'aiComponents.replyActions.badResponse.accessibilityLabel': 'Bad response';
-  'aiComponents.replyActions.copied.accessibilityLabel': 'Copied';
-  'aiComponents.replyActions.copy.accessibilityLabel': 'Copy';
-  'aiComponents.replyActions.goodResponse.accessibilityLabel': 'Good response';
-  'aiComponents.replyActions.regenerate.accessibilityLabel': 'Regenerate';
-  'aiComponents.replyActions.replyActions.accessibilityLabel': 'Reply actions';
-  'aiComponents.replyActions.share.accessibilityLabel': 'Share';
-  'aiComponents.toolApproval.allow.label': 'Allow';
-  'aiComponents.toolApproval.answerNotSent.text': "Your answer couldn't be sent. Try again.";
-  'aiComponents.toolApproval.arguments.label': 'What it sends';
-  'aiComponents.toolApproval.dontAllow.label': "Don't Allow";
-  'aiComponents.toolAuthorization.answerNotSent.text': "Your answer couldn't be sent. Try again.";
-  'aiComponents.toolAuthorization.connect.label': 'Connect';
-  'aiComponents.toolAuthorization.connectedTo.text': 'Connected to {{ provider }}';
-  'aiComponents.toolAuthorization.connecting.label': 'Connecting...';
-  'aiComponents.toolAuthorization.notConnected.text': 'Not connected';
-  'aiComponents.toolAuthorization.notNow.label': 'Not now';
-  'aiComponents.toolAuthorization.signInCouldntOpen.text': "The sign-in couldn't be opened. Try again.";
-  'aiComponents.toolAuthorization.signInDidntComplete.text': "The sign-in didn't complete.";
-  'aiComponents.toolAuthorization.signInExpired.text': 'This sign-in has expired.';
-  'aiComponents.toolCall.cancelled.text': 'Cancelled';
-  'aiComponents.toolCall.declined.text': 'Declined';
-  'aiComponents.toolCall.didntComplete.text': "Didn't complete";
-  'aiComponents.toolCall.waitingForApproval.text': 'Waiting for approval';
-  'aiComponents.toolCall.waitingForDevice.text': 'Waiting for the device';
-  'aiComponents.toolCall.waitingForSignIn.text': 'Waiting for you to sign in';
-  'aiComponents.userMessage.edit.accessibilityLabel': 'Edit';
-  'aiComponents.voiceVisualization.connecting.text': 'Connecting';
-  'aiComponents.voiceVisualization.listening.text': 'Listening';
-  'aiComponents.voiceVisualization.ready.text': 'Ready';
-  'aiComponents.voiceVisualization.speaking.text': 'Speaking';
-  'aiComponents.voiceVisualization.thinking.text': 'Thinking';
-  'aiComponents.voiceVisualization.voiceAgent.accessibilityLabel': 'Voice agent';
   'aiTypingIndicator.generating.label': 'Generating...';
   'aiTypingIndicator.thinking.label': 'Thinking...';
   'attachment.gallery.doubleTapToOpen.accessibilityLabel': 'Double tap to open';
@@ -80,6 +24,12 @@ export type TranslationCatalog = {
   'attachment.gallery.video.accessibilityLabel': 'Gallery video';
   'attachment.giphy.onlyVisibleToYou.text': 'Only visible to you';
   'attachment.unsupported.title': 'Unsupported Attachment';
+  'attachment.voiceRecording.transcript.noSpeech.text': 'No speech detected';
+  'attachment.voiceRecording.transcript.pending.text': 'Transcribing…';
+  'attachment.voiceRecording.transcript.title': 'Transcript';
+  'attachment.voiceRecording.transcript.transcribe.label': 'Transcribe';
+  'attachment.voiceRecording.transcript.unavailable.text': 'Transcript unavailable';
+  'attachment.voiceRecording.transcript.viewFull.label': 'View full transcript';
   'attachmentPicker.camera.denied.description': 'You have not granted access to your camera';
   'attachmentPicker.camera.description': 'Take a photo and share';
   'attachmentPicker.camera.label': 'Open Camera';
@@ -140,6 +90,10 @@ export type TranslationCatalog = {
   'channel.leaveFailed.error': 'Failed to leave channel';
   'channel.leaveGroup.label': 'Leave Group';
   'channel.left.text': 'Left channel';
+  'channel.markRead.label': 'Mark as Read';
+  'channel.markReadFailed.error': 'Failed to mark channel as read';
+  'channel.markUnread.label': 'Mark as Unread';
+  'channel.markUnreadFailed.error': 'Failed to mark channel as unread';
   'channel.membersAdded.text_one': '{{count}} member added';
   'channel.membersAdded.text_other': '{{count}} members added';
   'channel.membersRemoved.text_one': '{{count}} member removed';
@@ -234,6 +188,7 @@ export type TranslationCatalog = {
   'channelPreview.pinned.accessibilityLabel': 'Pinned';
   'channelPreview.pollVote.byYou.label': 'You voted: {{ option }}';
   'channelPreview.pollVote.withUser.label': '{{ user }} voted: {{ option }}';
+  'channelPreview.softUnread.accessibilityLabel': 'Marked as unread';
   'channelPreview.typing.label': 'Typing';
   'channelPreview.typing.withTwoUsers.label': '{{ firstUser }} and {{ secondUser }} are typing';
   'channelPreview.typing.withUser.label': '{{ user }} is typing';
@@ -297,8 +252,10 @@ export type TranslationCatalog = {
   'message.deleteMessage.label': 'Delete Message';
   'message.deleteMessageConfirm.label': 'Delete';
   'message.deleteMessageConfirm.text': 'Are you sure you want to permanently delete this message?';
+  'message.deleteWindowExpired.text': 'You can no longer delete this message';
   'message.deleted.text': 'Message deleted';
   'message.editMessage.label': 'Edit Message';
+  'message.editWindowExpired.text': 'You can no longer edit this message';
   'message.edited.text': 'Edited';
   'message.flagMessage.error': 'Error adding flag';
   'message.flagMessage.label': 'Flag Message';
@@ -416,6 +373,7 @@ export type TranslationCatalog = {
   'notifications.locationShareFailed.error': 'Failed to share location';
   'notifications.messageJumpFailed.error': 'Failed to jump to the message';
   'notifications.messageJumpToLatestFailed.error': 'Failed to jump to the latest message';
+  'notifications.messageTranscribeFailed.error': 'Could not transcribe the voice message';
   'notifications.pollCreateFailed.error': 'Failed to create the poll';
   'notifications.pollCreateFailed.withReason.error': 'Failed to create the poll due to {{reason}}';
   'notifications.pollEndFailed.withReason.error': 'Failed to end the poll due to {{reason}}';
@@ -532,6 +490,7 @@ export type TranslationCatalog = {
   'scheduledMessages.rescheduleFailed.error': "Couldn't reschedule the message. Try again";
   'scheduledMessages.rescheduleMessage.title': 'Reschedule message';
   'scheduledMessages.rescheduleTooSoon.error': "Pick a later time. Editing can't send a message right away.";
+  'scheduledMessages.saved.text': 'Scheduled message saved';
   'scheduledMessages.scheduleFailed.error': "Couldn't schedule message. Try again";
   'scheduledMessages.scheduleMessage.title': 'Schedule message';
   'scheduledMessages.search.accessibilityLabel': 'Search scheduled messages';
@@ -618,6 +577,7 @@ export type BundledTranslationKey =
   | 'channelPreview.lastMessage.accessibilityLabel'
   | 'channelPreview.muted.accessibilityLabel'
   | 'channelPreview.pinned.accessibilityLabel'
+  | 'channelPreview.softUnread.accessibilityLabel'
   | 'common.close.accessibilityLabel'
   | 'common.messageOverlay.swipeHint.accessibilityLabel'
   | 'duration.messageReminder'

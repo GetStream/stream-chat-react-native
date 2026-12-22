@@ -375,6 +375,10 @@ export type Theme = {
       username: TextStyle;
     };
     lowerRow: ViewStyle;
+    softUnreadIndicator: {
+      container: ViewStyle;
+      dot: ViewStyle;
+    };
     title: TextStyle;
     unreadContainer: ViewStyle;
     unreadText: TextStyle;
@@ -1285,6 +1289,22 @@ export type Theme = {
       fontSize: TextStyle['fontSize'];
     };
   };
+  voiceRecordingTranscript: {
+    container: ViewStyle;
+    header: ViewStyle;
+    headerTitle: TextStyle;
+    text: TextStyle;
+    viewFullTranscriptText: TextStyle;
+    statusRow: ViewStyle;
+    statusText: TextStyle;
+    transcribeButton: ViewStyle;
+    transcribeButtonText: TextStyle;
+    fullTranscriptSheet: {
+      title: TextStyle;
+      contentContainer: ViewStyle;
+      text: TextStyle;
+    };
+  };
   waveProgressBar: {
     container: ViewStyle;
     thumb: ViewStyle;
@@ -1579,6 +1599,10 @@ export const defaultTheme: Theme = {
     mutedStatus: {},
     pinnedStatus: {},
     lowerRow: {},
+    softUnreadIndicator: {
+      container: {},
+      dot: {},
+    },
     title: {},
     unreadContainer: {},
     unreadText: {},
@@ -2456,6 +2480,22 @@ export const defaultTheme: Theme = {
     avatarStackContainer: {},
     text: {
       fontSize: 14,
+    },
+  },
+  voiceRecordingTranscript: {
+    container: {},
+    header: {},
+    headerTitle: {},
+    text: {},
+    viewFullTranscriptText: {},
+    statusRow: {},
+    statusText: {},
+    transcribeButton: {},
+    transcribeButtonText: {},
+    fullTranscriptSheet: {
+      title: {},
+      contentContainer: {},
+      text: {},
     },
   },
   waveProgressBar: {

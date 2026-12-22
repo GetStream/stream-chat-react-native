@@ -33,6 +33,11 @@ export type ChannelPreviewViewPropsWithContext = Pick<ChannelPreviewProps, 'chan
     muted?: boolean;
     /** If the channel is pinned for the current user. */
     pinned?: boolean;
+    /**
+     * Whether the user marked the channel unread without picking a message
+     * (`channel.state.softUnread`). Shows a dot unless `unread` is above 0. False while muted.
+     */
+    softUnread?: boolean;
     /** Number of unread messages on the channel. */
     unread?: number;
     lastMessage?: LastMessageType;
@@ -46,6 +51,7 @@ const ChannelPreviewViewWithContext = (props: ChannelPreviewViewPropsWithContext
     muted,
     onSelect,
     pinned,
+    softUnread,
     unread,
     mutedStatusPosition,
     pinnedStatusPosition,
@@ -131,6 +137,7 @@ const ChannelPreviewViewWithContext = (props: ChannelPreviewViewPropsWithContext
               <ChannelPreviewUnreadCount
                 channel={channel}
                 maxUnreadCount={maxUnreadCount}
+                softUnread={softUnread}
                 unread={unread}
               />
             </View>

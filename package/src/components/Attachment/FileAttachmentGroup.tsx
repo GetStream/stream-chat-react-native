@@ -1,6 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 
+import { isVoiceTranscriptEqual } from './VoiceRecordingTranscript/utils';
+
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import {
   MessageContextValue,
@@ -54,7 +56,10 @@ const areEqual = (
     return false;
   }
 
-  return prevFiles.length === nextFiles.length;
+  return (
+    prevFiles.length === nextFiles.length &&
+    prevFiles.every((file, index) => isVoiceTranscriptEqual(file, nextFiles[index]))
+  );
 };
 
 const MemoizedFileAttachmentGroup = React.memo(

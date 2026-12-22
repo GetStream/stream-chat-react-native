@@ -28,23 +28,26 @@ permissions:
 jobs:
   build_ios_spm:
     name: Build SampleApp iOS (Swift Package Manager)
-    runs-on: { group: scaleway-macos }
+    # Makes no authenticated GitHub calls, so it needs no allow-listed IP.
+    runs-on: macos-26
     env:
       STREAM_CHAT_SPM_ONLY: '1'
       # `pod deintegrate`, run by `react-native spm add --deintegrate`, needs a UTF-8 locale.
       LANG: en_US.UTF-8
       LC_ALL: en_US.UTF-8
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Use Node.js 24.x
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.x
           cache: 'yarn'
           cache-dependency-path: 'yarn.lock'
-      - uses: maxim-lobanov/setup-xcode@v1
+      - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
         with:
-          xcode-version: '26.2'
+          # The newest Xcode 26 on the image, so an image update that replaces the point release
+          # keeps working.
+          xcode-version: '26.x'
       - uses: ./.github/actions/ruby-cache
       - name: Install && Build - SDK and Sample App
         uses: ./.github/actions/install-and-build-sdk
@@ -73,7 +76,7 @@ jobs:
             build 2>&1 | tee build-Release.log
       - name: Upload logs
         if: failure()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ios-spm-SampleApp-logs
           path: |

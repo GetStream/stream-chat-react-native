@@ -1230,5 +1230,54 @@ describe('Channel initial load useEffect', () => {
       await waitFor(() => expect(markRead).toHaveBeenCalled());
       expect(markRead.mock.calls.every(([options]) => !options?.thread_id)).toBe(true);
     });
+
+    const openWithOwnRead = async (ownRead: { soft_unread?: boolean }) => {
+      const otherUser = generateUser();
+      const mockedChannel = generateChannelResponse({
+        members: [generateMember({ user }), generateMember({ user: otherUser })],
+        messages: [generateMessage({ user: otherUser })],
+        read: [
+          {
+            last_read: convertDateToTimestamp('2100-01-01T00:00:00Z'),
+            unread_messages: 0,
+            user,
+            ...ownRead,
+          },
+        ],
+      });
+      useMockedApis(chatClient, [getOrCreateChannelApi(mockedChannel)]);
+      const testChannel = chatClient.channel('messaging', mockedChannel.channel.id);
+      await testChannel.watch();
+      const markRead = jest
+        .spyOn(testChannel, 'markRead')
+        .mockResolvedValue({} as Awaited<ReturnType<typeof testChannel.markRead>>);
+      const seedUnreadSnapshot = jest.spyOn(testChannel.messagePaginator, 'seedUnreadSnapshot');
+
+      render(
+        <Chat client={chatClient}>
+          <Channel channel={testChannel} />
+        </Chat>,
+      );
+
+      await waitFor(() => expect(seedUnreadSnapshot).toHaveBeenCalled());
+      return { markRead, testChannel };
+    };
+
+    it('marks a channel marked unread without a message read when it is opened', async () => {
+      const { markRead, testChannel } = await openWithOwnRead({ soft_unread: true });
+
+      expect(testChannel.state.softUnread).toBe(true);
+      expect(testChannel.countUnread()).toBe(0);
+      await waitFor(() => expect(markRead).toHaveBeenCalled());
+    });
+
+    it('does not mark a read channel read when it is opened', async () => {
+      const { markRead } = await openWithOwnRead({});
+
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+      expect(markRead).not.toHaveBeenCalled();
+    });
   });
 });

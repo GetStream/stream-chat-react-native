@@ -18,6 +18,7 @@ import { useMessageComposer } from './hooks/useMessageComposer';
 import { dismissKeyboard } from '../../components/KeyboardCompatibleView/KeyboardCompatibleView';
 import { parseLinksFromText } from '../../components/Message/MessageItemView/utils/parseLinks';
 import { useAudioRecorder } from '../../components/MessageInput/hooks/useAudioRecorder';
+import { useNotificationApi } from '../../components/Notifications/hooks';
 import { useStableCallback } from '../../hooks/useStableCallback';
 import { setupVideoAttachmentPreviewMiddleware } from '../../middlewares/attachments';
 
@@ -175,6 +176,7 @@ export const MessageInputProvider = ({
   const [audioRecorderManager] = useState(new AudioRecorderManager());
 
   const { t } = useTranslationContext();
+  const { addNotification } = useNotificationApi();
   const inputBoxRef = useRef<InputBoxRef | null>(null);
 
   const [showPollCreationDialog, setShowPollCreationDialog] = useState(false);
@@ -335,7 +337,16 @@ export const MessageInputProvider = ({
         const { status } = await messageComposer.updateScheduledMessage();
         if (status !== 'scheduled') {
           inputBoxRef.current?.restoreState(text);
+          return;
         }
+        addNotification(
+          {
+            message: t('scheduledMessages.saved.text', 'Scheduled message saved'),
+            options: { severity: 'success', type: 'api:scheduled-message:update:success' },
+            origin: { emitter: 'MessageComposer' },
+          },
+          { targetPanels: ['channel-details'] },
+        );
         return;
       }
 

@@ -618,6 +618,10 @@ export interface ChatSemantics {
   messageBubbleTextRead: ColorValue;
   messageBubbleTextSystem: ColorValue;
   messageBubbleTextTimestamp: ColorValue;
+  messageBubbleTextTranscribingBaseIncoming: ColorValue;
+  messageBubbleTextTranscribingBaseOutgoing: ColorValue;
+  messageBubbleTextTranscribingHighlightIncoming: ColorValue;
+  messageBubbleTextTranscribingHighlightOutgoing: ColorValue;
   messageBubbleTextTypingIndicator: ColorValue;
   messageBubbleTextUsername: ColorValue;
   pollProgressFillIncoming: ColorValue;

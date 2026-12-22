@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -135,8 +135,10 @@ const ChannelDetailsScreenInner = () => {
         ChannelMemberActionsSheet: MemberActionsSheet,
       }}
     >
-      <SafeAreaView edges={['left', 'right']} style={styles.flex}>
-        <ChannelDetails onBack={onBack} />
+      <SafeAreaView edges={['bottom', 'left', 'right']} style={styles.flex}>
+        <View style={styles.flex}>
+          <ChannelDetails onBack={onBack} />
+        </View>
       </SafeAreaView>
     </WithComponents>
   );

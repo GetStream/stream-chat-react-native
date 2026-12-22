@@ -11,11 +11,15 @@ import {
   isVideoAttachment,
   isVoiceRecordingAttachment,
   resolveAttachmentFullByteSize,
+  VOICE_TRANSCRIPT_STATUS,
   type Attachment as AttachmentType,
-  type LocalMessage,
 } from 'stream-chat';
 
 import type { AudioAttachmentProps } from './Audio/AudioAttachment';
+import { getAudioAttachmentBackgroundColor } from './utils/getAudioAttachmentBackgroundColor';
+import { isAudioAttachmentPaddingRemoved } from './utils/isAudioAttachmentPaddingRemoved';
+import { useVoiceTranscriptStatus } from './VoiceRecordingTranscript/hooks/useVoiceTranscriptStatus';
+import { isVoiceTranscriptEqual } from './VoiceRecordingTranscript/utils';
 
 import { AttachmentFileUploadProgressIndicator } from '../../components/Attachment/AttachmentFileUploadProgressIndicator';
 
@@ -50,7 +54,7 @@ export type AttachmentPropsWithContext = Pick<
   };
 
 const AttachmentWithContext = (props: AttachmentPropsWithContext) => {
-  const { attachment, index, message, urlPreviewType } = props;
+  const { attachment, index, urlPreviewType } = props;
   const {
     AudioAttachment,
     FileAttachment,
@@ -60,7 +64,6 @@ const AttachmentWithContext = (props: AttachmentPropsWithContext) => {
     URLPreviewCompact,
     UnsupportedAttachment,
   } = useComponentsContext();
-  const audioAttachmentStyles = useAudioAttachmentStyles();
 
   if (attachment.type === FileTypes.Giphy || attachment.type === FileTypes.Imgur) {
     return <Giphy attachment={attachment} />;
@@ -92,9 +95,7 @@ const AttachmentWithContext = (props: AttachmentPropsWithContext) => {
         <MessageAudioAttachment
           AudioAttachment={AudioAttachment}
           attachment={attachment}
-          audioAttachmentStyles={audioAttachmentStyles}
           index={index}
-          message={message}
         />
       );
     }
@@ -121,6 +122,7 @@ const areEqual = (prevProps: AttachmentPropsWithContext, nextProps: AttachmentPr
     prevAttachment.image_url === nextAttachment.image_url &&
     prevAttachment.thumb_url === nextAttachment.thumb_url &&
     prevAttachment.type === nextAttachment.type &&
+    isVoiceTranscriptEqual(prevAttachment, nextAttachment) &&
     getAttachmentPreviewUrl(prevAttachment, prevAttachment.asset_url, prevAttachment.image_url) ===
       getAttachmentPreviewUrl(nextAttachment, nextAttachment.asset_url, nextAttachment.image_url);
   if (!attachmentEqual) {
@@ -175,18 +177,23 @@ export const Attachment = (props: AttachmentProps) => {
 type MessageAudioAttachmentProps = {
   AudioAttachment: React.ComponentType<AudioAttachmentProps>;
   attachment: AttachmentType;
-  audioAttachmentStyles: AudioAttachmentProps['styles'];
   index?: number;
-  message: LocalMessage | undefined;
 };
 
 const MessageAudioAttachment = ({
   AudioAttachment: AudioAttachmentComponent,
   attachment,
-  audioAttachmentStyles,
   index,
-  message,
 }: MessageAudioAttachmentProps) => {
+  const { VoiceRecordingTranscript } = useComponentsContext();
+  const { isMyMessage, message, messageHasOnlySingleAttachment } = useMessageContext();
+  const transcriptStatus = useVoiceTranscriptStatus({ attachment, message });
+  const hasTranscript = transcriptStatus !== VOICE_TRANSCRIPT_STATUS.None;
+  const { audioAttachmentStyles, transcriptBackgroundColor } = useAudioAttachmentStyles({
+    isMyMessage,
+    message,
+    messageHasOnlySingleAttachment,
+  });
   const localId = isLocalUploadAttachment(attachment) ? attachment.localMetadata.id : undefined;
   const sourceUrl = getAttachmentPreviewUrl(attachment, attachment.asset_url, attachment.image_url);
   const shouldTrackPendingUpload = !!localId && isLocalUrl(sourceUrl);
@@ -200,35 +207,54 @@ const MessageAudioAttachment = ({
   ) : undefined;
 
   const audioItemType = isVoiceRecordingAttachment(attachment) ? 'voiceRecording' : 'audio';
+  const item = { ...attachment, id: index?.toString() ?? '', type: audioItemType } as const;
 
-  return (
+  const player = (
     <AudioAttachmentComponent
       indicator={indicator}
-      item={{ ...attachment, id: index?.toString() ?? '', type: audioItemType }}
+      item={item}
       message={message}
       showSpeedSettings={true}
       showTitle={false}
       styles={audioAttachmentStyles}
     />
   );
+
+  if (!message || !hasTranscript) return player;
+
+  return (
+    <>
+      {player}
+      <VoiceRecordingTranscript
+        attachment={attachment}
+        backgroundColor={transcriptBackgroundColor}
+        isMyMessage={isMyMessage}
+        message={message}
+        status={transcriptStatus}
+      />
+    </>
+  );
 };
 
-const useAudioAttachmentStyles = () => {
+const useAudioAttachmentStyles = ({
+  isMyMessage,
+  message,
+  messageHasOnlySingleAttachment,
+}: Pick<MessageContextValue, 'isMyMessage' | 'message' | 'messageHasOnlySingleAttachment'>) => {
   const {
     theme: { semantics },
   } = useTheme();
-  const { isMyMessage, message, messageHasOnlySingleAttachment } = useMessageContext();
 
-  const messageHasSingleAttachment = message.attachments?.length === 1;
-  const messageHasCaption = !!message.text?.trim();
-  const messageIsQuotedReply = !!(message.quoted_message || message.quoted_message_id);
-  const shouldRemoveAudioAttachmentPadding =
-    messageIsQuotedReply && messageHasSingleAttachment && !messageHasCaption;
-  const showBackgroundTransparent =
-    messageHasOnlySingleAttachment || shouldRemoveAudioAttachmentPadding;
+  const shouldRemoveAudioAttachmentPadding = isAudioAttachmentPaddingRemoved(message);
+  const backgroundColor = getAudioAttachmentBackgroundColor({
+    isMyMessage,
+    message,
+    messageHasOnlySingleAttachment,
+    semantics,
+  });
 
   return useMemo(() => {
-    return StyleSheet.create({
+    const audioAttachmentStyles = StyleSheet.create({
       container: {
         paddingVertical: shouldRemoveAudioAttachmentPadding
           ? primitives.spacingXxs
@@ -238,11 +264,7 @@ const useAudioAttachmentStyles = () => {
           ? primitives.spacingXxs
           : primitives.spacingSm,
         borderWidth: 0,
-        backgroundColor: showBackgroundTransparent
-          ? 'transparent'
-          : isMyMessage
-            ? semantics.chatBgAttachmentOutgoing
-            : semantics.chatBgAttachmentIncoming,
+        backgroundColor,
       },
       playPauseButton: {
         borderColor: isMyMessage
@@ -263,5 +285,15 @@ const useAudioAttachmentStyles = () => {
         paddingHorizontal: primitives.spacingXxs,
       },
     });
-  }, [shouldRemoveAudioAttachmentPadding, showBackgroundTransparent, isMyMessage, semantics]);
+    const transcriptBackgroundColor =
+      backgroundColor === 'transparent'
+        ? isMyMessage
+          ? semantics.messageBubbleBgOutgoing
+          : semantics.messageBubbleBgIncoming
+        : backgroundColor;
+    return {
+      audioAttachmentStyles,
+      transcriptBackgroundColor,
+    };
+  }, [backgroundColor, shouldRemoveAudioAttachmentPadding, isMyMessage, semantics]);
 };

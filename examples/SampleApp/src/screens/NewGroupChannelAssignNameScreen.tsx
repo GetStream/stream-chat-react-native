@@ -115,7 +115,7 @@ export const NewGroupChannelAssignNameScreen: React.FC<NewGroupChannelAssignName
   };
 
   return (
-    <SafeAreaView edges={['left', 'right']} style={styles.container}>
+    <SafeAreaView edges={['bottom', 'left', 'right']} style={styles.container}>
       <ScreenHeader
         // eslint-disable-next-line react/no-unstable-nested-components
         RightContent={() => <ConfirmButton disabled={!groupName} onPress={onConfirm} />}

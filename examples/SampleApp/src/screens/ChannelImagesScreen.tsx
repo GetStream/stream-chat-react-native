@@ -26,7 +26,7 @@ export const ChannelImagesScreen: React.FC<ChannelImagesScreenProps> = ({
   },
 }) => {
   return (
-    <SafeAreaView edges={['left', 'right']} style={[styles.flex]}>
+    <SafeAreaView edges={['bottom', 'left', 'right']} style={[styles.flex]}>
       <ScreenHeader titleText='Photos and Videos' />
       <ChannelDetailsContextProvider channel={channel}>
         <View style={styles.flex}>
