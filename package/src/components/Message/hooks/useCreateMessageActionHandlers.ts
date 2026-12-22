@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Alert } from 'react-native';
 
+import { StreamAPIError } from 'stream-chat';
 import type { Channel, LocalMessage, StreamChat, UserResponse } from 'stream-chat';
 
 import { MessageOperations } from './useMessageOperations';
@@ -20,6 +21,8 @@ import { getTranslatedMessage } from '../../../hooks/useTranslatedMessage';
 import { NativeHandlers } from '../../../native';
 import { useNotificationApi } from '../../Notifications';
 import { isOwnMessageWindowExpired } from '../utils/isOwnMessageWindowExpired';
+
+const MESSAGE_WINDOW_EXPIRED_ERROR_CODE = 142;
 
 const getErrorMessage = (error: unknown, fallback: string) =>
   error instanceof Error && error.message ? error.message : fallback;
@@ -103,7 +106,24 @@ export const useCreateMessageActionHandlers = ({
   const { addNotification } = useNotificationApi();
   const { inputBoxRef } = useMessageInputContext();
   const screenReaderEnabled = useScreenReaderEnabled();
-  const handleResendMessage = useStableCallback(() => retrySendMessage(message));
+
+  const notifyEditWindowExpired = () =>
+    addNotification({
+      message: t('message.editWindowExpired.text', 'You can no longer edit this message'),
+      options: { severity: 'info', type: 'validation:message:edit:window-expired' },
+      origin: { context: { message }, emitter: 'MessageActions' },
+    });
+
+  const handleResendMessage = useStableCallback(async () => {
+    try {
+      await retrySendMessage(message);
+    } catch (error) {
+      if (!(error instanceof StreamAPIError) || error.code !== MESSAGE_WINDOW_EXPIRED_ERROR_CODE) {
+        throw error;
+      }
+      notifyEditWindowExpired();
+    }
+  });
 
   const handleQuotedReplyMessage = useStableCallback(() => {
     setQuotedMessage(message);
@@ -310,11 +330,7 @@ export const useCreateMessageActionHandlers = ({
 
   const handleEditMessage = useStableCallback(() => {
     if (isOwnMessageWindowExpired(channel, message, 'edit')) {
-      addNotification({
-        message: t('message.editWindowExpired.text', 'You can no longer edit this message'),
-        options: { severity: 'info', type: 'validation:message:edit:window-expired' },
-        origin: { context: { message }, emitter: 'MessageActions' },
-      });
+      notifyEditWindowExpired();
       return;
     }
     startEditingWhenSettled();

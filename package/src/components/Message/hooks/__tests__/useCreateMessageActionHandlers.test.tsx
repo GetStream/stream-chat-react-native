@@ -5,7 +5,7 @@ import { Alert } from 'react-native';
 import { StateStore } from '@stream-io/state-store';
 
 import { act, renderHook } from '@testing-library/react-native';
-import { dateToNs } from 'stream-chat';
+import { dateToNs, StreamAPIError } from 'stream-chat';
 import type {
   Channel,
   LocalMessage,
@@ -267,6 +267,7 @@ describe('useCreateMessageActionHandlers edit and delete windows', () => {
     const channel = createWindowedChannel();
     const setEditingState = jest.fn();
     const deleteMessage = jest.fn();
+    const retrySendMessage = jest.fn();
     const Wrapper = createWrapper(client, channel);
     const { result } = renderHook(
       () =>
@@ -276,7 +277,7 @@ describe('useCreateMessageActionHandlers edit and delete windows', () => {
           deleteMessage,
           deleteReaction: jest.fn(),
           message,
-          retrySendMessage: jest.fn(),
+          retrySendMessage,
           sendReaction: jest.fn(),
           setEditingState,
           setQuotedMessage: jest.fn(),
@@ -291,7 +292,7 @@ describe('useCreateMessageActionHandlers edit and delete windows', () => {
         ),
       },
     );
-    return { client, deleteMessage, result, setEditingState };
+    return { client, deleteMessage, result, retrySendMessage, setEditingState };
   };
 
   let alertSpy: jest.SpyInstance;
@@ -330,6 +331,43 @@ describe('useCreateMessageActionHandlers edit and delete windows', () => {
       },
       origin: { context: { message }, emitter: 'MessageActions' },
     });
+  });
+
+  it('notifies when a resent edit is rejected because the edit window has passed', async () => {
+    const message = createOwnMessage(60);
+    const { client, result, retrySendMessage } = renderWithWindows({ message });
+    retrySendMessage.mockRejectedValue(
+      new StreamAPIError('This message can no longer be edited', {
+        code: 142,
+        response: undefined,
+        status: 403,
+      }),
+    );
+
+    await act(() => result.current.handleResendMessage());
+
+    expect(retrySendMessage).toHaveBeenCalledWith(message);
+    expect(client.notifications.add).toHaveBeenCalledWith({
+      message: 'You can no longer edit this message',
+      options: {
+        severity: 'info',
+        tags: ['target:channel:channel:messaging:general'],
+        type: 'validation:message:edit:window-expired',
+      },
+      origin: { context: { message }, emitter: 'MessageActions' },
+    });
+  });
+
+  it('does not notify about the edit window when a resend fails for another reason', async () => {
+    const error = new Error('Network Error');
+    const { client, result, retrySendMessage } = renderWithWindows({
+      message: createOwnMessage(60),
+    });
+    retrySendMessage.mockRejectedValue(error);
+
+    await act(() => expect(result.current.handleResendMessage()).rejects.toBe(error));
+
+    expect(client.notifications.add).not.toHaveBeenCalled();
   });
 
   it('asks to confirm the delete inside the delete window', () => {
