@@ -20,18 +20,6 @@ declare module 'stream-chat' {
 
   interface CustomChannelData extends DefaultChannelData {}
 
-  /** The sample app's `movies` and `restaurants` collections share one shape. */
-  interface CustomCollectionData {
-    title?: string;
-    image?: string;
-    year?: number;
-    genre?: string;
-    rating?: number;
-    city?: string;
-    cuisine?: string;
-    price?: string;
-  }
-
   interface CustomEventData extends DefaultEventData {}
 
   interface CustomMemberData extends DefaultMemberData {}
