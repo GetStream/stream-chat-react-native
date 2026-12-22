@@ -8,6 +8,7 @@ import type { TableRow, TableRowJoinedUser } from '../types';
 /** The message of a scheduled message from its content row, with `extraData` spread back in. */
 const mapStorableToScheduledMessageContent = ({
   attachments,
+  collectionRefs,
   custom,
   extraData,
   mentionedChannel,
@@ -25,6 +26,7 @@ const mapStorableToScheduledMessageContent = ({
 }: TableRow<'scheduledMessageContent'>): ScheduledMessageContentResponse => ({
   ...(extraData ? JSON.parse(extraData) : {}),
   ...(attachments ? { attachments: JSON.parse(attachments) } : {}),
+  ...(collectionRefs ? { collection_refs: JSON.parse(collectionRefs) } : {}),
   custom: custom ? JSON.parse(custom) : {},
   ...(mentionedChannel ? { mentioned_channel: true } : {}),
   ...(mentionedGroupIds ? { mentioned_group_ids: JSON.parse(mentionedGroupIds) } : {}),
