@@ -9,6 +9,7 @@ import { useStableCallback } from '../../../../hooks/useStableCallback';
 import { primitives } from '../../../../theme';
 import { UserAvatar } from '../../../ui/Avatar/UserAvatar';
 import { useOpenUserSearchResult } from '../../hooks/useOpenUserSearchResult';
+import { SearchHighlightedText } from '../../SearchHighlightedText';
 
 export type SearchSectionUserItemProps = {
   /** The found user. */
@@ -56,11 +57,11 @@ export const SearchSectionUserItem = React.memo(
             <UserAvatar showOnlineIndicator={item.online} size='md' user={item} />
             <View style={[styles.content, userItem.content]}>
               <Text numberOfLines={1} style={[styles.name, userItem.name]}>
-                {name}
+                <SearchHighlightedText matchesWordStart text={name} />
               </Text>
               {subtitle ? (
                 <Text numberOfLines={1} style={[styles.subtitle, userItem.subtitle]}>
-                  {subtitle}
+                  <SearchHighlightedText matchesWordStart text={subtitle} />
                 </Text>
               ) : null}
             </View>

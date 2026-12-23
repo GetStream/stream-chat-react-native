@@ -1,9 +1,10 @@
-import { AccessibilityInfo, Text } from 'react-native';
+import { AccessibilityInfo, StyleSheet, Text, TextStyle } from 'react-native';
 
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react-native';
 import type { Channel, StreamChat } from 'stream-chat';
 
 import { useSearchContext } from '../../../contexts';
+import { defaultTheme } from '../../../contexts/themeContext/utils/theme';
 import {
   buildChannel,
   buildMessage,
@@ -246,6 +247,43 @@ describe('SearchSections', () => {
       expect(labels[0]).toMatch(/^Sam in Team: a test/);
       expect(labels[1]).toMatch(/^Sam: a test/);
       expect(labels[2]).toMatch(/^Team: a test/);
+    });
+
+    it('highlights the searched text in names, usernames, channel names and messages', async () => {
+      const farewell = buildChannel('farewell', { name: "Mateo's Farewell" });
+      searchAll.mockResolvedValue(
+        buildSearchAllResponse({
+          channels: [farewell],
+          messages: [
+            buildMessage('m1', 'Can you ask Mate or Mateo about it?', { channel: farewell }),
+          ],
+          users: [buildUser('mateo', 'Mateo Ruiz')],
+        }),
+      );
+      await renderAndSearch({}, 'mate');
+
+      const getHighlights = (testID: string) =>
+        within(screen.getByTestId(testID))
+          .getAllByText(/./)
+          .map(({ props }) => ({
+            style: StyleSheet.flatten<TextStyle>(props.style) ?? {},
+            text: props.children,
+          }))
+          .filter(
+            ({ style }) => style.backgroundColor === defaultTheme.semantics.backgroundCoreHighlight,
+          );
+
+      const userHighlights = getHighlights('search-section-user-item');
+      expect(userHighlights.map(({ text }) => text)).toEqual(['Mate', 'Mate']);
+      expect(userHighlights[1].style.color).toBe('#1a1b25');
+      expect(getHighlights('search-section-channel-item').map(({ text }) => text)).toEqual([
+        'Mate',
+      ]);
+      const [channelName, ...messageText] = getHighlights('search-section-message-item');
+      expect(channelName.text).toBe('Mate');
+      expect(channelName.style.fontWeight).toBeUndefined();
+      expect(messageText.map(({ text }) => text)).toEqual(['Mate']);
+      expect(messageText[0].style.fontWeight).toBe(600);
     });
   });
 

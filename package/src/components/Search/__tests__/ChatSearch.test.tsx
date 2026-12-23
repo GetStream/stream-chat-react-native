@@ -310,7 +310,9 @@ describe('ChatSearch', () => {
     fireEvent.press(screen.getByText('People'));
     await settle();
     expect(queryUsers).toHaveBeenCalledTimes(1);
-    expect(screen.getByText('Sam')).toBeTruthy();
+    expect(screen.getByTestId('search-section-user-item').props.accessibilityLabel).toBe(
+      'Sam, @Sam',
+    );
     expect(screen.queryByTestId('channel-preview-button')).toBeNull();
   });
 

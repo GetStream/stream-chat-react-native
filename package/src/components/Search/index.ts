@@ -1,6 +1,7 @@
 export * from './ChatSearch';
 export * from './SearchBar';
 export * from './SearchContent';
+export * from './SearchHighlightedText';
 export * from './SearchNotice';
 export * from './SearchResultChannelAvatar';
 export * from './SearchResultFlatList';

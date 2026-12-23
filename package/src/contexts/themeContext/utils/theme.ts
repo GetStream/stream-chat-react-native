@@ -1253,6 +1253,9 @@ export type Theme = {
       container: ViewStyle;
       text: TextStyle;
     };
+    highlightedText: {
+      match: TextStyle;
+    };
     notice: {
       container: ViewStyle;
       content: ViewStyle;
@@ -1269,7 +1272,6 @@ export type Theme = {
       channelName: TextStyle;
       container: ViewStyle;
       content: ViewStyle;
-      match: TextStyle;
       subtitle: TextStyle;
       timestamp: TextStyle;
       title: TextStyle;
@@ -2536,6 +2538,9 @@ export const defaultTheme: Theme = {
       container: {},
       text: {},
     },
+    highlightedText: {
+      match: {},
+    },
     notice: {
       container: {},
       content: {},
@@ -2552,7 +2557,6 @@ export const defaultTheme: Theme = {
       channelName: {},
       container: {},
       content: {},
-      match: {},
       subtitle: {},
       timestamp: {},
       title: {},

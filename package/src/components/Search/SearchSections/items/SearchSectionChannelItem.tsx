@@ -11,6 +11,7 @@ import { useTranslationContext } from '../../../../contexts/translationContext/T
 import { useStableCallback } from '../../../../hooks/useStableCallback';
 import { useOpenChannelSearchResult } from '../../hooks/useOpenChannelSearchResult';
 import { useSearchResultChannelInfo } from '../../hooks/useSearchResultChannelInfo';
+import { SearchHighlightedText } from '../../SearchHighlightedText';
 
 export type SearchSectionChannelItemProps = {
   /** The channel data the search returned. */
@@ -44,7 +45,7 @@ export const SearchSectionChannelItem = React.memo(({ item }: SearchSectionChann
     >
       <View style={styles.titleRow}>
         <Text numberOfLines={1} style={styles.title}>
-          {name}
+          <SearchHighlightedText matchesWordStart text={name} />
         </Text>
       </View>
       <Text numberOfLines={1} style={styles.subtitle}>

@@ -3,7 +3,11 @@ import { StyleProp, StyleSheet, ViewStyle } from 'react-native';
 
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
+import { primitives } from '../../theme';
 import { Button } from '../ui/Button/Button';
+
+// The space that makes the touch area of each size 48 points tall.
+const TOUCH_AREA_SPACING = { md: primitives.spacingXxs, sm: primitives.spacingXs };
 
 export type SearchRetryButtonProps = {
   /** Runs the failed search again. */
@@ -37,10 +41,11 @@ export const SearchRetryButton = ({
       accessibilityLabelKey={accessibilityLabelKey}
       accessibilityLabelParams={accessibilityLabelParams}
       disabled={isRetrying}
+      hitSlop={TOUCH_AREA_SPACING[size]}
       label={t('common.tryAgain.label', 'Try again')}
       onPress={retry}
       size={size}
-      style={[styles.button, style, retryButton]}
+      style={[styles.button, { marginVertical: TOUCH_AREA_SPACING[size] }, style, retryButton]}
       testID='search-retry-button'
       type='outline'
       variant='secondary'

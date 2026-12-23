@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingEnd: primitives.spacingMd,
     paddingStart: primitives.spacingMd,
-    paddingVertical: primitives.spacingXs,
+    paddingVertical: primitives.spacingSm,
   },
   filledInput: {
     paddingEnd: primitives.spacingNone,

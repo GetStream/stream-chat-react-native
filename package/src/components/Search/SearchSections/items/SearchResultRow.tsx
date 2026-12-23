@@ -79,10 +79,7 @@ export const useSearchResultRowStyles = (): SearchResultRowStyles => {
         paddingVertical: primitives.spacingXxxs,
         ...resultItem.content,
       },
-      match: {
-        fontWeight: primitives.typographyFontWeightSemiBold,
-        ...resultItem.match,
-      },
+      match: { fontWeight: primitives.typographyFontWeightSemiBold },
       pressed: { backgroundColor: semantics.backgroundUtilityPressed },
       subtitle: {
         color: semantics.textSecondary,

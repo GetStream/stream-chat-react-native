@@ -1,13 +1,13 @@
 import type { ChannelResponse, SearchSource } from 'stream-chat';
 
 import { getDirectChatUser, getResponseMemberCount } from '../utils/channelResponse';
-import { getHighlightedText } from '../utils/getHighlightedText';
+import { getHighlightedText, GetHighlightedTextOptions } from '../utils/getHighlightedText';
 import { getSearchResultKey } from '../utils/getSearchResultKey';
 import { getMaxQueryLength, limitQuery } from '../utils/queryLength';
 import { runFirstPageQueryAgain } from '../utils/runSearchSourceQuery';
 
-const matches = (text: string, query: string) =>
-  getHighlightedText(text, query)
+const matches = (text: string, query: string, options?: GetHighlightedTextOptions) =>
+  getHighlightedText(text, query, options)
     .filter(({ isMatch }) => isMatch)
     .map((part) => part.text);
 
@@ -19,6 +19,27 @@ describe('getHighlightedText', () => {
     expect(matches('Send TEST to the tester', 'test')).toEqual(['TEST']);
     expect(matches('Un café crème', 'cafe')).toEqual(['café']);
     expect(matches('Ping me, Mateo!', 'mateo ping')).toEqual(['Ping', 'Mateo']);
+  });
+
+  it('marks only the start of a word that starts with the query when asked to', () => {
+    const options = { matchesWordStart: true };
+    expect(matches("Mateo's Farewell", 'mat', options)).toEqual(['Mat']);
+    expect(matches('@mateo.ruiz', 'mateo ru', options)).toEqual(['mateo', 'ru']);
+    expect(matches('Mateo Alvarez', 'ma mate', options)).toEqual(['Mate']);
+    expect(matches('Alvarez', 'varez', options)).toEqual([]);
+    expect(matches('Mateo', 'mateos', options)).toEqual([]);
+    expect(matches('Mateo', 'mat')).toEqual([]);
+  });
+
+  it('keeps an accent with its letter when only the start of a word is marked', () => {
+    const options = { matchesWordStart: true };
+    expect(matches('José Ruiz', 'jose', options)).toEqual(['José']);
+    expect(matches('Josélito'.normalize('NFD'), 'jose', options)).toEqual([
+      'José'.normalize('NFD'),
+    ]);
+    const parts = getHighlightedText('Élodie and Eli', 'el', options);
+    expect(parts.map(({ text }) => text).join('')).toBe('Élodie and Eli');
+    expect(parts.filter(({ isMatch }) => isMatch).map(({ text }) => text)).toEqual(['Él', 'El']);
   });
 
   it('keeps the text in order when it is split', () => {
