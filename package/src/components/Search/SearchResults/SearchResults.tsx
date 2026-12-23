@@ -4,11 +4,12 @@ import { StyleSheet, View } from 'react-native';
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { SearchControllerState } from 'stream-chat';
 
+import { useAccessibilityContext } from '../../../contexts/accessibilityContext/AccessibilityContext';
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { useSearchContext } from '../../../contexts/searchContext/SearchContext';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
 import { useActiveSearchSources } from '../hooks/useActiveSearchSources';
-import { useAnnounceSearchResults } from '../hooks/useAnnounceSearchResults';
+import { SearchResultsAnnouncer } from '../SearchResultsAnnouncer';
 
 const hasSearchQuerySelector = ({ searchQuery }: SearchControllerState) => ({
   hasSearchQuery: !!searchQuery,
@@ -21,6 +22,7 @@ export type SearchResultsProps = object;
 export const SearchResults = (_props: SearchResultsProps) => {
   const { SearchResultsHeader, SearchResultsPresearch, SearchSourceResults } =
     useComponentsContext();
+  const { enabled: isAccessibilityEnabled } = useAccessibilityContext();
   const { searchController } = useSearchContext();
   const {
     theme: {
@@ -29,10 +31,10 @@ export const SearchResults = (_props: SearchResultsProps) => {
   } = useTheme();
   const { hasSearchQuery } = useStateStore(searchController.state, hasSearchQuerySelector);
   const activeSources = useActiveSearchSources(searchController);
-  useAnnounceSearchResults({ searchController, sources: activeSources });
 
   return (
     <View style={[styles.container, results.container]} testID='search-results'>
+      {isAccessibilityEnabled ? <SearchResultsAnnouncer sources={activeSources} /> : null}
       <SearchResultsHeader />
       {hasSearchQuery ? (
         activeSources.map((source) => (

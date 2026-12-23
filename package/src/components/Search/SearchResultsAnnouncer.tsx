@@ -3,14 +3,15 @@ import { useCallback, useMemo } from 'react';
 import { getSearchSourceStatus } from 'stream-chat';
 import type { SearchController, SearchSource } from 'stream-chat';
 
-import { useAnnounceOnStateChange } from '../../../a11y/hooks/useAnnounceOnStateChange';
-import { useAccessibilityContext } from '../../../contexts/accessibilityContext/AccessibilityContext';
+import { getSearchSectionTitle } from './utils/sectionLabels';
+
+import { useAnnounceOnStateChange } from '../../a11y/hooks/useAnnounceOnStateChange';
+import { useSearchContext } from '../../contexts/searchContext/SearchContext';
 import {
   TranslationContextValue,
   useTranslationContext,
-} from '../../../contexts/translationContext/TranslationContext';
-import { useStateStores } from '../../../hooks/useStateStores';
-import { getSearchSectionTitle } from '../utils/sectionLabels';
+} from '../../contexts/translationContext/TranslationContext';
+import { useStateStores } from '../../hooks/useStateStores';
 
 const RESULT_COUNT_DEBOUNCE_MS = 500;
 
@@ -64,39 +65,36 @@ const getAnnouncement = ({
   return parts.join('. ');
 };
 
-/**
- * Tells a screen reader how many results each source has once every source has settled. Does nothing
- * while the SDK accessibility is disabled.
- *
- * @param params.maxCountPerSource How many results of a source are on screen at most.
- * @param params.searchController The search controller.
- * @param params.sources The sources on screen.
- */
-export const useAnnounceSearchResults = ({
-  maxCountPerSource = Number.POSITIVE_INFINITY,
-  searchController,
-  sources,
-}: {
-  searchController: SearchController;
+type SearchResultsAnnouncerProps = {
+  /** The sources on screen. */
   sources: SearchSource[];
+  /** How many results of a source are on screen at most. */
   maxCountPerSource?: number;
-}) => {
-  const { enabled } = useAccessibilityContext();
+};
+
+/**
+ * Tells a screen reader how many results each source has once every source has settled. Renders
+ * nothing. A component of its own, so the results do not re-render when the text changes. Mount it
+ * only while the SDK accessibility is enabled.
+ */
+export const SearchResultsAnnouncer = ({
+  maxCountPerSource = Number.POSITIVE_INFINITY,
+  sources,
+}: SearchResultsAnnouncerProps) => {
+  const { searchController } = useSearchContext();
   const { t } = useTranslationContext();
 
   const stores = useMemo(
-    () =>
-      enabled
-        ? ([searchController.state, ...sources.map((source) => source.state)] as const)
-        : undefined,
-    [enabled, searchController, sources],
+    () => [searchController.state, ...sources.map((source) => source.state)] as const,
+    [searchController, sources],
   );
   const selector = useCallback(
     () => ({ announcement: getAnnouncement({ maxCountPerSource, searchController, sources, t }) }),
     [maxCountPerSource, searchController, sources, t],
   );
+  const { announcement } = useStateStores(stores, selector);
 
-  useAnnounceOnStateChange(useStateStores(stores, selector)?.announcement, {
-    debounceMs: RESULT_COUNT_DEBOUNCE_MS,
-  });
+  useAnnounceOnStateChange(announcement, { debounceMs: RESULT_COUNT_DEBOUNCE_MS });
+
+  return null;
 };

@@ -1,4 +1,4 @@
-import { BackHandler, Keyboard, Text } from 'react-native';
+import { AccessibilityInfo, BackHandler, Keyboard, Text } from 'react-native';
 
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { StreamAPIError } from 'stream-chat';
@@ -22,6 +22,7 @@ import {
   ChannelPreviewViewProps,
 } from '../../ChannelPreview/ChannelPreviewView';
 import { SearchSourceResultList } from '../SearchResults/SearchSourceResultList';
+import { SearchResultsAnnouncer } from '../SearchResultsAnnouncer';
 
 const networkError = () => Object.assign(new Error('Network Error'), { isAxiosError: true });
 
@@ -297,6 +298,39 @@ describe('ChatSearch', () => {
     });
     expect(screen.queryByTestId('search-cancel-button')).toBeNull();
     expect(remove).toHaveBeenCalledTimes(1);
+  });
+
+  it('tells a screen reader the result count without rendering the results again', async () => {
+    const announce = jest
+      .spyOn(AccessibilityInfo, 'announceForAccessibility')
+      .mockImplementation(() => undefined);
+    const renderHeader = jest.fn(() => null);
+    renderSearch({
+      accessibility: { enabled: true },
+      client,
+      overrides: { SearchResultsHeader: renderHeader },
+    });
+    await settle();
+    await typeQuery('team');
+    await settle(1000);
+    expect(announce).toHaveBeenCalledTimes(1);
+    expect(announce).toHaveBeenCalledWith('Channels, 2 results. All results loaded');
+
+    renderHeader.mockClear();
+    queryChannels.mockResolvedValue([channels[0]]);
+    await typeQuery('travel');
+    await settle(1000);
+    expect(announce).toHaveBeenCalledTimes(2);
+    expect(announce).toHaveBeenLastCalledWith('Channels, 1 result. All results loaded');
+    expect(renderHeader).not.toHaveBeenCalled();
+  });
+
+  it('has no announcer while accessibility is off', async () => {
+    renderSearch({ client });
+    await settle();
+    await typeQuery('team');
+    expect(screen.getByTestId('search-results')).toBeTruthy();
+    expect(screen.UNSAFE_queryByType(SearchResultsAnnouncer)).toBeNull();
   });
 
   it('leaves the keyboard to an app that sets its own dismiss mode', async () => {
