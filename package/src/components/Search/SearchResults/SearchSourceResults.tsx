@@ -31,6 +31,7 @@ export const SearchSourceResults = ({ searchSource }: SearchSourceResultsProps) 
   } = useTheme();
   const { isRetrying, retry, status } = useSearchSourceFirstPageLoadRetry({
     failedMessage: t('search.failed.title', "Couldn't load results"),
+    keepsResultsWhileTyping: true,
     searchController,
     source: searchSource,
   });

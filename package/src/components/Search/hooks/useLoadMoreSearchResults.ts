@@ -102,6 +102,9 @@ export const useLoadMoreSearchResults = ({
 
   return useStableCallback(() => {
     if (notificationIdRef.current) return;
+    // Kept results of the previous text: the first page of the new one is still loading, and
+    // `isLoading` does not say so.
+    if (!source.offset && !source.next) return;
     void source.search();
   });
 };

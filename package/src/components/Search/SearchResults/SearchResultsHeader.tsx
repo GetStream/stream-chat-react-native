@@ -30,8 +30,9 @@ const SearchSourceFilterButton = ({ source }: { source: SearchSource }) => {
       return;
     }
     searchController.activateSource(source.type);
-    if (searchController.searchQuery && !source.items?.length) {
-      void source.search(searchController.searchQuery);
+    const { searchQuery } = searchController;
+    if (searchQuery && (!source.items?.length || source.searchQuery !== searchQuery)) {
+      void source.search(searchQuery);
     }
   };
 

@@ -1,4 +1,4 @@
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import {
   type FlatListProps,
   Keyboard,
@@ -48,7 +48,16 @@ export const SearchResultFlatList = ({
     },
   } = useTheme();
   const { items } = useStateStore(source.state, itemsSelector);
+  const listRef = useRef<React.ComponentRef<typeof FlatList>>(null);
+  const shownQueryRef = useRef(source.searchQuery);
   const metricsRef = useRef({ contentHeight: 0, height: 0, offset: 0 });
+
+  // The results of a new text replace the old ones in the same list, which keeps its scroll offset.
+  useEffect(() => {
+    if (shownQueryRef.current === source.searchQuery) return;
+    shownQueryRef.current = source.searchQuery;
+    listRef.current?.scrollToOffset({ animated: false, offset: 0 });
+  }, [items, source]);
 
   const isNearEnd = useStableCallback(() => {
     const { contentHeight, height, offset } = metricsRef.current;
@@ -98,6 +107,7 @@ export const SearchResultFlatList = ({
       onLayout={onLayout}
       onScroll={onScroll}
       onScrollBeginDrag={onScrollBeginDrag}
+      ref={listRef}
     />
   );
 };

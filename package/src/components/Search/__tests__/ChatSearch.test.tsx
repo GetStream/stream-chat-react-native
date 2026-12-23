@@ -1,4 +1,4 @@
-import { AccessibilityInfo, BackHandler, Keyboard, Text } from 'react-native';
+import { AccessibilityInfo, BackHandler, FlatList, Keyboard, Text } from 'react-native';
 
 import {
   act,
@@ -41,9 +41,13 @@ import {
 import { Chat } from '../../Chat/Chat';
 import { SearchBar } from '../SearchBar';
 import { SearchContent } from '../SearchContent';
-import { SearchSourceResultList } from '../SearchResults/SearchSourceResultList';
+import {
+  SearchSourceResultList,
+  SearchSourceResultListProps,
+} from '../SearchResults/SearchSourceResultList';
 import { SearchResultsAnnouncer } from '../SearchResultsAnnouncer';
 import { SearchRoot } from '../SearchRoot';
+import * as highlightedText from '../utils/getHighlightedText';
 
 const networkError = () => Object.assign(new Error('Network Error'), { isAxiosError: true });
 
@@ -314,6 +318,162 @@ describe('ChatSearch', () => {
       'Sam, @Sam',
     );
     expect(screen.queryByTestId('channel-preview-button')).toBeNull();
+  });
+
+  it('keeps the results until the new ones arrive', async () => {
+    const renderRow = jest.fn();
+    const Row = ({ channel }: ChannelPreviewViewProps) => {
+      renderRow();
+      return <Text testID='row'>{channel.id}</Text>;
+    };
+    const renderResults = jest.fn();
+    const Results = (props: SearchSourceResultListProps) => {
+      renderResults();
+      return <SearchSourceResultList {...props} />;
+    };
+    renderSearch({
+      client,
+      overrides: { ChannelPreview: Row, SearchSourceResultList: Results },
+    });
+    await settle();
+    await typeQuery('team');
+    expect(screen.getAllByTestId('row')).toHaveLength(2);
+
+    let answer: (found: Channel[]) => void = () => undefined;
+    queryChannels.mockImplementation(() => new Promise((resolve) => (answer = resolve)));
+    renderRow.mockClear();
+    renderResults.mockClear();
+    for (const text of ['teams', 'teams ', 'teams o']) {
+      fireEvent.changeText(screen.getByTestId('search-bar-input'), text);
+      expect(screen.getAllByTestId('row')).toHaveLength(2);
+      await settle(200);
+      expect(screen.getAllByTestId('row')).toHaveLength(2);
+    }
+    expect(renderRow).not.toHaveBeenCalled();
+    expect(renderResults).not.toHaveBeenCalled();
+    expect(queryChannels).toHaveBeenCalledTimes(1);
+
+    await settle();
+    expect(queryChannels).toHaveBeenCalledTimes(2);
+    expect(screen.getAllByTestId('row')).toHaveLength(2);
+    expect(
+      screen.queryByTestId('search-section-skeleton', { includeHiddenElements: true }),
+    ).toBeNull();
+    expect(renderRow).not.toHaveBeenCalled();
+
+    answer([channels[0]]);
+    await settle();
+    expect(screen.getAllByTestId('row')).toHaveLength(1);
+  });
+
+  it('shows loading only when there is nothing to keep', async () => {
+    queryChannels.mockImplementation(() => new Promise(() => undefined));
+    renderSearch({ client });
+    await settle();
+    await typeQuery('team');
+    expect(
+      screen.getByTestId('search-section-skeleton', { includeHiddenElements: true }),
+    ).toBeTruthy();
+  });
+
+  it('does not load more of the old results while the new ones load', async () => {
+    renderSearch({ client });
+    await settle();
+    await typeQuery('team');
+    let answer: (found: Channel[]) => void = () => undefined;
+    queryChannels.mockImplementation(() => new Promise((resolve) => (answer = resolve)));
+    await typeQuery('teams');
+    fireEvent(screen.getByTestId('search-result-list'), 'onEndReached');
+    await settle();
+    expect(queryChannels).toHaveBeenCalledTimes(2);
+
+    answer([channels[0]]);
+    await settle();
+    expect(screen.getAllByTestId('channel-preview-button')).toHaveLength(1);
+  });
+
+  it('shows the new results from the top', async () => {
+    const scrollToOffset = jest
+      .spyOn(FlatList.prototype, 'scrollToOffset')
+      .mockImplementation(() => undefined);
+    renderSearch({ client });
+    await settle();
+    await typeQuery('team');
+    fireEvent.scroll(screen.getByTestId('search-result-list'), {
+      nativeEvent: {
+        contentOffset: { x: 0, y: 200 },
+        contentSize: { height: 5000, width: 400 },
+        layoutMeasurement: { height: 600, width: 400 },
+      },
+    });
+    expect(scrollToOffset).not.toHaveBeenCalled();
+
+    queryChannels.mockResolvedValue([channels[0]]);
+    await typeQuery('teams');
+    expect(scrollToOffset).toHaveBeenCalledTimes(1);
+    expect(scrollToOffset).toHaveBeenCalledWith({ animated: false, offset: 0 });
+  });
+
+  it('keeps the empty state until the new results arrive', async () => {
+    queryChannels.mockResolvedValue([]);
+    renderSearch({ client });
+    await settle();
+    await typeQuery('nothing');
+    fireEvent.changeText(screen.getByTestId('search-bar-input'), 'nothing here');
+    await settle(100);
+    expect(screen.getByText('No results found')).toBeTruthy();
+    queryChannels.mockImplementation(() => new Promise(() => undefined));
+    await settle();
+    expect(queryChannels).toHaveBeenCalledTimes(2);
+    expect(screen.getByText('No results found')).toBeTruthy();
+  });
+
+  it('keeps the highlight of the shown results while typing', async () => {
+    jest
+      .spyOn(client, 'queryUsers')
+      .mockResolvedValue({ users: [buildUser('sam', 'Sam')] } as never);
+    const renderHighlight = jest.spyOn(highlightedText, 'getHighlightedText');
+    const searchController = new SearchController({
+      client,
+      sources: [new UserSearchSource(client)],
+    });
+    renderSearch({ client, searchController });
+    await settle();
+    await typeQuery('sam');
+    renderHighlight.mockClear();
+    fireEvent.changeText(screen.getByTestId('search-bar-input'), 'samantha');
+    await settle(100);
+    expect(screen.getAllByText('Sam')).toHaveLength(2);
+    expect(renderHighlight).not.toHaveBeenCalled();
+  });
+
+  it('searches again for a filter whose results are of an older text', async () => {
+    jest
+      .spyOn(client, 'queryUsers')
+      .mockResolvedValue({ users: [buildUser('sam', 'Sam')] } as never);
+    const searchController = new SearchController({
+      client,
+      sources: [new ChannelSearchSource(client), new UserSearchSource(client)],
+    });
+    renderSearch({ client, searchController });
+    await settle();
+    await typeQuery('team');
+    fireEvent.press(screen.getByTestId('search-source-filter-users'));
+    await settle();
+    await typeQuery('sam');
+    expect(queryChannels).toHaveBeenCalledTimes(1);
+
+    fireEvent.press(screen.getByTestId('search-source-filter-channels'));
+    await settle();
+    expect(queryChannels).toHaveBeenCalledTimes(2);
+    expect(queryChannels.mock.calls[1][0].filter_conditions).toMatchObject({
+      name: { $autocomplete: 'sam' },
+    });
+    expect(screen.getAllByTestId('channel-preview-button')).toHaveLength(2);
+
+    fireEvent.press(screen.getByTestId('search-source-filter-users'));
+    await settle();
+    expect(client.queryUsers).toHaveBeenCalledTimes(2);
   });
 
   it('takes the props of the field from a SearchBar override', async () => {

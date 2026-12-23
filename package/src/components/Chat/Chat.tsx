@@ -35,7 +35,9 @@ export type ChatProps = Pick<ChatContextValue, 'client'> &
   Partial<Pick<ChatContextValue, 'isMessageAIGenerated'>> & {
     /**
      * The `SearchController` that `ChatSearch` uses. Defaults to one that searches channels only. Keep
-     * the instance stable between renders. The app registers and disposes the one it passes.
+     * the instance stable between renders. The app registers and disposes the one it passes. Create its
+     * sources with `resetOnNewSearchQuery: false` to keep the results on screen until the new ones
+     * arrive.
      */
     searchController?: SearchController;
     /**
@@ -246,7 +248,10 @@ const ChatWithContext = (props: PropsWithChildren<ChatProps>) => {
   const searchController = useMemo(
     () =>
       customSearchController ??
-      new SearchController({ client, sources: [new ChannelSearchSource(client)] }),
+      new SearchController({
+        client,
+        sources: [new ChannelSearchSource(client, { resetOnNewSearchQuery: false })],
+      }),
     [client, customSearchController],
   );
 
