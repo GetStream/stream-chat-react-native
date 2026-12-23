@@ -1,15 +1,25 @@
 import { AccessibilityInfo, BackHandler, Keyboard, Text } from 'react-native';
 
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react-native';
 import { StreamAPIError } from 'stream-chat';
 import type { Channel, StreamChat } from 'stream-chat';
 
+import { OverlayProvider } from '../../../contexts';
 import { DEFAULT_CHANNEL_ROW_SETTINGS } from '../../../contexts/channelsContext/channelRowDefaults';
 import {
   ChannelsContextValue,
   ChannelsProvider,
   useChannelsContext,
 } from '../../../contexts/channelsContext/ChannelsContext';
+import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
 import {
   buildSearch,
   createSearchClient,
@@ -21,8 +31,12 @@ import {
   ChannelPreviewView,
   ChannelPreviewViewProps,
 } from '../../ChannelPreview/ChannelPreviewView';
+import { Chat } from '../../Chat/Chat';
+import { SearchBar } from '../SearchBar';
+import { SearchContent } from '../SearchContent';
 import { SearchSourceResultList } from '../SearchResults/SearchSourceResultList';
 import { SearchResultsAnnouncer } from '../SearchResultsAnnouncer';
+import { SearchRoot } from '../SearchRoot';
 
 const networkError = () => Object.assign(new Error('Network Error'), { isAxiosError: true });
 
@@ -269,10 +283,53 @@ describe('ChatSearch', () => {
     expect(screen.queryByText('Try again')).toBeNull();
   });
 
-  it('disables the field', async () => {
-    renderSearch({ client, disabled: true });
+  it('takes the props of the field from a SearchBar override', async () => {
+    const overrides = {
+      SearchBar: () => (
+        <SearchBar disabled inputProps={{ maxLength: 10 }} placeholder='Find a chat' />
+      ),
+    };
+    renderSearch({ client, overrides });
     await settle();
-    expect(screen.getByTestId('search-bar-input').props.editable).toBe(false);
+    expect(screen.getByTestId('search-bar-input').props).toMatchObject({
+      editable: false,
+      maxLength: 10,
+      placeholder: 'Find a chat',
+    });
+  });
+
+  it('works in a layout of its own, with the snackbars inside the content', async () => {
+    const onChannelSelect = jest.fn();
+    render(
+      <WithComponents overrides={{ NotificationList: () => <Text>snackbars</Text> }}>
+        <OverlayProvider>
+          <Chat client={client}>
+            <SearchRoot onChannelSelect={onChannelSelect}>
+              <SearchContent>
+                <Text>The channel list</Text>
+              </SearchContent>
+              <Text>My toolbar</Text>
+              <SearchBar />
+            </SearchRoot>
+          </Chat>
+        </OverlayProvider>
+      </WithComponents>,
+    );
+    await settle();
+    expect(screen.queryByText('snackbars')).toBeNull();
+
+    await typeQuery('team');
+    const content = within(screen.getByTestId('search-content'));
+    expect(content.getByText('snackbars')).toBeTruthy();
+    expect(content.queryByTestId('search-bar')).toBeNull();
+    expect(screen.queryByText('The channel list')).toBeNull();
+    fireEvent.press(content.getAllByTestId('channel-preview-button')[1]);
+    expect(onChannelSelect.mock.calls[0][0]).toBe(channels[1]);
+
+    fireEvent.press(screen.getByTestId('search-cancel-button'));
+    expect(screen.queryByTestId('search-results')).toBeNull();
+    expect(screen.queryByText('snackbars')).toBeNull();
+    expect(screen.getByText('The channel list')).toBeTruthy();
   });
 
   it('leaves search with the Android back button only when asked to', async () => {

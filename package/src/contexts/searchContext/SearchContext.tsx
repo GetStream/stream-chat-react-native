@@ -2,11 +2,11 @@ import React, { PropsWithChildren, useContext } from 'react';
 
 import type { SearchController } from 'stream-chat';
 
-import type { ChatSearchProps } from '../../components/Search/ChatSearch';
+import type { SearchRootProps } from '../../components/Search/SearchRoot';
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';
 import { isTestEnvironment } from '../utils/isTestEnvironment';
 
-export type SearchContextValue = Required<Pick<ChatSearchProps, 'onChannelSelect'>> & {
+export type SearchContextValue = Required<Pick<SearchRootProps, 'onChannelSelect'>> & {
   /** The controller the search reads and drives. */
   searchController: SearchController;
 };
@@ -25,7 +25,7 @@ export const useSearchContext = () => {
 
   if (contextValue === DEFAULT_BASE_CONTEXT_VALUE && !isTestEnvironment()) {
     throw new Error(
-      'The useSearchContext hook was called outside of the SearchContext provider. Render the component inside ChatSearch.',
+      'The useSearchContext hook was called outside of the SearchContext provider. Render the component inside ChatSearch or SearchRoot.',
     );
   }
 

@@ -1,5 +1,6 @@
 export * from './ChatSearch';
 export * from './SearchBar';
+export * from './SearchContent';
 export * from './SearchResultFlatList';
 export * from './SearchResults/SearchResultItem';
 export * from './SearchResults/SearchResults';
@@ -11,6 +12,7 @@ export * from './SearchResults/SearchSourceResults';
 export * from './SearchResults/SearchSourceResultsEmpty';
 export * from './SearchResults/SearchSourceResultsLoadingIndicator';
 export * from './SearchRetryButton';
+export * from './SearchRoot';
 export * from './SearchSections/SearchSectionSkeleton';
 export * from './SearchStatusMessage';
 export * from './hooks/useOpenChannelSearchResult';

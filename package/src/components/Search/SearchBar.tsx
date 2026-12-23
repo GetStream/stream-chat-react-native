@@ -8,7 +8,6 @@ import Animated from 'react-native-reanimated';
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { SearchControllerState } from 'stream-chat';
 
-import type { ChatSearchProps } from './ChatSearch';
 import { getMaxQueryLength, limitQuery } from './utils/queryLength';
 
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
@@ -20,14 +19,21 @@ import { components, primitives } from '../../theme';
 import type { TextInputRef } from '../../types/react-native-compat';
 import { transitions } from '../../utils/animations/transitions';
 import { Button } from '../ui/Button/Button';
-import { Input } from '../ui/Input/Input';
+import { Input, type InputProps } from '../ui/Input/Input';
 
 const searchControllerStateSelector = ({ isActive, searchQuery }: SearchControllerState) => ({
   isActive,
   searchQuery,
 });
 
-export type SearchBarProps = Pick<ChatSearchProps, 'disabled' | 'inputProps' | 'placeholder'>;
+export type SearchBarProps = {
+  /** Disables the search field. Defaults to false. */
+  disabled?: boolean;
+  /** Props for the search field. */
+  inputProps?: Partial<Omit<InputProps, 'onChangeText' | 'value'>>;
+  /** Placeholder of the search field. Defaults to the translated "Search". */
+  placeholder?: string;
+};
 
 /** The search field, with a button that clears it and one that leaves search. */
 export const SearchBar = ({ disabled = false, inputProps, placeholder }: SearchBarProps) => {
