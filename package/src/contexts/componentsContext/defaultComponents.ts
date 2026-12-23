@@ -214,6 +214,7 @@ import { SearchRetryButton } from '../../components/Search/SearchRetryButton';
 import { SearchSectionChannelItem } from '../../components/Search/SearchSections/items/SearchSectionChannelItem';
 import { SearchSectionMessageItem } from '../../components/Search/SearchSections/items/SearchSectionMessageItem';
 import { SearchSectionUserItem } from '../../components/Search/SearchSections/items/SearchSectionUserItem';
+import { SearchExpandedSectionHeader } from '../../components/Search/SearchSections/SearchExpandedSectionHeader';
 import { SearchPartialResultsNote } from '../../components/Search/SearchSections/SearchPartialResultsNote';
 import { SearchQueryLimitNotice } from '../../components/Search/SearchSections/SearchQueryLimitNotice';
 import { SearchSection } from '../../components/Search/SearchSections/SearchSection';
@@ -614,6 +615,7 @@ const components = {
   ChannelSearchResultItem,
   MessageSearchResultItem,
   SearchBar,
+  SearchExpandedSectionHeader,
   SearchNotice,
   SearchPartialResultsNote,
   SearchQueryLimitNotice,

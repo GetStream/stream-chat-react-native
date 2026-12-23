@@ -17,6 +17,8 @@ export * from './SearchResults/SearchSourceResultsLoadingIndicator';
 export * from './SearchRetryButton';
 export * from './SearchRoot';
 export * from './SearchSections/items';
+export * from './SearchSections/SearchExpandedSection';
+export * from './SearchSections/SearchExpandedSectionHeader';
 export * from './SearchSections/SearchPartialResultsNote';
 export * from './SearchSections/SearchQueryLimitNotice';
 export * from './SearchSections/SearchSection';

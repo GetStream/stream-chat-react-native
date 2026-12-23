@@ -1,9 +1,9 @@
-import { AccessibilityInfo, StyleSheet, Text, TextStyle } from 'react-native';
+import { AccessibilityInfo, Keyboard, StyleSheet, Text, TextStyle } from 'react-native';
 
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react-native';
-import type { Channel, StreamChat } from 'stream-chat';
+import type { Channel, SearchSource, StreamChat } from 'stream-chat';
 
-import { useSearchContext } from '../../../contexts';
+import { OverlayProvider, useSearchContext } from '../../../contexts';
 import { defaultTheme } from '../../../contexts/themeContext/utils/theme';
 import {
   buildChannel,
@@ -20,6 +20,7 @@ import {
   typeQuery,
 } from '../../../mock-builders/search';
 import { Chat } from '../../Chat/Chat';
+import { SearchExpandedSection } from '../SearchSections/SearchExpandedSection';
 import { SearchSections } from '../SearchSections/SearchSections';
 
 const networkError = () => Object.assign(new Error('Network Error'), { isAxiosError: true });
@@ -35,6 +36,9 @@ const everything = () =>
     { channels: foundChannels, messages, users: people },
     { messages: { next: 'cursor-1', results: messages.map((message) => ({ message })) } },
   );
+
+const notificationMessages = (client: StreamChat) =>
+  client.notifications.notifications.map(({ message }) => message);
 
 describe('SearchSections', () => {
   let client: StreamChat;
@@ -167,6 +171,8 @@ describe('SearchSections', () => {
     expect(screen.getAllByTestId('search-section-message-item')).toHaveLength(3);
   });
 
+  const seeAll = () => within(screen.getByTestId('search-expanded-section'));
+
   it('hands the source of "See all" to the app and stays as it is', async () => {
     const onSeeAllPress = jest.fn();
     await renderAndSearch({ onSeeAllPress });
@@ -177,10 +183,155 @@ describe('SearchSections', () => {
     expect(screen.getAllByTestId('search-section-header')).toHaveLength(3);
   });
 
+  it('shows every section and its rows when the app sets no callbacks', async () => {
+    await renderAndSearch({
+      onChannelSelect: undefined,
+      onSeeAllPress: undefined,
+      onStartChat: undefined,
+      onThreadSelect: undefined,
+      onUserSelect: undefined,
+    });
+    ['users', 'channels', 'messages'].forEach((type) =>
+      expect(screen.getByTestId(`search-section-${type}`)).toBeTruthy(),
+    );
+    const messageRows = screen.getAllByTestId('search-section-message-item');
+    expect(messageRows).toHaveLength(3);
+    fireEvent.press(messageRows[0]);
+    await settle(0);
+    expect(screen.getAllByTestId('search-section-header')).toHaveLength(3);
+  });
+
   it('has no "See all" when the app does not handle it', async () => {
     await renderAndSearch({ onSeeAllPress: undefined });
     expect(screen.getAllByTestId('search-section-header')).toHaveLength(3);
     expect(screen.queryByText('See all')).toBeNull();
+  });
+
+  it('shows every result of a source on its own screen, starting with the loaded rows', async () => {
+    await renderAndSearch();
+    fireEvent.press(screen.getByTestId('search-see-all-messages'));
+    expect(searchAll).toHaveBeenCalledTimes(1);
+    expect(seeAll().getByText('Results for "test"')).toBeTruthy();
+    expect(seeAll().getAllByTestId('search-section-message-item')).toHaveLength(3);
+
+    searchAll.mockResolvedValue(
+      buildSearchAllResponse({ messages: [buildMessage('m4', 'one more test')] }),
+    );
+    fireEvent(screen.getByTestId('search-result-list'), 'endReached');
+    await settle();
+    expect(searchAll).toHaveBeenCalledTimes(2);
+    expect(searchAll.mock.calls[1][0]).toMatchObject({
+      entities: ['messages'],
+      next: { messages: 'cursor-1' },
+    });
+    expect(seeAll().getAllByTestId('search-section-message-item')).toHaveLength(4);
+
+    fireEvent.press(screen.getByTestId('search-back-button'));
+    expect(screen.queryByTestId('search-expanded-section')).toBeNull();
+    expect(screen.getByTestId('search-bar-input').props.value).toBe('test');
+    expect(screen.getAllByTestId('search-section-header')).toHaveLength(3);
+    expect(screen.getAllByTestId('search-section-message-item')).toHaveLength(3);
+  });
+
+  it('starts a chat with a person from its own screen', async () => {
+    const queryChannels = jest.spyOn(client, 'queryChannelsAndHydrate').mockResolvedValue([]);
+    searchAll.mockResolvedValue(
+      buildSearchAllResponse({}, { users: { next: 'cursor-1', users: people } }),
+    );
+    const onStartChat = jest.fn();
+    await renderAndSearch({ onStartChat });
+    fireEvent.press(screen.getByTestId('search-see-all-users'));
+    fireEvent.press(seeAll().getAllByTestId('search-section-user-item')[0]);
+    await settle(0);
+    expect(queryChannels).toHaveBeenCalledTimes(1);
+    expect(onStartChat).toHaveBeenCalledTimes(1);
+    expect(onStartChat.mock.calls[0][0].id).toBe('ana');
+  });
+
+  it('closes the keyboard when a list is dragged', async () => {
+    const dismiss = jest.spyOn(Keyboard, 'dismiss');
+    await renderAndSearch();
+    dismiss.mockClear();
+    fireEvent(screen.getAllByTestId('search-section-header')[0], 'scrollBeginDrag', {});
+    expect(dismiss).toHaveBeenCalledTimes(1);
+
+    fireEvent.press(screen.getByTestId('search-see-all-messages'));
+    dismiss.mockClear();
+    fireEvent(screen.getByTestId('search-result-list'), 'scrollBeginDrag', {});
+    expect(dismiss).toHaveBeenCalledTimes(1);
+  });
+
+  it('offers a retry when a next page fails, and waits for it', async () => {
+    await renderAndSearch();
+    fireEvent.press(screen.getByTestId('search-see-all-messages'));
+    searchAll.mockRejectedValue(networkError());
+    const list = screen.getByTestId('search-result-list');
+    fireEvent(list, 'endReached');
+    await settle();
+    expect(notificationMessages(client)).toEqual(['Error loading more']);
+    expect(searchAll).toHaveBeenCalledTimes(2);
+
+    await settle(5000);
+    fireEvent(list, 'endReached');
+    await settle();
+    expect(searchAll).toHaveBeenCalledTimes(2);
+
+    searchAll.mockResolvedValue(
+      buildSearchAllResponse({ messages: [buildMessage('m4', 'one more test')] }),
+    );
+    await act(async () => {
+      client.notifications.notifications[0].actions?.[0].handler();
+      await jest.advanceTimersByTimeAsync(600);
+    });
+    expect(notificationMessages(client)).toEqual([]);
+    expect(seeAll().getAllByTestId('search-section-message-item')).toHaveLength(4);
+  });
+
+  it('shows a snackbar only on the screen it belongs to', async () => {
+    await renderAndSearch();
+    fireEvent.press(screen.getByTestId('search-see-all-messages'));
+    searchAll.mockRejectedValue(networkError());
+    fireEvent(screen.getByTestId('search-result-list'), 'endReached');
+    await settle();
+    expect(screen.getAllByText('Error loading more')).toHaveLength(1);
+    expect(seeAll().getByText('Error loading more')).toBeTruthy();
+  });
+
+  it('draws the given rows and nothing for an unknown source', async () => {
+    const searchController = createUnifiedSearchController(client);
+    await renderAndSearch({ searchController });
+    const renderSeeAll = (sourceType: string) =>
+      render(
+        <OverlayProvider>
+          <Chat client={client} searchController={searchController}>
+            <SearchExpandedSection
+              sectionItemComponents={{
+                messages: ({ item }: { item: { id: string } }) => <Text>{`row ${item.id}`}</Text>,
+              }}
+              sourceType={sourceType}
+            />
+          </Chat>
+        </OverlayProvider>,
+      );
+    renderSeeAll('messages');
+    await settle(0);
+    expect(screen.getByText('row m1')).toBeTruthy();
+    expect(screen.queryByTestId('search-back-button')).toBeNull();
+
+    renderSeeAll('files');
+    await settle(0);
+    expect(screen.queryByTestId('search-expanded-section')).toBeNull();
+  });
+
+  it('removes the snackbar when the "See all" screen is left', async () => {
+    await renderAndSearch();
+    fireEvent.press(screen.getByTestId('search-see-all-messages'));
+    searchAll.mockRejectedValue(networkError());
+    fireEvent(screen.getByTestId('search-result-list'), 'endReached');
+    await settle();
+    fireEvent.press(screen.getByTestId('search-back-button'));
+    await settle(0);
+    expect(notificationMessages(client)).toEqual([]);
   });
 
   it('stops the text at the limit and says so', async () => {
@@ -318,6 +469,32 @@ describe('SearchSections', () => {
     });
   });
 
+  it('does not open anything after the "See all" screen was left', async () => {
+    let sendThread: (thread: never) => void = () => undefined;
+    jest
+      .spyOn(client, 'getThreadAndHydrate')
+      .mockReturnValue(new Promise((resolve) => (sendThread = resolve)));
+    const replies = [1, 2, 3].map((n) => buildMessage(`r${n}`, 'a test', { parent_id: 'parent' }));
+    searchAll.mockResolvedValue(
+      buildSearchAllResponse(
+        {},
+        { messages: { next: 'cursor-1', results: replies.map((message) => ({ message })) } },
+      ),
+    );
+    const onThreadSelect = jest.fn();
+    await renderAndSearch({ onThreadSelect });
+    fireEvent.press(screen.getByTestId('search-see-all-messages'));
+    fireEvent.press(seeAll().getAllByTestId('search-section-message-item')[0]);
+    fireEvent.press(screen.getByTestId('search-back-button'));
+    await settle(600);
+    expect(notificationMessages(client)).toEqual([]);
+    await act(async () => {
+      sendThread({ id: 'parent', messagePaginator: { jumpToMessage: jest.fn() } } as never);
+      await jest.advanceTimersByTimeAsync(0);
+    });
+    expect(onThreadSelect).not.toHaveBeenCalled();
+  });
+
   it('does not render a section again when another one is retried', async () => {
     searchAll.mockResolvedValueOnce(
       buildSearchAllResponse(
@@ -393,6 +570,39 @@ describe('SearchSections', () => {
     expect(screen.getByTestId('search-bar-input').props.value).toBe('tes');
     expect(renderSectionsChild).not.toHaveBeenCalled();
     expect(renderSkeleton).not.toHaveBeenCalled();
+  });
+
+  it('does not render a section again when "See all" loads more of it', async () => {
+    const renderHeader = jest.fn();
+    await renderAndSearch({
+      overrides: {
+        SearchSectionHeader: ({
+          onSeeAllPress,
+          source,
+        }: {
+          source: SearchSource;
+          onSeeAllPress?: () => void;
+        }) => {
+          renderHeader();
+          return (
+            <Text onPress={onSeeAllPress} testID={`see-all-${source.type}`}>
+              {source.type}
+            </Text>
+          );
+        },
+      },
+    });
+    fireEvent.press(screen.getByTestId('see-all-messages'));
+    await settle();
+    renderHeader.mockClear();
+
+    searchAll.mockResolvedValue(
+      buildSearchAllResponse({ messages: [buildMessage('m4', 'one more test')] }),
+    );
+    fireEvent(screen.getByTestId('search-result-list'), 'endReached');
+    await settle();
+    expect(seeAll().getAllByTestId('search-section-message-item')).toHaveLength(4);
+    expect(renderHeader).not.toHaveBeenCalled();
   });
 
   it('does not render the children again while text is typed', async () => {

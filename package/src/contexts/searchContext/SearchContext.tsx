@@ -26,7 +26,7 @@ export const useSearchContext = () => {
 
   if (contextValue === DEFAULT_BASE_CONTEXT_VALUE && !isTestEnvironment()) {
     throw new Error(
-      'The useSearchContext hook was called outside of the SearchContext provider. Render the component inside ChatSearch or SearchRoot.',
+      'The useSearchContext hook was called outside of the SearchContext provider. Render the component inside ChatSearch, SearchRoot or SearchExpandedSection.',
     );
   }
 

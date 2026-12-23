@@ -1253,6 +1253,15 @@ export type Theme = {
       container: ViewStyle;
       text: TextStyle;
     };
+    expandedSection: {
+      container: ViewStyle;
+    };
+    expandedSectionHeader: {
+      container: ViewStyle;
+      heading: ViewStyle;
+      subtitle: TextStyle;
+      title: TextStyle;
+    };
     highlightedText: {
       match: TextStyle;
     };
@@ -2537,6 +2546,15 @@ export const defaultTheme: Theme = {
     emptyResults: {
       container: {},
       text: {},
+    },
+    expandedSection: {
+      container: {},
+    },
+    expandedSectionHeader: {
+      container: {},
+      heading: {},
+      subtitle: {},
+      title: {},
     },
     highlightedText: {
       match: {},

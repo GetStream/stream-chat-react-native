@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Text } from 'react-native';
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
@@ -19,6 +19,7 @@ import { getTestClientWithUser } from './mock';
 
 import { Chat } from '../components/Chat/Chat';
 import { ChatSearch, type ChatSearchProps } from '../components/Search/ChatSearch';
+import { SearchExpandedSection } from '../components/Search/SearchSections/SearchExpandedSection';
 import { SearchSections } from '../components/Search/SearchSections/SearchSections';
 import { OverlayProvider } from '../contexts';
 import { WithComponents } from '../contexts/componentsContext/ComponentsContext';
@@ -104,6 +105,26 @@ export const createUnifiedSearchController = (client: StreamChat) => {
   });
 };
 
+/** Search with a screen for "See all" on top of it, as a stack navigator keeps them. */
+const SearchWithSeeAllScreen = (props: ChatSearchProps) => {
+  const [sourceType, setSourceType] = useState<string>();
+  return (
+    <>
+      <ChatSearch onSeeAllPress={(source) => setSourceType(source.type)} {...props} />
+      {sourceType ? (
+        <SearchExpandedSection
+          onBackPress={() => setSourceType(undefined)}
+          onChannelSelect={props.onChannelSelect}
+          onStartChat={props.onStartChat}
+          onThreadSelect={props.onThreadSelect}
+          onUserSelect={props.onUserSelect}
+          sourceType={sourceType}
+        />
+      ) : null}
+    </>
+  );
+};
+
 type RenderSearchOptions = ChatSearchProps & {
   client: StreamChat;
   accessibility?: React.ComponentProps<typeof OverlayProvider>['accessibility'];
@@ -122,7 +143,7 @@ export const buildSearch = ({
   <WithComponents overrides={overrides}>
     <OverlayProvider accessibility={accessibility}>
       <Chat client={client} searchController={searchController}>
-        <ChatSearch {...props}>{children}</ChatSearch>
+        <SearchWithSeeAllScreen {...props}>{children}</SearchWithSeeAllScreen>
       </Chat>
     </OverlayProvider>
   </WithComponents>

@@ -535,6 +535,7 @@ export type TranslationCatalog = {
   'search.results.count.announcement_other': '{{ section }}, {{ count }} results';
   'search.results.countOrMore.announcement': '{{ section }}, {{ count }} or more results';
   'search.results.none.announcement': 'No search results found';
+  'search.sections.back.accessibilityLabel': 'Back to all results';
   'search.sections.channelRow.directMessage.text': 'Direct message';
   'search.sections.channelRow.members.text_one': '{{ count }} member';
   'search.sections.channelRow.members.text_other': '{{ count }} members';
@@ -546,6 +547,7 @@ export type TranslationCatalog = {
   'search.sections.name.users': 'people';
   'search.sections.otherResultsAvailable.text': 'Your other results are still available.';
   'search.sections.partialResults.text': 'Only your most recent conversations were searched.';
+  'search.sections.resultsFor.text': 'Results for "{{ searchQuery }}"';
   'search.sections.seeAll.accessibilityLabel': 'See all {{section}}';
   'search.sections.seeAll.label': 'See all';
   'search.sections.systemMessageRow.accessibilityLabel': '{{ channel }}: {{ text }}, {{ time }}';
@@ -667,6 +669,7 @@ export type BundledTranslationKey =
   | 'reply.removeReply.accessibilityLabel'
   | 'scheduledMessages.confirm.accessibilityLabel'
   | 'search.bar.exit.accessibilityLabel'
+  | 'search.sections.back.accessibilityLabel'
   | 'search.sections.seeAll.accessibilityLabel'
   | 'search.sections.tryAgain.accessibilityLabel'
   | 'timestamp.ChannelPreviewStatus'
