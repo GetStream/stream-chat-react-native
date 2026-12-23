@@ -1,11 +1,53 @@
-import type { SearchSource } from 'stream-chat';
+import type { ChannelResponse, SearchSource } from 'stream-chat';
 
+import { getDirectChatUser, getResponseMemberCount } from '../utils/channelResponse';
+import { getHighlightedText } from '../utils/getHighlightedText';
 import { getSearchResultKey } from '../utils/getSearchResultKey';
 import { getMaxQueryLength, limitQuery } from '../utils/queryLength';
 import { runFirstPageQueryAgain } from '../utils/runSearchSourceQuery';
 
+const matches = (text: string, query: string) =>
+  getHighlightedText(text, query)
+    .filter(({ isMatch }) => isMatch)
+    .map((part) => part.text);
+
 const source = (overrides: Partial<SearchSource>) =>
   ({ isActive: true, ...overrides }) as SearchSource;
+
+describe('getHighlightedText', () => {
+  it('matches whole words only, ignoring case and accents', () => {
+    expect(matches('Send TEST to the tester', 'test')).toEqual(['TEST']);
+    expect(matches('Un café crème', 'cafe')).toEqual(['café']);
+    expect(matches('Ping me, Mateo!', 'mateo ping')).toEqual(['Ping', 'Mateo']);
+  });
+
+  it('keeps the text in order when it is split', () => {
+    const parts = getHighlightedText('the test and the test', 'test');
+    expect(parts.map(({ text }) => text).join('')).toBe('the test and the test');
+    expect(parts.filter(({ isMatch }) => isMatch)).toHaveLength(2);
+  });
+
+  it('cuts the start so the first match stays in a one line row', () => {
+    const parts = getHighlightedText('one two three four match end', 'match', {
+      wordsBeforeMatch: 2,
+    });
+    expect(parts.map(({ text }) => text).join('')).toBe('… three four match end');
+  });
+
+  it('keeps fewer words when they are too long', () => {
+    const parts = getHighlightedText('one extraordinary incomprehensibilities match', 'match', {
+      charsBeforeMatch: 18,
+      wordsBeforeMatch: 2,
+    });
+    expect(parts.map(({ text }) => text).join('')).toBe('… match');
+  });
+
+  it('returns the text unchanged without a match', () => {
+    expect(getHighlightedText('hello', '')).toEqual([{ isMatch: false, text: 'hello' }]);
+    expect(getHighlightedText('hello', '!?')).toEqual([{ isMatch: false, text: 'hello' }]);
+    expect(getHighlightedText('hello', 'bye')).toEqual([{ isMatch: false, text: 'hello' }]);
+  });
+});
 
 describe('query length', () => {
   it('uses the smallest limit of the active sources', () => {
@@ -36,6 +78,25 @@ describe('getSearchResultKey', () => {
       getSearchResultKey({ cid: 'team:a', id: 'a' }, 0),
     );
     expect(getSearchResultKey({}, 3)).toBe('3');
+  });
+});
+
+describe('channel results', () => {
+  const channel = (memberIds: string[], memberCount?: number) =>
+    ({
+      cid: 'messaging:a',
+      member_count: memberCount,
+      members: memberIds.map((id) => ({ user: { id }, user_id: id })),
+    }) as unknown as ChannelResponse;
+
+  it('finds the other user of a direct chat only', () => {
+    expect(getDirectChatUser(channel(['me', 'sam'], 2), 'me')?.id).toBe('sam');
+    expect(getDirectChatUser(channel(['me', 'sam'], 12), 'me')).toBeUndefined();
+    expect(getDirectChatUser(channel(['me'], 1), 'me')).toBeUndefined();
+  });
+
+  it('counts the members that came along when the count is missing', () => {
+    expect(getResponseMemberCount(channel(['me', 'sam', 'kim']))).toBe(3);
   });
 });
 

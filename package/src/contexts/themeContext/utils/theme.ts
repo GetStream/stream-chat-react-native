@@ -1253,6 +1253,16 @@ export type Theme = {
       container: ViewStyle;
       text: TextStyle;
     };
+    resultItem: {
+      channelName: TextStyle;
+      container: ViewStyle;
+      content: ViewStyle;
+      match: TextStyle;
+      subtitle: TextStyle;
+      timestamp: TextStyle;
+      title: TextStyle;
+      titleRow: ViewStyle;
+    };
     resultList: {
       container: ViewStyle;
       contentContainer: ViewStyle;
@@ -1276,6 +1286,13 @@ export type Theme = {
       text: TextStyle;
       textContainer: ViewStyle;
       title: TextStyle;
+    };
+    userItem: {
+      container: ViewStyle;
+      content: ViewStyle;
+      name: TextStyle;
+      subtitle: TextStyle;
+      wrapper: ViewStyle;
     };
     userSkeleton: {
       avatar: ViewStyle;
@@ -2492,6 +2509,16 @@ export const defaultTheme: Theme = {
       container: {},
       text: {},
     },
+    resultItem: {
+      channelName: {},
+      container: {},
+      content: {},
+      match: {},
+      subtitle: {},
+      timestamp: {},
+      title: {},
+      titleRow: {},
+    },
     resultList: {
       container: {},
       contentContainer: {},
@@ -2515,6 +2542,13 @@ export const defaultTheme: Theme = {
       text: {},
       textContainer: {},
       title: {},
+    },
+    userItem: {
+      container: {},
+      content: {},
+      name: {},
+      subtitle: {},
+      wrapper: {},
     },
     userSkeleton: {
       avatar: {},

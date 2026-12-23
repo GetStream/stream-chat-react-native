@@ -215,6 +215,7 @@ export type TranslationCatalog = {
   'common.sendMessageFailed.error': 'Send message request failed';
   'common.tryAgain.label': 'Try again';
   'common.unknownUser.label': 'Unknown User';
+  'common.unnamedChannel.text': 'Unnamed channel';
   'common.waitingForNetwork.text': 'Waiting for network...';
   'common.you.label': 'You';
   'duration.messageReminder': '{{ milliseconds | durationFormatter(withSuffix: true) }}';
@@ -525,15 +526,20 @@ export type TranslationCatalog = {
   'search.loadMoreFailed.text': 'Error loading more';
   'search.noResults.text': 'Check the spelling or try a different name.';
   'search.noResults.title': 'No results for "{{ searchQuery }}"';
+  'search.openResultFailed.text': "Couldn't open";
+  'search.openingResult.text': 'Opening…';
   'search.presearch.startTyping.text': 'Start typing to search';
   'search.results.allLoaded.announcement': 'All results loaded';
   'search.results.count.announcement_one': '{{ section }}, {{ count }} result';
   'search.results.count.announcement_other': '{{ section }}, {{ count }} results';
   'search.results.countOrMore.announcement': '{{ section }}, {{ count }} or more results';
   'search.results.none.announcement': 'No search results found';
+  'search.sections.directMessageRow.accessibilityLabel': '{{ sender }}: {{ text }}, {{ time }}';
+  'search.sections.messageRow.accessibilityLabel': '{{ sender }} in {{ channel }}: {{ text }}, {{ time }}';
   'search.sections.name.channels': 'channels';
   'search.sections.name.messages': 'messages';
   'search.sections.name.users': 'people';
+  'search.sections.systemMessageRow.accessibilityLabel': '{{ channel }}: {{ text }}, {{ time }}';
   'search.sections.title.channels': 'Channels';
   'search.sections.title.messages': 'Messages';
   'search.sections.title.users': 'People';
@@ -551,6 +557,7 @@ export type TranslationCatalog = {
   'timestamp.ScheduledMessageDate': '{{ timestamp | timestampFormatter(format: ddd, MMM D) }}';
   'timestamp.ScheduledMessageTime': '{{ timestamp | timestampFormatter(format: HH:mm) }}';
   'timestamp.ScheduledMessageWeekday': '{{ timestamp | timestampFormatter(format: dddd) }}';
+  'timestamp.SearchResultTimestamp': '{{ timestamp | timestampFormatter(calendar: true; calendarFormats: {"lastDay":"[Yesterday]", "lastWeek":"ddd", "sameDay":"LT", "sameElse":"D MMM"}) }}';
   'timestamp.StickyHeader': '{{ timestamp | timestampFormatter(calendar: true) }}';
   'timestamp.ThreadListItem': '{{ timestamp | timestampFormatter(calendar: true; calendarFormats: {"lastDay":"[Yesterday]", "lastWeek":"dddd", "nextDay":"[Tomorrow]", "nextWeek":"dddd [at] LT", "sameDay":"LT", "sameElse":"L"}) }}';
   'timestamp.UserActivityStatus': 'Last seen {{ timestamp | fromNowFormatter }}';
@@ -660,6 +667,7 @@ export type BundledTranslationKey =
   | 'timestamp.ScheduledMessageDate'
   | 'timestamp.ScheduledMessageTime'
   | 'timestamp.ScheduledMessageWeekday'
+  | 'timestamp.SearchResultTimestamp'
   | 'timestamp.StickyHeader'
   | 'timestamp.ThreadListItem'
   | 'timestamp.UserActivityStatus'

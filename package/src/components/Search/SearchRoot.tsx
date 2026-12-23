@@ -2,7 +2,9 @@ import React, { PropsWithChildren, useEffect, useMemo } from 'react';
 import { BackHandler } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import type { Channel, SearchControllerState } from 'stream-chat';
+import type { Channel, SearchControllerState, Thread, UserResponse } from 'stream-chat';
+
+import type { SearchedMessage } from './types';
 
 import { useChatContext } from '../../contexts/chatContext/ChatContext';
 import { SearchProvider } from '../../contexts/searchContext/SearchContext';
@@ -13,6 +15,11 @@ const SEARCH_NOTIFICATION_TAG = getNotificationTargetTag('search');
 
 const isActiveSelector = ({ isActive }: SearchControllerState) => ({ isActive });
 
+export type SearchResultSelectOptions = {
+  /** The selected message, when a message result was selected. The list jumps to it by itself. */
+  message?: SearchedMessage;
+};
+
 export type SearchRootProps = PropsWithChildren<{
   /**
    * Whether the Android back button closes search. Pass whether the screen is focused, so search
@@ -20,7 +27,20 @@ export type SearchRootProps = PropsWithChildren<{
    */
   handleHardwareBackPress?: boolean;
   /** Called when a result opens a channel. Navigate to the channel here. */
-  onChannelSelect?: (channel: Channel) => void;
+  onChannelSelect?: (channel: Channel, options?: SearchResultSelectOptions) => void;
+  /**
+   * Called when a user without a direct chat is selected. Start the chat here, for example on a
+   * screen that creates it with the first message. Search never creates one. Set it when users are
+   * searched.
+   */
+  onStartChat?: (user: UserResponse) => void;
+  /** Called when a message result opens a thread. Navigate to the thread here. */
+  onThreadSelect?: (thread: Thread, options?: SearchResultSelectOptions) => void;
+  /**
+   * Called when a user is selected, instead of the default: the direct chat with the user is looked
+   * up and opened with `onChannelSelect`, or `onStartChat` is called when there is none.
+   */
+  onUserSelect?: (user: UserResponse) => void;
 }>;
 
 /**
@@ -31,6 +51,9 @@ export const SearchRoot = ({
   children,
   handleHardwareBackPress = false,
   onChannelSelect,
+  onStartChat,
+  onThreadSelect,
+  onUserSelect,
 }: SearchRootProps) => {
   const { client, searchController } = useChatContext();
   const { isActive } = useStateStore(searchController.state, isActiveSelector);
@@ -51,14 +74,38 @@ export const SearchRoot = ({
     return () => subscription.remove();
   }, [handleHardwareBackPress, isActive, searchController]);
 
-  const handleChannelSelect = useStableCallback((channel: Channel) => onChannelSelect?.(channel));
+  const handleChannelSelect = useStableCallback(
+    (channel: Channel, options?: SearchResultSelectOptions) => onChannelSelect?.(channel, options),
+  );
+  const handleThreadSelect = useStableCallback(
+    (thread: Thread, options?: SearchResultSelectOptions) => onThreadSelect?.(thread, options),
+  );
+  const handleStartChat = useStableCallback((user: UserResponse) => {
+    if (!onStartChat) {
+      console.warn('Search found no direct chat with the user. Set onStartChat to start one.');
+      return;
+    }
+    onStartChat(user);
+  });
+  const handleUserSelect = useStableCallback((user: UserResponse) => onUserSelect?.(user));
+  const hasUserSelect = !!onUserSelect;
 
   const searchContext = useMemo(
     () => ({
       onChannelSelect: handleChannelSelect,
+      onStartChat: handleStartChat,
+      onThreadSelect: handleThreadSelect,
+      onUserSelect: hasUserSelect ? handleUserSelect : undefined,
       searchController,
     }),
-    [handleChannelSelect, searchController],
+    [
+      handleChannelSelect,
+      handleStartChat,
+      handleThreadSelect,
+      handleUserSelect,
+      hasUserSelect,
+      searchController,
+    ],
   );
 
   return <SearchProvider value={searchContext}>{children}</SearchProvider>;

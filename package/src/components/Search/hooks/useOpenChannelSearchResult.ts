@@ -1,28 +1,13 @@
 import { Keyboard } from 'react-native';
 
-import type { Channel, ChannelStateData, StreamChat } from 'stream-chat';
+import type { Channel } from 'stream-chat';
+
+import { cancelSearchResultOpen } from './useSearchResultOpenFeedback';
 
 import { useChatContext } from '../../../contexts/chatContext/ChatContext';
 import { useSearchContext } from '../../../contexts/searchContext/SearchContext';
 import { useStableCallback } from '../../../hooks/useStableCallback';
-
-const initializedSelector = ({ initialized }: ChannelStateData) => ({ initialized });
-
-/** The lists match a channel by its data, so one that is not loaded yet is added once it is. */
-const addToChannelLists = (client: StreamChat, channel: Channel) => {
-  if (channel.initialized) {
-    client.channelManager.ingestChannel(channel);
-    return;
-  }
-  const unsubscribe = channel.state.subscribeWithSelector(
-    initializedSelector,
-    ({ initialized }) => {
-      if (!initialized) return;
-      unsubscribe();
-      client.channelManager.ingestChannel(channel);
-    },
-  );
-};
+import { addToChannelLists } from '../utils/addToChannelLists';
 
 /**
  * Returns a function that opens a channel search result. The screen changes right away: `Channel`
@@ -36,6 +21,7 @@ export const useOpenChannelSearchResult = () => {
 
   return useStableCallback((channel: Channel) => {
     Keyboard.dismiss();
+    cancelSearchResultOpen(client);
     onChannelSelect(channel);
     addToChannelLists(client, channel);
   });

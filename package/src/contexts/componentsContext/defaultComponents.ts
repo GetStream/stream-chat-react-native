@@ -195,7 +195,12 @@ import {
   ScheduleTimeSheetContent,
 } from '../../components/ScheduledMessages/ScheduleTimeSheet';
 import { SearchBar } from '../../components/Search/SearchBar';
-import { ChannelSearchResultItem } from '../../components/Search/SearchResults/SearchResultItem';
+import { SearchResultChannelAvatar } from '../../components/Search/SearchResultChannelAvatar';
+import {
+  ChannelSearchResultItem,
+  MessageSearchResultItem,
+  UserSearchResultItem,
+} from '../../components/Search/SearchResults/SearchResultItem';
 import { SearchResults } from '../../components/Search/SearchResults/SearchResults';
 import { SearchResultsHeader } from '../../components/Search/SearchResults/SearchResultsHeader';
 import { SearchResultsPresearch } from '../../components/Search/SearchResults/SearchResultsPresearch';
@@ -205,6 +210,8 @@ import { SearchSourceResults } from '../../components/Search/SearchResults/Searc
 import { SearchSourceResultsEmpty } from '../../components/Search/SearchResults/SearchSourceResultsEmpty';
 import { SearchSourceResultsLoadingIndicator } from '../../components/Search/SearchResults/SearchSourceResultsLoadingIndicator';
 import { SearchRetryButton } from '../../components/Search/SearchRetryButton';
+import { SearchSectionMessageItem } from '../../components/Search/SearchSections/items/SearchSectionMessageItem';
+import { SearchSectionUserItem } from '../../components/Search/SearchSections/items/SearchSectionUserItem';
 import { SearchSectionSkeleton } from '../../components/Search/SearchSections/SearchSectionSkeleton';
 import { SearchStatusMessage } from '../../components/Search/SearchStatusMessage';
 import {
@@ -598,18 +605,23 @@ const components = {
   PinnedMessageList,
 
   ChannelSearchResultItem,
+  MessageSearchResultItem,
   SearchBar,
+  SearchResultChannelAvatar,
   SearchResults,
   SearchResultsHeader,
   SearchResultsPresearch,
   SearchRetryButton,
+  SearchSectionMessageItem,
   SearchSectionSkeleton,
+  SearchSectionUserItem,
   SearchSourceResultList,
   SearchSourceResultListFooter,
   SearchSourceResults,
   SearchSourceResultsEmpty,
   SearchSourceResultsLoadingIndicator,
   SearchStatusMessage,
+  UserSearchResultItem,
 
   ThreadListComponent,
   ThreadListEmptyPlaceholder: DefaultThreadListEmptyPlaceholder,

@@ -24,9 +24,12 @@ export const SearchSourceResultList = ({
   searchResultItems,
 }: SearchSourceResultListProps) => {
   const { searchSource } = useSearchSourceResultsContext();
-  const { ChannelSearchResultItem } = useComponentsContext();
+  const { ChannelSearchResultItem, MessageSearchResultItem, UserSearchResultItem } =
+    useComponentsContext();
   const itemComponents: SearchResultItemComponents = {
     channels: ChannelSearchResultItem,
+    messages: MessageSearchResultItem,
+    users: UserSearchResultItem,
     ...searchResultItems,
   };
   const itemComponent = itemComponents[searchSource.type];

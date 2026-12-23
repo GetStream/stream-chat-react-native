@@ -9,7 +9,13 @@ import {
   waitFor,
   within,
 } from '@testing-library/react-native';
-import { StreamAPIError } from 'stream-chat';
+import {
+  ChannelSearchSource,
+  MessageSearchSource,
+  SearchController,
+  StreamAPIError,
+  UserSearchSource,
+} from 'stream-chat';
 import type { Channel, StreamChat } from 'stream-chat';
 
 import { OverlayProvider } from '../../../contexts';
@@ -22,6 +28,7 @@ import {
 import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
 import {
   buildSearch,
+  buildUser,
   createSearchClient,
   renderSearch,
   settle,
@@ -281,6 +288,30 @@ describe('ChatSearch', () => {
     await typeQuery('team');
     expect(screen.getByText("Couldn't load results")).toBeTruthy();
     expect(screen.queryByText('Try again')).toBeNull();
+  });
+
+  it('switches between sources with the filter buttons', async () => {
+    const queryUsers = jest
+      .spyOn(client, 'queryUsers')
+      .mockResolvedValue({ users: [buildUser('sam', 'Sam')] } as never);
+    const searchController = new SearchController({
+      client,
+      sources: [
+        new ChannelSearchSource(client),
+        new UserSearchSource(client),
+        new MessageSearchSource(client),
+      ],
+    });
+    renderSearch({ client, searchController });
+    await settle();
+    await typeQuery('sam');
+    expect(queryUsers).not.toHaveBeenCalled();
+
+    fireEvent.press(screen.getByText('People'));
+    await settle();
+    expect(queryUsers).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('Sam')).toBeTruthy();
+    expect(screen.queryByTestId('channel-preview-button')).toBeNull();
   });
 
   it('takes the props of the field from a SearchBar override', async () => {
