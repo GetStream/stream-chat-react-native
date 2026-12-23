@@ -14,6 +14,8 @@ import {
   OutputFormatAndroidType,
 } from 'stream-chat-react-native-core';
 
+import StreamChatReactNative from '../native';
+
 let AudioRecorderPackage;
 let AudioRecorderPackageAudioRecorderPlayer;
 let AudioRecorderPackageNitroSound;
@@ -161,7 +163,11 @@ class _Audio {
         ios: 'sound.aac',
       });
       const recording = await audioRecorderPlayer.startRecorder(
-        AudioRecorderPackageAudioRecorderPlayer ? path : undefined,
+        AudioRecorderPackageAudioRecorderPlayer
+          ? path
+          : Platform.OS === 'ios'
+            ? `${RNBlobUtil.fs.dirs.CacheDir}/sound_${Date.now()}.aac`
+            : undefined,
         this.audioRecordingConfiguration.options.audioSet,
         this.audioRecordingConfiguration.options.isMeteringEnabled,
       );
@@ -181,6 +187,17 @@ class _Audio {
       audioRecorderPlayer._hasPausedRecord = false;
       return { accessGranted: false, recording: null };
     }
+  };
+  pauseRecording = async () => {
+    await audioRecorderPlayer.pauseRecorder();
+  };
+  resumeRecording = async () => {
+    if (Platform.OS === 'ios') {
+      await StreamChatReactNative.activateRecordingAudioSession(
+        this.audioRecordingConfiguration.options?.audioSet?.AVModeIOS ?? '',
+      );
+    }
+    await audioRecorderPlayer.resumeRecorder();
   };
   stopPlayer = async () => {
     try {

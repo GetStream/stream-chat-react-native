@@ -385,6 +385,7 @@ export const ChannelScreen: React.FC<ChannelScreenProps> = ({ navigation, route 
     >
       <Channel
         audioRecordingEnabled={true}
+        audioRecordingPauseEnabled={true}
         channel={channel}
         setInputRef={setInputRef}
         messageInputFloating={messageInputFloating}

@@ -1,5 +1,6 @@
 import type { DraftResponse } from 'stream-chat';
 
+import { withStoredQuotedMessageCollections } from './queries/selectCollectionsForRefs';
 import { selectDraftMessageFromDraftForChannels } from './queries/selectDraftMessageFromDraftForChannels';
 import { selectMessageForId } from './queries/selectMessageById';
 
@@ -40,13 +41,15 @@ export const getDraftForChannels = async ({
       }),
     )) as unknown as TableRow<'poll'>[];
 
-    cidVsDrafts[row.cid] = mapStorableToDraft({
-      channelRow: channelRows[0] as unknown as TableRow<'channels'>,
-      userId,
-      draftRow: row,
-      pollRow: polls[0],
-      quotedMessageRow,
-    });
+    cidVsDrafts[row.cid] = await withStoredQuotedMessageCollections(
+      mapStorableToDraft({
+        channelRow: channelRows[0] as unknown as TableRow<'channels'>,
+        userId,
+        draftRow: row,
+        pollRow: polls[0],
+        quotedMessageRow,
+      }),
+    );
   }
   return cidVsDrafts;
 };

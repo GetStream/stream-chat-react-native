@@ -7517,7 +7517,7 @@ __metadata:
     react-native-teleport: "npm:^1.2.5"
     react-native-web: "npm:~0.21.4"
     react-native-worklets: "npm:0.13.0"
-    stream-chat: "npm:^10.7.0"
+    stream-chat: "npm:^10.8.1"
     stream-chat-expo: "workspace:^"
     stream-chat-react-native-core: "workspace:^"
     typescript: "npm:^6.0.3"
@@ -9889,7 +9889,7 @@ __metadata:
     react-native-teleport: "npm:^1.2.2"
     react-native-video: "npm:^6.19.3"
     react-native-worklets: "npm:^0.14.1"
-    stream-chat: "npm:^10.7.0"
+    stream-chat: "npm:^10.8.1"
     stream-chat-react-native: "workspace:^"
     typescript: "npm:^6.0.3"
   languageName: unknown
@@ -18483,7 +18483,7 @@ __metadata:
     react-native-teleport: "npm:^1.2.5"
     react-native-video: "npm:^6.19.3"
     react-native-worklets: "npm:^0.14.1"
-    stream-chat: "npm:^10.7.0"
+    stream-chat: "npm:^10.8.1"
     stream-chat-react-native: "workspace:^"
     stream-chat-react-native-core: "workspace:^"
     typescript: "npm:^6.0.3"
@@ -19248,7 +19248,7 @@ __metadata:
     react-test-renderer: "npm:19.3.0"
     rimraf: "npm:^6.0.1"
     simple-markdown: "npm:^0.7.3"
-    stream-chat: "npm:^10.7.0"
+    stream-chat: "npm:^10.8.1"
     typescript: "npm:^6.0.3"
     use-sync-external-store: "npm:^1.7.0"
     uuid: "npm:^11.1.0"
@@ -19321,20 +19321,18 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"stream-chat@npm:^10.7.0":
-  version: 10.7.0
-  resolution: "stream-chat@npm:10.7.0"
+"stream-chat@npm:^10.8.1":
+  version: 10.8.1
+  resolution: "stream-chat@npm:10.8.1"
   dependencies:
     "@stream-io/logger": "npm:^2.1.0"
     "@stream-io/state-store": "npm:^1.4.1"
     axios: "npm:^1.19.0"
     linkifyjs: "npm:^4.3.3"
   dependenciesMeta:
-    esbuild:
-      built: true
     husky:
       built: true
-  checksum: 10c0/5e45a460082f4ef3d9867e217c5b7940b2a0d3b0144c4d328451ee0927291f907f5ca4ce1f9ba029de3272e49da846d1ff8e3a9045279c3eab7b0e761a25d912
+  checksum: 10c0/6d1f87b1d6f52945f007f55dcd3b08f14762b39d360a5289403db61ddce83c2e98f45f0754004c2fad8f4ea690a5d55b774e65d93d1acb46f6831a0408205718
   languageName: node
   linkType: hard
 

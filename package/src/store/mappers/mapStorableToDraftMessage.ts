@@ -7,6 +7,7 @@ export const mapStorableToDraftMessage = (
 ): DraftMessage => {
   const {
     id,
+    collectionRefs,
     custom,
     text,
     attachments,
@@ -25,6 +26,7 @@ export const mapStorableToDraftMessage = (
 
   return {
     attachments: attachments ? JSON.parse(attachments) : undefined,
+    collection_refs: collectionRefs ? JSON.parse(collectionRefs) : undefined,
     custom: custom ? JSON.parse(custom) : undefined,
     id,
     mentioned_channel: mentionedChannel,

@@ -26,6 +26,7 @@ export const mapScheduledMessageToStorable = ({
 } => {
   const {
     attachments,
+    collection_refs,
     custom,
     mentioned_channel,
     mentioned_group_ids,
@@ -45,6 +46,7 @@ export const mapScheduledMessageToStorable = ({
   return {
     content: {
       attachments: attachments ? JSON.stringify(attachments) : undefined,
+      collectionRefs: collection_refs?.length ? JSON.stringify(collection_refs) : null,
       custom: custom ? JSON.stringify(custom) : undefined,
       extraData: Object.keys(extraData).length ? JSON.stringify(extraData) : undefined,
       id,

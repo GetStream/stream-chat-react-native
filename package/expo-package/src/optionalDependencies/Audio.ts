@@ -120,6 +120,13 @@ class _AudioExpoAV {
       console.log('Error stopping recoding', error);
     }
   };
+  pauseRecording = async () => {
+    await this.recording?.pauseAsync();
+  };
+  resumeRecording = async () => {
+    await AudioComponent.setAudioModeAsync(this.audioRecordingConfiguration.mode);
+    await this.recording?.startAsync();
+  };
 }
 
 class _AudioExpoAudio {
@@ -198,6 +205,16 @@ class _AudioExpoAudio {
       console.log('Error stopping recoding', error);
     }
   };
+  pauseRecording = async () => {
+    await this.recording?.pauseAsync();
+  };
+  resumeRecording = async () => {
+    await ExpoAudioComponent.setAudioModeAsync(
+      expoAvToExpoAudioModeAdapter(this.audioRecordingConfiguration.mode),
+    );
+    await ExpoAudioComponent.setIsAudioActiveAsync(true);
+    await this.recording?.resumeAsync();
+  };
 }
 
 class ExpoAudioRecordingAdapter {
@@ -205,6 +222,8 @@ class ExpoAudioRecordingAdapter {
   private recordingStateInterval;
   private uri;
   private options;
+  private progressUpdateInterval = 500;
+  private onRecordingStatusUpdate?: (status: RecordingStatus) => void;
 
   constructor(options: RecordingOptions) {
     // Currently, expo-audio has a bug where isMeteringEnabled is not respected
@@ -225,13 +244,31 @@ class ExpoAudioRecordingAdapter {
     progressUpdateInterval: number = 500,
     onRecordingStatusUpdate: (status: RecordingStatus) => void,
   ) => {
-    this.recordingStateInterval = setInterval(() => {
-      const status = this.recording.getStatus();
-      onRecordingStatusUpdate(status);
-    }, progressUpdateInterval);
+    this.progressUpdateInterval = progressUpdateInterval;
+    this.onRecordingStatusUpdate = onRecordingStatusUpdate;
+    this.startStatusUpdates();
     this.uri = null;
     await this.recording.prepareToRecordAsync();
     this.recording.record();
+  };
+
+  pauseAsync = async () => {
+    clearInterval(this.recordingStateInterval);
+    this.recording.pause();
+    this.uri = this.recording.uri;
+  };
+
+  resumeAsync = async () => {
+    this.recording.record();
+    this.startStatusUpdates();
+  };
+
+  private startStatusUpdates = () => {
+    clearInterval(this.recordingStateInterval);
+    this.recordingStateInterval = setInterval(() => {
+      const status = this.recording.getStatus();
+      this.onRecordingStatusUpdate?.(status);
+    }, this.progressUpdateInterval);
   };
 
   stopAndUnloadAsync = async () => {

@@ -409,7 +409,7 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
                   ]}
                 >
                   <View style={[styles.inputBoxContainer, inputBoxContainer]}>
-                    {recordingStatus === 'stopped' ? (
+                    {recordingStatus === 'stopped' || recordingStatus === 'paused' ? (
                       <AudioRecordingPreview />
                     ) : micLocked ? (
                       <AudioRecordingInProgress />

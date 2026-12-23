@@ -11,12 +11,13 @@ import { generateRandomId } from '../../../utils/utils';
 import { resampleWaveformData } from '../utils/audioSampling';
 
 /**
- * Controls voice recording: start, stop, delete, and upload or send of the recorded audio.
+ * Controls voice recording: start, pause, resume, stop, delete, and upload or send of the recorded
+ * audio.
  *
  * @param params.audioRecorderManager Manager that owns the recording state.
  * @param params.sendMessage Sends the message when a recording is sent on completion.
- * @returns `deleteVoiceRecording`, `startVoiceRecording`, `stopVoiceRecording` and
- * `uploadVoiceRecording`.
+ * @returns `deleteVoiceRecording`, `pauseVoiceRecording`, `resumeVoiceRecording`,
+ * `startVoiceRecording`, `stopVoiceRecording` and `uploadVoiceRecording`.
  */
 export const useAudioRecorder = ({
   audioRecorderManager,
@@ -43,6 +44,14 @@ export const useAudioRecorder = ({
   // Resolves to whether microphone access is granted, as the underlying library reports on iOS.
   const startVoiceRecording = useCallback(async () => {
     return await audioRecorderManager.startRecording();
+  }, [audioRecorderManager]);
+
+  const pauseVoiceRecording = useCallback(async () => {
+    await audioRecorderManager.pauseRecording();
+  }, [audioRecorderManager]);
+
+  const resumeVoiceRecording = useCallback(async () => {
+    await audioRecorderManager.resumeRecording();
   }, [audioRecorderManager]);
 
   const deleteVoiceRecording = useCallback(async () => {
@@ -109,6 +118,8 @@ export const useAudioRecorder = ({
 
   return {
     deleteVoiceRecording,
+    pauseVoiceRecording,
+    resumeVoiceRecording,
     startVoiceRecording,
     stopVoiceRecording,
     uploadVoiceRecording,

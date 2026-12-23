@@ -10,6 +10,9 @@ export const mapMessageToStorable = (
   const {
     attachments,
     cid,
+    collection_refs,
+
+    collections,
     created_at,
     deleted_at,
     deleted_for_me,
@@ -24,7 +27,7 @@ export const mapMessageToStorable = (
 
     poll,
     poll_id,
-
+    quoted_message,
     reminder,
     reaction_groups,
     shared_location,
@@ -35,13 +38,19 @@ export const mapMessageToStorable = (
     ...extraData
   } = message;
 
+  // Resolved collections live in the `collections` table, so a message keeps only its references.
+  const storableQuotedMessage = quoted_message
+    ? { ...quoted_message, collections: undefined }
+    : quoted_message;
+
   return {
     attachments: JSON.stringify(attachments),
     cid: cid || '',
+    collectionRefs: collection_refs?.length ? JSON.stringify(collection_refs) : null,
     createdAt: mapTimestampToStorable(created_at),
     deletedAt: mapTimestampToStorable(deleted_at),
     deletedForMe: deleted_for_me,
-    extraData: JSON.stringify(extraData),
+    extraData: JSON.stringify({ ...extraData, quoted_message: storableQuotedMessage }),
     id,
     markGroups: JSON.stringify(mark_groups),
     messageTextUpdatedAt: mapTimestampToStorable(message_text_updated_at),

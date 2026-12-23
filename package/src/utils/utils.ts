@@ -150,6 +150,23 @@ export const hasOnlyEmojis = (text: string) => {
 };
 
 /**
+ * Stringifies the referenced collections of a message by ref, `status` and `updated_at`, the
+ * fields that change when a collection changes while the message does not.
+ *
+ * @param message The message whose collections to stringify.
+ * @returns The stringified collections, empty when the message references none.
+ */
+const stringifyCollections = ({
+  collection_refs,
+  collections,
+}: Pick<MessageResponse, 'collection_refs' | 'collections'>) =>
+  collection_refs?.length
+    ? `${!!collections}${collection_refs
+        .map((ref) => `${ref}${collections?.[ref]?.status}${collections?.[ref]?.updated_at}`)
+        .join()}`
+    : '';
+
+/**
  * Stringifies the fields of a message that affect how it renders, to compare messages cheaply.
  *
  * @param params.message The message to stringify.
@@ -176,7 +193,7 @@ export const stringifyMessage = ({
   } = message;
   // `status` only exists on `LocalMessage`, not on a bare `MessageResponse`.
   const status = 'status' in message ? message.status : undefined;
-  const baseFieldsString = `${type}${deleted_at}${text}${reply_count}${status}${updated_at}${JSON.stringify(i18n)}${attachments?.length}${getPlayedCount(message)}`;
+  const baseFieldsString = `${type}${deleted_at}${text}${reply_count}${status}${updated_at}${JSON.stringify(i18n)}${attachments?.length}${getPlayedCount(message)}${stringifyCollections(message)}`;
   if (!includeReactions) {
     return baseFieldsString;
   }
@@ -256,10 +273,49 @@ export function escapeRegExp(text: string) {
   return text.replace(/[-[\]{}()*+?.,/\\^$|#]/g, '\\$&');
 }
 
+type MessageWithCollections = Pick<MessageResponse, 'collection_refs' | 'collections'>;
+
+/**
+ * Whether two messages reference and resolve the same collections, for use in `React.memo`
+ * comparators. A collection can change while the message does not, so its `updated_at` stays
+ * the same and only the resolved entries tell the copies apart. Every read builds new entry
+ * objects, so entries are compared by `status` and `updated_at`, not by reference.
+ *
+ * @param prevMessage The previous message.
+ * @param nextMessage The next message.
+ * @returns Whether the collections are equal.
+ */
+export const checkCollectionsEquality = (
+  prevMessage?: MessageWithCollections | null,
+  nextMessage?: MessageWithCollections | null,
+): boolean => {
+  const prevRefs = prevMessage?.collection_refs;
+  const nextRefs = nextMessage?.collection_refs;
+  if (!prevRefs?.length || !nextRefs?.length) {
+    return !prevRefs?.length && !nextRefs?.length;
+  }
+  if (prevRefs.length !== nextRefs.length) {
+    return false;
+  }
+  if (!prevMessage?.collections !== !nextMessage?.collections) {
+    return false;
+  }
+  return prevRefs.every((ref, index) => {
+    if (ref !== nextRefs[index]) {
+      return false;
+    }
+    const prevEntry = prevMessage?.collections?.[ref];
+    const nextEntry = nextMessage?.collections?.[ref];
+    return (
+      prevEntry?.status === nextEntry?.status && prevEntry?.updated_at === nextEntry?.updated_at
+    );
+  });
+};
+
 /**
  * Whether two messages are equal for rendering purposes, for use in `React.memo` comparators.
- * Compares `status`, `type`, `text`, `pinned`, `i18n` (by reference), `reply_count`, `updated_at`
- * and `deleted_at`. Two missing messages are equal.
+ * Compares `status`, `type`, `text`, `pinned`, `i18n` (by reference), `reply_count`, `updated_at`,
+ * `deleted_at` and the referenced collections. Two missing messages are equal.
  *
  * @param prevMessage The previous message.
  * @param nextMessage The next message.
@@ -288,15 +344,16 @@ export const checkMessageEquality = (
     prevMessage?.i18n === nextMessage?.i18n &&
     prevMessage?.reply_count === nextMessage?.reply_count &&
     prevMessage?.updated_at === nextMessage?.updated_at &&
-    prevMessage?.deleted_at === nextMessage?.deleted_at;
+    prevMessage?.deleted_at === nextMessage?.deleted_at &&
+    checkCollectionsEquality(prevMessage, nextMessage);
 
   return messageEqual;
 };
 
 /**
  * Whether two quoted messages are equal for rendering purposes, for use in `React.memo`
- * comparators. Compares `type`, `text`, `updated_at` and `deleted_at`. Two missing messages are
- * equal.
+ * comparators. Compares `type`, `text`, `updated_at`, `deleted_at` and the referenced collections.
+ * Two missing messages are equal.
  *
  * @param prevQuotedMessage The previous quoted message.
  * @param nextQuotedMessage The next quoted message.
@@ -318,7 +375,8 @@ export const checkQuotedMessageEquality = (
     prevQuotedMessage?.type === nextQuotedMessage?.type &&
     prevQuotedMessage?.text === nextQuotedMessage?.text &&
     prevQuotedMessage?.updated_at === nextQuotedMessage?.updated_at &&
-    prevQuotedMessage?.deleted_at === nextQuotedMessage?.deleted_at;
+    prevQuotedMessage?.deleted_at === nextQuotedMessage?.deleted_at &&
+    checkCollectionsEquality(prevQuotedMessage, nextQuotedMessage);
 
   return quotedMessageEqual;
 };

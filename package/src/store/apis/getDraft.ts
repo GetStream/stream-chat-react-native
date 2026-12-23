@@ -1,3 +1,4 @@
+import { withStoredQuotedMessageCollections } from './queries/selectCollectionsForRefs';
 import { selectDraftMessageFromDraft } from './queries/selectDraftMessageFromDraft';
 import { selectMessageForId } from './queries/selectMessageById';
 
@@ -43,13 +44,15 @@ export const getDraft = async ({
       }),
     )) as unknown as TableRow<'poll'>[];
 
-    return mapStorableToDraft({
-      channelRow: channelRows[0] as unknown as TableRow<'channels'>,
-      userId,
-      draftRow: draftRowWithMessage,
-      pollRow: polls[0],
-      quotedMessageRow: quotedMessageRows,
-    });
+    return await withStoredQuotedMessageCollections(
+      mapStorableToDraft({
+        channelRow: channelRows[0] as unknown as TableRow<'channels'>,
+        userId,
+        draftRow: draftRowWithMessage,
+        pollRow: polls[0],
+        quotedMessageRow: quotedMessageRows,
+      }),
+    );
   } catch (error) {
     console.error('Error in getDraft:', error);
     throw error;

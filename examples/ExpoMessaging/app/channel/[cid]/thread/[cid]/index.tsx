@@ -18,6 +18,7 @@ export default function ThreadScreen() {
   return (
     <Thread
       audioRecordingEnabled={true}
+      audioRecordingPauseEnabled={true}
       keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : undefined}
       onThreadDismount={() => {
         setThread(undefined);

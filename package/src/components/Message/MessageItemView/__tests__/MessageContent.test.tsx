@@ -188,6 +188,39 @@ describe('MessageContent', () => {
     });
   });
 
+  it.each([
+    ['renders', ['movies:dune'], true],
+    ['does not render', undefined, false],
+  ])(
+    '%s a message with no text and no attachments by its collection references',
+    async (_, collectionRefs, rendered) => {
+      const message = generateMessage({
+        attachments: [],
+        collection_refs: collectionRefs,
+        text: '',
+        user: generateUser(),
+      });
+
+      render(
+        <Chat client={chatClient}>
+          <WithComponents
+            overrides={{
+              MessageContentBottomView: () => <View testID='message-content-bottom-view' />,
+            }}
+          >
+            <Channel channel={channel}>
+              <Message groupStyles={['bottom']} message={message} />
+            </Channel>
+          </WithComponents>
+        </Chat>,
+      );
+
+      await waitFor(() => {
+        expect(!!screen.queryByTestId('message-content-bottom-view')).toBe(rendered);
+      });
+    },
+  );
+
   it('renders MessageContentLeadingView and MessageContentTrailingView when provided', async () => {
     const user = generateUser();
     const message = generateMessage({ user });

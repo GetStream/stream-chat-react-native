@@ -132,6 +132,7 @@ export type ChannelConfigProps = Partial<
       | 'attachmentPickerBottomSheetHeight'
       | 'attachmentSelectionBarHeight'
       | 'audioRecordingEnabled'
+      | 'audioRecordingPauseEnabled'
       | 'compressImageQuality'
       | 'createPollOptionGap'
       | 'focusInputOnPickerClose'
@@ -262,6 +263,7 @@ export const ChannelShell = (props: PropsWithChildren<ChannelShellProps>) => {
     attachmentPickerBottomSheetHeight = disableAttachmentPicker ? 72 : 333,
     attachmentSelectionBarHeight = 72,
     audioRecordingEnabled = false,
+    audioRecordingPauseEnabled = false,
     numberOfAttachmentImagesToLoadPerCall = 25,
     numberOfAttachmentPickerImageColumns = 3,
     giphyVersion = 'fixed_height',
@@ -440,6 +442,7 @@ export const ChannelShell = (props: PropsWithChildren<ChannelShellProps>) => {
     attachmentPickerBottomSheetHeight,
     attachmentSelectionBarHeight,
     audioRecordingEnabled,
+    audioRecordingPauseEnabled,
     channelId,
     compressImageQuality,
     createPollOptionGap,

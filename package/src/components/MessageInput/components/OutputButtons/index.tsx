@@ -3,7 +3,7 @@ import React, { useCallback } from 'react';
 import Animated from 'react-native-reanimated';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import type { TextComposerState } from 'stream-chat';
+import type { MessageComposerState, TextComposerState } from 'stream-chat';
 
 import { EditButton } from './EditButton';
 
@@ -48,6 +48,10 @@ const textComposerStateSelector = (state: TextComposerState) => ({
   textIsEmpty: !state.text,
 });
 
+const messageComposerStateSelector = (state: MessageComposerState) => ({
+  hasCollectionRefs: !!state.collectionRefs.length,
+});
+
 export const OutputButtonsWithContext = (props: OutputButtonsWithContextProps) => {
   const { audioRecordingEnabled, channel, cooldownIsActive, isOnline, hasAttachments } = props;
   const { CooldownTimer, SendButton, StartAudioRecordingButton, StopMessageStreamingButton } =
@@ -68,6 +72,7 @@ export const OutputButtonsWithContext = (props: OutputButtonsWithContextProps) =
   const editing = !!messageComposer.editedMessage || !!editedScheduledMessage;
   const { textComposer } = messageComposer;
   const { command, textIsEmpty } = useStateStore(textComposer.state, textComposerStateSelector);
+  const { hasCollectionRefs } = useStateStore(messageComposer.state, messageComposerStateSelector);
   const hasSendableData = useMessageComposerHasSendableData();
 
   const { aiState } = useAIState(channel);
@@ -104,7 +109,7 @@ export const OutputButtonsWithContext = (props: OutputButtonsWithContextProps) =
         <CooldownTimer />
       </Animated.View>
     );
-  } else if (audioRecordingEnabled && textIsEmpty && !hasAttachments) {
+  } else if (audioRecordingEnabled && textIsEmpty && !hasAttachments && !hasCollectionRefs) {
     return (
       <Animated.View
         entering={transitions.zoomIn200}
