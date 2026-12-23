@@ -1,0 +1,415 @@
+import { AccessibilityInfo, Text } from 'react-native';
+
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react-native';
+import type { Channel, StreamChat } from 'stream-chat';
+
+import { useSearchContext } from '../../../contexts';
+import {
+  buildChannel,
+  buildMessage,
+  buildSearch,
+  buildSearchAllResponse,
+  buildUser,
+  createSearchClient,
+  createUnifiedSearchController,
+  OWN_USER_ID,
+  renderSearch,
+  renderSections,
+  settle,
+  typeQuery,
+} from '../../../mock-builders/search';
+import { Chat } from '../../Chat/Chat';
+import { SearchSections } from '../SearchSections/SearchSections';
+
+const networkError = () => Object.assign(new Error('Network Error'), { isAxiosError: true });
+
+const people = ['ana', 'bob', 'cat'].map((id) => buildUser(id, `Test ${id}`));
+const foundChannels = ['one', 'two', 'three'].map((id) =>
+  buildChannel(id, { name: `Channel ${id}` }),
+);
+const messages = [1, 2, 3].map((n) => buildMessage(`m${n}`, `a test number ${n}`));
+
+const everything = () =>
+  buildSearchAllResponse(
+    { channels: foundChannels, messages, users: people },
+    { messages: { next: 'cursor-1', results: messages.map((message) => ({ message })) } },
+  );
+
+describe('SearchSections', () => {
+  let client: StreamChat;
+  let channels: Channel[];
+  let searchAll: jest.SpyInstance;
+
+  beforeEach(async () => {
+    ({ channels, client } = await createSearchClient(['team']));
+    searchAll = jest
+      .spyOn(client, 'searchAll')
+      .mockImplementation(() => Promise.resolve(everything()));
+    jest.useFakeTimers();
+  });
+
+  afterEach(() => {
+    cleanup();
+    jest.useRealTimers();
+    jest.restoreAllMocks();
+  });
+
+  const renderAndSearch = async (
+    options: Partial<Parameters<typeof renderSections>[0]> = {},
+    query = 'test',
+  ) => {
+    const result = renderSections({ client, ...options });
+    await settle();
+    await typeQuery(query);
+    return result;
+  };
+
+  it('asks for all sections in one request and shows them in order', async () => {
+    await renderAndSearch();
+    expect(searchAll).toHaveBeenCalledTimes(1);
+    expect([...searchAll.mock.calls[0][0].entities].sort()).toEqual([
+      'channels',
+      'messages',
+      'users',
+    ]);
+
+    const titles = screen
+      .getAllByTestId('search-section-header')
+      .map((header) => within(header).getByText(/People|Channels|Messages/).props.children);
+    expect(titles).toEqual(['People', 'Channels', 'Messages']);
+    expect(screen.getAllByTestId('search-section-user-item')).toHaveLength(3);
+    expect(screen.getAllByTestId('search-section-channel-item')).toHaveLength(3);
+    expect(screen.getAllByTestId('search-section-message-item')).toHaveLength(3);
+  });
+
+  it('shows skeletons while the first page loads', async () => {
+    let answer: (response: unknown) => void = () => undefined;
+    searchAll.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    await renderAndSearch();
+    expect(
+      screen.getAllByTestId('search-section-skeleton', { includeHiddenElements: true }),
+    ).toHaveLength(3);
+    await act(async () => {
+      answer(everything());
+      await jest.advanceTimersByTimeAsync(0);
+    });
+    expect(
+      screen.queryByTestId('search-section-skeleton', { includeHiddenElements: true }),
+    ).toBeNull();
+  });
+
+  it('hides empty and unsupported sections', async () => {
+    searchAll.mockResolvedValue(
+      buildSearchAllResponse(
+        { channels: foundChannels },
+        { messages: { error: { code: 'unsupported', message: 'off' } } },
+      ),
+    );
+    await renderAndSearch();
+    expect(screen.getAllByTestId('search-section-header')).toHaveLength(1);
+    expect(screen.getByText('Channels')).toBeTruthy();
+  });
+
+  it('shows one message when nothing was found anywhere', async () => {
+    searchAll.mockResolvedValue(buildSearchAllResponse({}));
+    await renderAndSearch();
+    expect(screen.getByText('No results for "test"')).toBeTruthy();
+    expect(screen.queryByTestId('search-section-header')).toBeNull();
+  });
+
+  it('retries a failed request once for all sections', async () => {
+    searchAll.mockRejectedValueOnce(networkError());
+    await renderAndSearch();
+    expect(screen.getByText("Couldn't load results")).toBeTruthy();
+    fireEvent.press(screen.getByText('Try again'));
+    await settle();
+    expect(searchAll).toHaveBeenCalledTimes(2);
+    expect(searchAll.mock.calls[1][0].entities).toHaveLength(3);
+    expect(screen.getAllByTestId('search-section-header')).toHaveLength(3);
+  });
+
+  it('aborts the request when the text is cleared while it runs', async () => {
+    searchAll.mockImplementation(() => new Promise(() => undefined));
+    await renderAndSearch();
+    const { signal } = searchAll.mock.calls[0][1];
+    expect(signal.aborted).toBe(false);
+    fireEvent.press(screen.getByTestId('search-clear-button'));
+    expect(signal.aborted).toBe(true);
+    await settle();
+    expect(screen.queryByTestId('search-sections')).toBeNull();
+  });
+
+  it('keeps "Try again" on screen, disabled, while the retry runs', async () => {
+    searchAll.mockRejectedValueOnce(networkError());
+    await renderAndSearch();
+    searchAll.mockImplementation(() => new Promise(() => undefined));
+    fireEvent.press(screen.getByText('Try again'));
+    await settle();
+    expect(screen.getByText("Couldn't load results")).toBeTruthy();
+    expect(screen.getByTestId('search-retry-button')).toBeDisabled();
+  });
+
+  it('retries only the section that failed', async () => {
+    searchAll.mockResolvedValueOnce(
+      buildSearchAllResponse(
+        { channels: foundChannels, users: people },
+        { messages: { error: { code: 'backend_timeout', message: 'slow' } } },
+      ),
+    );
+    await renderAndSearch();
+    expect(screen.getByText("Couldn't load messages")).toBeTruthy();
+    expect(screen.getAllByTestId('search-section-channel-item')).toHaveLength(3);
+
+    fireEvent.press(screen.getByText('Try again'));
+    await settle();
+    expect(searchAll.mock.calls[1][0].entities).toEqual(['messages']);
+    expect(screen.getAllByTestId('search-section-message-item')).toHaveLength(3);
+  });
+
+  it('hands the source of "See all" to the app and stays as it is', async () => {
+    const onSeeAllPress = jest.fn();
+    await renderAndSearch({ onSeeAllPress });
+    fireEvent.press(screen.getByTestId('search-see-all-messages'));
+    expect(onSeeAllPress).toHaveBeenCalledTimes(1);
+    expect(onSeeAllPress.mock.calls[0][0].type).toBe('messages');
+    expect(screen.getByTestId('search-bar-input').props.value).toBe('test');
+    expect(screen.getAllByTestId('search-section-header')).toHaveLength(3);
+  });
+
+  it('has no "See all" when the app does not handle it', async () => {
+    await renderAndSearch({ onSeeAllPress: undefined });
+    expect(screen.getAllByTestId('search-section-header')).toHaveLength(3);
+    expect(screen.queryByText('See all')).toBeNull();
+  });
+
+  it('stops the text at the limit and says so', async () => {
+    await renderAndSearch({}, '😀'.repeat(81));
+    expect(Array.from(screen.getByTestId('search-bar-input').props.value as string)).toHaveLength(
+      80,
+    );
+    expect(screen.getByTestId('search-notice-warning')).toBeTruthy();
+    expect(searchAll.mock.calls[0][0].query).toBe('😀'.repeat(80));
+
+    await typeQuery('short');
+    expect(screen.queryByTestId('search-notice-warning')).toBeNull();
+  });
+
+  it('says when only some messages could be searched', async () => {
+    searchAll.mockResolvedValue(
+      buildSearchAllResponse(
+        {},
+        {
+          messages: {
+            results: messages.map((message) => ({ message })),
+            results_warning: { warning_code: 1, warning_description: 'partial' },
+          },
+        },
+      ),
+    );
+    await renderAndSearch();
+    expect(screen.getByTestId('search-partial-results-note')).toBeTruthy();
+  });
+
+  describe('rows', () => {
+    it('names a direct chat after the other user and counts the members of a group', async () => {
+      searchAll.mockResolvedValue(
+        buildSearchAllResponse({
+          channels: [
+            buildChannel('direct', { memberIds: [OWN_USER_ID, 'Sam'] }),
+            buildChannel('group', { memberIds: [OWN_USER_ID, 'Sam', 'Kim'], name: 'Group' }),
+          ],
+        }),
+      );
+      await renderAndSearch();
+      const [direct, group] = screen.getAllByTestId('search-section-channel-item');
+      expect(within(direct).getByText('Sam')).toBeTruthy();
+      expect(within(direct).getByText('Direct message')).toBeTruthy();
+      expect(within(group).getByText('Group')).toBeTruthy();
+      expect(within(group).getByText('3 members')).toBeTruthy();
+    });
+
+    it('adds the channel to a group message, and shows a system message as the channel', async () => {
+      const direct = buildChannel('direct', { memberIds: [OWN_USER_ID, 'sam'] });
+      searchAll.mockResolvedValue(
+        buildSearchAllResponse({
+          messages: [
+            buildMessage('m1', 'a test'),
+            buildMessage('m2', 'a test', { channel: direct }),
+            buildMessage('m3', 'a test', { type: 'system' }),
+          ],
+        }),
+      );
+      await renderAndSearch();
+      const labels = screen
+        .getAllByTestId('search-section-message-item')
+        .map((row) => row.props.accessibilityLabel);
+      expect(labels[0]).toMatch(/^Sam in Team: a test/);
+      expect(labels[1]).toMatch(/^Sam: a test/);
+      expect(labels[2]).toMatch(/^Team: a test/);
+    });
+  });
+
+  describe('opening', () => {
+    it('opens a known channel without waiting for a query', async () => {
+      searchAll.mockResolvedValue(
+        buildSearchAllResponse({ channels: [buildChannel('team', { name: 'Team' })] }),
+      );
+      const watch = jest.spyOn(channels[0], 'watch');
+      const onChannelSelect = jest.fn();
+      await renderAndSearch({ onChannelSelect });
+      fireEvent.press(screen.getByTestId('search-section-channel-item'));
+      await settle(0);
+      expect(onChannelSelect).toHaveBeenCalledTimes(1);
+      expect(onChannelSelect.mock.calls[0][0]).toBe(channels[0]);
+      expect(watch).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('opening a message', () => {
+    it('opens its channel right away', async () => {
+      const jumpToMessage = jest
+        .spyOn(channels[0].messagePaginator, 'jumpToMessage')
+        .mockReturnValue(new Promise(() => undefined));
+      const onChannelSelect = jest.fn();
+      await renderAndSearch({ onChannelSelect });
+      fireEvent.press(screen.getAllByTestId('search-section-message-item')[1]);
+      expect(jumpToMessage.mock.calls[0][0]).toBe('m2');
+      expect(onChannelSelect).toHaveBeenCalledWith(channels[0], {
+        message: expect.objectContaining({ id: 'm2' }),
+      });
+    });
+  });
+
+  it('does not render a section again when another one is retried', async () => {
+    searchAll.mockResolvedValueOnce(
+      buildSearchAllResponse(
+        { users: people },
+        { messages: { error: { code: 'backend_timeout', message: 'slow' } } },
+      ),
+    );
+    const renderPerson = jest.fn();
+    const SearchSectionUserItem = ({ item }: { item: { id: string } }) => {
+      renderPerson(item.id);
+      return <Text>{item.id}</Text>;
+    };
+    await renderAndSearch({ overrides: { SearchSectionUserItem } });
+    renderPerson.mockClear();
+    fireEvent.press(screen.getByText('Try again'));
+    await settle();
+    expect(screen.getAllByTestId('search-section-message-item')).toHaveLength(3);
+    expect(renderPerson).not.toHaveBeenCalled();
+  });
+
+  it('does not render the rows again when it gets new inline callbacks', async () => {
+    const renderPerson = jest.fn();
+    const options = {
+      client,
+      overrides: {
+        SearchResults: SearchSections,
+        SearchSectionUserItem: ({ item }: { item: { id: string } }) => {
+          useSearchContext();
+          renderPerson(item.id);
+          return <Text>{item.id}</Text>;
+        },
+      },
+      searchController: createUnifiedSearchController(client),
+    };
+    const { rerender } = renderSearch({ ...options, onChannelSelect: () => undefined });
+    await settle();
+    await typeQuery('test');
+    expect(renderPerson).toHaveBeenCalled();
+    renderPerson.mockClear();
+
+    rerender(buildSearch({ ...options, onChannelSelect: () => undefined }));
+    await settle();
+    expect(renderPerson).not.toHaveBeenCalled();
+  });
+
+  it('renders only the field for a key press while the results load', async () => {
+    const renderSectionsChild = jest.fn();
+    const renderSkeleton = jest.fn();
+    const controller = createUnifiedSearchController(client);
+    renderSections({
+      client,
+      overrides: {
+        SearchQueryLimitNotice: () => {
+          renderSectionsChild();
+          return null;
+        },
+        SearchSectionSkeleton: () => {
+          renderSkeleton();
+          return null;
+        },
+      },
+      searchController: controller,
+    });
+    await settle();
+    const input = screen.getByTestId('search-bar-input');
+    fireEvent.changeText(input, 't');
+    expect(renderSkeleton).toHaveBeenCalled();
+    renderSectionsChild.mockClear();
+    renderSkeleton.mockClear();
+
+    fireEvent.changeText(input, 'te');
+    fireEvent.changeText(input, 'tes');
+    expect(screen.getByTestId('search-bar-input').props.value).toBe('tes');
+    expect(renderSectionsChild).not.toHaveBeenCalled();
+    expect(renderSkeleton).not.toHaveBeenCalled();
+  });
+
+  it('does not render the children again while text is typed', async () => {
+    const renderList = jest.fn();
+    const ChannelListStub = () => {
+      renderList();
+      return <Text>The channel list</Text>;
+    };
+    renderSections({ children: <ChannelListStub />, client });
+    await settle();
+    renderList.mockClear();
+    await typeQuery('t');
+    await typeQuery('test');
+    fireEvent.press(screen.getByTestId('search-cancel-button'));
+    expect(renderList).not.toHaveBeenCalled();
+  });
+
+  it('tells a screen reader how many results each section has', async () => {
+    const announce = jest
+      .spyOn(AccessibilityInfo, 'announceForAccessibility')
+      .mockImplementation(() => undefined);
+    await renderAndSearch({ accessibility: { enabled: true } });
+    await settle(1000);
+    expect(announce).toHaveBeenCalledTimes(1);
+    expect(announce).toHaveBeenCalledWith(
+      'People, 3 results. Channels, 3 results. Messages, 3 or more results',
+    );
+  });
+
+  it('draws the overrides of its parts', async () => {
+    const overrides = {
+      SearchSectionHeader: () => <Text>custom header</Text>,
+      SearchSectionUserItem: () => <Text>custom person</Text>,
+    };
+    await renderAndSearch({ overrides });
+    expect(screen.getAllByText('custom header')).toHaveLength(3);
+    expect(screen.getAllByText('custom person')).toHaveLength(3);
+  });
+});
+
+describe('Chat', () => {
+  it('sends nothing for search until it is used', async () => {
+    const { client } = await createSearchClient(['team']);
+    const searchAll = jest.spyOn(client, 'searchAll');
+    const queryChannels = jest.spyOn(client, 'queryChannelsAndHydrate');
+    render(
+      <Chat client={client} searchController={createUnifiedSearchController(client)}>
+        <Text>app</Text>
+      </Chat>,
+    );
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(searchAll).not.toHaveBeenCalled();
+    expect(queryChannels).not.toHaveBeenCalled();
+    cleanup();
+  });
+});

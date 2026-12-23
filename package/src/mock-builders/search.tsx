@@ -2,7 +2,15 @@ import React from 'react';
 import { Text } from 'react-native';
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import type { Channel, SearchController, StreamChat, UserResponse } from 'stream-chat';
+import { SearchController, UnifiedSearch } from 'stream-chat';
+import type {
+  Channel,
+  ChannelResponse,
+  MessageResponse,
+  SearchAllResponse,
+  StreamChat,
+  UserResponse,
+} from 'stream-chat';
 
 import { getOrCreateChannelApi } from './api/getOrCreateChannel';
 import { useMockedApis } from './api/useMockedApis';
@@ -11,6 +19,7 @@ import { getTestClientWithUser } from './mock';
 
 import { Chat } from '../components/Chat/Chat';
 import { ChatSearch, type ChatSearchProps } from '../components/Search/ChatSearch';
+import { SearchSections } from '../components/Search/SearchSections/SearchSections';
 import { OverlayProvider } from '../contexts';
 import { WithComponents } from '../contexts/componentsContext/ComponentsContext';
 import type { ComponentOverrides } from '../contexts/componentsContext/ComponentsContext';
@@ -18,6 +27,38 @@ import type { ComponentOverrides } from '../contexts/componentsContext/Component
 export const OWN_USER_ID = 'me';
 
 export const buildUser = (id: string, name = id) => ({ id, name }) as unknown as UserResponse;
+
+export const buildChannel = (
+  id: string,
+  { memberIds = [OWN_USER_ID, 'sam', 'kim'], name }: { memberIds?: string[]; name?: string } = {},
+) =>
+  ({
+    cid: `messaging:${id}`,
+    custom: name ? { name } : {},
+    id,
+    member_count: memberIds.length,
+    members: memberIds.map((memberId) => ({ user: buildUser(memberId), user_id: memberId })),
+    type: 'messaging',
+  }) as unknown as ChannelResponse;
+
+export const buildMessage = (
+  id: string,
+  text: string,
+  {
+    channel = buildChannel('team', { name: 'Team' }),
+    ...overrides
+  }: Partial<MessageResponse> & { channel?: ChannelResponse } = {},
+) =>
+  ({
+    channel,
+    cid: channel.cid,
+    created_at: Date.UTC(2026, 0, 5) * 1e6,
+    id,
+    text,
+    type: 'regular',
+    user: buildUser('sam', 'Sam'),
+    ...overrides,
+  }) as unknown as MessageResponse;
 
 /** A client with loaded channels. They load in turn, since every mocked query answers the last one. */
 export const createSearchClient = async (channelIds: string[]) => {
@@ -34,6 +75,33 @@ export const createSearchClient = async (channelIds: string[]) => {
     channels.push(channel);
   }
   return { channels, client };
+};
+
+/** The answer of `/search/all`, with only the asked sections, as the server sends it. */
+export const buildSearchAllResponse = (
+  {
+    channels = [],
+    messages = [],
+    users = [],
+  }: { channels?: ChannelResponse[]; messages?: MessageResponse[]; users?: UserResponse[] },
+  sections: Record<string, object> = {},
+) => {
+  const response = {
+    channels: { channels: channels.map((channel) => ({ channel, members: channel.members })) },
+    duration: '1ms',
+    messages: { results: messages.map((message) => ({ message })) },
+    users: { users },
+  };
+  return { ...response, ...sections } as unknown as SearchAllResponse & { metadata: never };
+};
+
+export const createUnifiedSearchController = (client: StreamChat) => {
+  const { channels, messages, users } = new UnifiedSearch(client);
+  return new SearchController({
+    client,
+    config: { keepSingleActiveSource: false },
+    sources: [users, channels, messages],
+  });
 };
 
 type RenderSearchOptions = ChatSearchProps & {
@@ -61,6 +129,13 @@ export const buildSearch = ({
 );
 
 export const renderSearch = (options: RenderSearchOptions) => render(buildSearch(options));
+
+export const renderSections = (options: RenderSearchOptions) =>
+  renderSearch({
+    ...options,
+    overrides: { SearchResults: SearchSections, ...options.overrides },
+    searchController: options.searchController ?? createUnifiedSearchController(options.client),
+  });
 
 /** Lets the typing pause pass and the request settle. */
 export const settle = (ms = 600) => act(() => jest.advanceTimersByTimeAsync(ms));

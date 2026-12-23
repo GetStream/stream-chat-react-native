@@ -15,7 +15,7 @@ const hasSearchQuerySelector = ({ searchQuery }: SearchControllerState) => ({
   hasSearchQuery: !!searchQuery,
 });
 
-/** Takes no props itself. Typed open, so an override can have its own. */
+/** Takes no props itself. Typed open, so an override such as `SearchSections` can have its own. */
 export type SearchResultsProps = object;
 
 /** The results of each active source as a full list. */

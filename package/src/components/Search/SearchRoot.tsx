@@ -1,9 +1,16 @@
 import React, { PropsWithChildren, useEffect, useMemo } from 'react';
-import { BackHandler } from 'react-native';
+import { BackHandler, Keyboard } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import type { Channel, SearchControllerState, Thread, UserResponse } from 'stream-chat';
+import type {
+  Channel,
+  SearchControllerState,
+  SearchSource,
+  Thread,
+  UserResponse,
+} from 'stream-chat';
 
+import { cancelSearchResultOpen } from './hooks/useSearchResultOpenFeedback';
 import type { SearchedMessage } from './types';
 
 import { useChatContext } from '../../contexts/chatContext/ChatContext';
@@ -29,6 +36,11 @@ export type SearchRootProps = PropsWithChildren<{
   /** Called when a result opens a channel. Navigate to the channel here. */
   onChannelSelect?: (channel: Channel, options?: SearchResultSelectOptions) => void;
   /**
+   * Called when "See all" of a section is pressed. Navigate to a screen with `SearchExpandedSection`
+   * here. Sections have no "See all" without it.
+   */
+  onSeeAllPress?: (source: SearchSource) => void;
+  /**
    * Called when a user without a direct chat is selected. Start the chat here, for example on a
    * screen that creates it with the first message. Search never creates one. Set it when users are
    * searched.
@@ -51,6 +63,7 @@ export const SearchRoot = ({
   children,
   handleHardwareBackPress = false,
   onChannelSelect,
+  onSeeAllPress,
   onStartChat,
   onThreadSelect,
   onUserSelect,
@@ -89,10 +102,17 @@ export const SearchRoot = ({
   });
   const handleUserSelect = useStableCallback((user: UserResponse) => onUserSelect?.(user));
   const hasUserSelect = !!onUserSelect;
+  const handleSeeAllPress = useStableCallback((source: SearchSource) => {
+    Keyboard.dismiss();
+    cancelSearchResultOpen(client);
+    onSeeAllPress?.(source);
+  });
+  const hasSeeAll = !!onSeeAllPress;
 
   const searchContext = useMemo(
     () => ({
       onChannelSelect: handleChannelSelect,
+      onSeeAllPress: hasSeeAll ? handleSeeAllPress : undefined,
       onStartChat: handleStartChat,
       onThreadSelect: handleThreadSelect,
       onUserSelect: hasUserSelect ? handleUserSelect : undefined,
@@ -100,9 +120,11 @@ export const SearchRoot = ({
     }),
     [
       handleChannelSelect,
+      handleSeeAllPress,
       handleStartChat,
       handleThreadSelect,
       handleUserSelect,
+      hasSeeAll,
       hasUserSelect,
       searchController,
     ],

@@ -154,6 +154,8 @@ export const runtimeDefaults = {
   'reply.removeReply.accessibilityLabel': 'Remove reply',
   'scheduledMessages.confirm.accessibilityLabel': 'Schedule',
   'search.bar.exit.accessibilityLabel': 'Exit search',
+  'search.sections.seeAll.accessibilityLabel': 'See all {{section}}',
+  'search.sections.tryAgain.accessibilityLabel': 'Try again: {{section}}',
   'uiComponents.bottomSheetModal.opened.accessibilityLabel':
     'Bottom sheet opened. Activate the close action or use the escape gesture to dismiss.',
 };

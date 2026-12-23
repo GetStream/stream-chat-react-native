@@ -1253,6 +1253,18 @@ export type Theme = {
       container: ViewStyle;
       text: TextStyle;
     };
+    notice: {
+      container: ViewStyle;
+      content: ViewStyle;
+      text: TextStyle;
+      title: TextStyle;
+    };
+    partialResultsNote: {
+      text: TextStyle;
+    };
+    queryLimitNotice: {
+      container: ViewStyle;
+    };
     resultItem: {
       channelName: TextStyle;
       container: ViewStyle;
@@ -1277,6 +1289,21 @@ export type Theme = {
       contentContainer: ViewStyle;
     };
     retryButton: ViewStyle;
+    section: {
+      container: ViewStyle;
+    };
+    sectionError: {
+      container: ViewStyle;
+    };
+    sectionHeader: {
+      container: ViewStyle;
+      seeAll: TextStyle;
+      title: TextStyle;
+    };
+    sections: {
+      container: ViewStyle;
+      contentContainer: ViewStyle;
+    };
     sourceResults: {
       container: ViewStyle;
     };
@@ -2509,6 +2536,18 @@ export const defaultTheme: Theme = {
       container: {},
       text: {},
     },
+    notice: {
+      container: {},
+      content: {},
+      text: {},
+      title: {},
+    },
+    partialResultsNote: {
+      text: {},
+    },
+    queryLimitNotice: {
+      container: {},
+    },
     resultItem: {
       channelName: {},
       container: {},
@@ -2533,6 +2572,21 @@ export const defaultTheme: Theme = {
       contentContainer: {},
     },
     retryButton: {},
+    section: {
+      container: {},
+    },
+    sectionError: {
+      container: {},
+    },
+    sectionHeader: {
+      container: {},
+      seeAll: {},
+      title: {},
+    },
+    sections: {
+      container: {},
+      contentContainer: {},
+    },
     sourceResults: {
       container: {},
     },

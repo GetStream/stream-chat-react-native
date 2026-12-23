@@ -6,7 +6,7 @@ import type { SearchRootProps } from '../../components/Search/SearchRoot';
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';
 import { isTestEnvironment } from '../utils/isTestEnvironment';
 
-export type SearchContextValue = Pick<SearchRootProps, 'onUserSelect'> &
+export type SearchContextValue = Pick<SearchRootProps, 'onSeeAllPress' | 'onUserSelect'> &
   Required<Pick<SearchRootProps, 'onChannelSelect' | 'onStartChat' | 'onThreadSelect'>> & {
     /** The controller the search reads and drives. */
     searchController: SearchController;
