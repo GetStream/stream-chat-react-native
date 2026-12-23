@@ -1,8 +1,10 @@
-import { useRef, useState } from 'react';
+import { useDeferredValue, useRef, useState } from 'react';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { MessagePaginator } from 'stream-chat';
 
+import { useChannelContext } from '../../../contexts/channelContext/ChannelContext';
+import { useThreadContext } from '../../../contexts/threadContext/ThreadContext';
 import { useStableCallback } from '../../../hooks';
 
 const loadingSelector = (state: { isLoading: boolean; items?: unknown[] }) => ({
@@ -23,6 +25,16 @@ const loadingSelector = (state: { isLoading: boolean; items?: unknown[] }) => ({
  */
 export const useMessageListPagination = (paginator?: MessagePaginator) => {
   const { hasMessages, isLoading } = useStateStore(paginator?.state, loadingSelector) ?? {};
+  const { channel, initializeOnMount } = useChannelContext();
+  const { thread } = useThreadContext();
+  // `Channel` loads the first page with `watch()`, which the paginator does not report as loading.
+  const isChannelLoading =
+    !!initializeOnMount && !thread && !channel.initialized && !channel.isProvisional;
+  // A jump ends its query just before it shows its messages. Deferring the end of the loading keeps
+  // the empty state from showing in between.
+  const isFirstPageLoading = useDeferredValue(
+    (isLoading === true || isChannelLoading) && !hasMessages,
+  );
   const [loadingMore, setLoadingMore] = useState(false);
   const [loadingMoreRecent, setLoadingMoreRecent] = useState(false);
   const olderRequestRef = useRef<Promise<void>>(undefined);
@@ -66,7 +78,7 @@ export const useMessageListPagination = (paginator?: MessagePaginator) => {
 
   return {
     /** The first page is loading and there is nothing to show yet. */
-    loading: isLoading === true && !hasMessages,
+    loading: isFirstPageLoading && !hasMessages,
     loadingMore,
     loadingMoreRecent,
     loadMore,

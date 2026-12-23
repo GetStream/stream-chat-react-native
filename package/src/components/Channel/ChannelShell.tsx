@@ -439,6 +439,7 @@ export const ChannelShell = (props: PropsWithChildren<ChannelShellProps>) => {
     hideStickyDateHeader,
     maxTimeBetweenGroupedMessages,
     hasPendingInitialTargetLoad,
+    initializeOnMount,
   });
 
   const inputMessageInputContext = useCreateInputMessageInputContext({
