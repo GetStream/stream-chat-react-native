@@ -6,6 +6,7 @@ import type { FlatList } from 'react-native-gesture-handler';
 import type { Channel, ChannelPaginator } from 'stream-chat';
 
 import type { GetChannelActionItems } from '../../hooks/actions/useChannelActionItems';
+import { SearchChannelsContext } from '../searchContext/SearchChannelsContext';
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';
 
 import { isTestEnvironment } from '../utils/isTestEnvironment';
@@ -77,8 +78,16 @@ export const ChannelsProvider = ({
   </ChannelsContext.Provider>
 );
 
+/**
+ * The configuration of the surrounding `ChannelList`. In a channel row of the search results it holds
+ * only what a row needs, such as `onSelect` and `maxUnreadCount`, and no `paginator`.
+ */
 export const useChannelsContext = () => {
+  const searchChannelsContext = useContext(SearchChannelsContext);
   const contextValue = useContext(ChannelsContext) as unknown as ChannelsContextValue;
+
+  // Checked first, as a search inside a channel list has both.
+  if (searchChannelsContext) return searchChannelsContext as ChannelsContextValue;
 
   if (contextValue === DEFAULT_BASE_CONTEXT_VALUE && !isTestEnvironment()) {
     throw new Error(

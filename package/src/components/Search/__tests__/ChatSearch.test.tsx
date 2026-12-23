@@ -1,0 +1,335 @@
+import { BackHandler, Keyboard, Text } from 'react-native';
+
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { StreamAPIError } from 'stream-chat';
+import type { Channel, StreamChat } from 'stream-chat';
+
+import { DEFAULT_CHANNEL_ROW_SETTINGS } from '../../../contexts/channelsContext/channelRowDefaults';
+import {
+  ChannelsContextValue,
+  ChannelsProvider,
+  useChannelsContext,
+} from '../../../contexts/channelsContext/ChannelsContext';
+import {
+  buildSearch,
+  createSearchClient,
+  renderSearch,
+  settle,
+  typeQuery,
+} from '../../../mock-builders/search';
+import {
+  ChannelPreviewView,
+  ChannelPreviewViewProps,
+} from '../../ChannelPreview/ChannelPreviewView';
+import { SearchSourceResultList } from '../SearchResults/SearchSourceResultList';
+
+const networkError = () => Object.assign(new Error('Network Error'), { isAxiosError: true });
+
+describe('ChatSearch', () => {
+  let client: StreamChat;
+  let channels: Channel[];
+  let queryChannels: jest.SpyInstance;
+
+  beforeEach(async () => {
+    ({ channels, client } = await createSearchClient(['team', 'travel']));
+    queryChannels = jest.spyOn(client, 'queryChannelsAndHydrate').mockResolvedValue(channels);
+    jest.useFakeTimers();
+  });
+
+  afterEach(() => {
+    cleanup();
+    jest.useRealTimers();
+    jest.restoreAllMocks();
+  });
+
+  it('keeps the children on screen until text is typed', async () => {
+    renderSearch({ client });
+    await settle();
+    expect(screen.queryByTestId('search-cancel-button')).toBeNull();
+
+    fireEvent(screen.getByTestId('search-bar-input'), 'focus', {});
+    expect(screen.getByTestId('search-cancel-button')).toBeTruthy();
+    expect(screen.getByText('The channel list')).toBeTruthy();
+    expect(screen.queryByTestId('search-results')).toBeNull();
+
+    await typeQuery('team');
+    expect(screen.getByTestId('search-results')).toBeTruthy();
+    // Hidden from the screen reader, not unmounted.
+    expect(screen.queryByText('The channel list')).toBeNull();
+    expect(screen.getByText('The channel list', { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  it('shows the typing hint when it has no children', async () => {
+    renderSearch({ children: null, client });
+    await settle();
+    fireEvent(screen.getByTestId('search-bar-input'), 'focus', {});
+    expect(screen.getByText('Start typing to search')).toBeTruthy();
+  });
+
+  it('searches channels only by default, once per typing pause', async () => {
+    const queryUsers = jest.spyOn(client, 'queryUsers');
+    const search = jest.spyOn(client, 'search');
+    renderSearch({ client });
+    await settle();
+
+    const input = screen.getByTestId('search-bar-input');
+    fireEvent(input, 'focus', {});
+    ['t', 'te', 'tea', 'team'].forEach((text) => fireEvent.changeText(input, text));
+    await settle();
+
+    expect(queryChannels).toHaveBeenCalledTimes(1);
+    expect(queryChannels.mock.calls[0][0].filter_conditions).toMatchObject({
+      name: { $autocomplete: 'team' },
+    });
+    expect(queryUsers).not.toHaveBeenCalled();
+    expect(search).not.toHaveBeenCalled();
+    expect(screen.queryByTestId('search-results-header')).toBeNull();
+    expect(screen.getAllByTestId('channel-preview-button')).toHaveLength(2);
+  });
+
+  it('opens a channel result right away, without a request of its own', async () => {
+    const onChannelSelect = jest.fn();
+    const ingestChannel = jest.spyOn(client.channelManager, 'ingestChannel');
+    const watch = jest.spyOn(channels[1], 'watch');
+    renderSearch({ client, onChannelSelect });
+    await settle();
+    await typeQuery('team');
+
+    fireEvent.press(screen.getAllByTestId('channel-preview-button')[1]);
+    expect(onChannelSelect).toHaveBeenCalledTimes(1);
+    expect(onChannelSelect.mock.calls[0][0]).toBe(channels[1]);
+    expect(ingestChannel).toHaveBeenCalledWith(channels[1]);
+    await settle();
+    expect(watch).not.toHaveBeenCalled();
+  });
+
+  it('opens a channel that is not loaded, and adds it to the lists once it is', async () => {
+    const channel = client.channel('messaging', 'unloaded');
+    queryChannels.mockResolvedValue([channel]);
+    const onChannelSelect = jest.fn();
+    const ingestChannel = jest.spyOn(client.channelManager, 'ingestChannel');
+    renderSearch({ client, onChannelSelect });
+    await settle();
+    await typeQuery('team');
+
+    fireEvent.press(screen.getByTestId('channel-preview-button'));
+    expect(onChannelSelect.mock.calls[0][0]).toBe(channel);
+    expect(ingestChannel).not.toHaveBeenCalled();
+
+    act(() => {
+      channel.initialized = true;
+    });
+    expect(ingestChannel).toHaveBeenCalledTimes(1);
+    expect(ingestChannel).toHaveBeenCalledWith(channel);
+    act(() => {
+      channel.initialized = false;
+      channel.initialized = true;
+    });
+    expect(ingestChannel).toHaveBeenCalledTimes(1);
+  });
+
+  it('gives custom rows and their parts the channels context', async () => {
+    const onChannelSelect = jest.fn();
+    const seenByPart = jest.fn();
+    const Title = () => {
+      seenByPart(useChannelsContext());
+      return null;
+    };
+    const Row = (props: ChannelPreviewViewProps) => {
+      const { onSelect } = useChannelsContext();
+      return (
+        <>
+          <ChannelPreviewView {...props} />
+          <Text onPress={() => onSelect?.(props.channel)}>{`Open ${props.channel.id}`}</Text>
+        </>
+      );
+    };
+    renderSearch({
+      client,
+      onChannelSelect,
+      overrides: { ChannelPreview: Row, ChannelPreviewTitle: Title },
+    });
+    await settle();
+    await typeQuery('team');
+
+    expect(seenByPart).toHaveBeenCalledWith({
+      ...DEFAULT_CHANNEL_ROW_SETTINGS,
+      onSelect: expect.any(Function),
+      swipeActionsEnabled: false,
+    });
+    fireEvent.press(screen.getByText(`Open ${channels[1].id}`));
+    expect(onChannelSelect.mock.calls[0][0]).toBe(channels[1]);
+  });
+
+  it('uses the settings of search for its rows inside a channel list', async () => {
+    const onListSelect = jest.fn();
+    const onChannelSelect = jest.fn();
+    render(
+      <ChannelsProvider value={{ onSelect: onListSelect } as unknown as ChannelsContextValue}>
+        {buildSearch({ client, onChannelSelect })}
+      </ChannelsProvider>,
+    );
+    await settle();
+    await typeQuery('team');
+
+    fireEvent.press(screen.getAllByTestId('channel-preview-button')[0]);
+    expect(onChannelSelect.mock.calls[0][0]).toBe(channels[0]);
+    expect(onListSelect).not.toHaveBeenCalled();
+  });
+
+  it('stays in search when the text is cleared and leaves it on Cancel', async () => {
+    renderSearch({ client });
+    await settle();
+    await typeQuery('team');
+
+    fireEvent.press(screen.getByTestId('search-clear-button'));
+    expect(screen.getByTestId('search-bar-input').props.value).toBe('');
+    expect(screen.queryByTestId('search-results')).toBeNull();
+    expect(screen.getByText('The channel list')).toBeTruthy();
+    expect(screen.getByTestId('search-cancel-button')).toBeTruthy();
+
+    await typeQuery('team');
+    fireEvent.press(screen.getByTestId('search-cancel-button'));
+    expect(screen.queryByTestId('search-results')).toBeNull();
+    expect(screen.queryByTestId('search-cancel-button')).toBeNull();
+    expect(screen.getByTestId('search-bar-input').props.value).toBe('');
+  });
+
+  it('clears the text while a search runs and ignores its late answer', async () => {
+    let answer: (found: Channel[]) => void = () => undefined;
+    queryChannels.mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+    );
+    renderSearch({ client });
+    await settle();
+    await typeQuery('team');
+    expect(queryChannels).toHaveBeenCalledTimes(1);
+
+    // `fireEvent` presses a disabled gesture handler button too, so this is checked on its own.
+    expect(screen.getByTestId('search-clear-button').props.enabled).toBe(true);
+    fireEvent.press(screen.getByTestId('search-clear-button'));
+    expect(screen.getByTestId('search-bar-input').props.value).toBe('');
+    expect(screen.queryByTestId('search-results')).toBeNull();
+
+    answer(channels);
+    await settle();
+    expect(screen.queryByTestId('search-results')).toBeNull();
+    expect(screen.queryByTestId('channel-preview-button')).toBeNull();
+    expect(screen.getByText('The channel list')).toBeTruthy();
+  });
+
+  it('shows the results of a new text while the retry of the old one still runs', async () => {
+    queryChannels.mockRejectedValueOnce(networkError());
+    renderSearch({ client });
+    await settle();
+    await typeQuery('team');
+    queryChannels.mockImplementationOnce(() => new Promise(() => undefined));
+    fireEvent.press(screen.getByText('Try again'));
+    await settle();
+    expect(screen.getByText("Couldn't load results")).toBeTruthy();
+
+    await typeQuery('travel');
+    expect(screen.queryByText("Couldn't load results")).toBeNull();
+    expect(screen.getAllByTestId('channel-preview-button')).toHaveLength(2);
+  });
+
+  it('shows the empty state when nothing was found', async () => {
+    queryChannels.mockResolvedValue([]);
+    renderSearch({ client });
+    await settle();
+    await typeQuery('nothing');
+    expect(screen.getByText('No results found')).toBeTruthy();
+  });
+
+  it('retries a failed search', async () => {
+    queryChannels.mockRejectedValueOnce(networkError());
+    renderSearch({ client });
+    await settle();
+    await typeQuery('team');
+    expect(screen.getByText("Couldn't load results")).toBeTruthy();
+
+    fireEvent.press(screen.getByText('Try again'));
+    await settle();
+    expect(queryChannels).toHaveBeenCalledTimes(2);
+    expect(screen.getAllByTestId('channel-preview-button')).toHaveLength(2);
+  });
+
+  it('offers no retry for an error that a retry cannot fix', async () => {
+    queryChannels.mockRejectedValue(
+      new StreamAPIError('Not allowed', { code: 17, response: {} as never, status: 403 }),
+    );
+    renderSearch({ client });
+    await settle();
+    await typeQuery('team');
+    expect(screen.getByText("Couldn't load results")).toBeTruthy();
+    expect(screen.queryByText('Try again')).toBeNull();
+  });
+
+  it('disables the field', async () => {
+    renderSearch({ client, disabled: true });
+    await settle();
+    expect(screen.getByTestId('search-bar-input').props.editable).toBe(false);
+  });
+
+  it('leaves search with the Android back button only when asked to', async () => {
+    const remove = jest.fn();
+    const addEventListener = jest
+      .spyOn(BackHandler, 'addEventListener')
+      .mockReturnValue({ remove } as never);
+    const { unmount } = renderSearch({ client });
+    await settle();
+    addEventListener.mockClear();
+    await typeQuery('team');
+    expect(addEventListener).not.toHaveBeenCalled();
+    unmount();
+
+    renderSearch({ client, handleHardwareBackPress: true });
+    await settle();
+    addEventListener.mockClear();
+    await typeQuery('team');
+    expect(addEventListener).toHaveBeenCalledTimes(1);
+    remove.mockClear();
+    act(() => {
+      expect(addEventListener.mock.calls[0][1](undefined as never)).toBe(true);
+    });
+    expect(screen.queryByTestId('search-cancel-button')).toBeNull();
+    expect(remove).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves the keyboard to an app that sets its own dismiss mode', async () => {
+    const dismiss = jest.spyOn(Keyboard, 'dismiss');
+    const onScrollBeginDrag = jest.fn();
+    const overrides = {
+      SearchSourceResultList: () => (
+        <SearchSourceResultList
+          additionalFlatListProps={{ keyboardDismissMode: 'none', onScrollBeginDrag }}
+        />
+      ),
+    };
+    renderSearch({ client, overrides });
+    await settle();
+    await typeQuery('team');
+    dismiss.mockClear();
+    fireEvent(screen.getByTestId('search-result-list'), 'scrollBeginDrag', {});
+    expect(onScrollBeginDrag).toHaveBeenCalledTimes(1);
+    expect(dismiss).not.toHaveBeenCalled();
+  });
+
+  it('draws the overrides of the bar, the rows and the empty state', async () => {
+    const overrides = {
+      ChannelSearchResultItem: ({ item }: { item: Channel }) => <Text>{`custom ${item.id}`}</Text>,
+      SearchSourceResultsEmpty: () => <Text>custom empty</Text>,
+    };
+    renderSearch({ client, overrides });
+    await settle();
+    await typeQuery('team');
+    expect(screen.getByText('custom team')).toBeTruthy();
+
+    queryChannels.mockResolvedValue([]);
+    await typeQuery('nothing');
+    await waitFor(() => expect(screen.getByText('custom empty')).toBeTruthy());
+  });
+});

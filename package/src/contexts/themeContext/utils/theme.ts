@@ -1242,6 +1242,49 @@ export type Theme = {
     time: ViewStyle;
     title: ViewStyle;
   };
+  search: {
+    bar: {
+      cancelButton: ViewStyle;
+      container: ViewStyle;
+      input: ViewStyle;
+    };
+    container: ViewStyle;
+    emptyResults: {
+      container: ViewStyle;
+      text: TextStyle;
+    };
+    resultList: {
+      container: ViewStyle;
+      contentContainer: ViewStyle;
+    };
+    results: {
+      container: ViewStyle;
+    };
+    resultsContainer: ViewStyle;
+    resultsHeader: {
+      button: ViewStyle;
+      container: ViewStyle;
+      contentContainer: ViewStyle;
+    };
+    retryButton: ViewStyle;
+    sourceResults: {
+      container: ViewStyle;
+    };
+    statusMessage: {
+      container: ViewStyle;
+      content: ViewStyle;
+      text: TextStyle;
+      textContainer: ViewStyle;
+      title: TextStyle;
+    };
+    userSkeleton: {
+      avatar: ViewStyle;
+      container: ViewStyle;
+      content: ViewStyle;
+      subtitle: ViewStyle;
+      title: ViewStyle;
+    };
+  };
   selectionCircle: {
     circle: ViewStyle;
     circleSelected: ViewStyle;
@@ -2437,6 +2480,49 @@ export const defaultTheme: Theme = {
     textContainer: {},
     time: {},
     title: {},
+  },
+  search: {
+    bar: {
+      cancelButton: {},
+      container: {},
+      input: {},
+    },
+    container: {},
+    emptyResults: {
+      container: {},
+      text: {},
+    },
+    resultList: {
+      container: {},
+      contentContainer: {},
+    },
+    results: {
+      container: {},
+    },
+    resultsContainer: {},
+    resultsHeader: {
+      button: {},
+      container: {},
+      contentContainer: {},
+    },
+    retryButton: {},
+    sourceResults: {
+      container: {},
+    },
+    statusMessage: {
+      container: {},
+      content: {},
+      text: {},
+      textContainer: {},
+      title: {},
+    },
+    userSkeleton: {
+      avatar: {},
+      container: {},
+      content: {},
+      subtitle: {},
+      title: {},
+    },
   },
   selectionCircle: {
     circle: {},

@@ -9,6 +9,7 @@ import { ChannelListView } from './ChannelListView';
 import { useCreateChannelsContext } from './hooks/useCreateChannelsContext';
 import { usePaginatedChannels } from './hooks/usePaginatedChannels';
 
+import { DEFAULT_CHANNEL_ROW_SETTINGS } from '../../contexts/channelsContext/channelRowDefaults';
 import {
   ChannelsContextValue,
   ChannelsProvider,
@@ -63,16 +64,16 @@ export const ChannelList = (props: ChannelListProps) => {
     channelRenderFilterFn,
     // https://stackoverflow.com/a/60666252/10826415
     loadMoreThreshold = 0.1,
-    maxUnreadCount = 255,
+    maxUnreadCount = DEFAULT_CHANNEL_ROW_SETTINGS.maxUnreadCount,
     numberOfSkeletons = 8,
     onSelect,
     getChannelActionItems,
     setFlatListRef,
     paginator,
     notificationHostId: notificationHostIdProp,
-    mutedStatusPosition = 'inlineTitle',
-    pinnedStatusPosition = 'inlineTitle',
-    swipeActionsEnabled = true,
+    mutedStatusPosition = DEFAULT_CHANNEL_ROW_SETTINGS.mutedStatusPosition,
+    pinnedStatusPosition = DEFAULT_CHANNEL_ROW_SETTINGS.pinnedStatusPosition,
+    swipeActionsEnabled = DEFAULT_CHANNEL_ROW_SETTINGS.swipeActionsEnabled,
   } = props;
 
   const fallbackNotificationHostIdRef = useLazyRef(() => `channel-list:${generateRandomId()}`);
