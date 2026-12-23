@@ -34,12 +34,14 @@ import {
   MessageListImplementationConfigItem,
   MessageListModeConfigItem,
   MessageListPruningConfigItem,
+  SearchImplementationConfigItem,
   PERF_BENCHMARKING_MODE_STORAGE_KEY,
 } from './src/components/SecretMenu.tsx';
-import { AppContext } from './src/context/AppContext';
+import { AppContext, useAppContext } from './src/context/AppContext';
 import { StreamChatProvider } from './src/context/StreamChatContext';
 import { UserSearchProvider } from './src/context/UserSearchContext';
 import { useChatClient } from './src/hooks/useChatClient';
+import { useSampleAppSearchController } from './src/hooks/useSampleAppSearchController';
 import { useStreamChatTheme } from './src/hooks/useStreamChatTheme';
 import { restoreSavedLanguage, streami18n } from './src/i18n';
 import { AdvancedUserSelectorScreen } from './src/screens/AdvancedUserSelectorScreen';
@@ -55,6 +57,7 @@ import { NewDirectMessagingScreen } from './src/screens/NewDirectMessagingScreen
 import { NewGroupChannelAddMemberScreen } from './src/screens/NewGroupChannelAddMemberScreen';
 import { NewGroupChannelAssignNameScreen } from './src/screens/NewGroupChannelAssignNameScreen';
 import { ScheduledMessagesScreen } from './src/screens/ScheduledMessagesScreen';
+import { SearchSectionScreen } from './src/screens/SearchSectionScreen';
 import { ThreadScreen } from './src/screens/ThreadScreen';
 import { UserSelectorScreen } from './src/screens/UserSelectorScreen';
 
@@ -109,6 +112,8 @@ const App = () => {
   const [messageListImplementation, setMessageListImplementation] = useState<
     MessageListImplementationConfigItem['id'] | undefined
   >(undefined);
+  const [searchImplementation, setSearchImplementation] =
+    useState<SearchImplementationConfigItem['id']>('unified');
   const [messageListMode, setMessageListMode] = useState<
     MessageListModeConfigItem['mode'] | undefined
   >(undefined);
@@ -126,7 +131,10 @@ const App = () => {
   );
   const colorScheme = useColorScheme();
   const streamChatTheme = useStreamChatTheme();
-  const componentOverrides = useSampleAppComponentOverrides(messageOverlayBackdrop);
+  const componentOverrides = useSampleAppComponentOverrides(
+    messageOverlayBackdrop,
+    searchImplementation,
+  );
 
   const setRTLEnabled = React.useCallback(async (enabled: boolean) => {
     await AsyncStore.setItem(RTL_STORAGE_KEY, enabled);
@@ -196,6 +204,9 @@ const App = () => {
         '@stream-rn-sampleapp-messagelist-implementation',
         { id: 'flatlist' },
       );
+      const searchImplementationStoredValue = await AsyncStore.getItem<
+        Pick<SearchImplementationConfigItem, 'id'>
+      >('@stream-rn-sampleapp-search-implementation', { id: 'unified' });
       const messageListModeStoredValue = await AsyncStore.getItem(
         '@stream-rn-sampleapp-messagelist-mode',
         { mode: 'default' },
@@ -219,6 +230,7 @@ const App = () => {
       setMessageListImplementation(
         messageListImplementationStoredValue?.id as MessageListImplementationConfigItem['id'],
       );
+      setSearchImplementation(searchImplementationStoredValue?.id ?? 'unified');
       setMessageListMode(messageListModeStoredValue?.mode as MessageListModeConfigItem['mode']);
       setMessageListPruning(
         messageListPruningStoredValue?.value as MessageListPruningConfigItem['value'],
@@ -308,6 +320,7 @@ const App = () => {
                     messageInputFloating: messageInputFloating ?? false,
                     messageListMode,
                     messageListPruning,
+                    searchImplementation,
                   }}
                 >
                   {isConnecting && !chatClient ? (
@@ -352,6 +365,8 @@ const DrawerNavigatorWrapper: React.FC<{
   // `offlineSupport` is switched off once there is no usable encryption key.
   const [attempt, setAttempt] = useState(0);
   const [offlineSupport, setOfflineSupport] = useState(true);
+  const { searchImplementation } = useAppContext();
+  const searchController = useSampleAppSearchController(chatClient, searchImplementation);
 
   // The boundary stops rendering its children once it has caught (see its render), and
   // nothing else clears that. Keying it on both recovery levers re-mounts it when one is
@@ -368,6 +383,7 @@ const DrawerNavigatorWrapper: React.FC<{
         enableOfflineSupport={offlineSupport}
         i18nInstance={i18nInstance}
         isMessageAIGenerated={isMessageAIGenerated}
+        searchController={searchController}
         useNativeMultipartUpload
       >
         <StreamChatProvider>
@@ -466,6 +482,11 @@ const HomeScreen = () => {
       <Stack.Screen
         component={ScheduledMessagesScreen}
         name='ScheduledMessagesScreen'
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        component={SearchSectionScreen}
+        name='SearchSectionScreen'
         options={{ headerShown: false }}
       />
       <Stack.Screen
