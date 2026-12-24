@@ -15,6 +15,13 @@ import { useStateStores } from '../../hooks/useStateStores';
 
 const RESULT_COUNT_DEBOUNCE_MS = 500;
 
+/**
+ * Whether a new text is searched while the results of the last one are kept, which `isLoading` does
+ * not report. A new search resets the paging, and any answer moves it.
+ */
+const isShowingLastResults = ({ hasNext, items, lastQueryError, next, offset }: SearchSource) =>
+  !!items && !lastQueryError && hasNext && !next && !offset;
+
 const getAnnouncement = ({
   maxCountPerSource,
   searchController,
@@ -28,7 +35,11 @@ const getAnnouncement = ({
 }) => {
   const searched = sources.filter(({ isActive }) => isActive);
   const statuses = searched.map((source) => getSearchSourceStatus(searchController, source).status);
-  if (!statuses.length || statuses.some((status) => status === 'loading' || status === 'idle')) {
+  if (
+    !statuses.length ||
+    statuses.some((status) => status === 'loading' || status === 'idle') ||
+    searched.some(isShowingLastResults)
+  ) {
     return undefined;
   }
 

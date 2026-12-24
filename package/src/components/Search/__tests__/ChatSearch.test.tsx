@@ -611,6 +611,32 @@ describe('ChatSearch', () => {
     expect(announced()).toEqual([failure]);
   });
 
+  it('tells a screen reader nothing about the last results while a slow search runs', async () => {
+    const announce = jest
+      .spyOn(AccessibilityInfo, 'announceForAccessibility')
+      .mockImplementation(() => undefined);
+    announce.mockClear();
+    const announced = () => announce.mock.calls.splice(0).map(([message]) => message);
+    renderSearch({ accessibility: { enabled: true }, client });
+    await settle();
+    for (const [text, results, announcement] of [
+      ['one', [], 'No search results found'],
+      ['two', channels, 'Channels, 2 results. All results loaded'],
+      ['three', [channels[0]], 'Channels, 1 result. All results loaded'],
+      ['four', [], 'No search results found'],
+    ] as const) {
+      queryChannels.mockImplementation(
+        () => new Promise((resolve) => setTimeout(() => resolve(results), 2000)),
+      );
+      await typeQuery(text);
+      await settle(1000);
+      expect(announced()).toEqual([]);
+      await settle(1000);
+      await settle();
+      expect(announced()).toEqual([announcement]);
+    }
+  });
+
   it('has no announcer while accessibility is off', async () => {
     renderSearch({ client });
     await settle();
