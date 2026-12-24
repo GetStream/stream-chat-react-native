@@ -148,9 +148,17 @@ export const useChannelLifecycle = ({
           }
         }
 
-        // Cold open (push or deep link): seed the paginator.
-        if (!channel.messagePaginator.state.getLatestValue().items?.length) {
+        const { items } = channel.messagePaginator.state.getLatestValue();
+        if (!items) {
+          // Cold open (push or deep link): seed the paginator.
           await channel.messagePaginator.reload();
+        } else if (!items.length) {
+          // Refresh an empty page without clearing it, as that would flash the loading state.
+          await channel.messagePaginator.toTail({
+            keepPreviousItems: true,
+            reset: 'yes',
+            silent: true,
+          });
         }
       }
 

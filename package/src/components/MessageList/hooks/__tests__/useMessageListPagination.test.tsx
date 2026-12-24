@@ -24,6 +24,11 @@ const deferred = (): Deferred => {
 // paginator; `state` only has to satisfy the loading selector.
 const makePaginator = ({ hasMoreHead = true, hasMoreTail = true, isLoading = false } = {}) => {
   const paginator = {
+    channel: {
+      getClient: () => ({
+        networkConnection: { state: { getLatestValue: () => ({ isOnline: true }) } },
+      }),
+    },
     hasMoreHead,
     hasMoreTail,
     isLoading,

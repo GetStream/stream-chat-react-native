@@ -8,6 +8,7 @@ import { asTimestampNS, ChannelWatchStatus, StreamChat } from 'stream-chat';
 
 import type { ChannelContextValue } from '../../../contexts/channelContext/ChannelContext';
 import { ChannelContext, ChannelProvider } from '../../../contexts/channelContext/ChannelContext';
+import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
 import type { MessagesContextValue } from '../../../contexts/messagesContext/MessagesContext';
 import {
   MessagesContext,
@@ -1252,6 +1253,18 @@ describe('Channel initial load useEffect', () => {
     const open = (testChannel: ChannelType, props: RenderComponentProps = {}) =>
       renderComponent({ channel: testChannel, children: <MessageList />, ...props });
 
+    const withLoadingIndicator = (onShown: () => void) => {
+      const MessageListLoadingIndicator = () => {
+        onShown();
+        return null;
+      };
+      return (
+        <WithComponents overrides={{ MessageListLoadingIndicator }}>
+          <MessageList />
+        </WithComponents>
+      );
+    };
+
     it('shows the loading indicator until the messages arrive', async () => {
       const testChannel = createUnloadedChannel();
       const release = holdQueries(testChannel);
@@ -1280,6 +1293,90 @@ describe('Channel initial load useEffect', () => {
       await release();
       expect(queryByTestId('empty-state')).toBeTruthy();
       expect(queryByTestId('loading')).toBeNull();
+    });
+
+    it.each([
+      ['with messages on the server', [generateMessage({ text: 'Hello', user: otherUser })], false],
+      ['that is still empty', [], true],
+    ])(
+      'keeps showing a chat saved as empty %s after a reconnect, until it loaded',
+      async (...args) => {
+        const [, serverMessages, isEmptyAfterLoad] = args;
+        const savedId = createUnloadedChannel({ messages: serverMessages }).id;
+        chatClient.channelManager.clearChannels();
+        const [testChannel] = chatClient.hydrateChannels(
+          [
+            {
+              ...generateChannelResponse({ id: savedId, members: [generateMember({ user })] }),
+              messages: [],
+            },
+          ] as never,
+          { offlineMode: true },
+        );
+        const onLoadingShown = jest.fn();
+        const release = holdQueries(testChannel);
+        act(() => dispatchConnectionChanged(chatClient, false, 'network'));
+        const { queryByTestId, queryByText } = open(testChannel, {
+          children: withLoadingIndicator(onLoadingShown),
+        });
+
+        await flush();
+        expect(queryByTestId('empty-state')).toBeTruthy();
+
+        act(() => dispatchConnectionChanged(chatClient, true, 'network'));
+        await flush();
+        expect(queryByTestId('empty-state')).toBeTruthy();
+
+        await release();
+        expect(!!queryByTestId('empty-state')).toBe(isEmptyAfterLoad);
+        expect(!!queryByText('Hello')).toBe(!isEmptyAfterLoad);
+        expect(onLoadingShown).not.toHaveBeenCalled();
+      },
+    );
+
+    it('shows the loading indicator for a chat saved as empty while online', async () => {
+      const savedId = createUnloadedChannel().id;
+      chatClient.channelManager.clearChannels();
+      const saved = generateChannelResponse({ id: savedId, members: [generateMember({ user })] });
+      const [testChannel] = chatClient.hydrateChannels([{ ...saved, messages: [] }] as never, {
+        offlineMode: true,
+      });
+      const release = holdQueries(testChannel);
+      const { getByText, queryByTestId } = open(testChannel);
+
+      await flush();
+      expect(queryByTestId('loading')).toBeTruthy();
+      expect(queryByTestId('empty-state')).toBeNull();
+
+      await release();
+      expect(getByText('Hello')).toBeTruthy();
+    });
+
+    it('refreshes a loaded empty chat without showing the loading indicator', async () => {
+      const testChannel = createUnloadedChannel({ messages: [] });
+      await testChannel.watch();
+      const onLoadingShown = jest.fn();
+      const release = holdQueries(testChannel);
+      const { queryByTestId } = open(testChannel, {
+        children: withLoadingIndicator(onLoadingShown),
+      });
+
+      await flush();
+      expect(testChannel.getOrCreate).toHaveBeenCalled();
+      await release();
+      expect(queryByTestId('empty-state')).toBeTruthy();
+      expect(onLoadingShown).not.toHaveBeenCalled();
+    });
+
+    it('keeps loading offline when nothing of the chat is saved', async () => {
+      const testChannel = createUnloadedChannel();
+      holdQueries(testChannel);
+      act(() => dispatchConnectionChanged(chatClient, false, 'network'));
+      const { queryByTestId } = open(testChannel);
+
+      await flush();
+      expect(queryByTestId('loading')).toBeTruthy();
+      expect(queryByTestId('empty-state')).toBeNull();
     });
 
     it('replaces the loading indicator with the error when the load fails', async () => {

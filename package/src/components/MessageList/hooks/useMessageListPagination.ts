@@ -1,4 +1,4 @@
-import { useDeferredValue, useRef, useState } from 'react';
+import { useDeferredValue, useMemo, useRef, useState } from 'react';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { MessagePaginator } from 'stream-chat';
@@ -8,6 +8,7 @@ import { useThreadContext } from '../../../contexts/threadContext/ThreadContext'
 import { useStableCallback } from '../../../hooks';
 
 const loadingSelector = (state: { isLoading: boolean; items?: unknown[] }) => ({
+  hasLoadedPage: !!state.items,
   hasMessages: (state.items?.length ?? 0) > 0,
   isLoading: state.isLoading,
 });
@@ -24,12 +25,23 @@ const loadingSelector = (state: { isLoading: boolean; items?: unknown[] }) => ({
  * @returns The loading flags and the `loadMore` and `loadMoreRecent` callbacks.
  */
 export const useMessageListPagination = (paginator?: MessagePaginator) => {
-  const { hasMessages, isLoading } = useStateStore(paginator?.state, loadingSelector) ?? {};
+  const { hasLoadedPage, hasMessages, isLoading } =
+    useStateStore(paginator?.state, loadingSelector) ?? {};
   const { channel, initializeOnMount } = useChannelContext();
   const { thread } = useThreadContext();
+  // we are only really interested in the first load, not any subsequent one
+  const isOpenedOffline = useMemo(
+    () => !paginator?.channel.getClient().networkConnection.state.getLatestValue().isOnline,
+    [paginator],
+  );
   // `Channel` loads the first page with `watch()`, which the paginator does not report as loading.
+  // Offline that waits for the connection, so a saved page is shown as it is, also an empty one.
   const isChannelLoading =
-    !!initializeOnMount && !thread && !channel.initialized && !channel.isProvisional;
+    !!initializeOnMount &&
+    !thread &&
+    !channel.initialized &&
+    !channel.isProvisional &&
+    !(isOpenedOffline && hasLoadedPage);
   // A jump ends its query just before it shows its messages. Deferring the end of the loading keeps
   // the empty state from showing in between.
   const isFirstPageLoading = useDeferredValue(
