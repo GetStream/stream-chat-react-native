@@ -60,6 +60,12 @@ describe('opening a message search result', () => {
   const notificationMessages = () =>
     client.notifications.notifications.map(({ message }) => message);
 
+  it('highlights the start of a word, which is how the source finds messages', async () => {
+    await searchMessages();
+    await typeQuery('te');
+    expect(screen.getByText('te')).toBeTruthy();
+  });
+
   it('starts the jump and opens the channel without waiting for it', async () => {
     const calls: string[] = [];
     const jumpToMessage = jest

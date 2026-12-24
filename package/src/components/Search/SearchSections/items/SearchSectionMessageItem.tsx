@@ -18,6 +18,11 @@ import type { SearchedMessage } from '../../types';
 export type SearchSectionMessageItemProps = {
   /** The found message, with the channel it is in. */
   item: SearchedMessage;
+  /**
+   * Whether words of the message that only start with a searched word are highlighted too. Set it for
+   * a source that finds messages that way, such as `MessageSearchSource`. Defaults to false.
+   */
+  matchesWordStart?: boolean;
   /** Translation key of the timestamp format. */
   timestampTranslationKey?: string;
 };
@@ -26,6 +31,7 @@ export type SearchSectionMessageItemProps = {
 export const SearchSectionMessageItem = React.memo(
   ({
     item,
+    matchesWordStart = false,
     timestampTranslationKey = 'timestamp.SearchResultTimestamp',
   }: SearchSectionMessageItemProps) => {
     const { SearchResultChannelAvatar } = useComponentsContext();
@@ -103,6 +109,7 @@ export const SearchSectionMessageItem = React.memo(
         <Text numberOfLines={1} style={styles.subtitle}>
           <SearchHighlightedText
             charsBeforeMatch={18}
+            matchesWordStart={matchesWordStart}
             matchStyle={styles.match}
             text={text}
             wordsBeforeMatch={2}

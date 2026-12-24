@@ -43,7 +43,7 @@ export const MessageSearchResultItem = React.memo(({ item }: MessageSearchResult
   );
 
   if (!message || pendingDisposal) return null;
-  return <SearchSectionMessageItem item={message} />;
+  return <SearchSectionMessageItem item={message} matchesWordStart />;
 });
 
 MessageSearchResultItem.displayName = 'MessageSearchResultItem';
