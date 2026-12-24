@@ -82,7 +82,7 @@
     "react-native-markdown-package": "1.8.2",
     "react-native-url-polyfill": "^2.0.0",
     "simple-markdown": "^0.7.3",
-    "stream-chat": "^10.8.1",
+    "stream-chat": "^10.9.0",
     "use-sync-external-store": "^1.7.0"
   },
   "peerDependencies": {
