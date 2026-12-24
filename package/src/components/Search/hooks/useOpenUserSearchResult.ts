@@ -39,7 +39,8 @@ const findDirectChannel = async (client: StreamChat, userId: string) => {
 /**
  * Returns a function that opens a user search result with `onUserSelect`. Without it, the direct
  * chat with the user is opened with `onChannelSelect`, or `onStartChat` is called when there is none.
- * The chat is requested only when it is not loaded yet, and never created.
+ * The chat is requested only when it is not loaded yet, and never created. The own user opens
+ * nothing, unless `onUserSelect` handles it.
  *
  * @param emitter Names the caller in the notifications.
  * @returns The function. It takes the user.
@@ -50,6 +51,7 @@ export const useOpenUserSearchResult = (emitter = 'useOpenUserSearchResult') => 
   const runOpen = useSearchResultOpenFeedback(emitter);
 
   return useStableCallback((user: UserResponse) => {
+    if (!onUserSelect && user.id === client.userId) return;
     Keyboard.dismiss();
     if (onUserSelect) {
       cancelSearchResultOpen(client);

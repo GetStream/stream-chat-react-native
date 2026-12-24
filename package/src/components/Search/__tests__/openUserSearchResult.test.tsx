@@ -1,3 +1,6 @@
+import React from 'react';
+import { Text } from 'react-native';
+
 import { act, cleanup, fireEvent, screen } from '@testing-library/react-native';
 import { SearchController, UserSearchSource } from 'stream-chat';
 import type { Channel, StreamChat } from 'stream-chat';
@@ -14,6 +17,7 @@ import {
   settle,
   typeQuery,
 } from '../../../mock-builders/search';
+import { useOpenUserSearchResult } from '../hooks/useOpenUserSearchResult';
 
 const networkError = () => Object.assign(new Error('Network Error'), { isAxiosError: true });
 
@@ -201,6 +205,37 @@ describe('opening a user search result', () => {
     expect(onUserSelect).not.toHaveBeenCalled();
     fireEvent.press(ana);
     expect(onUserSelect).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['opens nothing for the own user from a custom row', undefined, 0],
+    ['leaves the own user from a custom row to onUserSelect', jest.fn(), 1],
+  ])('%s', async (_label, onUserSelect, selectCount) => {
+    const ownUser = buildUser(OWN_USER_ID);
+    const CustomRow = () => {
+      const openUserResult = useOpenUserSearchResult();
+      return <Text onPress={() => openUserResult(ownUser)}>custom row</Text>;
+    };
+    const onChannelSelect = jest.fn();
+    const onStartChat = jest.fn();
+    jest.spyOn(client, 'queryUsers').mockResolvedValue({ users: [buildUser('ana')] } as never);
+    renderSearch({
+      client,
+      onChannelSelect,
+      onStartChat,
+      onUserSelect,
+      overrides: { SearchSectionUserItem: CustomRow },
+      searchController: new SearchController({ client, sources: [new UserSearchSource(client)] }),
+    });
+    await settle();
+    await typeQuery('a');
+    fireEvent.press(screen.getByText('custom row'));
+    await settle(0);
+
+    expect(queryChannels).not.toHaveBeenCalled();
+    expect(onChannelSelect).not.toHaveBeenCalled();
+    expect(onStartChat).not.toHaveBeenCalled();
+    if (onUserSelect) expect(onUserSelect).toHaveBeenCalledTimes(selectCount);
   });
 
   it('says when the lookup takes long or fails, and retries', async () => {
