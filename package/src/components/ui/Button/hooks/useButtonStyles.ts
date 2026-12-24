@@ -24,16 +24,17 @@ export type ButtonStyle = {
   disabledBorderColor?: ColorValue;
 };
 
-export type ButtonStylesConfig = Pick<ButtonProps, 'variant' | 'type'>;
+export type ButtonStylesConfig = Pick<ButtonProps, 'inverseTheme' | 'type' | 'variant'>;
 
 /**
  * Returns the colors for a button variant and type.
  *
  * @param params.variant The button variant.
  * @param params.type The button type.
+ * @param params.inverseTheme Whether the button sits on an inverse background.
  * @returns The button style for that combination.
  */
-export const useButtonStyles = ({ variant, type }: ButtonStylesConfig) => {
+export const useButtonStyles = ({ inverseTheme = false, variant, type }: ButtonStylesConfig) => {
   const {
     theme: { semantics },
   } = useTheme();
@@ -117,5 +118,28 @@ export const useButtonStyles = ({ variant, type }: ButtonStylesConfig) => {
     };
   }, [semantics]);
 
-  return defaultButtonStyles[category];
+  const buttonStyle = defaultButtonStyles[category];
+
+  return useMemo(() => {
+    if (!inverseTheme || type === 'solid') return buttonStyle;
+    const inverseColors = {
+      destructive: {
+        borderColor: semantics.buttonDestructiveBorderOnDark,
+        foregroundColor: semantics.buttonDestructiveTextOnDark,
+      },
+      primary: {
+        borderColor: semantics.buttonPrimaryBorderOnDark,
+        foregroundColor: semantics.buttonPrimaryTextOnDark,
+      },
+      secondary: {
+        borderColor: semantics.buttonSecondaryBorderOnDark,
+        foregroundColor: semantics.buttonSecondaryTextOnDark,
+      },
+    }[variant];
+    return {
+      ...buttonStyle,
+      borderColor: buttonStyle.borderColor ? inverseColors.borderColor : undefined,
+      foregroundColor: inverseColors.foregroundColor,
+    };
+  }, [buttonStyle, inverseTheme, semantics, type, variant]);
 };

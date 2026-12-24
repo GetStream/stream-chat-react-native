@@ -483,6 +483,67 @@ describe('NotificationList', () => {
     expect(notification?.tags).toEqual(['target:channel:channel:messaging:first']);
   });
 
+  it('draws the loading icon in the snackbar text color', async () => {
+    const manager = new NotificationManager();
+    const Loading = jest.fn(() => <Text>Loading icon</Text>);
+    const Wrapper = createWrapper(manager, { icons: { Loading } });
+
+    render(<NotificationList panel='channel' />, {
+      wrapper: ({ children }: PropsWithChildren) => (
+        <Wrapper>
+          <ThemeProvider style={{ semantics: { textOnInverse: 'orange' } }}>
+            {children}
+          </ThemeProvider>
+        </Wrapper>
+      ),
+    });
+
+    act(() => {
+      manager.add({
+        message: 'Uploading',
+        options: { duration: 0, severity: 'loading', tags: ['target:channel'] },
+        origin: { emitter: 'test' },
+      });
+    });
+
+    await waitFor(() => expect(screen.getByText('Loading icon')).toBeTruthy());
+    expect(Loading).toHaveBeenLastCalledWith(
+      expect.objectContaining({ startColor: 'orange', stopColor: 'orange' }),
+      undefined,
+    );
+  });
+
+  it('draws the action buttons in the colors for an inverse background', async () => {
+    const manager = new NotificationManager();
+    const Wrapper = createWrapper(manager);
+
+    render(<NotificationList panel='channel' />, {
+      wrapper: ({ children }: PropsWithChildren) => (
+        <Wrapper>
+          <ThemeProvider style={{ semantics: { buttonSecondaryTextOnDark: 'orange' } }}>
+            {children}
+          </ThemeProvider>
+        </Wrapper>
+      ),
+    });
+
+    act(() => {
+      manager.add({
+        message: 'Upload failed',
+        options: {
+          actions: [{ handler: jest.fn(), label: 'Retry' }],
+          duration: 0,
+          severity: 'error',
+          tags: ['target:channel'],
+        },
+        origin: { emitter: 'test' },
+      });
+    });
+
+    await waitFor(() => expect(screen.getByText('Retry')).toBeTruthy());
+    expect(screen.getByText('Retry')).toHaveStyle({ color: 'orange' });
+  });
+
   it.each([
     ['the default transition', undefined, transitions.layout200],
     ['no transition when turned off', noTransitions, undefined],

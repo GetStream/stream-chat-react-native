@@ -1242,6 +1242,104 @@ export type Theme = {
     time: ViewStyle;
     title: ViewStyle;
   };
+  search: {
+    bar: {
+      cancelButton: ViewStyle;
+      container: ViewStyle;
+      input: ViewStyle;
+    };
+    container: ViewStyle;
+    emptyResults: {
+      container: ViewStyle;
+      text: TextStyle;
+    };
+    expandedSection: {
+      container: ViewStyle;
+    };
+    expandedSectionHeader: {
+      container: ViewStyle;
+      heading: ViewStyle;
+      subtitle: TextStyle;
+      title: TextStyle;
+    };
+    highlightedText: {
+      match: TextStyle;
+    };
+    notice: {
+      container: ViewStyle;
+      content: ViewStyle;
+      text: TextStyle;
+      title: TextStyle;
+    };
+    partialResultsNote: {
+      text: TextStyle;
+    };
+    queryLimitNotice: {
+      container: ViewStyle;
+    };
+    resultItem: {
+      channelName: TextStyle;
+      container: ViewStyle;
+      content: ViewStyle;
+      subtitle: TextStyle;
+      timestamp: TextStyle;
+      title: TextStyle;
+      titleRow: ViewStyle;
+    };
+    resultList: {
+      container: ViewStyle;
+      contentContainer: ViewStyle;
+    };
+    results: {
+      container: ViewStyle;
+    };
+    resultsContainer: ViewStyle;
+    resultsHeader: {
+      button: ViewStyle;
+      container: ViewStyle;
+      contentContainer: ViewStyle;
+    };
+    retryButton: ViewStyle;
+    section: {
+      container: ViewStyle;
+    };
+    sectionError: {
+      container: ViewStyle;
+    };
+    sectionHeader: {
+      container: ViewStyle;
+      seeAll: TextStyle;
+      title: TextStyle;
+    };
+    sections: {
+      container: ViewStyle;
+      contentContainer: ViewStyle;
+    };
+    sourceResults: {
+      container: ViewStyle;
+    };
+    statusMessage: {
+      container: ViewStyle;
+      content: ViewStyle;
+      text: TextStyle;
+      textContainer: ViewStyle;
+      title: TextStyle;
+    };
+    userItem: {
+      container: ViewStyle;
+      content: ViewStyle;
+      name: TextStyle;
+      subtitle: TextStyle;
+      wrapper: ViewStyle;
+    };
+    userSkeleton: {
+      avatar: ViewStyle;
+      container: ViewStyle;
+      content: ViewStyle;
+      subtitle: ViewStyle;
+      title: ViewStyle;
+    };
+  };
   selectionCircle: {
     circle: ViewStyle;
     circleSelected: ViewStyle;
@@ -2437,6 +2535,104 @@ export const defaultTheme: Theme = {
     textContainer: {},
     time: {},
     title: {},
+  },
+  search: {
+    bar: {
+      cancelButton: {},
+      container: {},
+      input: {},
+    },
+    container: {},
+    emptyResults: {
+      container: {},
+      text: {},
+    },
+    expandedSection: {
+      container: {},
+    },
+    expandedSectionHeader: {
+      container: {},
+      heading: {},
+      subtitle: {},
+      title: {},
+    },
+    highlightedText: {
+      match: {},
+    },
+    notice: {
+      container: {},
+      content: {},
+      text: {},
+      title: {},
+    },
+    partialResultsNote: {
+      text: {},
+    },
+    queryLimitNotice: {
+      container: {},
+    },
+    resultItem: {
+      channelName: {},
+      container: {},
+      content: {},
+      subtitle: {},
+      timestamp: {},
+      title: {},
+      titleRow: {},
+    },
+    resultList: {
+      container: {},
+      contentContainer: {},
+    },
+    results: {
+      container: {},
+    },
+    resultsContainer: {},
+    resultsHeader: {
+      button: {},
+      container: {},
+      contentContainer: {},
+    },
+    retryButton: {},
+    section: {
+      container: {},
+    },
+    sectionError: {
+      container: {},
+    },
+    sectionHeader: {
+      container: {},
+      seeAll: {},
+      title: {},
+    },
+    sections: {
+      container: {},
+      contentContainer: {},
+    },
+    sourceResults: {
+      container: {},
+    },
+    statusMessage: {
+      container: {},
+      content: {},
+      text: {},
+      textContainer: {},
+      title: {},
+    },
+    userItem: {
+      container: {},
+      content: {},
+      name: {},
+      subtitle: {},
+      wrapper: {},
+    },
+    userSkeleton: {
+      avatar: {},
+      container: {},
+      content: {},
+      subtitle: {},
+      title: {},
+    },
   },
   selectionCircle: {
     circle: {},

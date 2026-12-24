@@ -1,5 +1,10 @@
+import React, { type PropsWithChildren } from 'react';
+
 import { act, cleanup, renderHook } from '@testing-library/react-native';
 import type { MessagePaginator } from 'stream-chat';
+
+import { ChannelProvider } from '../../../../contexts/channelContext/ChannelContext';
+import { ThreadProvider } from '../../../../contexts/threadContext/ThreadContext';
 
 import { useMessageListPagination } from '../useMessageListPagination';
 
@@ -19,6 +24,11 @@ const deferred = (): Deferred => {
 // paginator; `state` only has to satisfy the loading selector.
 const makePaginator = ({ hasMoreHead = true, hasMoreTail = true, isLoading = false } = {}) => {
   const paginator = {
+    channel: {
+      getClient: () => ({
+        networkConnection: { state: { getLatestValue: () => ({ isOnline: true }) } },
+      }),
+    },
     hasMoreHead,
     hasMoreTail,
     isLoading,
@@ -40,6 +50,27 @@ const render = (paginator: ReturnType<typeof makePaginator>) =>
 
 describe('useMessageListPagination', () => {
   afterEach(cleanup);
+
+  it.each([
+    ['a channel', undefined, true],
+    // the replies have their own paginator, which reports its first load itself
+    ['a thread', { id: 'thread' }, false],
+  ])('for %s that is not loaded, loading depends on its own load', (_label, thread, expected) => {
+    const paginator = makePaginator();
+    const channel = { initialized: false, isProvisional: false };
+    const { result } = renderHook(
+      () => useMessageListPagination(paginator as unknown as MessagePaginator),
+      {
+        wrapper: ({ children }: PropsWithChildren) => (
+          <ChannelProvider value={{ channel, initializeOnMount: true } as never}>
+            <ThreadProvider value={{ thread } as never}>{children}</ThreadProvider>
+          </ChannelProvider>
+        ),
+      },
+    );
+
+    expect(result.current.loading).toBe(expected);
+  });
 
   it('loads older messages and flags loadingMore while the request runs', async () => {
     const paginator = makePaginator();
@@ -180,5 +211,20 @@ describe('useMessageListPagination', () => {
     value = { isLoading: true, items: [{ id: 'a' }] };
     rerender({});
     expect(result.current.loading).toBe(false);
+  });
+
+  it('keeps loading for one more render, as a jump ends its query before it shows its messages', () => {
+    const paginator = makePaginator();
+    let value = { isLoading: true, items: [] as unknown[] };
+    paginator.state.getLatestValue = () => value;
+    const rendered: boolean[] = [];
+    const { rerender } = renderHook(() => {
+      const { loading } = useMessageListPagination(paginator as unknown as MessagePaginator);
+      rendered.push(loading);
+    });
+
+    value = { isLoading: false, items: [] };
+    rerender({});
+    expect(rendered).toEqual([true, true, false]);
   });
 });

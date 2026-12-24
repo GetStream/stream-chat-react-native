@@ -6,6 +6,7 @@ const NOTIFICATION_TARGET_PANELS = [
   'channel-list',
   'thread-list',
   'channel-details',
+  'search',
 ] as const;
 const NOTIFICATION_TARGET_TAG_PREFIX = 'target:' as const;
 
