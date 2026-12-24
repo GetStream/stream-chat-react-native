@@ -28,7 +28,7 @@ const makePaginator = ({ hasMoreHead = true, hasMoreTail = true, isLoading = fal
     hasMoreTail,
     isLoading,
     state: {
-      getLatestValue: (): { isLoading: boolean; items: unknown[] } => ({
+      getLatestValue: (): { isLoading: boolean; items?: unknown[] } => ({
         isLoading: false,
         items: [],
       }),
@@ -47,11 +47,14 @@ describe('useMessageListPagination', () => {
   afterEach(cleanup);
 
   it.each([
-    ['a channel', undefined, true],
+    ['a channel', undefined, undefined, true],
+    // the page of a paginator that loads its messages itself, after `watch()` failed
+    ['a channel with an empty page', undefined, [], false],
     // the replies have their own paginator, which reports its first load itself
-    ['a thread', { id: 'thread' }, false],
-  ])('for %s that is not loaded, loading depends on its own load', (_label, thread, expected) => {
+    ['a thread', { id: 'thread' }, undefined, false],
+  ])('for %s that is not loaded, loading is right', (_label, thread, items, expected) => {
     const paginator = makePaginator();
+    paginator.state.getLatestValue = () => ({ isLoading: false, items });
     const channel = { initialized: false, isProvisional: false };
     const { result } = renderHook(
       () => useMessageListPagination(paginator as unknown as MessagePaginator),
