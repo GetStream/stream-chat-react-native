@@ -27,9 +27,10 @@ export const SearchQueryLimitNotice = () => {
   const maxQueryLength = getMaxQueryLength(activeSources);
   const isLimitReachedSelector = useMemo(
     () =>
-      ({ searchQuery }: SearchControllerState) => ({
+      ({ searchQuery }: Partial<SearchControllerState>) => ({
         isLimitReached:
-          typeof maxQueryLength === 'number' && Array.from(searchQuery).length >= maxQueryLength,
+          typeof maxQueryLength === 'number' &&
+          Array.from(searchQuery ?? '').length >= maxQueryLength,
       }),
     [maxQueryLength],
   );

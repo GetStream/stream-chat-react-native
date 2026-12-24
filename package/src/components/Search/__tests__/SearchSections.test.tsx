@@ -346,6 +346,17 @@ describe('SearchSections', () => {
     expect(screen.queryByTestId('search-notice-warning')).toBeNull();
   });
 
+  it('keeps working when the controller searches without a text', async () => {
+    const consoleError = jest.spyOn(console, 'error');
+    const searchController = createUnifiedSearchController(client);
+    await renderAndSearch({ children: null, searchController });
+    await act(async () => {
+      await searchController.search();
+    });
+    expect(screen.getByTestId('search-sections')).toBeTruthy();
+    expect(consoleError).not.toHaveBeenCalled();
+  });
+
   it('says when only some messages could be searched', async () => {
     searchAll.mockResolvedValue(
       buildSearchAllResponse(
