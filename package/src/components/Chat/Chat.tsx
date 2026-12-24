@@ -35,9 +35,9 @@ export type ChatProps = Pick<ChatContextValue, 'client'> &
   Partial<Pick<ChatContextValue, 'isMessageAIGenerated'>> & {
     /**
      * The `SearchController` that `ChatSearch` uses. Defaults to one that searches channels only. Keep
-     * the instance stable between renders. The app registers and disposes the one it passes. Create its
-     * sources with `resetOnNewSearchQuery: false` to keep the results on screen until the new ones
-     * arrive.
+     * the instance stable between renders. The app registers and disposes the one it passes, and exits
+     * it when the user changes. Create its sources with `resetOnNewSearchQuery: false` to keep the
+     * results on screen until the new ones arrive.
      */
     searchController?: SearchController;
     /**
@@ -266,8 +266,9 @@ const ChatWithContext = (props: PropsWithChildren<ChatProps>) => {
   useEffect(() => {
     const previousUserId = searchUserIdRef.current;
     searchUserIdRef.current = userId;
+    if (customSearchController) return;
     if (previousUserId && previousUserId !== userId) searchController.exit();
-  }, [searchController, userId]);
+  }, [customSearchController, searchController, userId]);
 
   const chatContext = useCreateChatContext({
     client,

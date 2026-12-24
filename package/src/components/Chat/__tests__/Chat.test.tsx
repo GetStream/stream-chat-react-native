@@ -352,11 +352,21 @@ describe('ChatContext', () => {
     expect(dispose).not.toHaveBeenCalled();
   });
 
-  it('leaves search when the user changes, but not on a reconnect', async () => {
+  it.each([
+    ['leaves search', false, ''],
+    ['leaves the search controller of the app alone', true, 'secret'],
+  ])('%s when the user changes', async (_label, isCustom, expectedQuery) => {
     const client = await getTestClientWithUser({ id: 'first-user' });
-    const searchController = new SearchController({ client });
-    const buildChat = () => <Chat client={client} searchController={searchController} style={{}} />;
+    const customController = isCustom ? new SearchController({ client }) : undefined;
+    let context = {} as ChatContextValue;
+    const buildChat = () => (
+      <Chat client={client} searchController={customController} style={{}}>
+        <ChatContextConsumer fn={(ctx) => (context = ctx)} />
+      </Chat>
+    );
     const { rerender, unmount } = render(buildChat());
+    await waitFor(() => expect(context.searchController).toBeDefined());
+    const { searchController } = context;
     const search = () => {
       searchController.activate();
       searchController.state.partialNext({ searchQuery: 'secret' });
@@ -372,8 +382,8 @@ describe('ChatContext', () => {
 
     await act(() => setUser(client, { id: 'second-user' } as never));
     publish(false);
-    expect(searchController.searchQuery).toBe('');
-    expect(searchController.isActive).toBe(false);
+    expect(searchController.searchQuery).toBe(expectedQuery);
+    expect(searchController.isActive).toBe(isCustom);
     unmount();
   });
 
