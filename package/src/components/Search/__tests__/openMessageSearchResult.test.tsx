@@ -189,6 +189,17 @@ describe('opening a message search result', () => {
       expect(onThreadSelect).not.toHaveBeenCalled();
     });
 
+    it('does not open the reply after the screen of search was closed', async () => {
+      const onThreadSelect = jest.fn();
+      const [row] = await searchMessages({ onThreadSelect }, { parentIds: ['parent'] });
+      fireEvent.press(row);
+      await settle();
+      screen.unmount();
+      expect(notificationMessages()).toEqual([]);
+      await sendThread();
+      expect(onThreadSelect).not.toHaveBeenCalled();
+    });
+
     it('does not open the reply over a message that was opened after it', async () => {
       jest.spyOn(channel.messagePaginator, 'jumpToMessage').mockResolvedValue(true);
       const onChannelSelect = jest.fn();

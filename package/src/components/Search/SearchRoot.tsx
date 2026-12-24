@@ -78,6 +78,8 @@ export const SearchRoot = ({
       .forEach(({ id }) => client.notifications.remove(id));
   }, [client, isActive]);
 
+  useEffect(() => () => cancelSearchResultOpen(client), [client]);
+
   useEffect(() => {
     if (!handleHardwareBackPress || !isActive) return;
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {

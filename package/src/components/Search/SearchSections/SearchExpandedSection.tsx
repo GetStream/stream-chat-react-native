@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { SearchSource } from 'stream-chat';
@@ -13,7 +13,6 @@ import { useTheme } from '../../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
 import { generateRandomId } from '../../../utils/utils';
 import { NotificationTargetProvider } from '../../Notifications/NotificationTargetContext';
-import { cancelSearchResultOpen } from '../hooks/useSearchResultOpenFeedback';
 import { useSearchSectionItemComponents } from '../hooks/useSearchSectionItemComponents';
 import { useSearchSourceFirstPageLoadRetry } from '../hooks/useSearchSourceFirstPageLoadRetry';
 import { SearchResultFlatList, type SearchResultItemComponents } from '../SearchResultFlatList';
@@ -45,12 +44,10 @@ export const SearchExpandedSection = ({
   sectionItemComponents,
   sourceType,
 }: SearchExpandedSectionProps) => {
-  const { client, searchController } = useChatContext();
+  const { searchController } = useChatContext();
   const [notificationHostId] = useState(() => `search:${generateRandomId()}`);
   const itemComponent = useSearchSectionItemComponents(sectionItemComponents)[sourceType];
   const source = searchController.getSource(sourceType);
-
-  useEffect(() => () => cancelSearchResultOpen(client), [client]);
 
   if (!source || !itemComponent) return null;
 
