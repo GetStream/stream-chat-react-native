@@ -16,12 +16,19 @@ export type ChatSearchProps = SearchRootProps;
 export const ChatSearch = ({ children, ...props }: ChatSearchProps) => {
   const { SearchBar } = useComponentsContext();
   const {
-    theme: { search },
+    theme: { search, semantics },
   } = useTheme();
 
   return (
     <SearchRoot {...props}>
-      <View style={[styles.container, search.container]} testID='search'>
+      <View
+        style={[
+          styles.container,
+          { backgroundColor: semantics.backgroundCoreApp },
+          search.container,
+        ]}
+        testID='search'
+      >
         <SearchBar />
         <SearchContent>{children}</SearchContent>
       </View>

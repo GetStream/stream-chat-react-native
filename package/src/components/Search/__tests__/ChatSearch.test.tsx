@@ -26,6 +26,7 @@ import {
   useChannelsContext,
 } from '../../../contexts/channelsContext/ChannelsContext';
 import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
+import { mergeThemes } from '../../../contexts/themeContext/ThemeContext';
 import {
   buildSearch,
   buildUser,
@@ -83,6 +84,15 @@ describe('ChatSearch', () => {
     // Hidden from the screen reader, not unmounted.
     expect(screen.queryByText('The channel list')).toBeNull();
     expect(screen.getByText('The channel list', { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  it('has the background of the app, so the screen does not show through the bar', async () => {
+    renderSearch({ client });
+    await settle();
+    const { semantics } = mergeThemes({ scheme: 'light' });
+    expect(screen.getByTestId('search')).toHaveStyle({
+      backgroundColor: semantics.backgroundCoreApp,
+    });
   });
 
   it('shows the typing hint when it has no children', async () => {
