@@ -38,7 +38,7 @@ jobs:
       # Short-lived, read-only token for fastlane match to clone ios-certificates.
       - name: Create certificates token
         id: certificates-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.JS_CI_BOT_CLIENT_ID }}
           private-key: ${{ secrets.JS_CI_BOT_PRIVATE_KEY }}
@@ -104,7 +104,7 @@ jobs:
           java-version: '21'
           check-latest: true
       - name: Setup Android SDK
-        uses: amyu/setup-android@3fe49086b1abd7c9ef865120d5d4d486fe55ba98 # v5
+        uses: amyu/setup-android@09345fc2cbed5b3a92beea84d843a22eac6cc841 # v6.0
 
       - uses: ./.github/actions/ruby-cache
       - name: Install && Build - SDK and Sample App
