@@ -8,7 +8,6 @@ import { useThreadContext } from '../../../contexts/threadContext/ThreadContext'
 import { useStableCallback } from '../../../hooks';
 
 const loadingSelector = (state: { isLoading: boolean; items?: unknown[] }) => ({
-  hasLoadedPage: !!state.items,
   hasMessages: (state.items?.length ?? 0) > 0,
   isLoading: state.isLoading,
 });
@@ -25,18 +24,12 @@ const loadingSelector = (state: { isLoading: boolean; items?: unknown[] }) => ({
  * @returns The loading flags and the `loadMore` and `loadMoreRecent` callbacks.
  */
 export const useMessageListPagination = (paginator?: MessagePaginator) => {
-  const { hasLoadedPage, hasMessages, isLoading } =
-    useStateStore(paginator?.state, loadingSelector) ?? {};
+  const { hasMessages, isLoading } = useStateStore(paginator?.state, loadingSelector) ?? {};
   const { channel, initializeOnMount } = useChannelContext();
   const { thread } = useThreadContext();
   // `Channel` loads the first page with `watch()`, which the paginator does not report as loading.
-  // When that fails, a page the paginator loaded itself ends the loading, also an empty one.
   const isChannelLoading =
-    !!initializeOnMount &&
-    !thread &&
-    !hasLoadedPage &&
-    !channel.initialized &&
-    !channel.isProvisional;
+    !!initializeOnMount && !thread && !channel.initialized && !channel.isProvisional;
   // A jump ends its query just before it shows its messages. Deferring the end of the loading keeps
   // the empty state from showing in between.
   const isFirstPageLoading = useDeferredValue(
