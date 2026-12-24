@@ -68,7 +68,9 @@ export const useFirstPageLoadRetry = ({
 
   const isRetrying = !!retriedError;
   const error = retriedError ?? failedStatus?.error;
-  useAnnounceOnStateChange(error ? failedMessage : undefined);
+  useAnnounceOnStateChange(error && !isRetrying ? failedMessage : undefined, {
+    repeatsAfterClear: true,
+  });
 
   return { error, isRetrying, retry: isRetrying || failedStatus?.retryable ? retry : undefined };
 };

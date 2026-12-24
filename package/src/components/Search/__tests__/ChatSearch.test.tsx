@@ -585,6 +585,32 @@ describe('ChatSearch', () => {
     expect(renderHeader).not.toHaveBeenCalled();
   });
 
+  it('tells a screen reader the same outcome again for a new search and for a retry', async () => {
+    const announce = jest
+      .spyOn(AccessibilityInfo, 'announceForAccessibility')
+      .mockImplementation(() => undefined);
+    announce.mockClear();
+    const announced = () => announce.mock.calls.splice(0).map(([message]) => message);
+    renderSearch({ accessibility: { enabled: true }, client });
+    await settle();
+    queryChannels.mockResolvedValue([]);
+    for (const text of ['one', 'two']) {
+      await typeQuery(text);
+      await settle(1000);
+      expect(announced()).toEqual(['No search results found']);
+    }
+
+    queryChannels.mockRejectedValue(networkError());
+    await typeQuery('three');
+    await settle(1000);
+    const [failure, ...others] = announced();
+    expect(failure).toMatch(/^Couldn't load/);
+    expect(others).toEqual([]);
+    fireEvent.press(screen.getByText('Try again'));
+    await settle(1000);
+    expect(announced()).toEqual([failure]);
+  });
+
   it('has no announcer while accessibility is off', async () => {
     renderSearch({ client });
     await settle();

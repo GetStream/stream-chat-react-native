@@ -94,7 +94,10 @@ export const SearchResultsAnnouncer = ({
   );
   const { announcement } = useStateStores(stores, selector);
 
-  useAnnounceOnStateChange(announcement, { debounceMs: RESULT_COUNT_DEBOUNCE_MS });
+  useAnnounceOnStateChange(announcement, {
+    debounceMs: RESULT_COUNT_DEBOUNCE_MS,
+    repeatsAfterClear: true,
+  });
 
   return null;
 };
