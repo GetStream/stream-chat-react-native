@@ -1334,7 +1334,11 @@ describe('Channel initial load useEffect', () => {
       },
     );
 
-    it('shows the loading indicator for a chat saved as empty while online', async () => {
+    it.each([
+      ['while online', true],
+      ['while the network status is unknown', undefined],
+    ])('shows the loading indicator for a chat saved as empty %s', async (_, isOnline) => {
+      act(() => chatClient.networkConnection.state.partialNext({ isOnline }));
       const savedId = createUnloadedChannel().id;
       chatClient.channelManager.clearChannels();
       const saved = generateChannelResponse({ id: savedId, members: [generateMember({ user })] });

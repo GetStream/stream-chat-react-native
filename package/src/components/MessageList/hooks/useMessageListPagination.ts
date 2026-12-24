@@ -31,7 +31,8 @@ export const useMessageListPagination = (paginator?: MessagePaginator) => {
   const { thread } = useThreadContext();
   // we are only really interested in the first load, not any subsequent one
   const isOpenedOffline = useMemo(
-    () => !paginator?.channel.getClient().networkConnection.state.getLatestValue().isOnline,
+    () =>
+      paginator?.channel.getClient().networkConnection.state.getLatestValue().isOnline === false,
     [paginator],
   );
   // `Channel` loads the first page with `watch()`, which the paginator does not report as loading.
