@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 
 import { FlatListProps, StyleSheet, View } from 'react-native';
 import type { FlatList } from 'react-native-gesture-handler';
@@ -13,7 +13,6 @@ import {
   ChannelsContextValue,
   ChannelsProvider,
 } from '../../contexts/channelsContext/ChannelsContext';
-import { useChatContext } from '../../contexts/chatContext/ChatContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { SwipeRegistryProvider } from '../../contexts/swipeableContext/SwipeRegistryContext';
 import { useLazyRef } from '../../hooks/useLazyRef';
@@ -77,12 +76,7 @@ export const ChannelList = (props: ChannelListProps) => {
 
   const fallbackNotificationHostIdRef = useLazyRef(() => `channel-list:${generateRandomId()}`);
   const notificationHostId = notificationHostIdProp ?? fallbackNotificationHostIdRef.current;
-  const { client } = useChatContext();
-  const channelManager = client.channelManager;
   const { NotificationList } = useComponentsContext();
-
-  // Ref-counted on the shared manager: subscriptions live while at least one list is mounted.
-  useEffect(() => channelManager.registerSubscriptions(), [channelManager]);
 
   const {
     channelListInitialized,
