@@ -1,4 +1,4 @@
-import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
+import React, { PropsWithChildren, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
@@ -261,6 +261,13 @@ const ChatWithContext = (props: PropsWithChildren<ChatProps>) => {
     searchController.registerSubscriptions();
     return () => searchController.dispose();
   }, [customSearchController, searchController]);
+
+  const searchUserIdRef = useRef(userId);
+  useEffect(() => {
+    const previousUserId = searchUserIdRef.current;
+    searchUserIdRef.current = userId;
+    if (previousUserId && previousUserId !== userId) searchController.exit();
+  }, [searchController, userId]);
 
   const chatContext = useCreateChatContext({
     client,

@@ -352,6 +352,31 @@ describe('ChatContext', () => {
     expect(dispose).not.toHaveBeenCalled();
   });
 
+  it('leaves search when the user changes, but not on a reconnect', async () => {
+    const client = await getTestClientWithUser({ id: 'first-user' });
+    const searchController = new SearchController({ client });
+    const buildChat = () => <Chat client={client} searchController={searchController} style={{}} />;
+    const { rerender, unmount } = render(buildChat());
+    const search = () => {
+      searchController.activate();
+      searchController.state.partialNext({ searchQuery: 'secret' });
+    };
+    const publish = (isHealthy: boolean) =>
+      act(() => client.wsConnection.state.partialNext({ isHealthy }));
+
+    search();
+    publish(false);
+    publish(true);
+    rerender(buildChat());
+    expect(searchController.searchQuery).toBe('secret');
+
+    await act(() => setUser(client, { id: 'second-user' } as never));
+    publish(false);
+    expect(searchController.searchQuery).toBe('');
+    expect(searchController.isActive).toBe(false);
+    unmount();
+  });
+
   it('rebuilds the value when isMessageAIGenerated changes', async () => {
     let context: ChatContextValue = {} as ChatContextValue;
     const consumer = (
