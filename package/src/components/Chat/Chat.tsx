@@ -214,6 +214,7 @@ const ChatWithContext = (props: PropsWithChildren<ChatProps>) => {
       return;
     }
 
+    const unregisterChannelManager = client.channelManager.registerSubscriptions();
     client.threads.registerSubscriptions();
     client.polls.registerSubscriptions();
     client.reminders.registerSubscriptions();
@@ -221,6 +222,7 @@ const ChatWithContext = (props: PropsWithChildren<ChatProps>) => {
     client.scheduledMessagePaginators.registerSubscriptions();
 
     return () => {
+      unregisterChannelManager();
       client.threads.unregisterSubscriptions();
       client.polls.unregisterSubscriptions();
       client.reminders.unregisterSubscriptions();
