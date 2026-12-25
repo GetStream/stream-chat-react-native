@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Linking, StyleSheet } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Linking, StyleSheet, type ListRenderItemInfo } from 'react-native';
 
 import { renderAttachmentPickerItem } from './AttachmentPickerItem';
 
@@ -11,7 +11,6 @@ import { useComponentsContext } from '../../../../contexts/componentsContext/Com
 import { useStableCallback } from '../../../../hooks';
 
 import { NativeHandlers } from '../../../../native';
-import { BottomSheetFlatList } from '../../../BottomSheetCompatibility/BottomSheetFlatList';
 import {
   AttachmentPickerGenericContent,
   type AttachmentPickerContentProps,
@@ -48,7 +47,8 @@ export const AttachmentMediaPicker = (props: AttachmentPickerContentProps) => {
   const { t } = useTranslationContext();
   const { numberOfAttachmentImagesToLoadPerCall, numberOfAttachmentPickerImageColumns } =
     useAttachmentPickerContext();
-  const { height } = props;
+  const { AttachmentMediaPickerList } = useComponentsContext();
+  const { height, width } = props;
 
   const {
     theme: {
@@ -58,6 +58,11 @@ export const AttachmentMediaPicker = (props: AttachmentPickerContentProps) => {
   const styles = useMediaPickerStyles();
 
   const numberOfColumns = numberOfAttachmentPickerImageColumns ?? 3;
+  const renderItem = useCallback(
+    ({ item }: ListRenderItemInfo<PhotoContentItemType>) =>
+      renderAttachmentPickerItem({ containerWidth: width, item }),
+    [width],
+  );
 
   const endCursorRef = useRef<string>(undefined);
   const [photoError, setPhotoError] = useState(false);
@@ -165,14 +170,14 @@ export const AttachmentMediaPicker = (props: AttachmentPickerContentProps) => {
       )}
     />
   ) : (
-    <BottomSheetFlatList
+    <AttachmentMediaPickerList
       contentContainerStyle={[styles.container, bottomSheetContentContainer]}
       data={photos}
       keyExtractor={keyExtractor}
       key={numberOfColumns}
       numColumns={numberOfColumns}
       onEndReached={photoError ? undefined : getMorePhotos}
-      renderItem={renderAttachmentPickerItem}
+      renderItem={renderItem}
       showsVerticalScrollIndicator={false}
       testID={'attachment-picker-list'}
       updateCellsBatchingPeriod={16}

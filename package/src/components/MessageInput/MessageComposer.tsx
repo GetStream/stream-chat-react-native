@@ -224,7 +224,10 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
 
   const styles = useStyles();
   const { selectedPicker } = useAttachmentPickerState();
-  const { attachmentPickerBottomSheetHeight, bottomInset } = useAttachmentPickerContext();
+  const { attachmentPickerBottomSheetHeight, attachmentPickerPresentationStyle, bottomInset } =
+    useAttachmentPickerContext();
+  // A modal picker presents over the composer, so only an inline one displaces it.
+  const isInlinePickerOpen = selectedPicker && attachmentPickerPresentationStyle !== 'modal';
   const messageComposer = useMessageComposer();
 
   const { height } = useStateStore(messageInputHeightStore.store, messageInputHeightStoreSelector);
@@ -332,7 +335,7 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
 
   const safeAreaBottomOffset = Platform.OS === 'android' ? bottom + 16 : bottom;
   const BOTTOM_OFFSET =
-    isKeyboardVisible || selectedPicker ? 16 : bottom ? safeAreaBottomOffset : 16;
+    isKeyboardVisible || isInlinePickerOpen ? 16 : bottom ? safeAreaBottomOffset : 16;
 
   const micPositionContextValue = useMemo(
     () => ({ micPositionX, micPositionY }),
@@ -344,7 +347,7 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
         <View
           style={{
             paddingBottom:
-              selectedPicker && !isKeyboardVisible
+              isInlinePickerOpen && !isKeyboardVisible
                 ? attachmentPickerBottomSheetHeight + bottomInset
                 : 0,
           }}
@@ -357,7 +360,7 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
                 styles.floatingWrapper,
                 {
                   bottom:
-                    selectedPicker && !isKeyboardVisible
+                    isInlinePickerOpen && !isKeyboardVisible
                       ? attachmentPickerBottomSheetHeight + bottomInset + BOTTOM_OFFSET
                       : BOTTOM_OFFSET,
                 },
@@ -378,7 +381,7 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
               // lifted by a spacer outside this view, so its measured height is already its own.
               messageInputHeightStore.setHeight(
                 newHeight -
-                  (!messageInputFloating && selectedPicker && !isKeyboardVisible
+                  (!messageInputFloating && isInlinePickerOpen && !isKeyboardVisible
                     ? attachmentPickerBottomSheetHeight + bottomInset
                     : 0),
               );
@@ -393,7 +396,7 @@ const MessageComposerWithContext = (props: MessageComposerPropsWithContext) => {
                       backgroundColor: semantics.backgroundCoreElevation1,
                       borderTopColor: semantics.borderCoreSubtle,
                       paddingBottom:
-                        selectedPicker && !isKeyboardVisible
+                        isInlinePickerOpen && !isKeyboardVisible
                           ? attachmentPickerBottomSheetHeight + bottomInset + BOTTOM_OFFSET
                           : BOTTOM_OFFSET,
                     },
