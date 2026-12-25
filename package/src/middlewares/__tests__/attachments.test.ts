@@ -1,4 +1,4 @@
-import { AttachmentPreUploadMiddleware, LocalAttachment, MessageComposer } from 'stream-chat';
+import type { AttachmentPreUploadMiddleware, LocalAttachment, MessageComposer } from 'stream-chat';
 
 import { setupVideoAttachmentPreviewMiddleware } from '../attachments';
 

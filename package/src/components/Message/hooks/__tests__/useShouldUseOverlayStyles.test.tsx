@@ -1,9 +1,9 @@
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 
 import { act, cleanup, renderHook } from '@testing-library/react-native';
 
+import type { MessageContextValue } from '../../../../contexts/messageContext/MessageContext';
 import {
-  MessageContextValue,
   MessageOverlayRuntimeProvider,
   MessageProvider,
 } from '../../../../contexts/messageContext/MessageContext';

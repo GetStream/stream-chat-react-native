@@ -1,4 +1,4 @@
-import { EventPayload, TypingUsersState, UserResponse } from 'stream-chat';
+import type { EventPayload, TypingUsersState, UserResponse } from 'stream-chat';
 
 import type { ChatContextValue } from '../../../contexts/chatContext/ChatContext';
 

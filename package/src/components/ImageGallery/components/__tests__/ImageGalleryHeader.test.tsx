@@ -1,12 +1,12 @@
-import React, { PropsWithChildren, useState } from 'react';
-import { SharedValue, useSharedValue } from 'react-native-reanimated';
+import type { PropsWithChildren } from 'react';
+import { useState } from 'react';
+import type { SharedValue } from 'react-native-reanimated';
+import { useSharedValue } from 'react-native-reanimated';
 
 import { render, renderHook, waitFor } from '@testing-library/react-native';
 
-import {
-  ImageGalleryContext,
-  ImageGalleryContextValue,
-} from '../../../../contexts/imageGalleryContext/ImageGalleryContext';
+import type { ImageGalleryContextValue } from '../../../../contexts/imageGalleryContext/ImageGalleryContext';
+import { ImageGalleryContext } from '../../../../contexts/imageGalleryContext/ImageGalleryContext';
 import { OverlayProvider } from '../../../../contexts/overlayContext/OverlayProvider';
 import { generateImageAttachment } from '../../../../mock-builders/generator/attachment';
 import { generateMessage } from '../../../../mock-builders/generator/message';
@@ -20,7 +20,7 @@ const ImageGalleryComponentWrapper = ({ children }: PropsWithChildren) => {
     messages: [
       generateMessage({
         attachments: [attachment],
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
         user: {} as any,
       }),
     ],

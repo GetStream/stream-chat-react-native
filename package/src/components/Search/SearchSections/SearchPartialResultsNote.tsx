@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { I18nManager, StyleSheet, Text } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';

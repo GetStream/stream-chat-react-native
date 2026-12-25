@@ -1,4 +1,4 @@
-import { ClientUser } from 'stream-chat';
+import type { ClientUser } from 'stream-chat';
 
 /**
  * Optional static tokens, keyed by user id. A user listed here logs in with this token; any other

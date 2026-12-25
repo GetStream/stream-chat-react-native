@@ -1,5 +1,8 @@
-import React, { PropsWithChildren, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { LayoutChangeEvent, ScrollViewProps, StyleSheet, View, useColorScheme } from 'react-native';
+import type { PropsWithChildren } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { LayoutChangeEvent, ScrollViewProps } from 'react-native';
+import { StyleSheet, useColorScheme, View } from 'react-native';
 
 import Animated from 'react-native-reanimated';
 
@@ -25,44 +28,34 @@ import { InlineLoadingMoreRecentIndicator } from './InlineLoadingMoreRecentIndic
 import { getMessageListItemCacheKey } from './utils/buildMessageListWithNeighbours';
 
 import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
-import {
-  AttachmentPickerContextValue,
-  useAttachmentPickerContext,
-} from '../../contexts/attachmentPickerContext/AttachmentPickerContext';
-import {
-  ChannelContextValue,
-  useChannelContext,
-} from '../../contexts/channelContext/ChannelContext';
-import { ChatContextValue, useChatContext } from '../../contexts/chatContext/ChatContext';
+import type { AttachmentPickerContextValue } from '../../contexts/attachmentPickerContext/AttachmentPickerContext';
+import { useAttachmentPickerContext } from '../../contexts/attachmentPickerContext/AttachmentPickerContext';
+import type { ChannelContextValue } from '../../contexts/channelContext/ChannelContext';
+import { useChannelContext } from '../../contexts/channelContext/ChannelContext';
+import type { ChatContextValue } from '../../contexts/chatContext/ChatContext';
+import { useChatContext } from '../../contexts/chatContext/ChatContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { usePendingUploadsEnabled } from '../../contexts/messageInputContext/hooks/usePendingUploadsEnabled';
-import {
-  MessageInputContextValue,
-  useMessageInputContext,
-} from '../../contexts/messageInputContext/MessageInputContext';
-import {
-  MessageListItemContextValue,
-  MessageListItemProvider,
-} from '../../contexts/messageListItemContext/MessageListItemContext';
-import {
-  MessagesContextValue,
-  useMessagesContext,
-} from '../../contexts/messagesContext/MessagesContext';
-import {
-  OwnCapabilitiesContextValue,
-  useOwnCapabilitiesContext,
-} from '../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
+import type { MessageInputContextValue } from '../../contexts/messageInputContext/MessageInputContext';
+import { useMessageInputContext } from '../../contexts/messageInputContext/MessageInputContext';
+import type { MessageListItemContextValue } from '../../contexts/messageListItemContext/MessageListItemContext';
+import { MessageListItemProvider } from '../../contexts/messageListItemContext/MessageListItemContext';
+import type { MessagesContextValue } from '../../contexts/messagesContext/MessagesContext';
+import { useMessagesContext } from '../../contexts/messagesContext/MessagesContext';
+import type { OwnCapabilitiesContextValue } from '../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
+import { useOwnCapabilitiesContext } from '../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
 import { mergeThemes, useTheme } from '../../contexts/themeContext/ThemeContext';
-import { ThreadContextValue, useThreadContext } from '../../contexts/threadContext/ThreadContext';
+import type { ThreadContextValue } from '../../contexts/threadContext/ThreadContext';
+import { useThreadContext } from '../../contexts/threadContext/ThreadContext';
 
 import { useStableCallback } from '../../hooks';
 import { isVideoPlayerAvailable } from '../../native';
 import { bumpOverlayLayoutRevision, useHasActiveId } from '../../state-store';
-import { MessageInputHeightState } from '../../state-store/message-input-height-store';
+import type { MessageInputHeightState } from '../../state-store/message-input-height-store';
 import { primitives } from '../../theme';
 import type { ScrollViewRef, ViewabilityConfig, ViewToken } from '../../types/react-native-compat';
 import { FileTypes } from '../../types/types';
-import { MarkReadFunctionOptions } from '../Channel/Channel';
+import type { MarkReadFunctionOptions } from '../Channel/Channel';
 import { MessageWrapper } from '../Message/MessageItemView/MessageWrapper';
 import { excludeCanceledUploadNotifications } from '../Notifications/notificationFilters';
 import { ThreadFooterComponent } from '../Thread/components/ThreadFooterComponent';
@@ -640,7 +633,6 @@ const MessageFlashListWithContext = (props: MessageFlashListPropsWithContext) =>
     | undefined;
 
   if (additionalFlashListProps) {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { contentContainerStyle, style, ...rest } = additionalFlashListProps;
     additionalFlashListPropsExcludingStyle = rest;
   }

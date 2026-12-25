@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { renderHook } from '@testing-library/react-native';
 import type { Channel } from 'stream-chat';
 

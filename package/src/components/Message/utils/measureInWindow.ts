@@ -1,7 +1,7 @@
-import React from 'react';
+import type React from 'react';
 import { Dimensions, Platform } from 'react-native';
 
-import { EdgeInsets } from 'react-native-safe-area-context';
+import type { EdgeInsets } from 'react-native-safe-area-context';
 
 import type { ViewRef } from '../../../types/react-native-compat';
 

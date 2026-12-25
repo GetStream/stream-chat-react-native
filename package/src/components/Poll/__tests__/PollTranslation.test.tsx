@@ -1,8 +1,7 @@
-import React from 'react';
-
 import { act, render, screen } from '@testing-library/react-native';
 import dayjs from 'dayjs';
-import { Poll, PollResponseData, PollVoteResponseData, StreamChat } from 'stream-chat';
+import type { PollResponseData, PollVoteResponseData, StreamChat } from 'stream-chat';
+import { Poll } from 'stream-chat';
 
 import {
   ChatProvider,

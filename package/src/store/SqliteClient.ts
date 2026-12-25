@@ -237,7 +237,7 @@ export class SqliteClient {
       // Discussion - https://discord.com/channels/1301463257722126357/1324262993780932688/1330846910596251711
       const finalQueries = queries.map((query) => {
         if (query.length === 1) {
-          // @ts-ignore
+          // @ts-expect-error -- a single-element query tuple gets its empty params array
           query.push([]);
         }
         return query;

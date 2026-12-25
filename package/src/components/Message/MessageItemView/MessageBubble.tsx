@@ -1,4 +1,5 @@
-import React, { ReactNode, useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
+import React, { useMemo, useState } from 'react';
 import { I18nManager, StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
@@ -10,7 +11,7 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 
-import { MessageItemViewPropsWithContext } from './MessageItemView';
+import type { MessageItemViewPropsWithContext } from './MessageItemView';
 
 import { useTheme } from '../../../contexts';
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';

@@ -1,6 +1,7 @@
 import { StateStore } from '@stream-io/state-store';
 
-import { VideoPlayer, VideoPlayerOptions } from './video-player';
+import type { VideoPlayerOptions } from './video-player';
+import { VideoPlayer } from './video-player';
 
 export type VideoPlayerPoolState = {
   activeVideoPlayer: VideoPlayer | null;

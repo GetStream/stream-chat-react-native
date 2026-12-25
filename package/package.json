@@ -120,7 +120,6 @@
     "@react-native/babel-preset": "0.89.0",
     "@react-native/jest-preset": "0.89.0",
     "@shopify/flash-list": "^2.3.3",
-    "@stream-io/typescript-config": "workspace:^",
     "@testing-library/jest-native": "^5.4.3",
     "@testing-library/react-native": "13.2.0",
     "@total-typescript/shoehorn": "^0.1.2",
@@ -152,7 +151,7 @@
     "react-native-worklets": "^0.14.1",
     "react-test-renderer": "19.3.0",
     "rimraf": "^6.0.1",
-    "typescript": "6.0.3",
+    "typescript": "^6.0.3",
     "uuid": "^11.1.0"
   },
   "resolutions": {

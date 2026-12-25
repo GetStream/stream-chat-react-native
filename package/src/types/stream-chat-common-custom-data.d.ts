@@ -1,6 +1,6 @@
 import 'stream-chat';
 
-import {
+import type {
   DefaultAttachmentData,
   DefaultChannelData,
   DefaultEventData,
@@ -14,8 +14,6 @@ import {
 } from './types';
 
 declare module 'stream-chat' {
-  /* eslint-disable @typescript-eslint/no-empty-object-type */
-
   interface CustomAttachmentData extends DefaultAttachmentData {}
 
   interface CustomChannelData extends DefaultChannelData {}
@@ -37,6 +35,4 @@ declare module 'stream-chat' {
   interface CustomThreadData extends DefaultThreadData {}
 
   interface CustomMessageComposerData {}
-
-  /* eslint-enable @typescript-eslint/no-empty-object-type */
 }

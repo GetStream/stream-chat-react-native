@@ -1,4 +1,5 @@
-import { DBDeleteMessageType, MessageLabel, nowNs } from 'stream-chat';
+import type { DBDeleteMessageType, MessageLabel } from 'stream-chat';
+import { nowNs } from 'stream-chat';
 
 import { createUpdateQuery } from '../sqlite-utils/createUpdateQuery';
 import { SqliteClient } from '../SqliteClient';

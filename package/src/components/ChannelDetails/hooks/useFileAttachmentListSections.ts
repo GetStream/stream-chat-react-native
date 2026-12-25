@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
 
 import {
+  type Attachment,
   convertTimestampToDate,
   isAudioAttachment,
   isFileAttachment,
   isScrapedContent,
-  type Attachment,
   type MessageResponse,
 } from 'stream-chat';
 

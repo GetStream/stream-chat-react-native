@@ -1,5 +1,6 @@
-import React, { useMemo } from 'react';
-import { GestureResponderEvent, Pressable, StyleSheet, ViewProps } from 'react-native';
+import { useMemo } from 'react';
+import type { GestureResponderEvent, ViewProps } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 import { useMessageContext } from '../../contexts/messageContext/MessageContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';

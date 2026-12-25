@@ -1,9 +1,11 @@
-import React, { useContext, useMemo } from 'react';
-import { StyleProp, Text, TextStyle } from 'react-native';
+import { useContext, useMemo } from 'react';
+import type { StyleProp, TextStyle } from 'react-native';
+import { Text } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 
-import { getHighlightedText, GetHighlightedTextOptions } from './utils/getHighlightedText';
+import type { GetHighlightedTextOptions } from './utils/getHighlightedText';
+import { getHighlightedText } from './utils/getHighlightedText';
 
 import { useSearchContext } from '../../contexts/searchContext/SearchContext';
 import { SearchSourceResultsContext } from '../../contexts/searchContext/SearchSourceResultsContext';

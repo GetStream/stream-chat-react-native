@@ -1,8 +1,8 @@
 import {
-  createDefaultTranslatorFunction,
   getCalendarDateStringForA11y as coreGetCalendarDateStringForA11y,
   getDateString as coreGetDateString,
   getDateStringForA11y as coreGetDateStringForA11y,
+  createDefaultTranslatorFunction,
 } from '@stream-io/i18n';
 
 import type { StreamTFunction } from './types';

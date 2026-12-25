@@ -1,6 +1,5 @@
-import React from 'react';
-
-import { IconProps, RootPath, RootSvg } from './utils/base';
+import type { IconProps } from './utils/base';
+import { RootPath, RootSvg } from './utils/base';
 
 export const Unknown = (props: IconProps) => (
   <RootSvg {...props}>

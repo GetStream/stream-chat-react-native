@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 import { StateStore } from '@stream-io/state-store';
 import { act, render, screen } from '@testing-library/react-native';

@@ -1,12 +1,12 @@
-import React, { type PropsWithChildren } from 'react';
+import { type PropsWithChildren } from 'react';
 
 import { renderHook } from '@testing-library/react-native';
 
 import type { Attachment, MessageResponse } from 'stream-chat';
 
 import {
-  TranslationProvider,
   type TranslationContextValue,
+  TranslationProvider,
 } from '../../../contexts/translationContext/TranslationContext';
 import {
   generateAudioAttachment,

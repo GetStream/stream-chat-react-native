@@ -1,14 +1,14 @@
-import React, { useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
-import {
+import type {
   FileReference,
   LocalAudioAttachment,
   LocalFileAttachment,
   LocalVideoAttachment,
-  resolveAttachmentFullByteSize,
 } from 'stream-chat';
+import { resolveAttachmentFullByteSize } from 'stream-chat';
 
 import { AttachmentRemoveControl } from './AttachmentRemoveControl';
 
@@ -17,7 +17,7 @@ import { useComponentsContext } from '../../../../contexts/componentsContext/Com
 import { usePendingUploadsEnabled } from '../../../../contexts/messageInputContext/hooks/usePendingUploadsEnabled';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { primitives } from '../../../../theme';
-import { UploadAttachmentPreviewProps } from '../../../../types/types';
+import type { UploadAttachmentPreviewProps } from '../../../../types/types';
 import { getIndicatorTypeForFileState, ProgressIndicatorTypes } from '../../../../utils/utils';
 
 export type FileAttachmentUploadPreviewProps<CustomLocalMetadata = Record<string, unknown>> =

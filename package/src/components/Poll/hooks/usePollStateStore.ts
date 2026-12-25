@@ -1,5 +1,5 @@
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { PollState } from 'stream-chat';
+import type { PollState } from 'stream-chat';
 
 import { usePollContext } from '../../../contexts';
 

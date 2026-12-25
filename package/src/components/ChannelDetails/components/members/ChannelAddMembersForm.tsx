@@ -1,5 +1,3 @@
-import React from 'react';
-
 import type { UserSearchSource } from 'stream-chat';
 
 import { ChannelAddMembersProvider } from '../../../../contexts/channelAddMembersContext/ChannelAddMembersContext';

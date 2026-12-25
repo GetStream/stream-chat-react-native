@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
@@ -9,11 +9,8 @@ import { ThreadListItemSkeleton } from './ThreadListItemSkeleton';
 
 import { useChatContext } from '../../contexts';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
-import {
-  ThreadsContextValue,
-  ThreadsProvider,
-  useThreadsContext,
-} from '../../contexts/threadsContext/ThreadsContext';
+import type { ThreadsContextValue } from '../../contexts/threadsContext/ThreadsContext';
+import { ThreadsProvider, useThreadsContext } from '../../contexts/threadsContext/ThreadsContext';
 import { useLazyRef } from '../../hooks/useLazyRef';
 import { generateRandomId } from '../../utils/utils';
 

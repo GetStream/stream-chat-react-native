@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
@@ -11,8 +11,8 @@ import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { useStableCallback } from '../../../../hooks';
 import { useAudioPlayer } from '../../../../hooks/useAudioPlayer';
 
-import { AudioPlayerState } from '../../../../state-store/audio-player';
-import { AudioRecorderManagerState } from '../../../../state-store/audio-recorder-manager';
+import type { AudioPlayerState } from '../../../../state-store/audio-player';
+import type { AudioRecorderManagerState } from '../../../../state-store/audio-recorder-manager';
 import { primitives } from '../../../../theme';
 import { StableDurationLabel } from '../../../ProgressControl/StableDurationLabel';
 import { WaveProgressBar } from '../../../ProgressControl/WaveProgressBar';

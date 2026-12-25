@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { AttachmentManagerState, Channel, DraftMessage, TextComposerState } from 'stream-chat';
+import type { AttachmentManagerState, Channel, DraftMessage, TextComposerState } from 'stream-chat';
 
 const textComposerStateSelector = (state: TextComposerState) => ({
   text: state.text,

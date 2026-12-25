@@ -1,11 +1,5 @@
-import React, {
-  PropsWithChildren,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-} from 'react';
+import type { PropsWithChildren } from 'react';
+import React, { useCallback, useContext, useEffect, useMemo, useRef } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
 import type { LocalMessage } from 'stream-chat';

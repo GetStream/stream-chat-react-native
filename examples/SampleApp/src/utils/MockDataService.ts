@@ -151,5 +151,6 @@ export const MockDataService = {
     if (type === 'image') {
       return messageSearchByImageAttachmentType();
     }
+    return undefined;
   },
 };

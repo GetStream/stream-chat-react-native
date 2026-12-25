@@ -1,11 +1,11 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { FlatList } from 'react-native-gesture-handler';
 
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
-import { SortParamRequest } from 'stream-chat';
+import type { SortParamRequest } from 'stream-chat';
 
 import { EmojiPickerList } from './EmojiPickerList';
 import { useFetchReactions } from './hooks/useFetchReactions';
@@ -13,28 +13,24 @@ import { ReactionButton } from './ReactionButton';
 
 import { useBottomSheetContext } from '../../contexts';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
-import {
-  MessageContextValue,
-  useMessageContext,
-} from '../../contexts/messageContext/MessageContext';
-import {
-  MessagesContextValue,
-  useMessagesContext,
-} from '../../contexts/messagesContext/MessagesContext';
+import type { MessageContextValue } from '../../contexts/messageContext/MessageContext';
+import { useMessageContext } from '../../contexts/messageContext/MessageContext';
+import type { MessagesContextValue } from '../../contexts/messagesContext/MessagesContext';
+import { useMessagesContext } from '../../contexts/messagesContext/MessagesContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
 import { useStableCallback } from '../../hooks';
-import { IconProps } from '../../icons';
+import type { IconProps } from '../../icons';
 import { primitives } from '../../theme';
 import type { FlatListRef } from '../../types/react-native-compat';
-import { Reaction } from '../../types/types';
-import { ReactionData } from '../../utils/utils';
+import type { Reaction } from '../../types/types';
+import type { ReactionData } from '../../utils/utils';
 import { Button } from '../ui';
 import { StreamBottomSheetModalFlatList } from '../UIComponents';
 
 const ITEM_WIDTH = 60;
 
-// @ts-ignore
+// @ts-expect-error -- the first parameter is unused and untyped
 const getItemLayout = (_, index: number) => ({
   length: ITEM_WIDTH,
   offset: ITEM_WIDTH * index,

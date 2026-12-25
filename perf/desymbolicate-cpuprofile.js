@@ -25,6 +25,7 @@
 const fs = require('fs');
 const path = require('path');
 
+// eslint-disable-next-line import-x/no-extraneous-dependencies -- dev-only perf script; source-map comes with the React Native toolchain
 const { SourceMapConsumer } = require('source-map');
 
 function parseArgs(argv) {
@@ -172,7 +173,7 @@ If -o is omitted, writes <profile>.desymbolicated.cpuprofile next to the input.
 
   console.log('Rewriting frames ...');
   const { rewritten, unmapped, skipped } = rewriteFrames(profile, consumer);
-  consumer.destroy && consumer.destroy();
+  if (consumer.destroy) consumer.destroy();
 
   console.log(`  rewritten: ${rewritten}`);
   console.log(`  unmapped:  ${unmapped}   (source map didn't cover the position)`);

@@ -1,9 +1,9 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ScrollView } from 'react-native-gesture-handler';
 
-import { MessageActionType } from './MessageActionListItem';
+import type { MessageActionType } from './MessageActionListItem';
 
 import { useA11yLabel } from '../../a11y/hooks/useA11yLabel';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';

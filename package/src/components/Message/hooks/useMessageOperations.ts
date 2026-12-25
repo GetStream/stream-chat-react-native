@@ -1,4 +1,4 @@
-import { DeleteMessageOptions, LocalMessage, MessageResponse } from 'stream-chat';
+import type { DeleteMessageOptions, LocalMessage, MessageResponse } from 'stream-chat';
 
 import { useChannelContext } from '../../../contexts/channelContext/ChannelContext';
 import { useChatContext } from '../../../contexts/chatContext/ChatContext';

@@ -6,10 +6,8 @@ import type { ChannelPreviewProps } from './ChannelPreview';
 import type { LastMessageType } from './hooks/useChannelPreviewData';
 
 import { useA11yLabel } from '../../a11y/hooks/useA11yLabel';
-import {
-  ChannelsContextValue,
-  useChannelsContext,
-} from '../../contexts/channelsContext/ChannelsContext';
+import type { ChannelsContextValue } from '../../contexts/channelsContext/ChannelsContext';
+import { useChannelsContext } from '../../contexts/channelsContext/ChannelsContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useSwipeRegistryContext } from '../../contexts/swipeableContext/SwipeRegistryContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';

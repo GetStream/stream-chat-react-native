@@ -1,9 +1,8 @@
-import React from 'react';
 import { I18nManager } from 'react-native';
 
 import { G, Path, Svg } from 'react-native-svg';
 
-import { IconProps } from './utils/base';
+import type { IconProps } from './utils/base';
 
 export const ChevronRight = ({ height, size, width, ...rest }: IconProps) => (
   <Svg fill={'none'} height={height ?? size} viewBox={'0 0 20 20'} width={width ?? size} {...rest}>

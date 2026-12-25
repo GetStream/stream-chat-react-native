@@ -5,12 +5,10 @@ import { useStateStore } from '@stream-io/state-store/react-bindings';
 import dayjs from 'dayjs';
 
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
-import {
-  MessageInputContextValue,
-  useMessageInputContext,
-} from '../../../../contexts/messageInputContext/MessageInputContext';
+import type { MessageInputContextValue } from '../../../../contexts/messageInputContext/MessageInputContext';
+import { useMessageInputContext } from '../../../../contexts/messageInputContext/MessageInputContext';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
-import { AudioRecorderManagerState } from '../../../../state-store/audio-recorder-manager';
+import type { AudioRecorderManagerState } from '../../../../state-store/audio-recorder-manager';
 import { primitives } from '../../../../theme';
 
 type AudioRecordingInProgressPropsWithContext = Pick<

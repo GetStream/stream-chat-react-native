@@ -1,4 +1,3 @@
-import React from 'react';
 import { Text } from 'react-native';
 
 import { act, cleanup, render, screen } from '@testing-library/react-native';

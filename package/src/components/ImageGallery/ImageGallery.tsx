@@ -1,10 +1,12 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { AccessibilityInfo, ImageStyle, Platform, StyleSheet, View, ViewStyle } from 'react-native';
+import type React from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import type { ImageStyle, ViewStyle } from 'react-native';
+import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
+import type { SharedValue } from 'react-native-reanimated';
 import Animated, {
   Easing,
-  SharedValue,
   useAnimatedReaction,
   useAnimatedStyle,
   useDerivedValue,
@@ -28,18 +30,14 @@ import { useImageGalleryGestures } from './hooks/useImageGalleryGestures';
 
 import { useAccessibilityContext } from '../../contexts/accessibilityContext/AccessibilityContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
-import {
-  ImageGalleryProviderProps,
-  useImageGalleryContext,
-} from '../../contexts/imageGalleryContext/ImageGalleryContext';
-import {
-  OverlayContextValue,
-  useOverlayContext,
-} from '../../contexts/overlayContext/OverlayContext';
+import type { ImageGalleryProviderProps } from '../../contexts/imageGalleryContext/ImageGalleryContext';
+import { useImageGalleryContext } from '../../contexts/imageGalleryContext/ImageGalleryContext';
+import type { OverlayContextValue } from '../../contexts/overlayContext/OverlayContext';
+import { useOverlayContext } from '../../contexts/overlayContext/OverlayContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useViewport } from '../../hooks/useViewport';
-import { IconProps } from '../../icons/utils/base';
-import { ImageGalleryState } from '../../state-store/image-gallery-state-store';
+import type { IconProps } from '../../icons/utils/base';
+import type { ImageGalleryState } from '../../state-store/image-gallery-state-store';
 import { FileTypes } from '../../types/types';
 import { dismissKeyboard } from '../KeyboardCompatibleView/KeyboardCompatibleView';
 import { BottomSheetModal } from '../UIComponents';

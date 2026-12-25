@@ -1,15 +1,10 @@
-import React, { useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { Alert, Image, StyleSheet, Text, View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import {
-  AttachmentManagerState,
-  FileReference,
-  isLocalImageAttachment,
-  isLocalVideoAttachment,
-  LocalAttachment,
-} from 'stream-chat';
+import type { AttachmentManagerState, FileReference, LocalAttachment } from 'stream-chat';
+import { isLocalImageAttachment, isLocalVideoAttachment } from 'stream-chat';
 
 import { isIosLimited, type PhotoContentItemType } from './shared';
 

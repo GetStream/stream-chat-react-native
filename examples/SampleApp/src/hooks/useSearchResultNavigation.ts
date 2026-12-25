@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 
-import { NavigationProp, useNavigation } from '@react-navigation/native';
+import type { NavigationProp } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import type { Channel, Thread, UserResponse } from 'stream-chat';
 
 import { useStreamChatContext } from '../context/StreamChatContext';

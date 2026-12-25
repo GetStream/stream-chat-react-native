@@ -1,7 +1,7 @@
 /* eslint no-underscore-dangle: 0 */
 /* eslint no-param-reassign: 0 */
 
-import { StreamChat, type OwnUserResponse, type UserResponse } from 'stream-chat';
+import { type OwnUserResponse, StreamChat, type UserResponse } from 'stream-chat';
 
 const apiKey = 'API_KEY';
 const token = 'dummy_token';

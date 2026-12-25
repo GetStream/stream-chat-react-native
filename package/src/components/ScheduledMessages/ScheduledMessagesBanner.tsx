@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Pressable, StyleSheet, Text, useColorScheme } from 'react-native';
 
 import Animated from 'react-native-reanimated';

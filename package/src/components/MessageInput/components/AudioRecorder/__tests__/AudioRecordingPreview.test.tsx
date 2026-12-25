@@ -1,12 +1,8 @@
-import React from 'react';
-
 import { render } from '@testing-library/react-native';
 
 import { AudioPlayerContext } from '../../../../../contexts/audioPlayerContext/AudioPlayerContext';
-import {
-  MessageInputContext,
-  MessageInputContextValue,
-} from '../../../../../contexts/messageInputContext/MessageInputContext';
+import type { MessageInputContextValue } from '../../../../../contexts/messageInputContext/MessageInputContext';
+import { MessageInputContext } from '../../../../../contexts/messageInputContext/MessageInputContext';
 import { ThemeProvider } from '../../../../../contexts/themeContext/ThemeContext';
 import { defaultTheme } from '../../../../../contexts/themeContext/utils/theme';
 import { AudioPlayerPool } from '../../../../../state-store/audio-player-pool';

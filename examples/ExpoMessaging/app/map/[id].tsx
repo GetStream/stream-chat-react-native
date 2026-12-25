@@ -1,26 +1,21 @@
-import { useContext, useMemo, useCallback, useRef } from 'react';
+import { useCallback, useContext, useMemo, useRef } from 'react';
 import {
+  Image,
   Platform,
   Pressable,
-  useWindowDimensions,
   StyleSheet,
-  View,
-  Image,
   Text,
+  useWindowDimensions,
+  View,
 } from 'react-native';
 
-import MapView, { MapMarker, Marker } from 'react-native-maps';
+import type { MapMarker } from 'react-native-maps';
+import MapView, { Marker } from 'react-native-maps';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Stack, useLocalSearchParams } from 'expo-router';
-import {
-  asTimestampNS,
-  Channel,
-  convertTimestampToDate,
-  nowNs,
-  SharedLocationResponse,
-  StreamChat,
-} from 'stream-chat';
+import type { Channel, SharedLocationResponse, StreamChat } from 'stream-chat';
+import { asTimestampNS, convertTimestampToDate, nowNs } from 'stream-chat';
 import { useChatContext, useHandleLiveLocationEvents, useTheme } from 'stream-chat-expo';
 
 import { AppContext } from '../../context/AppContext';

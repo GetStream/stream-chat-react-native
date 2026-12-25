@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo } from 'react';
+import type React from 'react';
+import { useEffect, useMemo } from 'react';
 import { Modal, Platform } from 'react-native';
 
 import { GestureHandlerRootView } from 'react-native-gesture-handler';

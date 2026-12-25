@@ -1,13 +1,12 @@
 import React from 'react';
-import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { isVoiceTranscriptEqual } from './VoiceRecordingTranscript/utils';
 
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
-import {
-  MessageContextValue,
-  useMessageContext,
-} from '../../contexts/messageContext/MessageContext';
+import type { MessageContextValue } from '../../contexts/messageContext/MessageContext';
+import { useMessageContext } from '../../contexts/messageContext/MessageContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { primitives } from '../../theme';
 

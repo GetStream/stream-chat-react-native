@@ -1,8 +1,10 @@
-import React, { createContext, PropsWithChildren, useContext, useEffect, useMemo } from 'react';
+import type { PropsWithChildren } from 'react';
+import { createContext, useContext, useEffect, useMemo } from 'react';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 
-import { AudioPlayerPool, AudioPlayerPoolState } from '../../state-store/audio-player-pool';
+import type { AudioPlayerPoolState } from '../../state-store/audio-player-pool';
+import { AudioPlayerPool } from '../../state-store/audio-player-pool';
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';
 
 export type AudioPlayerContextProps = {

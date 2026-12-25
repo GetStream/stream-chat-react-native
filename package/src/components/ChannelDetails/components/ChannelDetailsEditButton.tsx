@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import { ChannelDetailsModal } from './modal/Modal';
 
@@ -6,7 +6,8 @@ import { useChannelDetailsContext } from '../../../contexts/channelDetailsContex
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
 import { useCanEditChannel } from '../../../hooks/useCanEditChannel';
-import { Button, ButtonProps } from '../../ui/Button/Button';
+import type { ButtonProps } from '../../ui/Button/Button';
+import { Button } from '../../ui/Button/Button';
 
 export type ChannelDetailsEditButtonProps = {
   /** Overrides the default behavior, which opens the edit modal. */

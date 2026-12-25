@@ -1,12 +1,13 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { nsToDate, nsToMs, ReminderResponseData, ReminderState } from 'stream-chat';
+import type { ReminderResponseData, ReminderState } from 'stream-chat';
+import { nsToDate, nsToMs } from 'stream-chat';
 import {
   asDynamicKey,
   useMessageReminder,
+  useStateStore,
   useTheme,
   useTranslationContext,
-  useStateStore,
 } from 'stream-chat-react-native';
 
 import { useLegacyColors } from '../../theme/useLegacyColors';
@@ -59,6 +60,7 @@ export const ReminderBanner = (item: ReminderResponseData) => {
       </View>
     );
   }
+  return undefined;
 };
 
 const styles = StyleSheet.create({

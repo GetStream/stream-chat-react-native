@@ -1,6 +1,6 @@
 import { StateStore } from '@stream-io/state-store';
 import { act, renderHook } from '@testing-library/react-native';
-import { Channel, ChannelMemberResponse, StreamChat } from 'stream-chat';
+import type { Channel, ChannelMemberResponse, StreamChat } from 'stream-chat';
 
 import { convertDateToTimestamp } from '../../../../mock-builders/generator/time';
 import { useChannelPreviewData } from '../useChannelPreviewData';

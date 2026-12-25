@@ -1,12 +1,10 @@
-import React from 'react';
-
 import { Text } from 'react-native';
 
 import { cleanup, fireEvent, render } from '@testing-library/react-native';
 
 import { ThemeProvider } from '../../../contexts/themeContext/ThemeContext';
 import { defaultTheme } from '../../../contexts/themeContext/utils/theme';
-import { IconProps } from '../../../icons';
+import type { IconProps } from '../../../icons';
 import { ReactionButton } from '../ReactionButton';
 
 const MockIcon = (props: IconProps) => <Text>{props?.size?.toString() || ''}</Text>;

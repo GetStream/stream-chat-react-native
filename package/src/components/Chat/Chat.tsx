@@ -1,4 +1,5 @@
-import React, { PropsWithChildren, useEffect, useMemo, useRef, useState } from 'react';
+import type { PropsWithChildren } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
@@ -12,9 +13,11 @@ import { useCreateChatContext } from './hooks/useCreateChatContext';
 import { useInitializeOfflineDb } from './hooks/useInitializeOfflineDb';
 import { usePendingUploadsDefault } from './hooks/usePendingUploadsDefault';
 
-import { ChatContextValue, ChatProvider } from '../../contexts/chatContext/ChatContext';
+import type { ChatContextValue } from '../../contexts/chatContext/ChatContext';
+import { ChatProvider } from '../../contexts/chatContext/ChatContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
-import { ThemeProvider, ThemeStyle, useTheme } from '../../contexts/themeContext/ThemeContext';
+import type { ThemeStyle } from '../../contexts/themeContext/ThemeContext';
+import { ThemeProvider, useTheme } from '../../contexts/themeContext/ThemeContext';
 import {
   DEFAULT_USER_LANGUAGE,
   TranslationProvider,

@@ -1,8 +1,9 @@
-import React, { PropsWithChildren, useContext } from 'react';
+import type { PropsWithChildren } from 'react';
+import React, { useContext } from 'react';
 
-import { StateStore } from '@stream-io/state-store';
+import type { StateStore } from '@stream-io/state-store';
 
-import { MessageInputContextValue } from '../messageInputContext/MessageInputContext';
+import type { MessageInputContextValue } from '../messageInputContext/MessageInputContext';
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';
 
 import { isTestEnvironment } from '../utils/isTestEnvironment';

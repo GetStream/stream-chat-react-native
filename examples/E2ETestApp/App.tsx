@@ -1,26 +1,23 @@
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Alert, BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import {
-  ChannelPaginator,
-  Channel as ChannelType,
-  SortParamRequest,
-  StreamChat,
-  Thread as ThreadType,
-} from 'stream-chat';
-import {
+import type { Channel as ChannelType, SortParamRequest, Thread as ThreadType } from 'stream-chat';
+import { ChannelPaginator, StreamChat } from 'stream-chat';
+import type {
   AlsoSentToChannelHeaderPressPayload,
-  Channel,
   ChannelActionItem,
+  GetChannelActionItems,
+  MessageActionsParams,
+} from 'stream-chat-react-native';
+import {
+  Channel,
   ChannelDetails,
   ChannelDetailsContextProvider,
   ChannelList,
-  GetChannelActionItems,
-  DEFAULT_HIGHLIGHT_DURATION,
   Chat,
-  MessageActionsParams,
+  DEFAULT_HIGHLIGHT_DURATION,
   messageActions as defaultMessageActions,
   MessageComposer,
   MessageList,

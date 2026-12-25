@@ -1,8 +1,8 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
-import { AudioRecorderManagerState } from '../../../../state-store/audio-recorder-manager';
+import type { AudioRecorderManagerState } from '../../../../state-store/audio-recorder-manager';
 import { primitives } from '../../../../theme';
 
 export type AudioRecordingWaveformProps = Pick<AudioRecorderManagerState, 'waveformData'> & {

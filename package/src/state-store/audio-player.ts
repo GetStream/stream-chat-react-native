@@ -1,8 +1,9 @@
 import { StateStore } from '@stream-io/state-store';
 
-import { AudioPlayerPool } from './audio-player-pool';
+import type { AudioPlayerPool } from './audio-player-pool';
 
-import { AVPlaybackStatusToSet, NativeHandlers, PlaybackStatus, SoundReturnType } from '../native';
+import type { AVPlaybackStatusToSet, PlaybackStatus, SoundReturnType } from '../native';
+import { NativeHandlers } from '../native';
 
 export type AudioDescriptor = {
   id: string;

@@ -1,6 +1,7 @@
 import { renderHook } from '@testing-library/react-native';
 
-import { convertTimestampToDate, LocalMessage } from 'stream-chat';
+import type { LocalMessage } from 'stream-chat';
+import { convertTimestampToDate } from 'stream-chat';
 
 import { convertDateToTimestamp } from '../../../mock-builders/generator/time';
 import { useMessageDateSeparator } from '../hooks/useMessageDateSeparator';

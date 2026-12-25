@@ -1,4 +1,3 @@
-import React from 'react';
 import { Text } from 'react-native';
 
 import type { ReactTestInstance } from 'react-test-renderer';
@@ -7,7 +6,8 @@ import { render, waitFor, within } from '@testing-library/react-native';
 
 import type { ASTNode, SingleASTNode } from 'simple-markdown';
 
-import { ListOutput, ListOutputProps } from './renderText';
+import type { ListOutputProps } from './renderText';
+import { ListOutput } from './renderText';
 
 describe('list', () => {
   const createNode = ({

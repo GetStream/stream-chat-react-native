@@ -1,4 +1,5 @@
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
+import React from 'react';
 
 import { Pressable, Text } from 'react-native';
 
@@ -11,10 +12,8 @@ import {
 } from '../../../contexts/animationsContext/AnimationsContext';
 import { ChannelProvider } from '../../../contexts/channelContext/ChannelContext';
 import { ChatProvider } from '../../../contexts/chatContext/ChatContext';
-import {
-  ComponentOverrides,
-  WithComponents,
-} from '../../../contexts/componentsContext/ComponentsContext';
+import type { ComponentOverrides } from '../../../contexts/componentsContext/ComponentsContext';
+import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
 import { ThemeProvider } from '../../../contexts/themeContext/ThemeContext';
 import {
   DEFAULT_USER_LANGUAGE,

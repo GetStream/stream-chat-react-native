@@ -1,6 +1,14 @@
 {
-  "extends": "@stream-io/typescript-config/library.json",
+  "extends": [
+    "@stream-io/js-config/tsconfig/library-rn.json",
+    "@stream-io/js-config/tsconfig/strictest.json"
+  ],
   "compilerOptions": {
+    // `ESNext` for post-ES2022 built-ins Hermes ships (`Array.prototype.toReversed`, ...); `DOM`
+    // for the `window` global `polyfills.ts` patches (React Native defines it at runtime).
+    "lib": ["ESNext", "DOM"],
+    // TODO(js-config): indexed reads need `undefined` handling; 803 violations (163 outside tests).
+    "noUncheckedIndexedAccess": false,
     "rootDir": "./src",
     "paths": {
       "@stream-io/state-store": [

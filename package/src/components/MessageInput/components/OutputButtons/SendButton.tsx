@@ -1,11 +1,9 @@
-import React, { useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { useChannelContext } from '../../../../contexts/channelContext/ChannelContext';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
-import {
-  MessageInputContextValue,
-  useMessageInputContext,
-} from '../../../../contexts/messageInputContext/MessageInputContext';
+import type { MessageInputContextValue } from '../../../../contexts/messageInputContext/MessageInputContext';
+import { useMessageInputContext } from '../../../../contexts/messageInputContext/MessageInputContext';
 import { Button } from '../../../ui';
 
 export type SendButtonProps = Partial<Pick<MessageInputContextValue, 'sendMessage'>> & {

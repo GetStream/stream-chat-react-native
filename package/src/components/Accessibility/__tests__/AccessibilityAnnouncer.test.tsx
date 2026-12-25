@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { AccessibilityInfo } from 'react-native';
 
 import { renderHook, waitFor } from '@testing-library/react-native';

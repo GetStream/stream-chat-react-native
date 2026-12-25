@@ -1,5 +1,6 @@
-import { DraftMessage, LocalMessage, MessageResponse } from 'stream-chat';
-import { asDynamicKey, FileTypes, TranslationContextValue } from 'stream-chat-react-native';
+import type { DraftMessage, LocalMessage, MessageResponse } from 'stream-chat';
+import type { TranslationContextValue } from 'stream-chat-react-native';
+import { asDynamicKey, FileTypes } from 'stream-chat-react-native';
 
 export const attachmentTypeIconMap = {
   audio: '🔈',

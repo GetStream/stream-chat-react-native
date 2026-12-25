@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { BackHandler, StyleSheet, Text } from 'react-native';
 
 import Animated from 'react-native-reanimated';
@@ -16,7 +16,8 @@ import {
   setOverlayTopH,
 } from '../../../state-store';
 import { WithComponents } from '../../componentsContext/ComponentsContext';
-import { MessageActionsProps, MessageOverlayHostLayer } from '../MessageOverlayHostLayer';
+import type { MessageActionsProps } from '../MessageOverlayHostLayer';
+import { MessageOverlayHostLayer } from '../MessageOverlayHostLayer';
 
 jest.mock('react-native', () => {
   const actual = jest.requireActual('react-native');

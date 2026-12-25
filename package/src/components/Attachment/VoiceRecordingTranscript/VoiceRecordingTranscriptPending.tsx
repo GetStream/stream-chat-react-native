@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { type ColorValue, StyleSheet } from 'react-native';
 
 import { StatusRow } from './StatusRow';

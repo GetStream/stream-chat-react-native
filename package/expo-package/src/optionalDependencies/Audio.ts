@@ -1,16 +1,19 @@
 import { Platform } from 'react-native';
 
-import {
-  AndroidAudioEncoder,
-  AndroidOutputFormat,
+import type {
   ExpoAudioRecordingConfiguration as AudioRecordingConfiguration,
-  IOSAudioQuality,
-  IOSOutputFormat,
   ExpoRecordingOptions as RecordingOptions,
   RecordingStatus,
 } from 'stream-chat-react-native-core';
+import {
+  AndroidAudioEncoder,
+  AndroidOutputFormat,
+  IOSAudioQuality,
+  IOSOutputFormat,
+} from 'stream-chat-react-native-core';
 
-import { AudioComponent, RecordingObject } from './AudioVideo';
+import type { RecordingObject } from './AudioVideo';
+import { AudioComponent } from './AudioVideo';
 
 let ExpoAudioComponent;
 let ExpoRecordingComponent;

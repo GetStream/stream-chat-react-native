@@ -1,4 +1,3 @@
-import React from 'react';
 import { Modal } from 'react-native';
 
 import type { SharedValue } from 'react-native-reanimated';

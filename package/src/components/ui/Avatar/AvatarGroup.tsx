@@ -1,17 +1,21 @@
-import React, { useCallback, useMemo } from 'react';
+import type React from 'react';
+import { useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { UserResponse } from 'stream-chat';
+import type { UserResponse } from 'stream-chat';
 
-import { Avatar, AvatarProps } from './Avatar';
+import type { AvatarProps } from './Avatar';
+import { Avatar } from './Avatar';
 
 import { iconSizes } from './constants';
 
-import { UserAvatar, UserAvatarProps } from './UserAvatar';
+import type { UserAvatarProps } from './UserAvatar';
+import { UserAvatar } from './UserAvatar';
 
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
-import { BadgeCount, BadgeCountProps, OnlineIndicator, OnlineIndicatorProps } from '../Badge';
+import type { BadgeCountProps, OnlineIndicatorProps } from '../Badge';
+import { BadgeCount, OnlineIndicator } from '../Badge';
 
 export type AvatarGroupProps = {
   /** Size of the avatar group. */

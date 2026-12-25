@@ -1,19 +1,19 @@
-import React, { useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
-import {
+import type {
   FileReference,
   LocalAudioAttachment,
   LocalVoiceRecordingAttachment,
-  resolveAttachmentFullByteSize,
 } from 'stream-chat';
+import { resolveAttachmentFullByteSize } from 'stream-chat';
 
 import { AttachmentRemoveControl } from './AttachmentRemoveControl';
 import {
+  FileUploadInProgressIndicator,
   FileUploadNotSupportedIndicator,
   FileUploadRetryIndicator,
-  FileUploadInProgressIndicator,
 } from './AttachmentUploadProgressIndicator';
 
 import { AudioAttachment } from '../../../../components/Attachment/Audio';
@@ -21,7 +21,7 @@ import { useTheme } from '../../../../contexts';
 import { useMessageComposer } from '../../../../contexts/messageInputContext/hooks/useMessageComposer';
 import { usePendingUploadsEnabled } from '../../../../contexts/messageInputContext/hooks/usePendingUploadsEnabled';
 import { primitives } from '../../../../theme';
-import { UploadAttachmentPreviewProps } from '../../../../types/types';
+import type { UploadAttachmentPreviewProps } from '../../../../types/types';
 import { getIndicatorTypeForFileState, ProgressIndicatorTypes } from '../../../../utils/utils';
 
 export type AudioAttachmentUploadPreviewProps<CustomLocalMetadata = Record<string, unknown>> =

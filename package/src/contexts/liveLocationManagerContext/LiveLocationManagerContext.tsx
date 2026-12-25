@@ -1,8 +1,10 @@
-import React, { createContext, useContext, useEffect, useMemo } from 'react';
+import type React from 'react';
+import { createContext, useContext, useEffect, useMemo } from 'react';
 
 import { Platform } from 'react-native';
 
-import { LiveLocationManager, WatchLocation } from 'stream-chat';
+import type { WatchLocation } from 'stream-chat';
+import { LiveLocationManager } from 'stream-chat';
 
 import { useChatContext } from '../chatContext/ChatContext';
 

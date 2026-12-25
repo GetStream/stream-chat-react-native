@@ -1,31 +1,24 @@
-import React, { PropsWithChildren, ReactNode, useCallback, useMemo } from 'react';
-import {
-  GestureResponderEvent,
-  I18nManager,
-  Linking,
-  Platform,
-  Text,
-  TextProps,
-  View,
-  ViewProps,
-} from 'react-native';
+import type { PropsWithChildren, ReactNode } from 'react';
+import type React from 'react';
+import { useCallback, useMemo } from 'react';
+import type { GestureResponderEvent, TextProps, ViewProps } from 'react-native';
+import { I18nManager, Linking, Platform, Text, View } from 'react-native';
 
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-// @ts-ignore -- no type definitions available for `react-native-markdown-package`
+// @ts-expect-error -- no type definitions available for `react-native-markdown-package`
 import Markdown from 'react-native-markdown-package';
 import Animated, { clamp, scrollTo, useAnimatedRef, useSharedValue } from 'react-native-reanimated';
 
-import {
+import type {
   DefaultRules,
-  defaultRules,
   MatchFunction,
   NodeOutput,
   Output,
   ParseFunction,
-  parseInline,
   SingleASTNode,
   State,
 } from 'simple-markdown';
+import { defaultRules, parseInline } from 'simple-markdown';
 
 import type { LocalMessage, MentionEntity, UserResponse } from 'stream-chat';
 
@@ -35,7 +28,7 @@ import type { MessageContextValue } from '../../../../contexts/messageContext/Me
 import type { MarkdownStyle } from '../../../../contexts/themeContext/utils/theme';
 
 import { primitives } from '../../../../theme';
-import { semantics } from '../../../../theme/generated/dark/StreamTokens';
+import type { semantics } from '../../../../theme/generated/dark/StreamTokens';
 import { escapeRegExp } from '../../../../utils/utils';
 
 type ReactNodeOutput = NodeOutput<React.ReactNode>;

@@ -7,10 +7,8 @@ import { getSearchSectionTitle } from './utils/sectionLabels';
 
 import { useAnnounceOnStateChange } from '../../a11y/hooks/useAnnounceOnStateChange';
 import { useSearchContext } from '../../contexts/searchContext/SearchContext';
-import {
-  TranslationContextValue,
-  useTranslationContext,
-} from '../../contexts/translationContext/TranslationContext';
+import type { TranslationContextValue } from '../../contexts/translationContext/TranslationContext';
+import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
 import { useStateStores } from '../../hooks/useStateStores';
 
 const RESULT_COUNT_DEBOUNCE_MS = 500;

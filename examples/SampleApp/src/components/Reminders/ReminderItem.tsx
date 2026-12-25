@@ -1,16 +1,18 @@
 import { useCallback, useMemo } from 'react';
 
-import { Alert, AlertButton, Pressable, StyleSheet, Text, View } from 'react-native';
+import type { AlertButton } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { NavigationProp, useNavigation } from '@react-navigation/native';
+import type { NavigationProp } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
-import { ReminderResponseData } from 'stream-chat';
+import type { ReminderResponseData } from 'stream-chat';
 import {
   Delete,
-  useMessagePreviewText,
-  useMessagePreviewIcon,
   useChatContext,
+  useMessagePreviewIcon,
+  useMessagePreviewText,
   useTheme,
   useTranslationContext,
 } from 'stream-chat-react-native';

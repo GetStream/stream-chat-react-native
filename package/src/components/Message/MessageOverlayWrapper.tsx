@@ -1,4 +1,5 @@
-import React, { PropsWithChildren, useCallback, useEffect } from 'react';
+import type { PropsWithChildren } from 'react';
+import { useCallback, useEffect } from 'react';
 import { View } from 'react-native';
 
 import { Portal } from 'react-native-teleport';

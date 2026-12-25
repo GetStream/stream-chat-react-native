@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { nowNs } from 'stream-chat';
 

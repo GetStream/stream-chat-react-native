@@ -1,4 +1,5 @@
-import { VideoPlayer, VideoPlayerOptions } from '../video-player';
+import type { VideoPlayerOptions } from '../video-player';
+import { VideoPlayer } from '../video-player';
 import { VideoPlayerPool } from '../video-player-pool';
 
 // Mock the VideoPlayer class

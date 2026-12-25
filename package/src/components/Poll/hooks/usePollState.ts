@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 
-import {
+import type {
   PollOptionResponseData,
   PollResponse,
   PollState,

@@ -1,6 +1,9 @@
-import React, { PropsWithChildren, createContext, useEffect, useMemo, useState } from 'react';
+import type { PropsWithChildren } from 'react';
+import type React from 'react';
+import { createContext, useEffect, useMemo, useState } from 'react';
 
-import { ChannelPaginator, Channel as ChannelType, Thread } from 'stream-chat';
+import type { Channel as ChannelType, Thread } from 'stream-chat';
+import { ChannelPaginator } from 'stream-chat';
 import { useChatContext } from 'stream-chat-expo';
 
 // The query the channel list shows. With a predefined filter the server owns the filter and sort.

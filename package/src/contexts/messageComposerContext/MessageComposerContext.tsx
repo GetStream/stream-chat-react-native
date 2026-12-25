@@ -1,17 +1,16 @@
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { LocalMessage, MessageComposer, MessageComposerState } from 'stream-chat';
+import type { LocalMessage, MessageComposerState } from 'stream-chat';
+import { MessageComposer } from 'stream-chat';
 
-import {
-  MessageComposerAPIContextValue,
-  MessageComposerAPIProvider,
-} from './MessageComposerAPIContext';
+import type { MessageComposerAPIContextValue } from './MessageComposerAPIContext';
+import { MessageComposerAPIProvider } from './MessageComposerAPIContext';
 
-import { ChannelProps } from '../../components';
+import type { ChannelProps } from '../../components';
 import { useStableCallback } from '../../hooks/useStableCallback';
 import { useChatContext } from '../chatContext/ChatContext';
-import { ThreadContextValue } from '../threadContext/ThreadContext';
+import type { ThreadContextValue } from '../threadContext/ThreadContext';
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';
 import { isTestEnvironment } from '../utils/isTestEnvironment';
 

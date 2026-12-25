@@ -1,4 +1,5 @@
-import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
+import type { PropsWithChildren } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { BackHandler } from 'react-native';
 
@@ -7,7 +8,8 @@ import { cancelAnimation, useSharedValue, withTiming } from 'react-native-reanim
 import { PortalProvider } from 'react-native-teleport';
 
 import { MessageOverlayHostLayer } from './MessageOverlayHostLayer';
-import { OverlayContext, OverlayProviderProps } from './OverlayContext';
+import type { OverlayProviderProps } from './OverlayContext';
+import { OverlayContext } from './OverlayContext';
 import { OverlayHostLayerContext } from './OverlayHostLayerContext';
 
 import { OverlayA11yShield } from '../../components/Accessibility/OverlayA11yShield';

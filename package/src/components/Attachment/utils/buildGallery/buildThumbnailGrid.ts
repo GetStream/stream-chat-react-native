@@ -3,7 +3,7 @@ import type { Attachment } from 'stream-chat';
 import { buildThumbnail } from './buildThumbnail';
 import type { GallerySizeAndThumbnailGrid, GallerySizeConfig, ThumbnailGrid } from './types';
 
-import { ChatConfigContextValue } from '../../../../contexts/chatConfigContext/ChatConfigContext';
+import type { ChatConfigContextValue } from '../../../../contexts/chatConfigContext/ChatConfigContext';
 
 /**
  * Builds the thumbnail grid for image attachments, sized to `gridWidth` x `gridHeight`.

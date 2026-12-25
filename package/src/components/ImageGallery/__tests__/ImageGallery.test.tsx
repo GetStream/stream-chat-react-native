@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { I18nManager, StyleSheet } from 'react-native';
 
 import type { SharedValue } from 'react-native-reanimated';
@@ -7,12 +7,10 @@ import { render, screen, waitFor } from '@testing-library/react-native';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
 
-import { LocalMessage } from 'stream-chat';
+import type { LocalMessage } from 'stream-chat';
 
-import {
-  ImageGalleryContext,
-  ImageGalleryContextValue,
-} from '../../../contexts/imageGalleryContext/ImageGalleryContext';
+import type { ImageGalleryContextValue } from '../../../contexts/imageGalleryContext/ImageGalleryContext';
+import { ImageGalleryContext } from '../../../contexts/imageGalleryContext/ImageGalleryContext';
 import { OverlayProvider } from '../../../contexts/overlayContext/OverlayProvider';
 import {
   generateGiphyAttachment,
@@ -22,7 +20,8 @@ import {
 import { generateMessage } from '../../../mock-builders/generator/message';
 
 import { ImageGalleryStateStore } from '../../../state-store/image-gallery-state-store';
-import { ImageGallery, ImageGalleryProps } from '../ImageGallery';
+import type { ImageGalleryProps } from '../ImageGallery';
+import { ImageGallery } from '../ImageGallery';
 
 dayjs.extend(duration);
 

@@ -1,4 +1,5 @@
-import React, { PropsWithChildren, useEffect, useMemo } from 'react';
+import type { PropsWithChildren } from 'react';
+import { useEffect, useMemo } from 'react';
 import { BackHandler, Keyboard } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';

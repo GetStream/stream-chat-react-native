@@ -1,5 +1,5 @@
-import React from 'react';
-import { StyleProp, Text, TextStyle } from 'react-native';
+import type { StyleProp, TextStyle } from 'react-native';
+import { Text } from 'react-native';
 
 import type { TokenizationPayload } from 'stream-chat';
 

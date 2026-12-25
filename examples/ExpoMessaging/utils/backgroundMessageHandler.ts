@@ -1,9 +1,6 @@
 import notifee, { AndroidImportance } from '@notifee/react-native';
-import {
-  FirebaseMessagingTypes,
-  getMessaging,
-  setBackgroundMessageHandler,
-} from '@react-native-firebase/messaging';
+import type { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
+import { getMessaging, setBackgroundMessageHandler } from '@react-native-firebase/messaging';
 
 const messaging = getMessaging();
 

@@ -4,15 +4,15 @@ import './polyfills';
 
 export * from './components';
 export * from './hooks';
-export {
+export type {
   PickDateTime,
   PickDateTimeOptions,
   PickImageOptions,
   PlaybackStatus,
   RecordingStatus,
-  registerNativeHandlers,
   SoundReturnType,
 } from './native';
+export { registerNativeHandlers } from './native';
 export * from './contexts';
 
 export * from './icons';

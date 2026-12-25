@@ -1,4 +1,5 @@
-import React, { type ComponentProps } from 'react';
+import type React from 'react';
+import { type ComponentProps } from 'react';
 import { Text } from 'react-native';
 
 import { act, render } from '@testing-library/react-native';
@@ -7,7 +8,7 @@ import type { Channel } from 'stream-chat';
 import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
 import type { ChannelActionItem } from '../../../hooks/actions/useChannelActionItems';
 import * as ChannelActionItemsModule from '../../../hooks/actions/useChannelActionItems';
-import { SwipableWrapper } from '../../UIComponents/SwipableWrapper';
+import type { SwipableWrapper } from '../../UIComponents/SwipableWrapper';
 import { ChannelSwipableWrapper } from '../ChannelSwipableWrapper';
 
 const rightActionsProbe = {

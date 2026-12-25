@@ -1,15 +1,11 @@
 import React from 'react';
 import type { GestureResponderEvent } from 'react-native';
 
-import {
-  AttachmentPickerContextValue,
-  useAttachmentPickerContext,
-} from '../../../../contexts/attachmentPickerContext/AttachmentPickerContext';
+import type { AttachmentPickerContextValue } from '../../../../contexts/attachmentPickerContext/AttachmentPickerContext';
+import { useAttachmentPickerContext } from '../../../../contexts/attachmentPickerContext/AttachmentPickerContext';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
-import {
-  MessageInputContextValue,
-  useMessageInputContext,
-} from '../../../../contexts/messageInputContext/MessageInputContext';
+import type { MessageInputContextValue } from '../../../../contexts/messageInputContext/MessageInputContext';
+import { useMessageInputContext } from '../../../../contexts/messageInputContext/MessageInputContext';
 import { useStableCallback } from '../../../../hooks';
 import { useAttachmentPickerState } from '../../../../hooks/useAttachmentPickerState';
 import { Button } from '../../../ui/';

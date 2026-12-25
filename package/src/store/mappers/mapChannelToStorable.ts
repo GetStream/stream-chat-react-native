@@ -22,7 +22,7 @@ export const mapChannelToStorable = (channel: Channel): TableRow<'channels'> | u
     id,
     last_message_at,
     member_count,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
     members,
     muted,
     own_capabilities,

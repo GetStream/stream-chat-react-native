@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 
-import { ThreadManagerState } from 'stream-chat';
+import type { ThreadManagerState } from 'stream-chat';
 import { BadgeNotification, useStateStore } from 'stream-chat-react-native';
 
 import { useAppContext } from '../context/AppContext';

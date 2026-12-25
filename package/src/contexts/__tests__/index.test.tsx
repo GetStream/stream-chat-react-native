@@ -1,14 +1,13 @@
-import React from 'react';
 import { View } from 'react-native';
 
 import { render } from '@testing-library/react-native';
 
 import {
   useAttachmentPickerContext,
+  useBottomSheetContext,
   useChannelContext,
   useChannelsContext,
   useChatContext,
-  useBottomSheetContext,
   useCreatePollContentContext,
   useImageGalleryContext,
   useMessageInputContext,

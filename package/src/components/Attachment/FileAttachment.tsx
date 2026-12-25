@@ -1,5 +1,6 @@
-import React, { useMemo } from 'react';
-import { Pressable, StyleProp, StyleSheet, TextStyle, View, ViewStyle } from 'react-native';
+import { useMemo } from 'react';
+import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import {
   type Attachment,
@@ -11,17 +12,13 @@ import {
 import { AttachmentFileUploadProgressIndicator } from './AttachmentFileUploadProgressIndicator';
 import { openUrlSafely } from './utils/openUrlSafely';
 
-import { FileIconProps } from '../../components/Attachment/FileIcon';
+import type { FileIconProps } from '../../components/Attachment/FileIcon';
 
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
-import {
-  MessageContextValue,
-  useMessageContext,
-} from '../../contexts/messageContext/MessageContext';
-import {
-  MessagesContextValue,
-  useMessagesContext,
-} from '../../contexts/messagesContext/MessagesContext';
+import type { MessageContextValue } from '../../contexts/messageContext/MessageContext';
+import { useMessageContext } from '../../contexts/messageContext/MessageContext';
+import type { MessagesContextValue } from '../../contexts/messagesContext/MessagesContext';
+import { useMessagesContext } from '../../contexts/messagesContext/MessagesContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 
 export type FileAttachmentPropsWithContext = Pick<

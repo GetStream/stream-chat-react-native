@@ -1,6 +1,7 @@
-import React, { PropsWithChildren, useContext } from 'react';
+import type { PropsWithChildren } from 'react';
+import React, { useContext } from 'react';
 
-import { Thread } from 'stream-chat';
+import type { Thread } from 'stream-chat';
 
 export type AlsoSentToChannelHeaderPressPayload = {
   targetedMessageId: string;

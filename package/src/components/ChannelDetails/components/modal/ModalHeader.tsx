@@ -1,10 +1,12 @@
-import React, { useMemo } from 'react';
+import type React from 'react';
+import { useMemo } from 'react';
 import { I18nManager, StyleSheet, Text, View } from 'react-native';
 
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { primitives } from '../../../../theme';
-import { Button, ButtonProps } from '../../../ui/Button/Button';
+import type { ButtonProps } from '../../../ui/Button/Button';
+import { Button } from '../../../ui/Button/Button';
 
 type ModalHeaderProps = {
   additionalCloseButtonProps?: Partial<ButtonProps>;

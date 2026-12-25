@@ -1,8 +1,9 @@
 import React from 'react';
 
-import { CommonActions, NavigationContainerRef } from '@react-navigation/native';
+import type { NavigationContainerRef } from '@react-navigation/native';
+import { CommonActions } from '@react-navigation/native';
 
-import { StackNavigatorParamList } from '../types';
+import type { StackNavigatorParamList } from '../types';
 
 export const RootNavigationRef =
   React.createRef<NavigationContainerRef<{ [key: string]: unknown }>>();

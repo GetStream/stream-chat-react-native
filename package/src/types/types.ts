@@ -1,13 +1,13 @@
 import type {
   Attachment,
   ChannelFilters,
-  SortParamRequest,
   FileReference,
   LocalAudioAttachment,
   LocalMessage,
   LocalUploadAttachment,
   LocalVoiceRecordingAttachment,
   MinimumUploadRequestResult,
+  SortParamRequest,
 } from 'stream-chat';
 
 import type { AudioPlayer } from '../state-store/audio-player';
@@ -53,7 +53,7 @@ export type UploadAttachmentPreviewProps<A extends LocalUploadAttachment> = {
  * from `stream-chat`. The message list joins it to the live `uploadManager` record, and the send
  * path uses it to upload or retry.
  */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+
 export interface DefaultAttachmentData {}
 
 export interface DefaultUserData {
@@ -64,8 +64,6 @@ export interface DefaultChannelData {
   image?: string;
   name?: string;
 }
-
-/* eslint-disable @typescript-eslint/no-empty-object-type */
 
 export interface DefaultEventData {}
 

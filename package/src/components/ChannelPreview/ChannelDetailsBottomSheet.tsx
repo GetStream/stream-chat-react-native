@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { Text, StyleSheet, View } from 'react-native';
+import { useMemo } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import type { FlatListProps } from 'react-native';
 
 import { Pressable } from 'react-native-gesture-handler';

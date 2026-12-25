@@ -1,13 +1,7 @@
-import React, { useCallback, useMemo } from 'react';
-import {
-  I18nManager,
-  ListRenderItem,
-  StyleSheet,
-  Text,
-  TextStyle,
-  View,
-  ViewStyle,
-} from 'react-native';
+import type React from 'react';
+import { useCallback, useMemo } from 'react';
+import type { ListRenderItem, TextStyle, ViewStyle } from 'react-native';
+import { I18nManager, StyleSheet, Text, View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 

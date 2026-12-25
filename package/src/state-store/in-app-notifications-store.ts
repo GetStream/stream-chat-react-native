@@ -1,5 +1,5 @@
 import { StateStore } from '@stream-io/state-store';
-import { Notification } from 'stream-chat';
+import type { Notification } from 'stream-chat';
 
 export type InAppNotificationsState = {
   notifications: Notification[];

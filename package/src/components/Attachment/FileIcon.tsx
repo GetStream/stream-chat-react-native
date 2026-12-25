@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import type { IconsMap } from '../../contexts/componentsContext/defaultComponents';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';

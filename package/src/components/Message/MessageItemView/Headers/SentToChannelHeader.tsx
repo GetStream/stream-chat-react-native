@@ -6,10 +6,8 @@ import { useComponentsContext } from '../../../../contexts/componentsContext/Com
 import { useMessageContext } from '../../../../contexts/messageContext/MessageContext';
 import { useMessagesContext } from '../../../../contexts/messagesContext/MessagesContext';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
-import {
-  ThreadContextValue,
-  useThreadContext,
-} from '../../../../contexts/threadContext/ThreadContext';
+import type { ThreadContextValue } from '../../../../contexts/threadContext/ThreadContext';
+import { useThreadContext } from '../../../../contexts/threadContext/ThreadContext';
 import { useTranslationContext } from '../../../../contexts/translationContext/TranslationContext';
 import { useStableCallback } from '../../../../hooks';
 import { primitives } from '../../../../theme';

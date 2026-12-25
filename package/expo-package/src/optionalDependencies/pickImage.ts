@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 
 import mime from 'mime';
 
-import { PickImageOptions } from 'stream-chat-react-native-core';
+import type { PickImageOptions } from 'stream-chat-react-native-core';
 
 import { generateThumbnails } from './generateThumbnail';
 

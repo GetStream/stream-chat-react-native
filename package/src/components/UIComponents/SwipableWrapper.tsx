@@ -1,19 +1,19 @@
-import React, { PropsWithChildren, useEffect, useMemo, useRef } from 'react';
-import { I18nManager, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
+import type { PropsWithChildren } from 'react';
+import type React from 'react';
+import { useEffect, useMemo, useRef } from 'react';
+import type { StyleProp, ViewStyle } from 'react-native';
+import { I18nManager, StyleSheet, View } from 'react-native';
 
 import { Pressable } from 'react-native-gesture-handler';
-import Animated, {
-  Extrapolation,
-  SharedValue,
-  interpolate,
-  useAnimatedStyle,
-} from 'react-native-reanimated';
+import type { SharedValue } from 'react-native-reanimated';
+import Animated, { Extrapolation, interpolate, useAnimatedStyle } from 'react-native-reanimated';
 
-import ReanimatedSwipeable, {
-  SwipeDirection,
+import type {
   SwipeableMethods,
   SwipeableProps,
+  SwipeDirection,
 } from 'react-native-gesture-handler/ReanimatedSwipeable';
+import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 
 import { useSwipeRegistryContext } from '../../contexts/swipeableContext/SwipeRegistryContext';
 import { useStableCallback } from '../../hooks';

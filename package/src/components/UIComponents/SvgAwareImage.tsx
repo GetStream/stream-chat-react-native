@@ -1,5 +1,5 @@
-import React from 'react';
-import { Image, ImageProps, View } from 'react-native';
+import type { ImageProps } from 'react-native';
+import { Image, View } from 'react-native';
 
 import { SvgUri } from 'react-native-svg';
 

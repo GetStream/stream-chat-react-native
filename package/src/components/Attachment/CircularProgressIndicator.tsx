@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import type { ColorValue, StyleProp, ViewStyle } from 'react-native';
 import Animated, {
   cancelAnimation,

@@ -1,5 +1,6 @@
-import React, { useMemo } from 'react';
-import { GestureResponderEvent, StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { useMemo } from 'react';
+import type { GestureResponderEvent } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity } from 'react-native';
 
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';

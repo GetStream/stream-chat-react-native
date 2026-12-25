@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { I18nManager, Platform, ViewStyle } from 'react-native';
+import type { ViewStyle } from 'react-native';
+import { I18nManager, Platform } from 'react-native';
 
 type RtlMirrorSwitchStyle = Pick<ViewStyle, 'transform'>;
 

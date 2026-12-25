@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { Text, View } from 'react-native';
 
 import {
@@ -12,8 +12,8 @@ import {
 } from '@testing-library/react-native';
 import { ChannelPaginator } from 'stream-chat';
 import type {
-  Channel as ChannelType,
   ChannelPaginatorOptions,
+  Channel as ChannelType,
   StreamChat,
   UserResponse,
 } from 'stream-chat';

@@ -1,10 +1,10 @@
 import { useMemo, useRef } from 'react';
 
-import { LocalMessage } from 'stream-chat';
+import type { LocalMessage } from 'stream-chat';
 
 import { useMessageDateSeparator } from './useMessageDateSeparator';
 
-import { MessagesContextValue } from '../../../contexts/messagesContext/MessagesContext';
+import type { MessagesContextValue } from '../../../contexts/messagesContext/MessagesContext';
 import { getGroupStyle } from '../utils/getGroupStyles';
 
 /**

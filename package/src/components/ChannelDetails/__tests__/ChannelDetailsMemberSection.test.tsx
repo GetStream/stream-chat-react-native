@@ -1,4 +1,3 @@
-import React from 'react';
 import { Text } from 'react-native';
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
@@ -9,11 +8,11 @@ import { AccessibilityProvider } from '../../../contexts/accessibilityContext/Ac
 import { ChannelDetailsContextProvider } from '../../../contexts/channelDetailsContext/channelDetailsContext';
 import { ChatContext } from '../../../contexts/chatContext/ChatContext';
 import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
-import {
-  allOwnCapabilities,
+import type {
   OwnCapabilitiesContextValue,
   OwnCapability,
 } from '../../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
+import { allOwnCapabilities } from '../../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
 import { ThemeProvider } from '../../../contexts/themeContext/ThemeContext';
 import { defaultTheme } from '../../../contexts/themeContext/utils/theme';
 import { TranslationProvider } from '../../../contexts/translationContext/TranslationContext';

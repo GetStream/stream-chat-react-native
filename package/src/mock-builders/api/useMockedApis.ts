@@ -1,4 +1,5 @@
 /* eslint no-underscore-dangle: 0 */
+// eslint-disable-next-line import-x/no-extraneous-dependencies -- axios is stream-chat's HTTP client; mocks build its errors
 import { AxiosError, type AxiosResponse } from 'axios';
 import type { StreamChat } from 'stream-chat';
 

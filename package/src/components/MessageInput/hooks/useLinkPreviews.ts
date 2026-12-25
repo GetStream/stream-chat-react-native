@@ -1,5 +1,6 @@
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { LinkPreviewsManager, LinkPreviewsManagerState } from 'stream-chat';
+import type { LinkPreviewsManagerState } from 'stream-chat';
+import { LinkPreviewsManager } from 'stream-chat';
 
 import { useMessageComposer } from '../../../contexts';
 

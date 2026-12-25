@@ -1,7 +1,7 @@
-import React from 'react';
+import type React from 'react';
 import Svg, { Path } from 'react-native-svg';
 
-import { IconProps } from './utils/base';
+import type { IconProps } from './utils/base';
 
 export const Archive: React.FC<IconProps> = ({ height, size, width, ...props }) => (
   <Svg viewBox={'0 0 20 20'} fill='none' height={height ?? size} width={width ?? size} {...props}>

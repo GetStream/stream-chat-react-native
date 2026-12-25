@@ -1,4 +1,5 @@
-import React, { PropsWithChildren, useCallback, useMemo, useState } from 'react';
+import type { PropsWithChildren } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
@@ -18,29 +19,20 @@ import { useCreateMessagesContext } from './hooks/useCreateMessagesContext';
 import { useCreateOwnCapabilitiesContext } from './hooks/useCreateOwnCapabilitiesContext';
 import { useJumpToLatestOnOpen } from './hooks/useJumpToLatestOnOpen';
 
-import {
-  AttachmentPickerContextValue,
-  AttachmentPickerProvider,
-} from '../../contexts/attachmentPickerContext/AttachmentPickerContext';
-import {
-  AudioPlayerContextProps,
-  AudioPlayerProvider,
-} from '../../contexts/audioPlayerContext/AudioPlayerContext';
-import { ChannelContextValue, ChannelProvider } from '../../contexts/channelContext/ChannelContext';
+import type { AttachmentPickerContextValue } from '../../contexts/attachmentPickerContext/AttachmentPickerContext';
+import { AttachmentPickerProvider } from '../../contexts/attachmentPickerContext/AttachmentPickerContext';
+import type { AudioPlayerContextProps } from '../../contexts/audioPlayerContext/AudioPlayerContext';
+import { AudioPlayerProvider } from '../../contexts/audioPlayerContext/AudioPlayerContext';
+import type { ChannelContextValue } from '../../contexts/channelContext/ChannelContext';
+import { ChannelProvider } from '../../contexts/channelContext/ChannelContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { MessageComposerProvider } from '../../contexts/messageComposerContext/MessageComposerContext';
-import {
-  InputMessageInputContextValue,
-  MessageInputProvider,
-} from '../../contexts/messageInputContext/MessageInputContext';
-import {
-  MessagesContextValue,
-  MessagesProvider,
-} from '../../contexts/messagesContext/MessagesContext';
-import {
-  OwnCapabilitiesContextValue,
-  OwnCapabilitiesProvider,
-} from '../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
+import type { InputMessageInputContextValue } from '../../contexts/messageInputContext/MessageInputContext';
+import { MessageInputProvider } from '../../contexts/messageInputContext/MessageInputContext';
+import type { MessagesContextValue } from '../../contexts/messagesContext/MessagesContext';
+import { MessagesProvider } from '../../contexts/messagesContext/MessagesContext';
+import type { OwnCapabilitiesContextValue } from '../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
+import { OwnCapabilitiesProvider } from '../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
 import { useStableCallback } from '../../hooks';
 import { useAppStateListener } from '../../hooks/useAppStateListener';
 import { useAttachmentPickerBottomSheet } from '../../hooks/useAttachmentPickerBottomSheet';
@@ -51,7 +43,7 @@ import {
   NativeHandlers,
 } from '../../native';
 import { MessageInputHeightStore } from '../../state-store/message-input-height-store';
-import { ReactionData } from '../../utils/utils';
+import type { ReactionData } from '../../utils/utils';
 import { NotificationAnnouncer } from '../Accessibility/NotificationAnnouncer';
 import type { KeyboardCompatibleViewProps } from '../KeyboardCompatibleView/KeyboardCompatibleView';
 import { Emoji } from '../MessageMenu/EmojiPickerList';

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { EventSubscription, Keyboard, Platform } from 'react-native';
+import type { EventSubscription } from 'react-native';
+import { Keyboard, Platform } from 'react-native';
 
 import { useStableCallback } from './useStableCallback';
 

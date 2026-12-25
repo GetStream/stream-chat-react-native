@@ -1,26 +1,25 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { AlertButton } from 'react-native';
 import {
   ActivityIndicator,
   Alert,
-  AlertButton,
+  Image,
   Linking,
   Modal,
   PermissionsAndroid,
-  Text,
-  View,
+  Platform,
   Pressable,
   StyleSheet,
+  Text,
   useWindowDimensions,
-  Image,
-  Platform,
+  View,
 } from 'react-native';
 
-import MapView, { MapMarker, Marker } from 'react-native-maps';
+import type { MapMarker } from 'react-native-maps';
+import MapView, { Marker } from 'react-native-maps';
 
-import Geolocation, {
-  GeolocationError,
-  GeolocationResponse,
-} from '@react-native-community/geolocation';
+import type { GeolocationError, GeolocationResponse } from '@react-native-community/geolocation';
+import Geolocation from '@react-native-community/geolocation';
 import {
   asDynamicKey,
   useChatContext,
@@ -72,6 +71,7 @@ export const LiveLocationCreateModal = ({
         longitudeDelta,
       };
     }
+    return undefined;
   }, [aspect_ratio, location]);
 
   const ensureAndroidLocationPermission = async (): Promise<{

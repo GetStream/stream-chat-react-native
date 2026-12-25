@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
 import { VOICE_TRANSCRIPT_STATUS } from 'stream-chat';

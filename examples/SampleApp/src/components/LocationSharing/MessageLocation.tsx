@@ -1,23 +1,21 @@
-import React, { useMemo, useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import {
-  Platform,
   Image,
-  StyleSheet,
-  useWindowDimensions,
-  Text,
-  View,
+  Platform,
   Pressable,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
 } from 'react-native';
 
-import MapView, { MapMarker, Marker } from 'react-native-maps';
+import type { MapMarker } from 'react-native-maps';
+import MapView, { Marker } from 'react-native-maps';
 
-import { convertTimestampToDate, nowNs, SharedLocationResponseData, StreamChat } from 'stream-chat';
-import {
-  MessageLocationProps,
-  useChannelContext,
-  useChatContext,
-  useTheme,
-} from 'stream-chat-react-native';
+import type { SharedLocationResponseData, StreamChat } from 'stream-chat';
+import { convertTimestampToDate, nowNs } from 'stream-chat';
+import type { MessageLocationProps } from 'stream-chat-react-native';
+import { useChannelContext, useChatContext, useTheme } from 'stream-chat-react-native';
 
 import { useLegacyColors } from '../../theme/useLegacyColors';
 

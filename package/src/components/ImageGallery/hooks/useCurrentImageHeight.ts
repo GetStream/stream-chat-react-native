@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Image } from 'react-native';
-import { SharedValue, useSharedValue } from 'react-native-reanimated';
+import type { SharedValue } from 'react-native-reanimated';
+import { useSharedValue } from 'react-native-reanimated';
 
 import type {
   ImageGalleryAsset,

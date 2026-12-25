@@ -1,11 +1,11 @@
-import React, { useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 
+import type { AttachmentPickerContentProps } from 'stream-chat-react-native';
 import {
   asDynamicKey,
-  useAttachmentPickerState,
-  AttachmentPickerContentProps,
   AttachmentPickerContent,
   AttachmentPickerGenericContent,
+  useAttachmentPickerState,
   useStableCallback,
   useTheme,
   useTranslationContext,

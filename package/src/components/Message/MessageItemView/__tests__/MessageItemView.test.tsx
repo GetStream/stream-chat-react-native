@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 import { StyleSheet, Text } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';

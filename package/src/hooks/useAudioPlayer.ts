@@ -4,7 +4,7 @@ import { useNotificationApi } from '../components/Notifications';
 import { useAudioPlayerContext } from '../contexts/audioPlayerContext/AudioPlayerContext';
 import { useChatContext } from '../contexts/chatContext/ChatContext';
 import { useTranslationContext } from '../contexts/translationContext/TranslationContext';
-import { AudioPlayerErrorCode, AudioPlayerOptions } from '../state-store/audio-player';
+import type { AudioPlayerErrorCode, AudioPlayerOptions } from '../state-store/audio-player';
 
 export type UseAudioPlayerProps = {
   /**

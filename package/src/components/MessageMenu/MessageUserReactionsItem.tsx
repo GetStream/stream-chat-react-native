@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -11,7 +11,7 @@ import { useStableCallback } from '../../hooks';
 
 import { primitives } from '../../theme';
 import type { Reaction } from '../../types/types';
-import { ReactionData } from '../../utils/utils';
+import type { ReactionData } from '../../utils/utils';
 
 export type MessageUserReactionsItemProps = {
   /** The reaction to show. */

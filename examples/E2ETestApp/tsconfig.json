@@ -1,5 +1,5 @@
 {
-  "extends": ["@react-native/typescript-config", "@stream-io/typescript-config/base.json"],
+  "extends": ["@react-native/typescript-config", "@stream-io/js-config/tsconfig/base.json"],
   "compilerOptions": {
     "types": []
   },

@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import { I18nManager, StyleSheet, View } from 'react-native';
 import type { FocusEvent } from 'react-native';
 

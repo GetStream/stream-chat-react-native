@@ -10,9 +10,9 @@ import { useLazyRef } from '../../../hooks/useLazyRef';
 import { useStableCallback } from '../../../hooks/useStableCallback';
 import {
   isNotificationForTarget,
+  type NotificationTargetPanel,
   registerActiveNotificationTarget,
   resolveNotificationTargetTagIfNeeded,
-  type NotificationTargetPanel,
 } from '../notificationTarget';
 import { useResolvedNotificationTarget } from '../NotificationTargetContext';
 

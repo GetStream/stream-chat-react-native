@@ -1,7 +1,8 @@
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 
 import { act, renderHook } from '@testing-library/react-native';
-import { Poll, PollResponseData, PollVoteResponseData, StreamChat } from 'stream-chat';
+import type { PollResponseData, PollVoteResponseData, StreamChat } from 'stream-chat';
+import { Poll } from 'stream-chat';
 
 import { ChatProvider } from '../../../../contexts/chatContext/ChatContext';
 import { TranslationProvider } from '../../../../contexts/translationContext/TranslationContext';

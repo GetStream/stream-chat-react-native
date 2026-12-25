@@ -2,7 +2,7 @@ import React from 'react';
 
 import type { ChannelPaginator, StreamChat } from 'stream-chat';
 
-import {
+import type {
   MessageInputFloatingConfigItem,
   MessageListImplementationConfigItem,
   MessageListModeConfigItem,

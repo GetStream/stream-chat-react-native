@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import {
+import type {
   Channel,
   LocalMessage,
   MessageReceiptsSnapshot,

@@ -1,8 +1,5 @@
-import {
-  AttachmentPreUploadMiddleware,
-  isLocalVideoAttachment,
-  MessageComposer,
-} from 'stream-chat';
+import type { AttachmentPreUploadMiddleware, MessageComposer } from 'stream-chat';
+import { isLocalVideoAttachment } from 'stream-chat';
 
 /**
  * Sets a local video's `localMetadata.previewUri` to its `thumb_url`, because the picked video

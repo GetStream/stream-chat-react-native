@@ -1,6 +1,7 @@
 import { execFileSync } from 'child_process';
 import { mkdirSync, writeFileSync } from 'fs';
-import { createServer, IncomingMessage, Server } from 'http';
+import type { IncomingMessage, Server } from 'http';
+import { createServer } from 'http';
 import { basename, join } from 'path';
 
 import { isSource, repoRoot } from '../coverage/sources';

@@ -1,7 +1,5 @@
 // MessageActionList.test.tsx
 
-import React from 'react';
-
 import { Text } from 'react-native';
 
 import { render } from '@testing-library/react-native';
@@ -11,7 +9,7 @@ import { ThemeProvider } from '../../../contexts/themeContext/ThemeContext';
 import { defaultTheme } from '../../../contexts/themeContext/utils/theme';
 import { MessageActionList } from '../MessageActionList';
 import type { MessageActionListProps } from '../MessageActionList';
-import { MessageActionListItemProps } from '../MessageActionListItem';
+import type { MessageActionListItemProps } from '../MessageActionListItem';
 
 const MockMessageActionListItem = (props: MessageActionListItemProps) => <Text>{props.title}</Text>;
 

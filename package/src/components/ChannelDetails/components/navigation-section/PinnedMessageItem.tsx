@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { I18nManager, StyleSheet, Text, View } from 'react-native';
 
 import type { Channel, MessageResponse } from 'stream-chat';
@@ -7,7 +7,7 @@ import { useComponentsContext } from '../../../../contexts';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { useTranslatedMessage } from '../../../../hooks/useTranslatedMessage';
 import { primitives } from '../../../../theme';
-import { ChannelPreviewStatusProps } from '../../../ChannelPreview/ChannelPreviewStatus';
+import type { ChannelPreviewStatusProps } from '../../../ChannelPreview/ChannelPreviewStatus';
 import { UserAvatar } from '../../../ui/Avatar/UserAvatar';
 
 export type PinnedMessageItemProps = {

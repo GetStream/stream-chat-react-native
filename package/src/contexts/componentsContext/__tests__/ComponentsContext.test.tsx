@@ -1,15 +1,12 @@
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
+import type React from 'react';
 import { FlatList, Text } from 'react-native';
 import { FlatList as GestureHandlerFlatList } from 'react-native-gesture-handler';
 
 import { render, renderHook } from '@testing-library/react-native';
 
-import {
-  ComponentOverrides,
-  ResolvedComponents,
-  useComponentsContext,
-  WithComponents,
-} from '../ComponentsContext';
+import type { ComponentOverrides, ResolvedComponents } from '../ComponentsContext';
+import { useComponentsContext, WithComponents } from '../ComponentsContext';
 import { DEFAULT_COMPONENTS } from '../defaultComponents';
 
 const CustomMessage = () => <Text>custom message</Text>;

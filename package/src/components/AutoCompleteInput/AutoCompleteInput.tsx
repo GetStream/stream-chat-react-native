@@ -1,31 +1,21 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  I18nManager,
-  Platform,
-  TextInput as RNTextInput,
-  StyleSheet,
-  TextInputProps,
-  TextInputSelectionChangeEvent,
-} from 'react-native';
+import type { TextInputProps, TextInputSelectionChangeEvent } from 'react-native';
+import { I18nManager, Platform, TextInput as RNTextInput, StyleSheet } from 'react-native';
 
 import Animated from 'react-native-reanimated';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { MessageComposerConfig, TextComposerState } from 'stream-chat';
+import type { MessageComposerConfig, TextComposerState } from 'stream-chat';
 
 import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
-import {
-  ChannelContextValue,
-  useChannelContext,
-} from '../../contexts/channelContext/ChannelContext';
+import type { ChannelContextValue } from '../../contexts/channelContext/ChannelContext';
+import { useChannelContext } from '../../contexts/channelContext/ChannelContext';
 import { useMessageComposer } from '../../contexts/messageInputContext/hooks/useMessageComposer';
 import type { MessageInputContextValue } from '../../contexts/messageInputContext/MessageInputContext';
 import { useMessageInputContext } from '../../contexts/messageInputContext/MessageInputContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
-import {
-  TranslationContextValue,
-  useTranslationContext,
-} from '../../contexts/translationContext/TranslationContext';
+import type { TranslationContextValue } from '../../contexts/translationContext/TranslationContext';
+import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
 
 import { useStableCallback } from '../../hooks';
 import type { TextInputRef } from '../../types/react-native-compat';

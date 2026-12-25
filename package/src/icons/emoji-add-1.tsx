@@ -1,8 +1,6 @@
-import React from 'react';
-
 import Svg, { Path } from 'react-native-svg';
 
-import { IconProps } from './utils/base';
+import type { IconProps } from './utils/base';
 
 export const MoreEmojis = ({ fill, height, pathFill, size, stroke, width, ...rest }: IconProps) => {
   const color = pathFill ?? fill ?? stroke ?? 'black';

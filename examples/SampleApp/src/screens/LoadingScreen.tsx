@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { ActivityIndicator, StyleSheet, useColorScheme, View } from 'react-native';
 
 import { useTheme } from 'stream-chat-react-native';

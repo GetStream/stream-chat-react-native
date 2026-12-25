@@ -1,20 +1,14 @@
-import React from 'react';
+import type React from 'react';
 
-import { fireEvent, render, cleanup, waitFor } from '@testing-library/react-native';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react-native';
 import type { StreamChat } from 'stream-chat';
 
-import {
-  MessageContextValue,
-  MessageProvider,
-} from '../../../contexts/messageContext/MessageContext';
-import {
-  MessagesContextValue,
-  MessagesProvider,
-} from '../../../contexts/messagesContext/MessagesContext';
-import {
-  OwnCapabilitiesContextValue,
-  OwnCapabilitiesProvider,
-} from '../../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
+import type { MessageContextValue } from '../../../contexts/messageContext/MessageContext';
+import { MessageProvider } from '../../../contexts/messageContext/MessageContext';
+import type { MessagesContextValue } from '../../../contexts/messagesContext/MessagesContext';
+import { MessagesProvider } from '../../../contexts/messagesContext/MessagesContext';
+import type { OwnCapabilitiesContextValue } from '../../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
+import { OwnCapabilitiesProvider } from '../../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
 import { ThemeProvider } from '../../../contexts/themeContext/ThemeContext';
 import { defaultTheme } from '../../../contexts/themeContext/utils/theme';
 import { generateUser } from '../../../mock-builders/generator/user';

@@ -1,4 +1,4 @@
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import { Alert } from 'react-native';
 
 import { StateStore } from '@stream-io/state-store';
@@ -11,10 +11,10 @@ import type { TranslationContextValue } from '../../../contexts/translationConte
 import * as TranslationContext from '../../../contexts/translationContext/TranslationContext';
 import * as useChannelOwnCapabilitiesModule from '../../useChannelOwnCapabilities';
 import * as useChannelActionsModule from '../useChannelActions';
+import type { GetChannelMemberActionItems } from '../useChannelMemberActionItems';
 import {
   buildDefaultChannelMemberActionItems,
   getChannelMemberActionItems,
-  GetChannelMemberActionItems,
   useChannelMemberActionItems,
 } from '../useChannelMemberActionItems';
 import * as useUserActionsModule from '../useUserActions';

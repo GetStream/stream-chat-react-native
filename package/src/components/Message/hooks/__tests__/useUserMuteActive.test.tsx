@@ -1,4 +1,4 @@
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 
 import { StateStore } from '@stream-io/state-store';
 import { act, renderHook } from '@testing-library/react-native';

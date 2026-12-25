@@ -8,8 +8,8 @@
 //
 // Run by `yarn build-translations`, from the `package` workspace root — every path below is relative to
 // it. `yarn validate-translations` runs it and fails on any diff, which is the drift gate.
-import ts from 'typescript';
 import { generateI18nKeys } from '@stream-io/i18n/codegen';
+import ts from 'typescript';
 
 const jsonFlag = process.argv.indexOf('--json');
 const jsonOut = jsonFlag === -1 ? undefined : process.argv[jsonFlag + 1];

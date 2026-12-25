@@ -1,11 +1,11 @@
-import { LocalMessage } from 'stream-chat';
+import type { LocalMessage } from 'stream-chat';
 
 import { convertDateToTimestamp } from '../../../mock-builders/generator/time';
 
+import type { MessageListItemWithNeighbours } from '../utils/buildMessageListWithNeighbours';
 import {
   buildMessageListWithNeighbours,
   getMessageListItemCacheKey,
-  MessageListItemWithNeighbours,
 } from '../utils/buildMessageListWithNeighbours';
 
 const createMessage = (id: string) =>

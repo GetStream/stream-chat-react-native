@@ -13,13 +13,13 @@ import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { init, SearchIndex } from 'emoji-mart';
 import type { LocalMessage, StreamChat, TextComposerMiddleware } from 'stream-chat';
+import type { Streami18n } from 'stream-chat-react-native';
 import {
   Chat,
   createTextComposerEmojiMiddleware,
   LiveLocationManagerProvider,
   OverlayProvider,
   SqliteClient,
-  Streami18n,
   ThemeProvider,
   useOverlayContext,
   WithComponents,
@@ -28,15 +28,15 @@ import {
 import { MenuDrawer } from './src/components/MenuDrawer';
 import { OfflineDbBoundary } from './src/components/OfflineDbBoundary';
 import { useSampleAppComponentOverrides } from './src/components/SampleAppComponentOverrides';
-import {
+import type {
   MessageInputFloatingConfigItem,
-  MessageOverlayBackdropConfigItem,
   MessageListImplementationConfigItem,
   MessageListModeConfigItem,
   MessageListPruningConfigItem,
+  MessageOverlayBackdropConfigItem,
   SearchImplementationConfigItem,
-  PERF_BENCHMARKING_MODE_STORAGE_KEY,
 } from './src/components/SecretMenu.tsx';
+import { PERF_BENCHMARKING_MODE_STORAGE_KEY } from './src/components/SecretMenu.tsx';
 import { AppContext, useAppContext } from './src/context/AppContext';
 import { StreamChatProvider } from './src/context/StreamChatContext';
 import { UserSearchProvider } from './src/context/UserSearchContext';

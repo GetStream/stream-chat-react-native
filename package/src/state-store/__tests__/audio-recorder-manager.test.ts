@@ -1,4 +1,5 @@
-import { AudioReturnType, NativeHandlers, RecordingStatus } from '../../native';
+import type { AudioReturnType, RecordingStatus } from '../../native';
+import { NativeHandlers } from '../../native';
 import { AudioRecorderManager } from '../audio-recorder-manager';
 
 const createDeferred = <T>() => {

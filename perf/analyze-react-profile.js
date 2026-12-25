@@ -131,7 +131,7 @@ function decodeOperations(ops) {
 for (const ops of root.operations) {
   try {
     decodeOperations(ops);
-  } catch (e) {
+  } catch {
     // tolerate one malformed commit; keep going
   }
 }

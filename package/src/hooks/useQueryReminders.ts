@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { EventPayload, PaginatorState, ReminderFilters, ReminderResponseData } from 'stream-chat';
+import type {
+  EventPayload,
+  PaginatorState,
+  ReminderFilters,
+  ReminderResponseData,
+} from 'stream-chat';
 
 import { nowNs } from 'stream-chat';
 

@@ -1,4 +1,4 @@
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import { View } from 'react-native';
 
 import { HiddenA11yText } from './HiddenA11yText';

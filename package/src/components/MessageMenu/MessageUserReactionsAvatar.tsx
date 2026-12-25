@@ -1,10 +1,11 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { StyleSheet, Text } from 'react-native';
 
-import { Reaction } from '../../types/types';
+import type { Reaction } from '../../types/types';
 import { getInitialsFromName } from '../../utils/utils';
-import { Avatar, AvatarProps } from '../ui';
+import type { AvatarProps } from '../ui';
+import { Avatar } from '../ui';
 
 export type MessageUserReactionsAvatarProps = {
   /** The reaction whose user's avatar is shown. */

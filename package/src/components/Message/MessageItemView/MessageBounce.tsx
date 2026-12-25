@@ -1,16 +1,13 @@
 import React from 'react';
 import { Alert } from 'react-native';
 
-import {
-  MessageComposerAPIContextValue,
-  useMessageComposerAPIContext,
-} from '../../../contexts/messageComposerContext/MessageComposerAPIContext';
-import {
-  MessageContextValue,
-  useMessageContext,
-} from '../../../contexts/messageContext/MessageContext';
+import type { MessageComposerAPIContextValue } from '../../../contexts/messageComposerContext/MessageComposerAPIContext';
+import { useMessageComposerAPIContext } from '../../../contexts/messageComposerContext/MessageComposerAPIContext';
+import type { MessageContextValue } from '../../../contexts/messageContext/MessageContext';
+import { useMessageContext } from '../../../contexts/messageContext/MessageContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
-import { MessageOperations, useMessageOperations } from '../hooks/useMessageOperations';
+import type { MessageOperations } from '../hooks/useMessageOperations';
+import { useMessageOperations } from '../hooks/useMessageOperations';
 
 export type MessageBouncePropsWithContext = Pick<
   MessageOperations,

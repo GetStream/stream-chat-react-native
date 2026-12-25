@@ -1,5 +1,3 @@
-import React from 'react';
-
 import type { RoleMentionSuggestion } from 'stream-chat';
 
 import { EnhancedMentionContent } from './EnhancedMentionContent';

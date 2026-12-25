@@ -1,10 +1,11 @@
-import React, { useMemo } from 'react';
+import type React from 'react';
+import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { NativeShimmerView } from './NativeShimmerView';
 
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
-import { Theme } from '../../contexts/themeContext/utils/theme';
+import type { Theme } from '../../contexts/themeContext/utils/theme';
 import { primitives } from '../../theme';
 
 const ROW_COUNT = 4;

@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { StyleSheet } from 'react-native';
 
 import { fireEvent, render, screen } from '@testing-library/react-native';
@@ -8,11 +8,11 @@ import type { Channel } from 'stream-chat';
 
 import { AccessibilityProvider } from '../../../../contexts/accessibilityContext/AccessibilityContext';
 import { ChannelDetailsContextProvider } from '../../../../contexts/channelDetailsContext/channelDetailsContext';
-import {
-  allOwnCapabilities,
+import type {
   OwnCapabilitiesContextValue,
   OwnCapability,
 } from '../../../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
+import { allOwnCapabilities } from '../../../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
 import { ThemeProvider } from '../../../../contexts/themeContext/ThemeContext';
 import { defaultTheme } from '../../../../contexts/themeContext/utils/theme';
 import { TranslationProvider } from '../../../../contexts/translationContext/TranslationContext';

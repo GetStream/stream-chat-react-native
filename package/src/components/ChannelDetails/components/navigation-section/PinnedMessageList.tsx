@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, type FlatListProps, StyleSheet, View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
@@ -21,7 +21,8 @@ import { NotificationList } from '../../../Notifications/NotificationList';
 import { NotificationTargetProvider } from '../../../Notifications/NotificationTargetContext';
 import { EmptyList } from '../../../UIComponents/EmptyList';
 import { EmptySearchResult } from '../../../UIComponents/EmptySearchResult';
-import { SearchInput, SearchInputProps } from '../../../UIComponents/SearchInput';
+import type { SearchInputProps } from '../../../UIComponents/SearchInput';
+import { SearchInput } from '../../../UIComponents/SearchInput';
 
 export type PinnedMessageListProps = {
   /** Additional props passed to the underlying `FlatList`. */

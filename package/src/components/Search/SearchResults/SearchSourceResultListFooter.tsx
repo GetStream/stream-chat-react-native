@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { SearchSourceState } from 'stream-chat';
 

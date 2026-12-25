@@ -1,10 +1,11 @@
-import React, { useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import { useChannelDetailsContext } from '../../../../contexts/channelDetailsContext/channelDetailsContext';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
 import { useTranslationContext } from '../../../../contexts/translationContext/TranslationContext';
 import { useCanAddMembersToChannel } from '../../../../hooks/useCanAddMembersToChannel';
-import { Button, ButtonProps } from '../../../ui/Button/Button';
+import type { ButtonProps } from '../../../ui/Button/Button';
+import { Button } from '../../../ui/Button/Button';
 import { ChannelDetailsModal } from '../modal/Modal';
 
 export type ChannelAddMembersButtonProps = {

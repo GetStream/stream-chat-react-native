@@ -1,5 +1,5 @@
 import { StateStore } from '@stream-io/state-store';
-import { DraftResponse, QueryDraftsRequest, StreamChat } from 'stream-chat';
+import type { DraftResponse, QueryDraftsRequest, StreamChat } from 'stream-chat';
 
 import { WithSubscriptions } from './WithSubscription';
 

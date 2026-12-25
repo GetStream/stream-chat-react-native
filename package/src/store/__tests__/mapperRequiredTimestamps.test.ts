@@ -12,15 +12,15 @@ import { mapStorableToUser } from '../mappers/mapStorableToUser';
  */
 describe('row -> model mappers keep required timestamps numeric', () => {
   const nullDates = { createdAt: null, updatedAt: null };
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   const userRow = { ...nullDates, id: 'u1' } as any;
 
   it('mapStorableToMessage', () => {
     const message = mapStorableToMessage({
       userId: 'u1',
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
       messageRow: { ...nullDates, id: 'm1', type: 'regular', user: userRow } as any,
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
       pollRow: undefined as any,
     });
 
@@ -43,7 +43,6 @@ describe('row -> model mappers keep required timestamps numeric', () => {
       messageId: 'm1',
       type: 'like',
       user: userRow,
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } as any);
 
     expect(typeof reaction.created_at).toBe('number');
@@ -56,7 +55,6 @@ describe('row -> model mappers keep required timestamps numeric', () => {
       cid: 'messaging:c1',
       id: 'c1',
       type: 'messaging',
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } as any);
 
     expect(typeof result.channel?.created_at).toBe('number');
@@ -64,7 +62,6 @@ describe('row -> model mappers keep required timestamps numeric', () => {
   });
 
   it('mapStorableToMember', () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const member = mapStorableToMember({ ...nullDates, user: userRow, userId: null } as any);
 
     expect(typeof member.created_at).toBe('number');

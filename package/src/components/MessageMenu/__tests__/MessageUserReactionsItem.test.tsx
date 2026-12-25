@@ -1,10 +1,9 @@
-import React from 'react';
-
 import { Text } from 'react-native';
 
 import { render } from '@testing-library/react-native';
 
-import { ChatContextValue, ChatProvider } from '../../../contexts/chatContext/ChatContext';
+import type { ChatContextValue } from '../../../contexts/chatContext/ChatContext';
+import { ChatProvider } from '../../../contexts/chatContext/ChatContext';
 import { ThemeProvider } from '../../../contexts/themeContext/ThemeContext';
 
 import { defaultTheme } from '../../../contexts/themeContext/utils/theme';
@@ -43,7 +42,6 @@ const renderComponent = async (props = {}, clientUserID = 'user2') =>
     >
       <ThemeProvider theme={defaultTheme}>
         <MessageUserReactionsItem
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           {...({ MessageUserReactionsAvatar: MockOverlayReactionsAvatar } as any)}
           reaction={mockReaction}
           supportedReactions={mockSupportedReactions}

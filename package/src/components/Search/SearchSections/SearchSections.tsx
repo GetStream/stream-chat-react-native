@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { Keyboard, ScrollView, StyleSheet, View } from 'react-native';
 
 import { getSearchSourceStatus } from 'stream-chat';

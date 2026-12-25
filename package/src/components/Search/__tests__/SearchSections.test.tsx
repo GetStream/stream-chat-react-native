@@ -1,4 +1,5 @@
-import { AccessibilityInfo, Keyboard, StyleSheet, Text, TextStyle } from 'react-native';
+import type { TextStyle } from 'react-native';
+import { AccessibilityInfo, Keyboard, StyleSheet, Text } from 'react-native';
 
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react-native';
 import type { Channel, SearchSource, StreamChat } from 'stream-chat';

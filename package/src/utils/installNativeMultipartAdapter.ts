@@ -1,12 +1,8 @@
 import type { AxiosAdapter, AxiosProgressEvent, InternalAxiosRequestConfig } from 'axios';
 import type { StreamChat } from 'stream-chat';
 
-import {
-  isNativeMultipartUploadAvailable,
-  NativeHandlers,
-  NativeMultipartUploadProgressConfig,
-  NativeMultipartUploadRequest,
-} from '../native';
+import type { NativeMultipartUploadProgressConfig, NativeMultipartUploadRequest } from '../native';
+import { isNativeMultipartUploadAvailable, NativeHandlers } from '../native';
 
 type FormDataPartValue =
   | string

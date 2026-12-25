@@ -1,9 +1,8 @@
-import React from 'react';
 import { View } from 'react-native';
 
 import {
-  useMessageContext,
   type MessageContextValue,
+  useMessageContext,
 } from '../../../contexts/messageContext/MessageContext';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
 import { UserAvatarStack } from '../../ui/Avatar/AvatarStack';

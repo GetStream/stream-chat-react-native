@@ -1,13 +1,14 @@
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { TypingUsersState } from 'stream-chat';
+import type { TypingUsersState } from 'stream-chat';
 
 import { filterTypingUsers } from './utils/filterTypingUsers';
 
 import { useChannelContext } from '../../contexts/channelContext/ChannelContext';
-import { ChatContextValue, useChatContext } from '../../contexts/chatContext/ChatContext';
+import type { ChatContextValue } from '../../contexts/chatContext/ChatContext';
+import { useChatContext } from '../../contexts/chatContext/ChatContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useThreadContext } from '../../contexts/threadContext/ThreadContext';
 import { primitives } from '../../theme';

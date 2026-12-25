@@ -1,8 +1,6 @@
-import React from 'react';
-
 import { Path, Svg } from 'react-native-svg';
 
-import { IconProps } from './utils/base';
+import type { IconProps } from './utils/base';
 
 export const EyeOpen = ({ height, width, ...rest }: IconProps) => (
   <Svg fill={'none'} height={height} viewBox={'0 0 16 16'} width={width} {...rest}>

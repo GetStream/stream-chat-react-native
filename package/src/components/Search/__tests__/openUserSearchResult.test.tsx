@@ -1,4 +1,3 @@
-import React from 'react';
 import { Text } from 'react-native';
 
 import { act, cleanup, fireEvent, screen } from '@testing-library/react-native';
@@ -194,7 +193,7 @@ describe('opening a user search result', () => {
 
   it('does not open the own user', async () => {
     class EveryUserSource extends UserSearchSource {
-      protected filterQueryResults(items: ReturnType<typeof buildUser>[]) {
+      protected override filterQueryResults(items: ReturnType<typeof buildUser>[]) {
         return [buildUser(OWN_USER_ID, 'Me'), ...items];
       }
     }
