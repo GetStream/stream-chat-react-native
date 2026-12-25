@@ -162,8 +162,9 @@ export const useChannelLifecycle = ({
         }
       }
 
-      // The user left before any message was shown, so the channel stays unread.
-      if (hasLeft && !hadMessagesBeforeLoad) {
+      // The user left before any message was shown, or before the newest ones arrived, so the channel
+      // stays unread.
+      if (hasLeft && (!hadMessagesBeforeLoad || channel.countUnread() > unreadCountBeforeLoad)) {
         return;
       }
 
