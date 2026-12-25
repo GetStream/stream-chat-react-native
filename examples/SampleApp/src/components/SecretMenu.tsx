@@ -39,6 +39,10 @@ const isAndroid = Platform.OS === 'android';
 
 export type NotificationConfigItem = { label: string; name: string; id: string };
 export type MessageListImplementationConfigItem = { label: string; id: 'flatlist' | 'flashlist' };
+export type SearchImplementationConfigItem = {
+  label: string;
+  id: 'channels' | 'sources' | 'unified';
+};
 export type MessageListModeConfigItem = { label: string; mode: 'default' | 'livestream' };
 export type MessageListPruningConfigItem = { label: string; value: 100 | 500 | 1000 | undefined };
 export type MessageInputFloatingConfigItem = { label: string; value: boolean };
@@ -52,6 +56,12 @@ export const PERF_BENCHMARKING_MODE_STORAGE_KEY = '@stream-rn-sampleapp-perf-ben
 const messageListImplementationConfigItems: MessageListImplementationConfigItem[] = [
   { label: 'FlatList', id: 'flatlist' },
   { label: 'FlashList', id: 'flashlist' },
+];
+
+const searchImplementationConfigItems: SearchImplementationConfigItem[] = [
+  { label: 'Unified', id: 'unified' },
+  { label: 'Channels only', id: 'channels' },
+  { label: 'One source at a time', id: 'sources' },
 ];
 
 const messageListModeConfigItems: MessageListModeConfigItem[] = [
@@ -190,6 +200,23 @@ const SecretMenuMessageListImplementationConfigItem = ({
   </TouchableOpacity>
 );
 
+const SecretMenuSearchImplementationConfigItem = ({
+  searchImplementationConfigItem,
+  storeSearchImplementation,
+  isSelected,
+}: {
+  searchImplementationConfigItem: SearchImplementationConfigItem;
+  storeSearchImplementation: (item: SearchImplementationConfigItem) => void;
+  isSelected: boolean;
+}) => (
+  <TouchableOpacity
+    style={[styles.notificationItemContainer, { borderColor: isSelected ? 'green' : 'gray' }]}
+    onPress={() => storeSearchImplementation(searchImplementationConfigItem)}
+  >
+    <Text style={styles.notificationItem}>{searchImplementationConfigItem.label}</Text>
+  </TouchableOpacity>
+);
+
 const SecretMenuMessageInputFloatingConfigItem = ({
   messageInputFloatingConfigItem,
   storeMessageInputFloating,
@@ -292,6 +319,9 @@ export const SecretMenu = ({
   const [selectedMessageListImplementation, setSelectedMessageListImplementation] = useState<
     MessageListImplementationConfigItem['id'] | null
   >(null);
+  const [selectedSearchImplementation, setSelectedSearchImplementation] = useState<
+    SearchImplementationConfigItem['id'] | null
+  >(null);
   const [selectedMessageListMode, setSelectedMessageListMode] = useState<
     MessageListModeConfigItem['mode'] | null
   >(null);
@@ -328,6 +358,10 @@ export const SecretMenu = ({
         '@stream-rn-sampleapp-messagelist-implementation',
         messageListImplementationConfigItems[0],
       );
+      const searchImplementation = await AsyncStore.getItem(
+        '@stream-rn-sampleapp-search-implementation',
+        searchImplementationConfigItems[0],
+      );
       const messageListMode = await AsyncStore.getItem(
         '@stream-rn-sampleapp-messagelist-mode',
         messageListModeConfigItems[0],
@@ -350,6 +384,9 @@ export const SecretMenu = ({
       setSelectedProvider(notificationProvider?.id ?? notificationConfigItems[0].id);
       setSelectedMessageListImplementation(
         messageListImplementation?.id ?? messageListImplementationConfigItems[0].id,
+      );
+      setSelectedSearchImplementation(
+        searchImplementation?.id ?? searchImplementationConfigItems[0].id,
       );
       setSelectedMessageListMode(messageListMode?.mode ?? messageListModeConfigItems[0].mode);
       setSelectedMessageListPruning(messageListPruning?.value);
@@ -382,6 +419,11 @@ export const SecretMenu = ({
     },
     [],
   );
+
+  const storeSearchImplementation = useCallback(async (item: SearchImplementationConfigItem) => {
+    await AsyncStore.setItem('@stream-rn-sampleapp-search-implementation', item);
+    setSelectedSearchImplementation(item.id);
+  }, []);
 
   const storeMessageListMode = useCallback(async (item: MessageListModeConfigItem) => {
     await AsyncStore.setItem('@stream-rn-sampleapp-messagelist-mode', item);
@@ -468,6 +510,22 @@ export const SecretMenu = ({
                   messageListImplementationConfigItem={item}
                   storeMessageListImplementation={storeMessageListImplementation}
                   isSelected={item.id === selectedMessageListImplementation}
+                />
+              ))}
+            </View>
+          </View>
+        </View>
+        <View style={[menuDrawerStyles.menuItem, { alignItems: 'flex-start' }]}>
+          <Folder height={20} pathFill={grey} width={20} />
+          <View>
+            <Text style={[menuDrawerStyles.menuTitle]}>Channel list search</Text>
+            <View style={{ marginLeft: 16 }}>
+              {searchImplementationConfigItems.map((item) => (
+                <SecretMenuSearchImplementationConfigItem
+                  key={item.id}
+                  searchImplementationConfigItem={item}
+                  storeSearchImplementation={storeSearchImplementation}
+                  isSelected={item.id === selectedSearchImplementation}
                 />
               ))}
             </View>

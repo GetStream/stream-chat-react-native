@@ -15,6 +15,7 @@ import { useTranslationContext } from '../../contexts/translationContext/Transla
 import type { IconProps } from '../../icons/utils/base';
 import { primitives } from '../../theme';
 import { Button } from '../ui/Button';
+import { Spinner } from '../UIComponents/Spinner';
 
 /** Direction from which a snackbar enters and exits the screen. */
 export type NotificationEntryDirection = 'bottom' | 'left' | 'right' | 'top';
@@ -47,7 +48,7 @@ const getNotificationIconComponent = (
   const IconsByVariant: Partial<Record<NotificationVariant, ComponentType<IconProps> | null>> = {
     error: icons.ExclamationCircle,
     info: null,
-    loading: icons.Reload,
+    loading: icons.Loading,
     success: icons.Check,
     warning: icons.ExclamationCircle,
   };
@@ -63,7 +64,11 @@ export const NotificationIcon = ({ notification }: NotificationIconProps) => {
 
   return (
     <View style={styles.iconContainer} testID='notification-icon'>
-      <Icon height={20} pathFill={iconColor} stroke={iconColor} width={20} />
+      {notification.severity === 'loading' ? (
+        <Spinner color={iconColor} height={20} width={20} />
+      ) : (
+        <Icon height={20} pathFill={iconColor} stroke={iconColor} width={20} />
+      )}
     </View>
   );
 };
@@ -129,13 +134,14 @@ export const Notification = ({
           {notification.actions.map((action, index) => (
             <Button
               accessibilityLabel={action.label}
+              inverseTheme
               key={`${action.label}-${index}`}
               label={action.label}
               onPress={action.handler}
               size='sm'
               style={styles.actionButton}
               type='outline'
-              variant='primary'
+              variant='secondary'
             />
           ))}
         </View>

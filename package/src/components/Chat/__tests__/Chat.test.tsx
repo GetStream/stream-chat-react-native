@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import NetInfo from '@react-native-community/netinfo';
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react-native';
 
-import { StreamChat } from 'stream-chat';
+import { SearchController, StreamChat } from 'stream-chat';
 
 import type { ChatContextValue } from '../../../contexts/chatContext/ChatContext';
 import { useChatContext } from '../../../contexts/chatContext/ChatContext';
@@ -274,6 +274,7 @@ describe('ChatContext', () => {
         'client',
         'getAppSettings',
         'isMessageAIGenerated',
+        'searchController',
       ]);
     });
   });
@@ -306,6 +307,85 @@ describe('ChatContext', () => {
 
     expect(new Set(contexts).size).toBe(1);
     expect(contexts[contexts.length - 1]).toBe(first);
+  });
+
+  it('creates a search controller for channels only and disposes it on unmount', async () => {
+    const contexts: ChatContextValue[] = [];
+    const createChat = () => (
+      <Chat client={chatClient}>
+        <ChatContextConsumer fn={(ctx) => contexts.push(ctx)} />
+      </Chat>
+    );
+
+    const { rerender, unmount } = render(createChat());
+    await waitFor(() => expect(contexts.length).toBeGreaterThan(0));
+    const { searchController } = contexts[0];
+    const dispose = jest.spyOn(searchController, 'dispose');
+
+    rerender(createChat());
+    expect(contexts[contexts.length - 1].searchController).toBe(searchController);
+    expect(searchController.sources.map(({ type }) => type)).toEqual(['channels']);
+    expect(dispose).not.toHaveBeenCalled();
+
+    unmount();
+    expect(dispose).toHaveBeenCalledTimes(1);
+  });
+
+  it('uses the search controller of the app and never registers or disposes it', async () => {
+    const searchController = new SearchController({ client: chatClient, sources: [] });
+    const registerSubscriptions = jest.spyOn(searchController, 'registerSubscriptions');
+    const dispose = jest.spyOn(searchController, 'dispose');
+    let context: ChatContextValue = {} as ChatContextValue;
+
+    const { unmount } = render(
+      <Chat client={chatClient} searchController={searchController}>
+        <ChatContextConsumer
+          fn={(ctx) => {
+            context = ctx;
+          }}
+        />
+      </Chat>,
+    );
+    await waitFor(() => expect(context.searchController).toBe(searchController));
+
+    unmount();
+    expect(registerSubscriptions).not.toHaveBeenCalled();
+    expect(dispose).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['leaves search', false, ''],
+    ['leaves the search controller of the app alone', true, 'secret'],
+  ])('%s when the user changes', async (_label, isCustom, expectedQuery) => {
+    const client = await getTestClientWithUser({ id: 'first-user' });
+    const customController = isCustom ? new SearchController({ client }) : undefined;
+    let context = {} as ChatContextValue;
+    const buildChat = () => (
+      <Chat client={client} searchController={customController} style={{}}>
+        <ChatContextConsumer fn={(ctx) => (context = ctx)} />
+      </Chat>
+    );
+    const { rerender, unmount } = render(buildChat());
+    await waitFor(() => expect(context.searchController).toBeDefined());
+    const { searchController } = context;
+    const search = () => {
+      searchController.activate();
+      searchController.state.partialNext({ searchQuery: 'secret' });
+    };
+    const publish = (isHealthy: boolean) =>
+      act(() => client.wsConnection.state.partialNext({ isHealthy }));
+
+    search();
+    publish(false);
+    publish(true);
+    rerender(buildChat());
+    expect(searchController.searchQuery).toBe('secret');
+
+    await act(() => setUser(client, { id: 'second-user' } as never));
+    publish(false);
+    expect(searchController.searchQuery).toBe(expectedQuery);
+    expect(searchController.isActive).toBe(isCustom);
+    unmount();
   });
 
   it('rebuilds the value when isMessageAIGenerated changes', async () => {

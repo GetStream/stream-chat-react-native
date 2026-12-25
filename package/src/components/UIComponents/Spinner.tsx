@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import type { StyleProp, ViewStyle } from 'react-native';
+import type { ColorValue, StyleProp, ViewStyle } from 'react-native';
 import { StyleSheet } from 'react-native';
 import Animated, {
   Easing,
@@ -13,6 +13,8 @@ import { useComponentsContext } from '../../contexts/componentsContext/Component
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 
 export type SpinnerProps = {
+  /** Color of the ring. Defaults to the accent color. */
+  color?: ColorValue;
   height?: number;
   style?: StyleProp<ViewStyle>;
   width?: number;
@@ -21,7 +23,7 @@ export type SpinnerProps = {
 export const Spinner = (props: SpinnerProps) => {
   const rotation = useSharedValue(0);
   const { icons } = useComponentsContext();
-  const { height, style, width } = props;
+  const { color, height, style, width } = props;
 
   const {
     theme: { spinner, semantics },
@@ -50,8 +52,8 @@ export const Spinner = (props: SpinnerProps) => {
     <Animated.View style={[style, styles.spinner, animatedStyle, spinner, { height, width }]}>
       <icons.Loading
         height={height}
-        startColor={semantics.accentPrimary}
-        stopColor={semantics.accentPrimary}
+        startColor={color ?? semantics.accentPrimary}
+        stopColor={color ?? semantics.accentPrimary}
         width={width}
       />
     </Animated.View>

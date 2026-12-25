@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-
 import type { FlatListProps } from 'react-native';
 import { StyleSheet, View } from 'react-native';
 import type { FlatList } from 'react-native-gesture-handler';
@@ -10,9 +8,9 @@ import { ChannelListView } from './ChannelListView';
 import { useCreateChannelsContext } from './hooks/useCreateChannelsContext';
 import { usePaginatedChannels } from './hooks/usePaginatedChannels';
 
+import { DEFAULT_CHANNEL_ROW_SETTINGS } from '../../contexts/channelsContext/channelRowDefaults';
 import type { ChannelsContextValue } from '../../contexts/channelsContext/ChannelsContext';
 import { ChannelsProvider } from '../../contexts/channelsContext/ChannelsContext';
-import { useChatContext } from '../../contexts/chatContext/ChatContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { SwipeRegistryProvider } from '../../contexts/swipeableContext/SwipeRegistryContext';
 import { useLazyRef } from '../../hooks/useLazyRef';
@@ -62,26 +60,21 @@ export const ChannelList = (props: ChannelListProps) => {
     channelRenderFilterFn,
     // https://stackoverflow.com/a/60666252/10826415
     loadMoreThreshold = 0.1,
-    maxUnreadCount = 255,
+    maxUnreadCount = DEFAULT_CHANNEL_ROW_SETTINGS.maxUnreadCount,
     numberOfSkeletons = 8,
     onSelect,
     getChannelActionItems,
     setFlatListRef,
     paginator,
     notificationHostId: notificationHostIdProp,
-    mutedStatusPosition = 'inlineTitle',
-    pinnedStatusPosition = 'inlineTitle',
-    swipeActionsEnabled = true,
+    mutedStatusPosition = DEFAULT_CHANNEL_ROW_SETTINGS.mutedStatusPosition,
+    pinnedStatusPosition = DEFAULT_CHANNEL_ROW_SETTINGS.pinnedStatusPosition,
+    swipeActionsEnabled = DEFAULT_CHANNEL_ROW_SETTINGS.swipeActionsEnabled,
   } = props;
 
   const fallbackNotificationHostIdRef = useLazyRef(() => `channel-list:${generateRandomId()}`);
   const notificationHostId = notificationHostIdProp ?? fallbackNotificationHostIdRef.current;
-  const { client } = useChatContext();
-  const channelManager = client.channelManager;
   const { NotificationList } = useComponentsContext();
-
-  // Ref-counted on the shared manager: subscriptions live while at least one list is mounted.
-  useEffect(() => channelManager.registerSubscriptions(), [channelManager]);
 
   const {
     channelListInitialized,

@@ -213,7 +213,9 @@ export type TranslationCatalog = {
   'common.presence.online.label': 'Online';
   'common.reconnecting.text': 'Reconnecting...';
   'common.sendMessageFailed.error': 'Send message request failed';
+  'common.tryAgain.label': 'Try again';
   'common.unknownUser.label': 'Unknown User';
+  'common.unnamedChannel.text': 'Unnamed channel';
   'common.waitingForNetwork.text': 'Waiting for network...';
   'common.you.label': 'You';
   'duration.messageReminder': '{{ milliseconds | durationFormatter(withSuffix: true) }}';
@@ -515,6 +517,45 @@ export type TranslationCatalog = {
   'scheduledMessages.userLimitCount.error': "You've reached your limit of {{ count }} scheduled messages.";
   'scheduledMessages.view.label': 'View';
   'scheduledMessages.viewAll.label': 'View all';
+  'search.bar.clear.accessibilityLabel': 'Clear search';
+  'search.bar.exit.accessibilityLabel': 'Exit search';
+  'search.bar.input.accessibilityLabel': 'Search';
+  'search.bar.input.placeholder': 'Search';
+  'search.failed.text': 'Something went wrong. Please try again.';
+  'search.failed.title': "Couldn't load results";
+  'search.loadMoreFailed.text': 'Error loading more';
+  'search.noResults.text': 'Check the spelling or try a different name.';
+  'search.noResults.title': 'No results for "{{ searchQuery }}"';
+  'search.openResultFailed.text': "Couldn't open";
+  'search.openingResult.text': 'Opening…';
+  'search.presearch.startTyping.text': 'Start typing to search';
+  'search.queryLimit.title': 'Searches can be up to {{ maxQueryLength }} characters';
+  'search.results.allLoaded.announcement': 'All results loaded';
+  'search.results.count.announcement_one': '{{ section }}, {{ count }} result';
+  'search.results.count.announcement_other': '{{ section }}, {{ count }} results';
+  'search.results.countOrMore.announcement': '{{ section }}, {{ count }} or more results';
+  'search.results.none.announcement': 'No search results found';
+  'search.sections.back.accessibilityLabel': 'Back to all results';
+  'search.sections.channelRow.directMessage.text': 'Direct message';
+  'search.sections.channelRow.members.text_one': '{{ count }} member';
+  'search.sections.channelRow.members.text_other': '{{ count }} members';
+  'search.sections.directMessageRow.accessibilityLabel': '{{ sender }}: {{ text }}, {{ time }}';
+  'search.sections.failed.title': "Couldn't load {{ section }}";
+  'search.sections.messageRow.accessibilityLabel': '{{ sender }} in {{ channel }}: {{ text }}, {{ time }}';
+  'search.sections.name.channels': 'channels';
+  'search.sections.name.messages': 'messages';
+  'search.sections.name.users': 'people';
+  'search.sections.otherResultsAvailable.text': 'Your other results are still available.';
+  'search.sections.partialResults.text': 'Only your most recent conversations were searched.';
+  'search.sections.resultsFor.text': 'Results for "{{ searchQuery }}"';
+  'search.sections.seeAll.accessibilityLabel': 'See all {{section}}';
+  'search.sections.seeAll.label': 'See all';
+  'search.sections.systemMessageRow.accessibilityLabel': '{{ channel }}: {{ text }}, {{ time }}';
+  'search.sections.title.channels': 'Channels';
+  'search.sections.title.messages': 'Messages';
+  'search.sections.title.users': 'People';
+  'search.sections.tryAgain.accessibilityLabel': 'Try again: {{section}}';
+  'search.sourceResults.empty.text': 'No results found';
   'threadList.unreadBanner.loadFailed.error': "Couldn't load new threads. Tap to retry";
   'threadList.unreadBanner.newThreads.label_one': '{{count}} new thread';
   'threadList.unreadBanner.newThreads.label_other': '{{count}} new threads';
@@ -528,6 +569,7 @@ export type TranslationCatalog = {
   'timestamp.ScheduledMessageDate': '{{ timestamp | timestampFormatter(format: ddd, MMM D) }}';
   'timestamp.ScheduledMessageTime': '{{ timestamp | timestampFormatter(format: HH:mm) }}';
   'timestamp.ScheduledMessageWeekday': '{{ timestamp | timestampFormatter(format: dddd) }}';
+  'timestamp.SearchResultTimestamp': '{{ timestamp | timestampFormatter(calendar: true; calendarFormats: {"lastDay":"[Yesterday]", "lastWeek":"ddd", "sameDay":"LT", "sameElse":"D MMM"}) }}';
   'timestamp.StickyHeader': '{{ timestamp | timestampFormatter(calendar: true) }}';
   'timestamp.ThreadListItem': '{{ timestamp | timestampFormatter(calendar: true; calendarFormats: {"lastDay":"[Yesterday]", "lastWeek":"dddd", "nextDay":"[Tomorrow]", "nextWeek":"dddd [at] LT", "sameDay":"LT", "sameElse":"L"}) }}';
   'timestamp.UserActivityStatus': 'Last seen {{ timestamp | fromNowFormatter }}';
@@ -626,6 +668,10 @@ export type BundledTranslationKey =
   | 'reply.removeEdit.accessibilityLabel'
   | 'reply.removeReply.accessibilityLabel'
   | 'scheduledMessages.confirm.accessibilityLabel'
+  | 'search.bar.exit.accessibilityLabel'
+  | 'search.sections.back.accessibilityLabel'
+  | 'search.sections.seeAll.accessibilityLabel'
+  | 'search.sections.tryAgain.accessibilityLabel'
   | 'timestamp.ChannelPreviewStatus'
   | 'timestamp.FileAttachmentListSection'
   | 'timestamp.ImageGalleryHeader'
@@ -636,6 +682,7 @@ export type BundledTranslationKey =
   | 'timestamp.ScheduledMessageDate'
   | 'timestamp.ScheduledMessageTime'
   | 'timestamp.ScheduledMessageWeekday'
+  | 'timestamp.SearchResultTimestamp'
   | 'timestamp.StickyHeader'
   | 'timestamp.ThreadListItem'
   | 'timestamp.UserActivityStatus'

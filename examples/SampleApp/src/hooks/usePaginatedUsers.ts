@@ -16,6 +16,8 @@ export type PaginatedUsers = {
   reset: () => void;
   results: UserResponse[];
   searchText: string;
+  /** Selects this user and nobody else. */
+  selectOnlyUser: (user: UserResponse) => void;
   selectedUserIds: string[];
   selectedUsers: UserResponse[];
   setInitialResults: React.Dispatch<React.SetStateAction<UserResponse[] | null>>;
@@ -54,6 +56,11 @@ export const usePaginatedUsers = (): PaginatedUsers => {
     });
     setSearchText('');
     setResults(initialResults || []);
+  };
+
+  const selectOnlyUser = (user: UserResponse) => {
+    setSelectedUserIds([user.id]);
+    setSelectedUsers([user]);
   };
 
   const removeUser = (index: number) => {
@@ -194,6 +201,7 @@ export const usePaginatedUsers = (): PaginatedUsers => {
     reset,
     results,
     searchText,
+    selectOnlyUser,
     selectedUserIds,
     selectedUsers,
     setInitialResults,

@@ -179,6 +179,29 @@ describe('MessageFlashList scroll to bottom button', () => {
 
 // A send right after a jump swaps in the latest messages before the jump's scroll runs. The scroll
 // must not reach the new list with the index the target had in the old one.
+describe('MessageFlashList first load', () => {
+  it('shows the loading indicator while Channel loads the channel', async () => {
+    const { client } = await initiateClientWithChannels();
+    const channel = client.channel('messaging', 'not-loaded');
+    jest.spyOn(channel, 'getOrCreate').mockReturnValue(new Promise(() => undefined));
+    render(
+      <OverlayProvider>
+        <Chat client={client}>
+          <Channel channel={channel}>
+            <MessageFlashList />
+          </Channel>
+        </Chat>
+      </OverlayProvider>,
+    );
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(screen.getByTestId('loading')).toBeTruthy();
+    expect(screen.queryByTestId('empty-state')).toBeNull();
+  });
+});
+
 describe('MessageFlashList message focus', () => {
   it('does not scroll the list that replaced the jumped-to messages before the scroll ran', async () => {
     const {

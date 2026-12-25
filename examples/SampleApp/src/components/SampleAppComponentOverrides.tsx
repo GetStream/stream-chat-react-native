@@ -3,12 +3,15 @@ import { Platform, StyleSheet, useColorScheme, View } from 'react-native';
 
 import { BlurView } from '@react-native-community/blur';
 import type { ComponentOverrides } from 'stream-chat-react-native';
-import { useTheme } from 'stream-chat-react-native';
+import { SearchSections, useTheme } from 'stream-chat-react-native';
 
 import { CustomAttachmentPickerContent } from './AttachmentPickerContent';
 import { FastImageAdapter } from './FastImageAdapter';
 import { MessageLocation } from './LocationSharing/MessageLocation';
-import type { MessageOverlayBackdropConfigItem } from './SecretMenu';
+import type {
+  MessageOverlayBackdropConfigItem,
+  SearchImplementationConfigItem,
+} from './SecretMenu';
 
 const MessageOverlayBlurBackground: NonNullable<
   ComponentOverrides['MessageOverlayBackground']
@@ -40,6 +43,7 @@ const RenderNull = () => null;
 
 export const useSampleAppComponentOverrides = (
   messageOverlayBackdrop?: MessageOverlayBackdropConfigItem['value'],
+  searchImplementation?: SearchImplementationConfigItem['id'],
 ) =>
   useMemo<ComponentOverrides>(
     () => ({
@@ -51,6 +55,7 @@ export const useSampleAppComponentOverrides = (
       ...(messageOverlayBackdrop === 'blurview'
         ? { MessageOverlayBackground: MessageOverlayBlurBackground }
         : {}),
+      ...(searchImplementation === 'unified' ? { SearchResults: SearchSections } : {}),
     }),
-    [messageOverlayBackdrop],
+    [messageOverlayBackdrop, searchImplementation],
   );

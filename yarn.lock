@@ -7517,7 +7517,7 @@ __metadata:
     react-native-teleport: "npm:^1.2.5"
     react-native-web: "npm:~0.21.4"
     react-native-worklets: "npm:0.13.0"
-    stream-chat: "npm:^10.8.1"
+    stream-chat: "npm:^10.9.0"
     stream-chat-expo: "workspace:^"
     stream-chat-react-native-core: "workspace:^"
     typescript: "npm:^6.0.3"
@@ -9889,7 +9889,7 @@ __metadata:
     react-native-teleport: "npm:^1.2.2"
     react-native-video: "npm:^6.19.3"
     react-native-worklets: "npm:^0.14.1"
-    stream-chat: "npm:^10.8.1"
+    stream-chat: "npm:^10.9.0"
     stream-chat-react-native: "workspace:^"
     typescript: "npm:^6.0.3"
   languageName: unknown
@@ -18483,7 +18483,7 @@ __metadata:
     react-native-teleport: "npm:^1.2.5"
     react-native-video: "npm:^6.19.3"
     react-native-worklets: "npm:^0.14.1"
-    stream-chat: "npm:^10.8.1"
+    stream-chat: "npm:^10.9.0"
     stream-chat-react-native: "workspace:^"
     stream-chat-react-native-core: "workspace:^"
     typescript: "npm:^6.0.3"
@@ -19248,7 +19248,7 @@ __metadata:
     react-test-renderer: "npm:19.3.0"
     rimraf: "npm:^6.0.1"
     simple-markdown: "npm:^0.7.3"
-    stream-chat: "npm:^10.8.1"
+    stream-chat: "npm:^10.9.0"
     typescript: "npm:^6.0.3"
     use-sync-external-store: "npm:^1.7.0"
     uuid: "npm:^11.1.0"
@@ -19321,9 +19321,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"stream-chat@npm:^10.8.1":
-  version: 10.8.1
-  resolution: "stream-chat@npm:10.8.1"
+"stream-chat@npm:^10.9.0":
+  version: 10.9.0
+  resolution: "stream-chat@npm:10.9.0"
   dependencies:
     "@stream-io/logger": "npm:^2.1.0"
     "@stream-io/state-store": "npm:^1.4.1"
@@ -19332,7 +19332,7 @@ __metadata:
   dependenciesMeta:
     husky:
       built: true
-  checksum: 10c0/6d1f87b1d6f52945f007f55dcd3b08f14762b39d360a5289403db61ddce83c2e98f45f0754004c2fad8f4ea690a5d55b774e65d93d1acb46f6831a0408205718
+  checksum: 10c0/f851f04b4f9bdf408e386925c451756b6c43a82ccd901abe43dc3045e858c90932a9235cffe1b131c9b2aadd3aeeeb61ebe199d69219590ba3d207dd7b9423fd
   languageName: node
   linkType: hard
 

@@ -166,6 +166,7 @@ export const NewDirectMessagingScreen: React.FC<NewDirectMessagingScreenProps> =
     reset,
     results,
     searchText,
+    selectOnlyUser,
     selectedUserIds,
     selectedUsers,
     toggleUser,
@@ -188,8 +189,8 @@ export const NewDirectMessagingScreen: React.FC<NewDirectMessagingScreenProps> =
     // Ensures we initialize the selection only once per navigation.
     initialUserIdRef.current = initialUser.id;
     reset();
-    toggleUser(initialUser);
-  }, [route.params?.initialUser, reset, toggleUser]);
+    selectOnlyUser(initialUser);
+  }, [route.params?.initialUser, reset, selectOnlyUser]);
 
   // When selectedUsers are changed, initiate a channel with those users as members,
   // and set it as a channel on current screen.

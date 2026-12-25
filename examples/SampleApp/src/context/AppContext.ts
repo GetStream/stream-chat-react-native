@@ -7,6 +7,7 @@ import type {
   MessageListImplementationConfigItem,
   MessageListModeConfigItem,
   MessageListPruningConfigItem,
+  SearchImplementationConfigItem,
 } from '../components/SecretMenu.tsx';
 import type { LoginConfig } from '../types';
 
@@ -23,6 +24,7 @@ type AppContextType = {
   messageInputFloating: MessageInputFloatingConfigItem['value'];
   messageListMode: MessageListModeConfigItem['mode'];
   messageListPruning: MessageListPruningConfigItem['value'];
+  searchImplementation: SearchImplementationConfigItem['id'];
 };
 
 export const AppContext = React.createContext({} as AppContextType);

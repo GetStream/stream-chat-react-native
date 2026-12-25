@@ -1199,6 +1199,35 @@ describe('ChannelList', () => {
       ]);
     });
 
+    it('keeps the list up to date while it is unmounted, until Chat unmounts', async () => {
+      useMockedApis(chatClient, [queryChannelsApi([testChannel1, testChannel2, testChannel3])]);
+
+      const { rerender, unmount } = render(
+        <Chat client={chatClient}>
+          <ChannelList {...props} />
+        </Chat>,
+      );
+      await waitFor(() => expect(props.paginator.items).toHaveLength(3));
+
+      rerender(
+        <Chat client={chatClient}>
+          <View />
+        </Chat>,
+      );
+      const lastChannel = props.paginator.items?.[2];
+      act(() =>
+        dispatchMessageNewEvent(
+          chatClient,
+          generateMessage({ cid: lastChannel?.cid, user: generateUser() }),
+          { cid: lastChannel?.cid, id: lastChannel?.id, type: lastChannel?.type },
+        ),
+      );
+      await waitFor(() => expect(props.paginator.items?.[0].cid).toBe(lastChannel?.cid));
+
+      unmount();
+      expect(chatClient.channelManager.hasSubscriptions).toBe(false);
+    });
+
     it('loads the list again once a user connects after a disconnect', async () => {
       useMockedApis(chatClient, [queryChannelsApi([testChannel1])]);
 

@@ -30,6 +30,12 @@ export type ChannelContextValue = {
    * @internal
    */
   hasPendingInitialTargetLoad?: () => boolean;
+  /**
+   * The `initializeOnMount` prop of `Channel`.
+   *
+   * @internal
+   */
+  initializeOnMount?: boolean;
   disabled?: boolean;
   enableMessageGroupingByUser?: boolean;
   /** Maximum time in milliseconds between messages that are still grouped together. */
