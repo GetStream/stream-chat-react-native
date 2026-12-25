@@ -1,5 +1,17 @@
 # Change Log
 
+## [5.6.0](https://github.com/GetStream/stream-chat-react-native/compare/sampleapp@v5.5.0...sampleapp@v5.6.0) (2026-12-25)
+
+### Bug Fixes
+
+* keep channel lists up to date while no ChannelList is mounted ([#4103](https://github.com/GetStream/stream-chat-react-native/issues/4103)) ([79d0152](https://github.com/GetStream/stream-chat-react-native/commit/79d0152d5aa9df4f395ae848b14f842bf751aaf3))
+
+### Features
+
+* add search for people, channels and messages ([#4104](https://github.com/GetStream/stream-chat-react-native/issues/4104)) ([3adf502](https://github.com/GetStream/stream-chat-react-native/commit/3adf5029e9278ff547687b8bbd83271d232ec806))
+* **MessageInput:** pause and resume voice recordings ([#4099](https://github.com/GetStream/stream-chat-react-native/issues/4099)) ([995fe41](https://github.com/GetStream/stream-chat-react-native/commit/995fe41a687ff38655ab7bf45debbf8c4d33666e))
+* **offline-support:** delete a rewound message range ([#4045](https://github.com/GetStream/stream-chat-react-native/issues/4045)) ([312313f](https://github.com/GetStream/stream-chat-react-native/commit/312313fbbf55c8a494261b51a6ea694042b81571)), closes [GetStream/stream-chat-js#2052](https://github.com/GetStream/stream-chat-js/issues/2052) [GetStream/stream-chat-js#2081](https://github.com/GetStream/stream-chat-js/issues/2081)
+
 ## [5.5.0](https://github.com/GetStream/stream-chat-react-native/compare/sampleapp@v5.4.0...sampleapp@v5.5.0) (2026-12-18)
 
 ### Bug Fixes
