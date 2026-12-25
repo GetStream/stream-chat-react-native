@@ -10,7 +10,7 @@ import {
   RecordingStatus,
 } from '../native';
 
-export type RecordingStatusStates = 'idle' | 'recording' | 'stopped';
+export type RecordingStatusStates = 'idle' | 'recording' | 'paused' | 'stopped';
 
 export type AudioRecorderManagerState = {
   isStarting: boolean;
@@ -46,7 +46,7 @@ export class AudioRecorderManager {
   }
 
   onRecordingStatusUpdate = (status: RecordingStatus) => {
-    if (status.isDoneRecording === true) {
+    if (status.isDoneRecording === true || this.state.getLatestValue().status === 'paused') {
       return;
     }
     this.state.partialNext({ duration: status?.currentPosition || status.durationMillis });
@@ -128,6 +128,37 @@ export class AudioRecorderManager {
     return accessGranted;
   }
 
+  async pauseRecording() {
+    if (
+      !NativeHandlers.Audio?.pauseRecording ||
+      this.state.getLatestValue().status !== 'recording'
+    ) {
+      return;
+    }
+    try {
+      await NativeHandlers.Audio.pauseRecording();
+    } catch {
+      return;
+    }
+    if (this.state.getLatestValue().status === 'recording') {
+      this.state.partialNext({ status: 'paused' });
+    }
+  }
+
+  async resumeRecording() {
+    if (!NativeHandlers.Audio?.resumeRecording || this.state.getLatestValue().status !== 'paused') {
+      return;
+    }
+    try {
+      await NativeHandlers.Audio.resumeRecording();
+    } catch {
+      return;
+    }
+    if (this.state.getLatestValue().status === 'paused') {
+      this.state.partialNext({ status: 'recording' });
+    }
+  }
+
   async stopRecording(withDelete: boolean = false) {
     if (!NativeHandlers.Audio) {
       return;
@@ -138,7 +169,7 @@ export class AudioRecorderManager {
       this.reset();
       return;
     }
-    if (status !== 'recording') {
+    if (status !== 'recording' && status !== 'paused') {
       if (withDelete) {
         this.reset();
       }

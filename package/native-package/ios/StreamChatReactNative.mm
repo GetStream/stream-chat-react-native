@@ -1,4 +1,5 @@
 #import "StreamChatReactNative.h"
+#import <AVFoundation/AVFoundation.h>
 #import <React/RCTLog.h>
 
 #if __has_include(<React/RCTLog.h>)
@@ -21,12 +22,39 @@ static UIImage *rotateImage(UIImage *inputImage, float rotationDegrees);
 static float getScaleForProportionalResize(CGSize theSize, CGSize intoSize, bool onlyScaleDown, bool maximize);
 static UIImage *scaleImage(UIImage *image, CGSize toSize, NSString *mode, bool onlyScaleDown, UIColor *backgroundColor);
 static NSDictionary *transformImage(UIImage *image, int rotation, CGSize newSize, NSString *fullPath, NSString *format, int quality, NSDictionary *options);
+static AVAudioSessionMode audioSessionModeFromString(NSString *mode);
 
 @implementation StreamChatReactNative
 
 @synthesize bridge = _bridge;
 
 RCT_EXPORT_MODULE()
+
+RCT_REMAP_METHOD(activateRecordingAudioSession, mode:(NSString *)mode resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject)
+{
+    [self activateRecordingAudioSession:mode resolve:resolve reject:reject];
+}
+
+- (void)activateRecordingAudioSession:(NSString *)mode resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
+#if defined(__IPHONE_26_0) && __IPHONE_OS_VERSION_MAX_ALLOWED >= __IPHONE_26_0
+    AVAudioSessionCategoryOptions bluetoothOption = AVAudioSessionCategoryOptionAllowBluetoothHFP;
+#else
+    AVAudioSessionCategoryOptions bluetoothOption = AVAudioSessionCategoryOptionAllowBluetooth;
+#endif
+    AVAudioSession *session = [AVAudioSession sharedInstance];
+    NSError *error = nil;
+    BOOL canRecord = [session.category isEqualToString:AVAudioSessionCategoryPlayAndRecord]
+        || [session setCategory:AVAudioSessionCategoryPlayAndRecord
+                           mode:audioSessionModeFromString(mode)
+                        options:AVAudioSessionCategoryOptionDefaultToSpeaker | bluetoothOption
+                          error:&error];
+    BOOL activated = canRecord && [session setActive:YES error:&error];
+    if (!activated) {
+        reject(@"audio_session_error", error.localizedDescription, error);
+        return;
+    }
+    resolve(nil);
+}
 
 RCT_REMAP_METHOD(createResizedImage, uri:(NSString *)uri width:(double)width height:(double)height format:(NSString *)format quality:(double)quality mode:(NSString *)mode onlyScaleDown:(BOOL)onlyScaleDown rotation:(nonnull NSNumber *)rotation outputPath:(NSString *)outputPath backgroundColor:(NSNumber *)backgroundColor resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject)
 {
@@ -304,6 +332,21 @@ static NSDictionary * transformImage(UIImage *image,
     };
 
     return response;
+}
+
+static AVAudioSessionMode audioSessionModeFromString(NSString *mode) {
+    NSString *key = mode.lowercaseString;
+    NSDictionary<NSString *, AVAudioSessionMode> *modes = @{
+        @"gamechataudio": AVAudioSessionModeGameChat,
+        @"measurement": AVAudioSessionModeMeasurement,
+        @"movieplayback": AVAudioSessionModeMoviePlayback,
+        @"spokenaudio": AVAudioSessionModeSpokenAudio,
+        @"videochat": AVAudioSessionModeVideoChat,
+        @"videorecording": AVAudioSessionModeVideoRecording,
+        @"voicechat": AVAudioSessionModeVoiceChat,
+        @"voiceprompt": AVAudioSessionModeVoicePrompt,
+    };
+    return modes[key] ?: AVAudioSessionModeDefault;
 }
 
 // Don't compile this code when we build for the old architecture.

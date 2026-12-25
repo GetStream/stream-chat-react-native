@@ -205,6 +205,8 @@ export * from './UIComponents/SelectionCircle';
 
 export * from './ScheduledMessages';
 
+export * from './Search';
+
 export * from './Thread/Thread';
 export * from './Thread/components/ThreadFooterComponent';
 export * from './ThreadList/ThreadList';

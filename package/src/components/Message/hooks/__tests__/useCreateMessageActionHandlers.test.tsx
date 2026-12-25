@@ -5,7 +5,7 @@ import { Alert } from 'react-native';
 import { StateStore } from '@stream-io/state-store';
 
 import { act, renderHook } from '@testing-library/react-native';
-import { dateToNs } from 'stream-chat';
+import { dateToNs, StreamAPIError } from 'stream-chat';
 import type {
   Channel,
   LocalMessage,
@@ -266,16 +266,18 @@ describe('useCreateMessageActionHandlers edit and delete windows', () => {
     const client = createClient();
     const channel = createWindowedChannel();
     const setEditingState = jest.fn();
+    const deleteMessage = jest.fn();
+    const retrySendMessage = jest.fn();
     const Wrapper = createWrapper(client, channel);
     const { result } = renderHook(
       () =>
         useCreateMessageActionHandlers({
           channel,
           client,
-          deleteMessage: jest.fn(),
+          deleteMessage,
           deleteReaction: jest.fn(),
           message,
-          retrySendMessage: jest.fn(),
+          retrySendMessage,
           sendReaction: jest.fn(),
           setEditingState,
           setQuotedMessage: jest.fn(),
@@ -290,7 +292,7 @@ describe('useCreateMessageActionHandlers edit and delete windows', () => {
         ),
       },
     );
-    return { client, result, setEditingState };
+    return { client, deleteMessage, result, retrySendMessage, setEditingState };
   };
 
   let alertSpy: jest.SpyInstance;
@@ -300,7 +302,7 @@ describe('useCreateMessageActionHandlers edit and delete windows', () => {
   });
 
   afterEach(() => {
-    alertSpy.mockRestore();
+    jest.restoreAllMocks();
   });
 
   it('starts editing inside the edit window', () => {
@@ -331,6 +333,43 @@ describe('useCreateMessageActionHandlers edit and delete windows', () => {
     });
   });
 
+  it('notifies when a resent edit is rejected because the edit window has passed', async () => {
+    const message = createOwnMessage(60);
+    const { client, result, retrySendMessage } = renderWithWindows({ message });
+    retrySendMessage.mockRejectedValue(
+      new StreamAPIError('This message can no longer be edited', {
+        code: 142,
+        response: undefined,
+        status: 403,
+      }),
+    );
+
+    await act(() => result.current.handleResendMessage());
+
+    expect(retrySendMessage).toHaveBeenCalledWith(message);
+    expect(client.notifications.add).toHaveBeenCalledWith({
+      message: 'You can no longer edit this message',
+      options: {
+        severity: 'info',
+        tags: ['target:channel:channel:messaging:general'],
+        type: 'validation:message:edit:window-expired',
+      },
+      origin: { context: { message }, emitter: 'MessageActions' },
+    });
+  });
+
+  it('does not notify about the edit window when a resend fails for another reason', async () => {
+    const error = new Error('Network Error');
+    const { client, result, retrySendMessage } = renderWithWindows({
+      message: createOwnMessage(60),
+    });
+    retrySendMessage.mockRejectedValue(error);
+
+    await act(() => expect(result.current.handleResendMessage()).rejects.toBe(error));
+
+    expect(client.notifications.add).not.toHaveBeenCalled();
+  });
+
   it('asks to confirm the delete inside the delete window', () => {
     const { client, result } = renderWithWindows({ message: createOwnMessage(10) });
 
@@ -338,6 +377,25 @@ describe('useCreateMessageActionHandlers edit and delete windows', () => {
 
     expect(alertSpy).toHaveBeenCalled();
     expect(client.notifications.add).not.toHaveBeenCalled();
+  });
+
+  it('notifies instead of deleting when the window passes while the confirmation is open', async () => {
+    const message = createOwnMessage(25);
+    const { client, deleteMessage, result } = renderWithWindows({ message });
+
+    act(() => result.current.handleDeleteMessage());
+    const [, , buttons] = alertSpy.mock.calls[0];
+    const confirm = buttons.find((button: { style?: string }) => button.style === 'destructive');
+
+    jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 10_000);
+    await act(() => confirm.onPress());
+
+    expect(deleteMessage).not.toHaveBeenCalled();
+    expect(client.notifications.add).toHaveBeenCalledWith(
+      expect.objectContaining({
+        options: expect.objectContaining({ type: 'validation:message:delete:window-expired' }),
+      }),
+    );
   });
 
   it('notifies instead of deleting past the delete window', () => {

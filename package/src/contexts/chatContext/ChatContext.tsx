@@ -1,6 +1,11 @@
 import React, { PropsWithChildren, useContext } from 'react';
 
-import type { GetApplicationResponse, LocalMessage, StreamChat } from 'stream-chat';
+import type {
+  GetApplicationResponse,
+  LocalMessage,
+  SearchController,
+  StreamChat,
+} from 'stream-chat';
 
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';
 
@@ -32,6 +37,8 @@ export type ChatContextValue = {
   client: StreamChat;
   /** Decides whether a message renders as AI generated. Defaults to never. */
   isMessageAIGenerated: (message: LocalMessage) => boolean;
+  /** Holds the state and the sources of the search that `ChatSearch` renders. */
+  searchController: SearchController;
 };
 
 export const ChatContext = React.createContext(DEFAULT_BASE_CONTEXT_VALUE as ChatContextValue);

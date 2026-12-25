@@ -6,8 +6,9 @@ export const useCreateChatContext = ({
   client,
   getAppSettings,
   isMessageAIGenerated,
+  searchController,
 }: ChatContextValue) =>
   useMemo<ChatContextValue>(
-    () => ({ client, getAppSettings, isMessageAIGenerated }),
-    [client, getAppSettings, isMessageAIGenerated],
+    () => ({ client, getAppSettings, isMessageAIGenerated, searchController }),
+    [client, getAppSettings, isMessageAIGenerated, searchController],
   );

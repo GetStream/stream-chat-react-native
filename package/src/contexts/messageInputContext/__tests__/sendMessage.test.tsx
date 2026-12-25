@@ -2,7 +2,8 @@ import React, { PropsWithChildren } from 'react';
 import { Alert } from 'react-native';
 
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react-native';
-import type { Channel, LocalMessage, StreamChat } from 'stream-chat';
+import { dateToNs } from 'stream-chat';
+import type { Channel, LocalMessage, StreamChat, UserResponse } from 'stream-chat';
 
 import { Chat } from '../../../components';
 import { getNotificationDisplayMessage } from '../../../components/Notifications/notificationTranslations';
@@ -165,6 +166,37 @@ describe("MessageInputContext's sendMessage", () => {
     expect(update).toHaveBeenCalledTimes(1);
     expect(update.mock.calls[0][0].localMessage.text).toBe('after');
     await waitFor(() => expect(result.current.composer).toBe(channel.messageComposer));
+  });
+
+  it('leaves edit mode and notifies instead of saving the edit once the edit window has passed', async () => {
+    const update = jest.spyOn(channel.messageOperations, 'update').mockResolvedValue(undefined);
+    jest
+      .spyOn(channel, 'serverConfig', 'get')
+      .mockReturnValue({ ...channel.serverConfig, message_edit_window: 30 } as never);
+    channel.state.partialNext({
+      ownCapabilities: channel.state
+        .getLatestValue()
+        .ownCapabilities.filter((capability) => capability !== 'update-any-message'),
+    });
+    const message = generateMessage({
+      cid: channel.cid,
+      created_at: dateToNs(new Date(Date.now() - 60_000)),
+      text: 'before',
+      user: { id: chatClient.userID } as UserResponse,
+    }) as LocalMessage;
+    const { inputBox, result } = renderComposer();
+
+    act(() => result.current.api.setEditingState(message));
+    const editComposer = result.current.composer;
+    await typeText('after', editComposer);
+
+    await act(() => result.current.input.sendMessage());
+
+    expect(update).not.toHaveBeenCalled();
+    expect(inputBox.clearState).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(result.current.composer).toBe(channel.messageComposer));
+    const [notification] = chatClient.notifications.notifications;
+    expect(notification.type).toBe('validation:message:edit:window-expired');
   });
 
   it('sends a bounced message again as a new message, then leaves edit mode', async () => {

@@ -14,10 +14,10 @@ describe('Jest Timezone', () => {
 });
 
 describe('runtimeDefaults', () => {
-  it('carries per-key calendarFormats for exactly the two documented keys', () => {
+  it('carries per-key calendarFormats for exactly the three documented keys', () => {
     // A per-key `calendarFormats` replaces the dayjs locale's calendar wholesale, so
-    // `dayjsLocaleConfigForLanguage` never reaches these two — they have to be overridden key by
-    // key. Adding a third silently strands English day words in a translated app, so it has to
+    // `dayjsLocaleConfigForLanguage` never reaches these three — they have to be overridden key by
+    // key. Adding a fourth silently strands English day words in a translated app, so it has to
     // fail here first and be documented.
     const withCalendarFormats = Object.entries(runtimeDefaults)
       .filter(([, value]) => value.includes('calendarFormats:'))
@@ -26,11 +26,12 @@ describe('runtimeDefaults', () => {
 
     expect(withCalendarFormats).toStrictEqual([
       'timestamp.ChannelPreviewStatus',
+      'timestamp.SearchResultTimestamp',
       'timestamp.ThreadListItem',
     ]);
   });
 
-  it('holds English inside a formatter expression for exactly the three documented keys', () => {
+  it('holds English inside a formatter expression for exactly the four documented keys', () => {
     // The broader version of the guard above. A bundled formatter value can hide English in two
     // places: inside a `calendarFormats` bracket literal (`[Yesterday]`), or as prose sitting
     // beside the interpolation (`Last seen {{ … }}`). Either way `dayjsLocaleConfigForLanguage`
@@ -54,6 +55,7 @@ describe('runtimeDefaults', () => {
 
     expect(englishInsideFormatter).toStrictEqual([
       'timestamp.ChannelPreviewStatus',
+      'timestamp.SearchResultTimestamp',
       'timestamp.ThreadListItem',
       'timestamp.UserActivityStatus',
     ]);
@@ -74,7 +76,7 @@ describe('runtimeDefaults', () => {
 
 describe('English calendar wording', () => {
   // Every `timestamp.*` key formatted with `calendar: true` and no `calendarFormats` of its own. The
-  // other two calendar keys carry their own formats and so never read the locale.
+  // other three calendar keys carry their own formats and so never read the locale.
   const CALENDAR_KEYS = [
     'timestamp.ImageGalleryHeader',
     'timestamp.InlineDateSeparator',

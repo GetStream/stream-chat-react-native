@@ -10,8 +10,11 @@ import {
   TextInput,
   TextInputProps,
   View,
+  ViewProps,
   ViewStyle,
 } from 'react-native';
+
+import Animated, { type AnimatedProps } from 'react-native-reanimated';
 
 import { useTheme } from '../../../contexts';
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
@@ -49,6 +52,8 @@ export type InputProps = TextInputProps & {
   errorMessage?: string;
   successMessage?: string;
   infoText?: string;
+  /** Layout transition of the box around the text field. */
+  containerLayout?: AnimatedProps<ViewProps>['layout'];
   containerStyle?: StyleProp<ViewStyle>;
 };
 
@@ -71,6 +76,7 @@ export const Input: React.ForwardRefExoticComponent<
     infoText,
     onFocus,
     onBlur,
+    containerLayout,
     containerStyle,
     ...props
   },
@@ -84,6 +90,7 @@ export const Input: React.ForwardRefExoticComponent<
   const styles = useStyles();
 
   const isRTL = I18nManager.isRTL;
+  const InputContainer = containerLayout ? Animated.View : View;
 
   const LeftIcon = isRTL ? TrailingIcon : LeadingIcon;
   const RightIcon = isRTL ? LeadingIcon : TrailingIcon;
@@ -112,7 +119,8 @@ export const Input: React.ForwardRefExoticComponent<
     <View style={styles.container}>
       {title ? <Text style={styles.title}>{title}</Text> : null}
       {description ? <Text style={styles.description}>{description}</Text> : null}
-      <View
+      <InputContainer
+        layout={containerLayout}
         style={[
           styles.inputContainer,
           {
@@ -163,7 +171,7 @@ export const Input: React.ForwardRefExoticComponent<
             stroke={!editable ? semantics.textDisabled : semantics.textOnAccent}
           />
         ) : null}
-      </View>
+      </InputContainer>
       {helperText ? (
         <View style={styles.helperContainer}>
           {state === 'success' ? (

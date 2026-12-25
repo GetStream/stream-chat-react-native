@@ -16,7 +16,6 @@ import { ChannelsUnreadCountBadge, ThreadsUnreadCountBadge } from './UnreadCount
 
 import { ChatsTab } from '../icons/ChatsTab';
 import { DraftsTab } from '../icons/DraftsTab';
-import { MentionsTab } from '../icons/MentionsTab';
 
 import { RemindersTab } from '../icons/ReminderTab';
 import { ScheduledTab } from '../icons/ScheduledTab';
@@ -80,12 +79,6 @@ const getTab = (key: string) => {
         iconActive: <ThreadsTab active />,
         notification: <ThreadsUnreadCountBadge />,
         title: 'Threads',
-      };
-    case 'MentionsScreen':
-      return {
-        icon: <MentionsTab />,
-        iconActive: <MentionsTab active />,
-        title: 'Mentions',
       };
     case 'RemindersScreen':
       return {

@@ -1,8 +1,6 @@
-import structuredClone from '@ungap/structured-clone';
-
 (function () {
   if (!window.structuredClone) {
-    window.structuredClone = structuredClone;
+    window.structuredClone = require('@ungap/structured-clone').default;
   }
   if (!Array.prototype.at) {
     // eslint-disable-next-line no-extend-native

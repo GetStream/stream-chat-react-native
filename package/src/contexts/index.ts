@@ -21,6 +21,7 @@ export * from './messagesContext/MessagesContext';
 export * from './overlayContext/OverlayContext';
 export * from './overlayContext/OverlayProvider';
 export * from './ownCapabilitiesContext/OwnCapabilitiesContext';
+export * from './searchContext';
 export * from './themeContext/ThemeContext';
 export * from './themeContext/utils/theme';
 export * from './threadContext/ThreadContext';

@@ -257,6 +257,10 @@ export type AudioType = {
     onRecordingStatusUpdate?: (recordingStatus: RecordingStatus) => void,
   ) => Promise<AudioReturnType>;
   stopRecording: () => Promise<void>;
+  /** Pauses the recording in progress, keeping what was recorded so far. */
+  pauseRecording?: () => Promise<void>;
+  /** Continues a paused recording in the same file. */
+  resumeRecording?: () => Promise<void>;
   pausePlayer?: () => Promise<void>;
   resumePlayer?: () => Promise<void>;
   seekToPlayer?: (positionInMillis: number) => Promise<void>;
@@ -525,6 +529,9 @@ export const isHapticFeedbackAvailable = () => !!NativeHandlers.triggerHaptic;
 export const isShareImageAvailable = () => !!NativeHandlers.shareImage;
 export const isFileSystemAvailable = () => !!NativeHandlers.saveFile || !!NativeHandlers.deleteFile;
 export const isAudioRecorderAvailable = () => !!NativeHandlers.Audio?.startRecording;
+
+export const isAudioRecordingPauseAvailable = () =>
+  !!(NativeHandlers.Audio?.pauseRecording && NativeHandlers.Audio?.resumeRecording);
 export const isSoundPackageAvailable = () =>
   !!NativeHandlers.Sound?.Player || !!NativeHandlers.Sound?.initializeSound;
 export const isImageMediaLibraryAvailable = () =>

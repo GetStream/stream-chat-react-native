@@ -1,5 +1,11 @@
 import type { Theme } from '@react-navigation/native';
-import type { Channel, SharedLocationResponseData, Thread, UserResponse } from 'stream-chat';
+import type {
+  Channel,
+  SearchSource,
+  SharedLocationResponseData,
+  Thread,
+  UserResponse,
+} from 'stream-chat';
 
 export type DrawerNavigatorParamList = {
   HomeScreen: undefined;
@@ -34,6 +40,9 @@ export type StackNavigatorParamList = {
     channel: Channel;
     thread?: Thread;
   };
+  SearchSectionScreen: {
+    sourceType: SearchSource['type'];
+  };
   ThreadScreen: {
     channel: Channel;
     thread: Thread;
@@ -50,7 +59,6 @@ export type BottomTabNavigatorParamList = {
   ChatScreen: undefined;
   DraftsScreen: undefined;
   RemindersScreen: undefined;
-  MentionsScreen: undefined;
   ScheduledScreen: undefined;
   ThreadsScreen: undefined;
 };

@@ -3,10 +3,12 @@ import { AppState, AppStateStatus, View } from 'react-native';
 
 import { act, cleanup, render, waitFor } from '@testing-library/react-native';
 import type { Channel as ChannelType, StreamChat as StreamChatType } from 'stream-chat';
+
 import { asTimestampNS, ChannelWatchStatus, StreamChat } from 'stream-chat';
 
 import type { ChannelContextValue } from '../../../contexts/channelContext/ChannelContext';
 import { ChannelContext, ChannelProvider } from '../../../contexts/channelContext/ChannelContext';
+import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
 import type { MessagesContextValue } from '../../../contexts/messagesContext/MessagesContext';
 import {
   MessagesContext,
@@ -1203,6 +1205,394 @@ describe('Channel initial load useEffect', () => {
     await waitFor(() => {
       expect(seedSpy).toHaveBeenCalled();
       expect(channel.messagePaginator.anchoredHeadItems.length).toBe(20);
+    });
+  });
+
+  describe('opening a channel that is not loaded yet', () => {
+    const otherUser = generateUser();
+
+    const createUnloadedChannel = ({
+      id,
+      messages: channelMessages = [generateMessage({ text: 'Hello', user: otherUser })],
+      unread = 0,
+    }: { id?: string; messages?: ReturnType<typeof generateMessage>[]; unread?: number } = {}) => {
+      const response = generateChannelResponse({
+        ...(id ? { id } : {}),
+        members: [generateMember({ user }), generateMember({ user: otherUser })],
+        messages: channelMessages,
+        read: [{ last_read: asTimestampNS(1), unread_messages: unread, user }],
+      });
+      useMockedApis(chatClient, [getOrCreateChannelApi(response)]);
+      return chatClient.channel('messaging', response.channel.id);
+    };
+
+    // Holds every query of the channel back until it is released.
+    const holdQueries = (testChannel: ChannelType) => {
+      const getOrCreate = testChannel.getOrCreate.bind(testChannel);
+      const releases: Array<(error?: Error) => void> = [];
+      jest.spyOn(testChannel, 'getOrCreate').mockImplementation(async (...args) => {
+        await new Promise<void>((resolve, reject) => {
+          releases.push((error) => (error ? reject(error) : resolve()));
+        });
+        return await getOrCreate(...args);
+      });
+      return async (error?: Error) => {
+        // a failed watch is followed by a query of the paginator
+        for (let round = 0; round < 3; round += 1) {
+          await act(async () => {
+            releases.splice(0).forEach((release) => release(error));
+            await new Promise((resolve) => setTimeout(resolve, 5));
+          });
+        }
+      };
+    };
+
+    const flush = () =>
+      act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 20));
+      });
+
+    const open = (testChannel: ChannelType, props: RenderComponentProps = {}) =>
+      renderComponent({ channel: testChannel, children: <MessageList />, ...props });
+
+    const withLoadingIndicator = (onShown: () => void) => {
+      const MessageListLoadingIndicator = () => {
+        onShown();
+        return null;
+      };
+      return (
+        <WithComponents overrides={{ MessageListLoadingIndicator }}>
+          <MessageList />
+        </WithComponents>
+      );
+    };
+
+    it('shows the loading indicator until the messages arrive', async () => {
+      const testChannel = createUnloadedChannel();
+      const release = holdQueries(testChannel);
+      const { getByText, queryByTestId, queryByText } = open(testChannel);
+
+      expect(queryByTestId('loading')).toBeTruthy();
+      await flush();
+      expect(queryByTestId('loading')).toBeTruthy();
+      expect(queryByTestId('empty-state')).toBeNull();
+      expect(queryByText('Hello')).toBeNull();
+
+      await release();
+      expect(getByText('Hello')).toBeTruthy();
+      expect(queryByTestId('loading')).toBeNull();
+    });
+
+    it('shows the empty state only once the channel turns out to be empty', async () => {
+      const testChannel = createUnloadedChannel({ messages: [] });
+      const release = holdQueries(testChannel);
+      const { queryByTestId } = open(testChannel);
+
+      await flush();
+      expect(queryByTestId('loading')).toBeTruthy();
+      expect(queryByTestId('empty-state')).toBeNull();
+
+      await release();
+      expect(queryByTestId('empty-state')).toBeTruthy();
+      expect(queryByTestId('loading')).toBeNull();
+    });
+
+    it.each([
+      ['with messages on the server', [generateMessage({ text: 'Hello', user: otherUser })], false],
+      ['that is still empty', [], true],
+    ])(
+      'keeps showing a chat saved as empty %s after a reconnect, until it loaded',
+      async (...args) => {
+        const [, serverMessages, isEmptyAfterLoad] = args;
+        const savedId = createUnloadedChannel({ messages: serverMessages }).id;
+        chatClient.channelManager.clearChannels();
+        const [testChannel] = chatClient.hydrateChannels(
+          [
+            {
+              ...generateChannelResponse({ id: savedId, members: [generateMember({ user })] }),
+              messages: [],
+            },
+          ] as never,
+          { offlineMode: true },
+        );
+        const onLoadingShown = jest.fn();
+        const release = holdQueries(testChannel);
+        act(() => dispatchConnectionChanged(chatClient, false, 'network'));
+        const { queryByTestId, queryByText } = open(testChannel, {
+          children: withLoadingIndicator(onLoadingShown),
+        });
+
+        await flush();
+        expect(queryByTestId('empty-state')).toBeTruthy();
+
+        act(() => dispatchConnectionChanged(chatClient, true, 'network'));
+        await flush();
+        expect(queryByTestId('empty-state')).toBeTruthy();
+
+        await release();
+        expect(!!queryByTestId('empty-state')).toBe(isEmptyAfterLoad);
+        expect(!!queryByText('Hello')).toBe(!isEmptyAfterLoad);
+        expect(onLoadingShown).not.toHaveBeenCalled();
+      },
+    );
+
+    it.each([
+      ['while online', true],
+      ['while the network status is unknown', undefined],
+    ])('shows the loading indicator for a chat saved as empty %s', async (_, isOnline) => {
+      act(() => chatClient.networkConnection.state.partialNext({ isOnline }));
+      const savedId = createUnloadedChannel().id;
+      chatClient.channelManager.clearChannels();
+      const saved = generateChannelResponse({ id: savedId, members: [generateMember({ user })] });
+      const [testChannel] = chatClient.hydrateChannels([{ ...saved, messages: [] }] as never, {
+        offlineMode: true,
+      });
+      const release = holdQueries(testChannel);
+      const { getByText, queryByTestId } = open(testChannel);
+
+      await flush();
+      expect(queryByTestId('loading')).toBeTruthy();
+      expect(queryByTestId('empty-state')).toBeNull();
+
+      await release();
+      expect(getByText('Hello')).toBeTruthy();
+    });
+
+    it('refreshes a loaded empty chat without showing the loading indicator', async () => {
+      const testChannel = createUnloadedChannel({ messages: [] });
+      await testChannel.watch();
+      const onLoadingShown = jest.fn();
+      const release = holdQueries(testChannel);
+      const { queryByTestId } = open(testChannel, {
+        children: withLoadingIndicator(onLoadingShown),
+      });
+
+      await flush();
+      expect(testChannel.getOrCreate).toHaveBeenCalled();
+      await release();
+      expect(queryByTestId('empty-state')).toBeTruthy();
+      expect(onLoadingShown).not.toHaveBeenCalled();
+    });
+
+    it('keeps loading offline when nothing of the chat is saved', async () => {
+      const testChannel = createUnloadedChannel();
+      holdQueries(testChannel);
+      act(() => dispatchConnectionChanged(chatClient, false, 'network'));
+      const { queryByTestId } = open(testChannel);
+
+      await flush();
+      expect(queryByTestId('loading')).toBeTruthy();
+      expect(queryByTestId('empty-state')).toBeNull();
+    });
+
+    it('replaces the loading indicator with the error when the load fails', async () => {
+      const testChannel = createUnloadedChannel();
+      const release = holdQueries(testChannel);
+      const { queryByTestId } = open(testChannel);
+      await flush();
+      expect(queryByTestId('loading')).toBeTruthy();
+
+      await release(new Error('no network'));
+      expect(queryByTestId('loading-error')).toBeTruthy();
+      expect(queryByTestId('loading')).toBeNull();
+    });
+
+    it('never shows the loading indicator with initializeOnMount={false}', async () => {
+      const { queryByTestId } = open(createUnloadedChannel(), { initializeOnMount: false });
+
+      expect(queryByTestId('empty-state')).toBeTruthy();
+      await flush();
+      expect(queryByTestId('empty-state')).toBeTruthy();
+      expect(queryByTestId('loading')).toBeNull();
+    });
+
+    it('never shows the loading indicator for a chat that does not exist yet', async () => {
+      const response = generateChannelResponse({
+        members: [generateMember({ user }), generateMember({ user: otherUser })],
+        messages: [],
+      });
+      useMockedApis(chatClient, [getOrCreateChannelApi(response)]);
+      const draft = chatClient.channel('messaging', {
+        members: [{ user_id: user.id }, { user_id: otherUser.id }],
+      } as never);
+      const { queryByTestId } = open(draft);
+
+      expect(queryByTestId('empty-state')).toBeTruthy();
+      await flush();
+      expect(queryByTestId('empty-state')).toBeTruthy();
+
+      // Creating it gives it an ID but no messages.
+      await act(async () => {
+        await draft.create();
+        draft.data = { ...draft.data, frozen: true };
+      });
+      expect(draft.isProvisional).toBe(false);
+      expect(queryByTestId('empty-state')).toBeTruthy();
+      expect(queryByTestId('loading')).toBeNull();
+    });
+
+    it('marks it read once the load brings unread messages', async () => {
+      const testChannel = createUnloadedChannel({ unread: 1 });
+      const markRead = jest.spyOn(testChannel, 'markRead').mockResolvedValue({} as never);
+      renderComponent({ channel: testChannel });
+
+      await waitFor(() => expect(markRead).toHaveBeenCalled());
+    });
+
+    it('stays unread when the user leaves before it loaded', async () => {
+      const testChannel = createUnloadedChannel({ unread: 1 });
+      const markRead = jest.spyOn(testChannel, 'markRead').mockResolvedValue({} as never);
+      const release = holdQueries(testChannel);
+      const { unmount } = renderComponent({ channel: testChannel });
+      await flush();
+      unmount();
+
+      await release();
+      expect(testChannel.countUnread()).toBe(1);
+      expect(markRead).not.toHaveBeenCalled();
+    });
+
+    it('is still marked read when the user leaves while loaded messages refresh', async () => {
+      const testChannel = createUnloadedChannel({ unread: 1 });
+      await testChannel.watch();
+      testChannel.watchStatus = ChannelWatchStatus.NotWatching;
+      const markRead = jest.spyOn(testChannel, 'markRead').mockResolvedValue({} as never);
+      const release = holdQueries(testChannel);
+      const { unmount } = renderComponent({ channel: testChannel });
+      await flush();
+      expect(markRead).not.toHaveBeenCalled();
+      unmount();
+
+      await release();
+      await waitFor(() => expect(markRead).toHaveBeenCalled());
+    });
+
+    it.each([
+      ['a read channel', 0, 3],
+      ['a channel with unread messages', 2, 5],
+    ])(
+      'keeps %s unread when more messages arrive after the user left',
+      async (_, unreadOnOpen, unreadAfterLoad) => {
+        const testChannel = createUnloadedChannel({ unread: unreadOnOpen });
+        await testChannel.watch();
+        testChannel.watchStatus = ChannelWatchStatus.NotWatching;
+        const markRead = jest.spyOn(testChannel, 'markRead').mockResolvedValue({} as never);
+        const release = holdQueries(testChannel);
+        const { unmount } = renderComponent({ channel: testChannel });
+        await flush();
+        unmount();
+
+        createUnloadedChannel({ id: testChannel.id, unread: unreadAfterLoad });
+        await release();
+        await flush();
+        expect(testChannel.countUnread()).toBe(unreadAfterLoad);
+        expect(markRead).not.toHaveBeenCalled();
+      },
+    );
+
+    it('does not mark it read when it has no unread messages', async () => {
+      const testChannel = createUnloadedChannel();
+      const markRead = jest.spyOn(testChannel, 'markRead').mockResolvedValue({} as never);
+      renderComponent({ channel: testChannel });
+
+      await waitFor(() => expect(testChannel.initialized).toBe(true));
+      await flush();
+      expect(markRead).not.toHaveBeenCalled();
+    });
+
+    it('jumps to the first unread message once the load brings unread messages', async () => {
+      const testChannel = createUnloadedChannel({ unread: 1 });
+      jest.spyOn(testChannel, 'markRead').mockResolvedValue({} as never);
+      const jump = jest
+        .spyOn(testChannel.messagePaginator, 'jumpToTheFirstUnreadMessage')
+        .mockResolvedValue(true);
+      renderComponent({ channel: testChannel, initialScrollToFirstUnreadMessage: true });
+
+      await waitFor(() => expect(jump).toHaveBeenCalledTimes(1));
+    });
+
+    it('keeps a jump made before the load, even when its highlight ends meanwhile', async () => {
+      const testChannel = createUnloadedChannel({ unread: 1 });
+      jest.spyOn(testChannel, 'markRead').mockResolvedValue({} as never);
+      const jump = jest.spyOn(testChannel.messagePaginator, 'jumpToTheFirstUnreadMessage');
+      const release = holdQueries(testChannel);
+      testChannel.messagePaginator.emitMessageFocusSignal({
+        messageId: 'target',
+        reason: 'jump-to-message',
+      });
+      renderComponent({ channel: testChannel, initialScrollToFirstUnreadMessage: true });
+      await flush();
+      testChannel.messagePaginator.messageFocusSignal.next({ signal: null });
+
+      await release();
+      await flush();
+      expect(testChannel.initialized).toBe(true);
+      expect(jump).not.toHaveBeenCalled();
+    });
+
+    it('waits for a jump that is still running instead of loading the channel as well', async () => {
+      const target = generateMessage({ text: 'Target', user: otherUser });
+      const testChannel = createUnloadedChannel({ messages: [target], unread: 1 });
+      const markRead = jest.spyOn(testChannel, 'markRead').mockResolvedValue({} as never);
+      const jumpToFirstUnread = jest.spyOn(
+        testChannel.messagePaginator,
+        'jumpToTheFirstUnreadMessage',
+      );
+      const release = holdQueries(testChannel);
+      const jump = testChannel.messagePaginator.jumpToMessage(target.id, { watchChannel: true });
+      const { getByText } = renderComponent({
+        channel: testChannel,
+        children: <MessageList />,
+        initialScrollToFirstUnreadMessage: true,
+      });
+
+      await flush();
+      expect(testChannel.getOrCreate).toHaveBeenCalledTimes(1);
+      expect(markRead).not.toHaveBeenCalled();
+
+      await release();
+      await flush();
+      expect(await jump).toBe(true);
+      expect(getByText('Target')).toBeTruthy();
+      expect(testChannel.getOrCreate).toHaveBeenCalledTimes(1);
+      expect(jumpToFirstUnread).not.toHaveBeenCalled();
+      expect(markRead).toHaveBeenCalledTimes(1);
+    });
+
+    it('loads the channel itself when the running jump fails', async () => {
+      const testChannel = createUnloadedChannel({ unread: 1 });
+      const markRead = jest.spyOn(testChannel, 'markRead').mockResolvedValue({} as never);
+      let failJump: (error: Error) => void = () => undefined;
+      jest
+        .spyOn(testChannel, 'getOrCreate')
+        .mockReturnValueOnce(new Promise((_, reject) => (failJump = reject)));
+      const jump = testChannel.messagePaginator.jumpToMessage('missing', { watchChannel: true });
+      const { getByText } = renderComponent({ channel: testChannel, children: <MessageList /> });
+
+      await flush();
+      expect(testChannel.getOrCreate).toHaveBeenCalledTimes(1);
+      await act(() => failJump(new Error('failed')));
+      expect(await jump).toBe(false);
+      await flush();
+      expect(getByText('Hello')).toBeTruthy();
+      expect(markRead).toHaveBeenCalledTimes(1);
+    });
+
+    it('still jumps to the first unread message when the list marks the channel read during the load', async () => {
+      const testChannel = createUnloadedChannel({ unread: 2 });
+      await testChannel.watch();
+      testChannel.initialized = false;
+      const release = holdQueries(testChannel);
+      const jump = jest
+        .spyOn(testChannel.messagePaginator, 'jumpToTheFirstUnreadMessage')
+        .mockResolvedValue(true);
+      jest.spyOn(testChannel, 'markRead').mockResolvedValue({} as never);
+      const countUnread = jest.spyOn(testChannel, 'countUnread');
+      countUnread.mockReturnValueOnce(2).mockReturnValue(0);
+      renderComponent({ channel: testChannel, initialScrollToFirstUnreadMessage: true });
+
+      await release();
+      await waitFor(() => expect(jump).toHaveBeenCalledTimes(1));
     });
   });
 

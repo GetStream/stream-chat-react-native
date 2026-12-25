@@ -194,6 +194,34 @@ import {
   ScheduleTimeSheet,
   ScheduleTimeSheetContent,
 } from '../../components/ScheduledMessages/ScheduleTimeSheet';
+import { SearchBar } from '../../components/Search/SearchBar';
+import { SearchNotice } from '../../components/Search/SearchNotice';
+import { SearchResultChannelAvatar } from '../../components/Search/SearchResultChannelAvatar';
+import {
+  ChannelSearchResultItem,
+  MessageSearchResultItem,
+  UserSearchResultItem,
+} from '../../components/Search/SearchResults/SearchResultItem';
+import { SearchResults } from '../../components/Search/SearchResults/SearchResults';
+import { SearchResultsHeader } from '../../components/Search/SearchResults/SearchResultsHeader';
+import { SearchResultsPresearch } from '../../components/Search/SearchResults/SearchResultsPresearch';
+import { SearchSourceResultList } from '../../components/Search/SearchResults/SearchSourceResultList';
+import { SearchSourceResultListFooter } from '../../components/Search/SearchResults/SearchSourceResultListFooter';
+import { SearchSourceResults } from '../../components/Search/SearchResults/SearchSourceResults';
+import { SearchSourceResultsEmpty } from '../../components/Search/SearchResults/SearchSourceResultsEmpty';
+import { SearchSourceResultsLoadingIndicator } from '../../components/Search/SearchResults/SearchSourceResultsLoadingIndicator';
+import { SearchRetryButton } from '../../components/Search/SearchRetryButton';
+import { SearchSectionChannelItem } from '../../components/Search/SearchSections/items/SearchSectionChannelItem';
+import { SearchSectionMessageItem } from '../../components/Search/SearchSections/items/SearchSectionMessageItem';
+import { SearchSectionUserItem } from '../../components/Search/SearchSections/items/SearchSectionUserItem';
+import { SearchExpandedSectionHeader } from '../../components/Search/SearchSections/SearchExpandedSectionHeader';
+import { SearchPartialResultsNote } from '../../components/Search/SearchSections/SearchPartialResultsNote';
+import { SearchQueryLimitNotice } from '../../components/Search/SearchSections/SearchQueryLimitNotice';
+import { SearchSection } from '../../components/Search/SearchSections/SearchSection';
+import { SearchSectionError } from '../../components/Search/SearchSections/SearchSectionError';
+import { SearchSectionHeader } from '../../components/Search/SearchSections/SearchSectionHeader';
+import { SearchSectionSkeleton } from '../../components/Search/SearchSections/SearchSectionSkeleton';
+import { SearchStatusMessage } from '../../components/Search/SearchStatusMessage';
 import {
   DefaultThreadListComponent as ThreadListComponent,
   DefaultThreadListEmptyPlaceholder,
@@ -293,6 +321,7 @@ import type { IconProps } from '../../icons/utils/base';
 import { VideoIcon } from '../../icons/video';
 import { Recorder } from '../../icons/video-fill';
 import { Mic } from '../../icons/voice';
+import { MicFill } from '../../icons/voice-fill';
 import { XCircle } from '../../icons/x-circle';
 import { NewClose } from '../../icons/xmark';
 import { Cross } from '../../icons/xmark-1';
@@ -358,6 +387,7 @@ export const defaultIcons = {
   MessageBubbleEmpty,
   MessageFlag,
   Mic,
+  MicFill,
   Minus,
   MoreEmojis,
   Mute,
@@ -581,6 +611,33 @@ const components = {
   MediaList,
   PinnedMessageItem,
   PinnedMessageList,
+
+  ChannelSearchResultItem,
+  MessageSearchResultItem,
+  SearchBar,
+  SearchExpandedSectionHeader,
+  SearchNotice,
+  SearchPartialResultsNote,
+  SearchQueryLimitNotice,
+  SearchResultChannelAvatar,
+  SearchResults,
+  SearchResultsHeader,
+  SearchResultsPresearch,
+  SearchRetryButton,
+  SearchSection,
+  SearchSectionChannelItem,
+  SearchSectionError,
+  SearchSectionHeader,
+  SearchSectionMessageItem,
+  SearchSectionSkeleton,
+  SearchSectionUserItem,
+  SearchSourceResultList,
+  SearchSourceResultListFooter,
+  SearchSourceResults,
+  SearchSourceResultsEmpty,
+  SearchSourceResultsLoadingIndicator,
+  SearchStatusMessage,
+  UserSearchResultItem,
 
   ThreadListComponent,
   ThreadListEmptyPlaceholder: DefaultThreadListEmptyPlaceholder,

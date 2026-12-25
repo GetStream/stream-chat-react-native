@@ -16,6 +16,7 @@ const defaultCapabilities: ChannelOwnCapability[] = [
   'delete-any-message',
   'delete-own-message',
   'flag-message',
+  'mark-read',
   'mute-channel',
   'pin-message',
   'quote-message',

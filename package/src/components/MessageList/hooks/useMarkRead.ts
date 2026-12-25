@@ -10,8 +10,8 @@ import { clearUnreadStateSnapshot } from '../utils/clearUnreadStateSnapshot';
  *
  * The callback reports the read through `client.messageDeliveryReporter.throttledMarkRead`, then
  * resets the paginator's unread snapshot unless `updateChannelUnreadState` is `false`. It does
- * nothing when the channel is missing or pending disposal. When read events are disabled it only
- * calls `channel.markReadLocally()`, and only if `localUnreadCountEnabled` is set.
+ * nothing when the channel is missing or pending disposal. While `channel.markReadEnabled`
+ * is false it only calls `channel.markReadLocally()`, and only if `localUnreadCountEnabled` is set.
  *
  * @param channel The channel to mark as read.
  * @returns The `markRead` callback. `options.updateChannelUnreadState` defaults to true.
@@ -19,26 +19,14 @@ import { clearUnreadStateSnapshot } from '../utils/clearUnreadStateSnapshot';
 export const useMarkRead = (channel: Channel) => {
   const { client } = useChatContext();
 
-  // The resolved config, not the raw server flag: `readEvents.enabled` is the channel type's
-  // `read_events` ANDed with `client.config.set({ channel: { readEvents } })`. Read at call time
-  // because `markRead` is imperative; the try/catch covers a channel pending disposal, which makes
-  // the client throw.
-  const getReadEventsEnabledSafely = () => {
-    try {
-      return channel?.config.readEvents.enabled;
-    } catch (_) {
-      return null;
-    }
-  };
-
   const markRead = useStableCallback((options?: MarkReadFunctionOptions) => {
     if (!channel || channel?.pendingDisposal) {
       return;
     }
 
-    // Read events disabled (such as livestreams): reset a local unread count, if enabled, without a
-    // backend call. This dispatches `message.read_locally`, which updates the paginator's snapshot.
-    if (!getReadEventsEnabledSafely()) {
+    // The server doesn't track reads for this user here (livestream, anonymous user or non-member),
+    // so only reset the local unread count, if that's enabled.
+    if (!channel.markReadEnabled) {
       if (channel.config.readEvents.localUnreadCountEnabled) {
         channel.markReadLocally();
       }

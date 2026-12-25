@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 import { ChannelWatchStatus } from 'stream-chat';
-import type { Channel, StreamChat } from 'stream-chat';
+import type { Channel, MessagePaginator, MessagePaginatorState, StreamChat } from 'stream-chat';
 
 import type { TranslationContextValue } from '../../../contexts/translationContext/TranslationContext';
 import { useStableCallback } from '../../../hooks';
@@ -10,6 +10,23 @@ import { DEFAULT_HIGHLIGHT_DURATION } from '../../MessageList/hooks/useMessageLi
 import { useNotificationApi } from '../../Notifications';
 
 const DEFAULT_MESSAGE_LIST_PAGE_SIZE = 25;
+
+const isLoadingSelector = ({ isLoading }: MessagePaginatorState) => ({ isLoading });
+
+/** A jump shows its message right after its query ended, so this resolves one task later. */
+const waitForRunningQuery = (paginator: MessagePaginator) =>
+  new Promise<void>((resolve) => {
+    const unsubscribe = paginator.state.subscribeWithSelector(
+      isLoadingSelector,
+      ({ isLoading }) => {
+        if (isLoading) return;
+        setTimeout(() => {
+          unsubscribe();
+          resolve();
+        }, 0);
+      },
+    );
+  });
 
 /**
  * Whether a message page size is registered through `client.config`, under
@@ -91,12 +108,20 @@ export const useChannelLifecycle = ({
   const markRead = useMarkRead(channel);
 
   useEffect(() => {
+    let hasLeft = false;
     const initChannel = async () => {
-      const unreadCount = channel.countUnread();
-      const shouldLoadAtFirstUnread = shouldLoadInitialChannelAtFirstUnreadMessage(unreadCount);
       if (!channel) {
         return;
       }
+      const unreadCountBeforeLoad = channel.countUnread();
+      const hadMessagesBeforeLoad = !!channel.messagePaginator.items?.length;
+
+      // A jump started before the channel opened, such as from a search result, loads it too. Loading
+      // it here at the same time would ask twice, and the later answer could undo the mark read.
+      if (channel.messagePaginator.isLoading) {
+        await waitForRunningQuery(channel.messagePaginator);
+      }
+      const hadFocusTargetBeforeLoad = hasFocusTarget();
 
       // A channel built from members has no ID yet, and querying it would create it on the server. It
       // is the app's responsibility to create it before trying to interact.
@@ -123,11 +148,31 @@ export const useChannelLifecycle = ({
           }
         }
 
-        // Cold open (push or deep link): seed the paginator.
-        if (!channel.messagePaginator.state.getLatestValue().items?.length) {
+        const { items } = channel.messagePaginator.state.getLatestValue();
+        if (!items) {
+          // Cold open (push or deep link): seed the paginator.
           await channel.messagePaginator.reload();
+        } else if (!items.length) {
+          // Refresh an empty page without clearing it, as that would flash the loading state.
+          await channel.messagePaginator.toTail({
+            keepPreviousItems: true,
+            reset: 'yes',
+            silent: true,
+          });
         }
       }
+
+      // The user left before any message was shown, or before the newest ones arrived, so the channel
+      // stays unread.
+      if (hasLeft && (!hadMessagesBeforeLoad || channel.countUnread() > unreadCountBeforeLoad)) {
+        return;
+      }
+
+      // A channel that was not loaded has its unread count only now. The count from before wins, as
+      // the list may have marked the channel read meanwhile.
+      const unreadCount = unreadCountBeforeLoad || channel.countUnread();
+      const shouldLoadAtFirstUnread =
+        !hadFocusTargetBeforeLoad && shouldLoadInitialChannelAtFirstUnreadMessage(unreadCount);
 
       // A reopened channel keeps its paginator and its first-open unread snapshot, so reseed it
       // from the current read state.
@@ -150,6 +195,10 @@ export const useChannelLifecycle = ({
     };
 
     initChannel();
+
+    return () => {
+      hasLeft = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [channel]);
 

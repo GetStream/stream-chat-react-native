@@ -46,6 +46,8 @@ export type ButtonProps = PressableProps & {
   type: 'solid' | 'outline' | 'ghost' | 'liquidGlass';
   /** Size of the button. Defaults to `'md'`. */
   size?: 'sm' | 'md' | 'lg';
+  /** Uses the colors for an inverse background, such as a snackbar. Defaults to false. */
+  inverseTheme?: boolean;
   /** Whether the button is selected. Defaults to false. */
   selected?: boolean;
   /** Icon on the leading side. Swaps with `TrailingIcon` in RTL. */
@@ -67,6 +69,7 @@ export const Button = ({
   accessibilityLabelParams,
   variant,
   type,
+  inverseTheme = false,
   selected = false,
   size = 'md',
   LeadingIcon,
@@ -81,7 +84,7 @@ export const Button = ({
   const {
     theme: { semantics },
   } = useTheme();
-  const buttonStyles = useButtonStyles({ variant, type });
+  const buttonStyles = useButtonStyles({ inverseTheme, type, variant });
   const styles = useStyles();
 
   const isRTL = I18nManager.isRTL;

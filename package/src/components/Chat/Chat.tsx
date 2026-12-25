@@ -1,7 +1,8 @@
-import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
+import React, { PropsWithChildren, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
+import { ChannelSearchSource, SearchController } from 'stream-chat';
 import type { OfflineDBState } from 'stream-chat';
 
 import { useAppSettingsGetter } from './hooks/useAppSettingsGetter';
@@ -32,6 +33,13 @@ init();
 
 export type ChatProps = Pick<ChatContextValue, 'client'> &
   Partial<Pick<ChatContextValue, 'isMessageAIGenerated'>> & {
+    /**
+     * The `SearchController` that `ChatSearch` uses. Defaults to one that searches channels only. Keep
+     * the instance stable between renders. The app registers and disposes the one it passes, and exits
+     * it when the user changes. Create its sources with `resetOnNewSearchQuery: false` to keep the
+     * results on screen until the new ones arrive.
+     */
+    searchController?: SearchController;
     /**
      * Whether to close the WebSocket connection while the app is in the background and reopen it in
      * the foreground. Push notifications are only delivered while no connection is active. Defaults
@@ -145,6 +153,7 @@ const ChatWithContext = (props: PropsWithChildren<ChatProps>) => {
     i18nInstance,
     isMessageAIGenerated = isNeverAIGenerated,
     maxSyncEventsLimit = DEFAULT_MAX_SYNC_EVENTS_LIMIT,
+    searchController: customSearchController,
     style,
     useNativeMultipartUpload = false,
   } = props;
@@ -205,6 +214,7 @@ const ChatWithContext = (props: PropsWithChildren<ChatProps>) => {
       return;
     }
 
+    const unregisterChannelManager = client.channelManager.registerSubscriptions();
     client.threads.registerSubscriptions();
     client.polls.registerSubscriptions();
     client.reminders.registerSubscriptions();
@@ -212,6 +222,7 @@ const ChatWithContext = (props: PropsWithChildren<ChatProps>) => {
     client.scheduledMessagePaginators.registerSubscriptions();
 
     return () => {
+      unregisterChannelManager();
       client.threads.unregisterSubscriptions();
       client.polls.unregisterSubscriptions();
       client.reminders.unregisterSubscriptions();
@@ -236,7 +247,37 @@ const ChatWithContext = (props: PropsWithChildren<ChatProps>) => {
     userId,
   });
 
-  const chatContext = useCreateChatContext({ client, getAppSettings, isMessageAIGenerated });
+  const searchController = useMemo(
+    () =>
+      customSearchController ??
+      new SearchController({
+        client,
+        sources: [new ChannelSearchSource(client, { resetOnNewSearchQuery: false })],
+      }),
+    [client, customSearchController],
+  );
+
+  useEffect(() => {
+    if (customSearchController) return;
+
+    searchController.registerSubscriptions();
+    return () => searchController.dispose();
+  }, [customSearchController, searchController]);
+
+  const searchUserIdRef = useRef(userId);
+  useEffect(() => {
+    const previousUserId = searchUserIdRef.current;
+    searchUserIdRef.current = userId;
+    if (customSearchController) return;
+    if (previousUserId && previousUserId !== userId) searchController.exit();
+  }, [customSearchController, searchController, userId]);
+
+  const chatContext = useCreateChatContext({
+    client,
+    getAppSettings,
+    isMessageAIGenerated,
+    searchController,
+  });
 
   if (userId && enableOfflineSupport && !initialisedDatabase) {
     // Hold rendering until the offline database is initialized for this user.

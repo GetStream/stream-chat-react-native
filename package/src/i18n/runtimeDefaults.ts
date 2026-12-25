@@ -18,16 +18,16 @@
  * `yarn build-translations` joins this file with the inline defaults to generate
  * `src/i18n/keys.ts`; `yarn i18n:export` writes the joined catalog as JSON.
  *
- * Three entries hide English inside a formatter expression, out of reach of
+ * Four entries hide English inside a formatter expression, out of reach of
  * `dayjsLocaleConfigForLanguage`, so an integrator overrides the key itself:
  *
- * - `timestamp.ChannelPreviewStatus` and `timestamp.ThreadListItem` carry day words inside their
- *   own `calendarFormats` argument. A per-key `calendarFormats` replaces the locale's calendar
+ * - `timestamp.ChannelPreviewStatus`, `timestamp.SearchResultTimestamp` and
+ *   `timestamp.ThreadListItem` carry day words inside their own `calendarFormats` argument. A per-key `calendarFormats` replaces the locale's calendar
  *   wholesale: `getDateString` short-circuits to `t()` before the Day.js calendar path, and
  *   `timestampFormatter` parses the calendar config out of the translation value itself.
  * - `timestamp.UserActivityStatus` puts prose (`Last seen`) beside the interpolation.
  *
- * Adding a fourth fails a guard in `src/utils/__tests__/Streami18n.test.ts`.
+ * Adding a fifth fails a guard in `src/utils/__tests__/Streami18n.test.ts`.
  */
 export const runtimeDefaults = {
   'duration.messageReminder': '{{ milliseconds | durationFormatter(withSuffix: true) }}',
@@ -42,6 +42,8 @@ export const runtimeDefaults = {
   'timestamp.ScheduledMessageDate': '{{ timestamp | timestampFormatter(format: ddd, MMM D) }}',
   'timestamp.ScheduledMessageTime': '{{ timestamp | timestampFormatter(format: HH:mm) }}',
   'timestamp.ScheduledMessageWeekday': '{{ timestamp | timestampFormatter(format: dddd) }}',
+  'timestamp.SearchResultTimestamp':
+    '{{ timestamp | timestampFormatter(calendar: true; calendarFormats: {"lastDay":"[Yesterday]", "lastWeek":"ddd", "sameDay":"LT", "sameElse":"D MMM"}) }}',
   'timestamp.StickyHeader': '{{ timestamp | timestampFormatter(calendar: true) }}',
   'timestamp.ThreadListItem':
     '{{ timestamp | timestampFormatter(calendar: true; calendarFormats: {"lastDay":"[Yesterday]", "lastWeek":"dddd", "nextDay":"[Tomorrow]", "nextWeek":"dddd [at] LT", "sameDay":"LT", "sameElse":"L"}) }}',
@@ -119,6 +121,8 @@ export const runtimeDefaults = {
   'message.status.sent.accessibilityLabel': 'Sent',
   'messageInput.addAttachment.accessibilityLabel': 'Add attachment',
   'messageInput.audioRecorder.delete.accessibilityLabel': 'Delete voice recording',
+  'messageInput.audioRecorder.pause.accessibilityLabel': 'Pause voice recording',
+  'messageInput.audioRecorder.resume.accessibilityLabel': 'Resume voice recording',
   'messageInput.audioRecorder.send.accessibilityLabel': 'Send voice recording',
   'messageInput.audioRecorder.start.accessibilityLabel': 'Start voice recording',
   'messageInput.audioRecorder.stop.accessibilityLabel': 'Stop voice recording',
@@ -149,6 +153,10 @@ export const runtimeDefaults = {
   'reply.removeEdit.accessibilityLabel': 'Remove edit',
   'reply.removeReply.accessibilityLabel': 'Remove reply',
   'scheduledMessages.confirm.accessibilityLabel': 'Schedule',
+  'search.bar.exit.accessibilityLabel': 'Exit search',
+  'search.sections.back.accessibilityLabel': 'Back to all results',
+  'search.sections.seeAll.accessibilityLabel': 'See all {{section}}',
+  'search.sections.tryAgain.accessibilityLabel': 'Try again: {{section}}',
   'uiComponents.bottomSheetModal.opened.accessibilityLabel':
     'Bottom sheet opened. Activate the close action or use the escape gesture to dismiss.',
 };

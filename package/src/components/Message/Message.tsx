@@ -730,7 +730,7 @@ const MessageWithContext = (props: MessagePropsWithContext) => {
   const rect = rectRef.current;
   const overlayItemsAnchorRect = bubbleRect.current ?? rect;
 
-  if (!(isMessageTypeDeleted || messageContentOrder.length)) {
+  if (!(isMessageTypeDeleted || messageContentOrder.length || message.collection_refs?.length)) {
     return null;
   }
 
