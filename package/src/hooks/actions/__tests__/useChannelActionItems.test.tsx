@@ -1,4 +1,5 @@
-import { Alert, AlertButton } from 'react-native';
+import type { AlertButton } from 'react-native';
+import { Alert } from 'react-native';
 
 import { render, renderHook } from '@testing-library/react-native';
 import type { Channel, UserMuteResponse } from 'stream-chat';
@@ -11,8 +12,8 @@ import type { TranslationContextValue } from '../../../contexts/translationConte
 import * as TranslationContext from '../../../contexts/translationContext/TranslationContext';
 import * as useChannelMembershipStateModule from '../../useChannelMembershipState';
 import * as useIsDirectChatModule from '../../useIsDirectChat';
+import type { GetChannelActionItems } from '../useChannelActionItems';
 import {
-  GetChannelActionItems,
   buildDefaultChannelActionItems,
   buildMarkUnreadChannelActionItem,
   getChannelActionItems,

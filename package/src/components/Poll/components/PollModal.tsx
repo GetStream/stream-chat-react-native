@@ -1,5 +1,7 @@
-import React, { PropsWithChildren, useMemo } from 'react';
-import { Modal, ModalProps, StyleSheet } from 'react-native';
+import type { PropsWithChildren } from 'react';
+import { useMemo } from 'react';
+import type { ModalProps } from 'react-native';
+import { Modal, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { useTheme } from '../../../contexts';

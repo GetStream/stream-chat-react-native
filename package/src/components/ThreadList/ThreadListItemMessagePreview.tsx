@@ -1,7 +1,7 @@
-import React, { useMemo } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { useMemo } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { DraftMessage, LocalMessage, MessageResponse } from 'stream-chat';
+import type { DraftMessage, LocalMessage, MessageResponse } from 'stream-chat';
 
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 import { useThreadListItemContext } from '../../contexts/threadsContext/ThreadListItemContext';

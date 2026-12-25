@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { Text } from 'react-native';
 
 import { act, cleanup, render, renderHook, screen } from '@testing-library/react-native';

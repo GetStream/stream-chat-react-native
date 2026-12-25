@@ -1,4 +1,5 @@
-import React, { PropsWithChildren, useCallback, useMemo, useState } from 'react';
+import type { PropsWithChildren } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { type ColorValue, StyleSheet } from 'react-native';
 
 import type { SharedValue } from 'react-native-reanimated';
@@ -14,12 +15,8 @@ import type {
 } from '../../hooks/actions/useChannelActionItems';
 import { useChannelActionItems } from '../../hooks/actions/useChannelActionItems';
 import { BottomSheetModal } from '../UIComponents/BottomSheetModal';
-import {
-  RightActions,
-  SwipableActionItem,
-  SwipableWrapper,
-  SwipableWrapperProps,
-} from '../UIComponents/SwipableWrapper';
+import type { SwipableActionItem, SwipableWrapperProps } from '../UIComponents/SwipableWrapper';
+import { RightActions, SwipableWrapper } from '../UIComponents/SwipableWrapper';
 
 export const OpenChannelDetailsButton = () => {
   const {

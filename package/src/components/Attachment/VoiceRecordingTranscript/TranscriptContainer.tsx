@@ -1,4 +1,4 @@
-import React, { type PropsWithChildren, useMemo } from 'react';
+import { type PropsWithChildren, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useMessageContext } from '../../../contexts/messageContext/MessageContext';

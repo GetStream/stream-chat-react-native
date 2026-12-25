@@ -1,8 +1,10 @@
 import { useCallback, useRef } from 'react';
 
-import { ParamListBase, useFocusEffect, useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { TextInputRef, useSetAccessibilityFocus } from 'stream-chat-react-native';
+import type { ParamListBase } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { TextInputRef } from 'stream-chat-react-native';
+import { useSetAccessibilityFocus } from 'stream-chat-react-native';
 
 /**
  * Lands the screen-reader cursor on the message composer input when this screen

@@ -1,8 +1,9 @@
-import React, { PropsWithChildren, useContext } from 'react';
+import type { PropsWithChildren } from 'react';
+import React, { useContext } from 'react';
 
-import { FlatListProps } from 'react-native';
+import type { FlatListProps } from 'react-native';
 
-import { Thread } from 'stream-chat';
+import type { Thread } from 'stream-chat';
 
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';
 

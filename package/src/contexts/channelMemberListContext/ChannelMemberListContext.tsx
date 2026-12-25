@@ -1,6 +1,8 @@
-import React, { PropsWithChildren, useContext, useState } from 'react';
+import type { PropsWithChildren } from 'react';
+import React, { useContext, useState } from 'react';
 
-import { Channel, ChannelMemberSearchSource } from 'stream-chat';
+import type { Channel } from 'stream-chat';
+import { ChannelMemberSearchSource } from 'stream-chat';
 
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';
 import { isTestEnvironment } from '../utils/isTestEnvironment';

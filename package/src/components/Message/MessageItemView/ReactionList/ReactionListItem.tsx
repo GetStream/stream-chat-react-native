@@ -1,12 +1,12 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
 import { ReactionListItemWrapper } from './ReactionListItemWrapper';
 
 import { useA11yLabel } from '../../../../a11y/hooks/useA11yLabel';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
-import { MessageContextValue } from '../../../../contexts/messageContext/MessageContext';
-import { MessagesContextValue } from '../../../../contexts/messagesContext/MessagesContext';
+import type { MessageContextValue } from '../../../../contexts/messageContext/MessageContext';
+import type { MessagesContextValue } from '../../../../contexts/messagesContext/MessagesContext';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 
 import type { IconProps } from '../../../../icons/utils/base';
@@ -14,7 +14,7 @@ import type { IconProps } from '../../../../icons/utils/base';
 import { primitives } from '../../../../theme';
 import type { ReactionData } from '../../../../utils/utils';
 import { HiddenA11yText } from '../../../Accessibility/HiddenA11yText';
-import { ReactionSummary } from '../../hooks/useProcessReactions';
+import type { ReactionSummary } from '../../hooks/useProcessReactions';
 
 type Props = Pick<IconProps, 'pathFill' | 'style'> & {
   size: number;

@@ -1,8 +1,9 @@
 import { StateStore } from '@stream-io/state-store';
 
-import { VideoPlayerPool } from './video-player-pool';
+import type { VideoPlayerPool } from './video-player-pool';
 
-import { NativeHandlers, VideoType } from '../native';
+import type { VideoType } from '../native';
+import { NativeHandlers } from '../native';
 import { ONE_SECOND_IN_MILLISECONDS } from '../utils/constants';
 
 export type VideoPlayerState = {
@@ -178,7 +179,11 @@ export class VideoPlayer {
   }
 
   toggle() {
-    this.isPlaying ? this.pause() : this.play();
+    if (this.isPlaying) {
+      this.pause();
+    } else {
+      this.play();
+    }
   }
 
   seek(position: number) {

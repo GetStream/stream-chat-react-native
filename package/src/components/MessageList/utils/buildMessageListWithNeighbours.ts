@@ -1,4 +1,4 @@
-import { LocalMessage } from 'stream-chat';
+import type { LocalMessage } from 'stream-chat';
 
 export type MessageListItemWithNeighbours = {
   nextMessage?: LocalMessage;

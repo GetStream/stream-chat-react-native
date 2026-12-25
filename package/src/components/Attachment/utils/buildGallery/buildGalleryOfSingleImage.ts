@@ -4,7 +4,7 @@ import { buildThumbnail } from './buildThumbnail';
 
 import type { GallerySizeAndThumbnailGrid, GallerySizeConfig } from './types';
 
-import { ChatConfigContextValue } from '../../../../contexts/chatConfigContext/ChatConfigContext';
+import type { ChatConfigContextValue } from '../../../../contexts/chatConfigContext/ChatConfigContext';
 
 import { getAspectRatio } from '../getAspectRatio';
 

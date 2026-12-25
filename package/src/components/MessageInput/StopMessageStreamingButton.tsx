@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';

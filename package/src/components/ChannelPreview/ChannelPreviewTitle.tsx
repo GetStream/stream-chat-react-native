@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
 import type { ChannelPreviewProps } from './ChannelPreview';

@@ -1,7 +1,8 @@
+import type { PropsWithChildren } from 'react';
 import React from 'react';
-import { PropsWithChildren, createContext, useState } from 'react';
+import { createContext, useState } from 'react';
 
-import { Channel as ChannelType, Thread } from 'stream-chat';
+import type { Channel as ChannelType, Thread } from 'stream-chat';
 
 export type StreamChatContextType = {
   channel: ChannelType | undefined;

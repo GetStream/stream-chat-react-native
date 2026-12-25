@@ -1,23 +1,23 @@
 import { useCallback, useEffect, useRef } from 'react';
 
-import { Platform, PermissionsAndroid } from 'react-native';
+import { PermissionsAndroid, Platform } from 'react-native';
 
 import notifee, { EventType } from '@notifee/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
 import {
-  getMessaging,
   AuthorizationStatus,
   getInitialNotification as firebaseGetInitialNotification,
-  hasPermission,
+  getMessaging,
   getToken,
+  hasPermission,
+  onMessage,
+  onNotificationOpenedApp,
   onTokenRefresh,
   requestPermission,
-  onMessage,
-  FirebaseMessagingTypes,
-  onNotificationOpenedApp,
 } from '@react-native-firebase/messaging';
 
-import { PushProvider, StreamChat } from 'stream-chat';
+import type { PushProvider, StreamChat } from 'stream-chat';
 
 import { navigateFromPNData } from '@/utils/navigateFromPNData';
 

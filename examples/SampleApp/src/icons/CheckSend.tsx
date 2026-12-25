@@ -1,6 +1,5 @@
-import React from 'react';
-
-import { IconProps, RootPath, RootSvg } from 'stream-chat-react-native';
+import type { IconProps } from 'stream-chat-react-native';
+import { RootPath, RootSvg } from 'stream-chat-react-native';
 
 export const CheckSend = (props: IconProps) => (
   <RootSvg {...props}>

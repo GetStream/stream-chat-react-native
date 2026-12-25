@@ -1,6 +1,8 @@
 {
-  "extends": ["expo/tsconfig.base", "@stream-io/typescript-config/base.json"],
+  "extends": ["expo/tsconfig.base", "@stream-io/js-config/tsconfig/base.json"],
   "compilerOptions": {
+    // Keep Expo's own module setting, which the shared base (listed after it) overrides.
+    "module": "preserve",
     "paths": {
       "@/*": ["./*"],
       // `nmHoistingLimits: workspaces` gives this workspace and the SDK workspace separate copies of

@@ -1,7 +1,8 @@
-import React from 'react';
-import { Path, StopProps } from 'react-native-svg';
+import type { StopProps } from 'react-native-svg';
+import { Path } from 'react-native-svg';
 
-import { IconProps, RootSvg } from './utils/base';
+import type { IconProps } from './utils/base';
+import { RootSvg } from './utils/base';
 
 type LoadingProps = IconProps &
   Partial<Pick<StopProps, 'stopOpacity'>> & {

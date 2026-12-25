@@ -1,4 +1,5 @@
-import { AppState, AppStateStatus } from 'react-native';
+import type { AppStateStatus } from 'react-native';
+import { AppState } from 'react-native';
 
 import { renderHook, waitFor } from '@testing-library/react-native';
 

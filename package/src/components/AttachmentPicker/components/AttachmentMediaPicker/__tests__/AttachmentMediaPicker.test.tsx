@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { StyleSheet, Text } from 'react-native';
 import type { FlatListProps, ListRenderItemInfo } from 'react-native';
 

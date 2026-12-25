@@ -1,12 +1,15 @@
-import React, { PropsWithChildren, useEffect } from 'react';
+import type { PropsWithChildren } from 'react';
+import { useEffect } from 'react';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { LocalMessage, Thread as ThreadInstance } from 'stream-chat';
 
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
-import { ThreadContextValue, ThreadProvider } from '../../contexts/threadContext/ThreadContext';
+import type { ThreadContextValue } from '../../contexts/threadContext/ThreadContext';
+import { ThreadProvider } from '../../contexts/threadContext/ThreadContext';
 import { useStableCallback } from '../../hooks';
-import { ChannelConfigProps, ChannelShell } from '../Channel/ChannelShell';
+import type { ChannelConfigProps } from '../Channel/ChannelShell';
+import { ChannelShell } from '../Channel/ChannelShell';
 import { useCreateThreadContext } from '../Channel/hooks/useCreateThreadContext';
 import { getThreadNotificationHostId } from '../Notifications/notificationTarget';
 import { NotificationTargetProvider } from '../Notifications/NotificationTargetContext';

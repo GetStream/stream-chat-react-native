@@ -6,10 +6,8 @@ import type { ThreadState } from 'stream-chat';
 
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
-import {
-  ThreadContextValue,
-  useThreadContext,
-} from '../../../contexts/threadContext/ThreadContext';
+import type { ThreadContextValue } from '../../../contexts/threadContext/ThreadContext';
+import { useThreadContext } from '../../../contexts/threadContext/ThreadContext';
 import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
 import { primitives } from '../../../theme';
 

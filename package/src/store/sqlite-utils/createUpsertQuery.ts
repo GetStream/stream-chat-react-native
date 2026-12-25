@@ -1,4 +1,5 @@
-import { Schema, tables } from '../schema';
+import type { Schema } from '../schema';
+import { tables } from '../schema';
 import type { PreparedQueries, TableColumnNames, TableRow } from '../types';
 
 /**

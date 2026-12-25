@@ -1,4 +1,4 @@
-import { AudioRecorderManagerState } from '../../../state-store/audio-recorder-manager';
+import type { AudioRecorderManagerState } from '../../../state-store/audio-recorder-manager';
 
 export const idleRecordingStateSelector = (state: AudioRecorderManagerState) => ({
   isRecordingStateIdle: state.status === 'idle',

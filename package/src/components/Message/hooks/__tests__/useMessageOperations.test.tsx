@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { act, renderHook } from '@testing-library/react-native';
 import type { Channel, LocalMessage, StreamChat } from 'stream-chat';
 

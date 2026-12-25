@@ -1,13 +1,11 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 // The gesture handler's FlatList breaks pull-to-refresh on Android.
 import { FlatList, StyleSheet, View } from 'react-native';
 
 import type { Channel } from 'stream-chat';
 
-import {
-  ChannelsContextValue,
-  useChannelsContext,
-} from '../../contexts/channelsContext/ChannelsContext';
+import type { ChannelsContextValue } from '../../contexts/channelsContext/ChannelsContext';
+import { useChannelsContext } from '../../contexts/channelsContext/ChannelsContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
 

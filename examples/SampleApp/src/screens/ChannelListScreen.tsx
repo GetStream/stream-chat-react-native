@@ -1,17 +1,20 @@
-import React, { RefObject, useCallback, useMemo, useRef } from 'react';
-import { FlatList, FlatListProps, Keyboard, StyleSheet } from 'react-native';
+import type { RefObject } from 'react';
+import type React from 'react';
+import { useCallback, useMemo, useRef } from 'react';
+import type { FlatList, FlatListProps } from 'react-native';
+import { Keyboard, StyleSheet } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { NavigationProp, useNavigation, useScrollToTop } from '@react-navigation/native';
-import { Channel } from 'stream-chat';
+import type { NavigationProp } from '@react-navigation/native';
+import { useNavigation, useScrollToTop } from '@react-navigation/native';
+import type { Channel } from 'stream-chat';
+import type { ChannelActionItem, GetChannelActionItems } from 'stream-chat-react-native';
 import {
-  ChannelList,
-  useTheme,
-  useStableCallback,
   buildMarkUnreadChannelActionItem,
-  ChannelActionItem,
-  GetChannelActionItems,
+  ChannelList,
+  useStableCallback,
+  useTheme,
 } from 'stream-chat-react-native';
 
 import { ChannelListSearch } from '../components/ChannelListSearch';

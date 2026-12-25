@@ -1,4 +1,5 @@
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
+import React from 'react';
 import { View } from 'react-native';
 
 import NetInfo from '@react-native-community/netinfo';
@@ -688,17 +689,17 @@ describe('Chat offline DB encryption', () => {
     PropsWithChildren<{ onCatch: (error: Error) => void }>,
     { caught: boolean }
   > {
-    state = { caught: false };
+    override state = { caught: false };
 
     static getDerivedStateFromError() {
       return { caught: true };
     }
 
-    componentDidCatch(error: Error) {
+    override componentDidCatch(error: Error) {
       this.props.onCatch(error);
     }
 
-    render() {
+    override render() {
       return this.state.caught ? <View testID='boundary' /> : this.props.children;
     }
   }

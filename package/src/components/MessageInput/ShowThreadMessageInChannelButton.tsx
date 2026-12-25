@@ -4,17 +4,16 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { MessageComposerState } from 'stream-chat';
+import type { MessageComposerState } from 'stream-chat';
 
 import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useMessageComposer } from '../../contexts/messageInputContext/hooks/useMessageComposer';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
-import { ThreadContextValue, useThreadContext } from '../../contexts/threadContext/ThreadContext';
-import {
-  TranslationContextValue,
-  useTranslationContext,
-} from '../../contexts/translationContext/TranslationContext';
+import type { ThreadContextValue } from '../../contexts/threadContext/ThreadContext';
+import { useThreadContext } from '../../contexts/threadContext/ThreadContext';
+import type { TranslationContextValue } from '../../contexts/translationContext/TranslationContext';
+import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
 import { primitives } from '../../theme';
 
 const stateSelector = (state: MessageComposerState) => ({

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Dimensions, ScaledSize } from 'react-native';
+import type { ScaledSize } from 'react-native';
+import { Dimensions } from 'react-native';
 
 /**
  * Returns `vh` and `vw` helpers that convert a percentage of the screen height or width to points,

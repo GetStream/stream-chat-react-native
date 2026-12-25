@@ -1,7 +1,8 @@
 import type { OwnCapabilitiesContextValue } from '../../../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
 import { generateMessage } from '../../../../mock-builders/generator/message';
 import type { MessageActionType } from '../../../MessageMenu/MessageActionListItem';
-import { messageActions, MessageActionsParams } from '../messageActions';
+import type { MessageActionsParams } from '../messageActions';
+import { messageActions } from '../messageActions';
 
 const action = (actionType: string) => ({ actionType }) as unknown as MessageActionType;
 

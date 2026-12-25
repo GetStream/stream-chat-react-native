@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { useChannelContext } from '../../contexts/channelContext/ChannelContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useMessageContext } from '../../contexts/messageContext/MessageContext';

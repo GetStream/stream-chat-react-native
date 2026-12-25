@@ -1,5 +1,3 @@
-/* global require, module, __dirname, Object */
-
 /**
  * Test-environment shim for `react-native-svg`'s `SvgTouchableMixin`.
  *

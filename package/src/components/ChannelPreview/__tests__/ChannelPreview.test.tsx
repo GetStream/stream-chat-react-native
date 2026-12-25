@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { Text } from 'react-native';
 
 import { act, render, waitFor } from '@testing-library/react-native';
@@ -15,10 +15,8 @@ import type {
 import { ChannelsProvider } from '../../../contexts/channelsContext/ChannelsContext';
 import type { ChannelsContextValue } from '../../../contexts/channelsContext/ChannelsContext';
 import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
-import {
-  getOrCreateChannelApi,
-  GetOrCreateChannelApiParams,
-} from '../../../mock-builders/api/getOrCreateChannel';
+import type { GetOrCreateChannelApiParams } from '../../../mock-builders/api/getOrCreateChannel';
+import { getOrCreateChannelApi } from '../../../mock-builders/api/getOrCreateChannel';
 import { useMockedApis } from '../../../mock-builders/api/useMockedApis';
 import dispatchMessageNewEvent from '../../../mock-builders/event/messageNew';
 import dispatchNotificationMarkRead from '../../../mock-builders/event/notificationMarkRead';
@@ -33,7 +31,7 @@ import { Chat } from '../../Chat/Chat';
 import { ChannelPreview } from '../ChannelPreview';
 
 import '@testing-library/jest-native/extend-expect';
-import { LastMessageType } from '../hooks/useChannelPreviewData';
+import type { LastMessageType } from '../hooks/useChannelPreviewData';
 
 type ChannelPreviewUIComponentProps = {
   channel: {

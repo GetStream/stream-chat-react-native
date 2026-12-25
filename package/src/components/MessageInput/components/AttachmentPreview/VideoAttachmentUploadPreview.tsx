@@ -1,8 +1,8 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { StyleSheet, Text, View } from 'react-native';
 
-import { LocalImageAttachment, LocalVideoAttachment } from 'stream-chat';
+import type { LocalImageAttachment, LocalVideoAttachment } from 'stream-chat';
 
 import { FileAttachmentUploadPreview } from './FileAttachmentUploadPreview';
 import { ImageAttachmentUploadPreview } from './ImageAttachmentUploadPreview';
@@ -11,7 +11,7 @@ import { useComponentsContext } from '../../../../contexts/componentsContext/Com
 import { usePendingUploadsEnabled } from '../../../../contexts/messageInputContext/hooks/usePendingUploadsEnabled';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { primitives } from '../../../../theme';
-import { UploadAttachmentPreviewProps } from '../../../../types/types';
+import type { UploadAttachmentPreviewProps } from '../../../../types/types';
 import { formatMsToMinSec, getDurationLabelFromDuration } from '../../../../utils/utils';
 
 export type VideoAttachmentUploadPreviewProps<CustomLocalMetadata = Record<string, unknown>> =

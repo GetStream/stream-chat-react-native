@@ -1,8 +1,8 @@
 import React from 'react';
 import {
+  type StyleProp,
   StyleSheet,
   Text,
-  type StyleProp,
   type TextStyle,
   View,
   type ViewStyle,

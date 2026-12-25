@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { Alert, AppState, Keyboard, Platform, Pressable, Text } from 'react-native';
 
 import { StateStore } from '@stream-io/state-store';
@@ -50,7 +50,6 @@ import { ScheduleTimeSheet } from '../ScheduleTimeSheet';
 // `mockHeldSheetCloses` is set, a close waits in it, as if the sheet were still sliding away.
 let mockHeldSheetCloses: Array<() => void> | undefined;
 jest.mock('../../UIComponents/BottomSheetModal', () => {
-  const React = require('react');
   const {
     BottomSheetProvider,
   } = require('../../../contexts/bottomSheetContext/BottomSheetContext');

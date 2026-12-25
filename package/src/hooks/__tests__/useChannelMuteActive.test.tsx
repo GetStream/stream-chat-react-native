@@ -1,8 +1,8 @@
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 
 import { StateStore } from '@stream-io/state-store';
 import { renderHook } from '@testing-library/react-native';
-import { Channel, ChannelMute, UserMuteResponse } from 'stream-chat';
+import type { Channel, ChannelMute, UserMuteResponse } from 'stream-chat';
 
 import { ChatProvider } from '../../contexts/chatContext/ChatContext';
 import { useChannelMuteActive } from '../useChannelMuteActive';

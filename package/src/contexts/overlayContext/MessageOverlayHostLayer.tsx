@@ -1,14 +1,13 @@
-import React, { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import type { StyleProp, ViewStyle } from 'react-native';
 import {
   BackHandler,
   I18nManager,
   Platform,
   Pressable,
   StyleSheet,
-  StyleProp,
   useWindowDimensions,
   View,
-  ViewStyle,
 } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
@@ -30,12 +29,12 @@ import { ClosingPortalHostsLayer } from './ClosingPortalHostsLayer';
 import { useA11yLabel } from '../../a11y/hooks/useA11yLabel';
 import { useAccessibilityAnnouncer } from '../../components/Accessibility/useAccessibilityAnnouncer';
 import { useScreenOrientation } from '../../hooks';
+import type { Rect } from '../../state-store';
 import {
   closeOverlay,
   finalizeCloseOverlay,
   registerOverlayHostLayer,
   registerOverlaySharedValueController,
-  Rect,
   useIsTopOverlayHostLayer,
   useOverlayController,
 } from '../../state-store';

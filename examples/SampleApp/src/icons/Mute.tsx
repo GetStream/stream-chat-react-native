@@ -1,8 +1,8 @@
-import React from 'react';
+import type React from 'react';
 import { I18nManager } from 'react-native';
-import Svg, { G, Path, Mask } from 'react-native-svg';
+import Svg, { G, Mask, Path } from 'react-native-svg';
 
-import { IconProps } from '../utils/base';
+import type { IconProps } from '../utils/base';
 
 export const Mute: React.FC<IconProps> = ({ height = 20, width = 20, ...rest }) => {
   return (

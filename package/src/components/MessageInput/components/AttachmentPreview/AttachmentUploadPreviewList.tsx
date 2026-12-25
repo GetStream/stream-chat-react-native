@@ -1,28 +1,27 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import {
-  I18nManager,
+import type {
   LayoutChangeEvent,
   NativeScrollEvent,
   NativeSyntheticEvent,
-  ScrollView,
   StyleProp,
-  StyleSheet,
-  View,
   ViewStyle,
 } from 'react-native';
+import { I18nManager, ScrollView, StyleSheet, View } from 'react-native';
 
 import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
 
+import type {
+  LocalAttachment,
+  LocalAudioAttachment,
+  LocalUploadAttachment,
+  LocalVoiceRecordingAttachment,
+} from 'stream-chat';
 import {
   isLocalAudioAttachment,
   isLocalFileAttachment,
   isLocalImageAttachment,
   isLocalVoiceRecordingAttachment,
   isVideoAttachment,
-  LocalAttachment,
-  LocalAudioAttachment,
-  LocalUploadAttachment,
-  LocalVoiceRecordingAttachment,
 } from 'stream-chat';
 
 import { useMessageComposer } from '../../../../contexts';

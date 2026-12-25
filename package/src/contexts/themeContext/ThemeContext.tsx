@@ -1,10 +1,13 @@
-import React, { PropsWithChildren, useContext, useMemo } from 'react';
+import type { PropsWithChildren } from 'react';
+import React, { useContext, useMemo } from 'react';
 
-import { ColorSchemeName, useColorScheme } from 'react-native';
+import type { ColorSchemeName } from 'react-native';
+import { useColorScheme } from 'react-native';
 
 import merge from 'lodash/merge';
 
-import { defaultTheme, Theme } from './utils/theme';
+import type { Theme } from './utils/theme';
+import { defaultTheme } from './utils/theme';
 
 import { darkSemantics, lightSemantics } from '../../theme';
 

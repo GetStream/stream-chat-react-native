@@ -8,10 +8,8 @@ import { buildThumbnailGrid } from './buildThumbnailGrid';
 
 import type { GallerySizeAndThumbnailGrid, GallerySizeConfig } from './types';
 
-import {
-  chatConfigContextDefaultvalue,
-  ChatConfigContextValue,
-} from '../../../../contexts/chatConfigContext/ChatConfigContext';
+import type { ChatConfigContextValue } from '../../../../contexts/chatConfigContext/ChatConfigContext';
+import { chatConfigContextDefaultvalue } from '../../../../contexts/chatConfigContext/ChatConfigContext';
 
 /**
  * Builds the gallery layout for image attachments, with a dedicated layout for one, two and three

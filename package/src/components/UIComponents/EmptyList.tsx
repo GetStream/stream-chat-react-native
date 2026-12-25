@@ -1,8 +1,8 @@
-import React from 'react';
+import type React from 'react';
 import { I18nManager, StyleSheet, Text, View } from 'react-native';
 
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
-import { IconProps } from '../../icons/utils/base';
+import type { IconProps } from '../../icons/utils/base';
 import { primitives } from '../../theme';
 
 export type EmptyListProps = {

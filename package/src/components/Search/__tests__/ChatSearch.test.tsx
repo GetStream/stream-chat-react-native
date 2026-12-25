@@ -20,8 +20,8 @@ import type { Channel, StreamChat } from 'stream-chat';
 
 import { OverlayProvider } from '../../../contexts';
 import { DEFAULT_CHANNEL_ROW_SETTINGS } from '../../../contexts/channelsContext/channelRowDefaults';
+import type { ChannelsContextValue } from '../../../contexts/channelsContext/ChannelsContext';
 import {
-  ChannelsContextValue,
   ChannelsProvider,
   useChannelsContext,
 } from '../../../contexts/channelsContext/ChannelsContext';
@@ -35,17 +35,13 @@ import {
   settle,
   typeQuery,
 } from '../../../mock-builders/search';
-import {
-  ChannelPreviewView,
-  ChannelPreviewViewProps,
-} from '../../ChannelPreview/ChannelPreviewView';
+import type { ChannelPreviewViewProps } from '../../ChannelPreview/ChannelPreviewView';
+import { ChannelPreviewView } from '../../ChannelPreview/ChannelPreviewView';
 import { Chat } from '../../Chat/Chat';
 import { SearchBar } from '../SearchBar';
 import { SearchContent } from '../SearchContent';
-import {
-  SearchSourceResultList,
-  SearchSourceResultListProps,
-} from '../SearchResults/SearchSourceResultList';
+import type { SearchSourceResultListProps } from '../SearchResults/SearchSourceResultList';
+import { SearchSourceResultList } from '../SearchResults/SearchSourceResultList';
 import { SearchResultsAnnouncer } from '../SearchResultsAnnouncer';
 import { SearchRoot } from '../SearchRoot';
 import * as highlightedText from '../utils/getHighlightedText';

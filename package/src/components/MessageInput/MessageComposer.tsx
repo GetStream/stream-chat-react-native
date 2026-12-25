@@ -26,31 +26,23 @@ import { useScreenReaderMountFocus } from '../../a11y';
 
 import { useAttachmentPickerContext, useOwnCapabilitiesContext } from '../../contexts';
 import { useAnimationsContext } from '../../contexts/animationsContext/AnimationsContext';
-import {
-  ChannelContextValue,
-  useChannelContext,
-} from '../../contexts/channelContext/ChannelContext';
+import type { ChannelContextValue } from '../../contexts/channelContext/ChannelContext';
+import { useChannelContext } from '../../contexts/channelContext/ChannelContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
-import {
-  MessageComposerAPIContextValue,
-  useMessageComposerAPIContext,
-} from '../../contexts/messageComposerContext/MessageComposerAPIContext';
+import type { MessageComposerAPIContextValue } from '../../contexts/messageComposerContext/MessageComposerAPIContext';
+import { useMessageComposerAPIContext } from '../../contexts/messageComposerContext/MessageComposerAPIContext';
 import { useMessageComposer } from '../../contexts/messageInputContext/hooks/useMessageComposer';
-import {
-  MessageInputContextValue,
-  useMessageInputContext,
-} from '../../contexts/messageInputContext/MessageInputContext';
+import type { MessageInputContextValue } from '../../contexts/messageInputContext/MessageInputContext';
+import { useMessageInputContext } from '../../contexts/messageInputContext/MessageInputContext';
 
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
-import {
-  TranslationContextValue,
-  useTranslationContext,
-} from '../../contexts/translationContext/TranslationContext';
+import type { TranslationContextValue } from '../../contexts/translationContext/TranslationContext';
+import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
 
 import { useAttachmentPickerState } from '../../hooks/useAttachmentPickerState';
 import { useKeyboardVisibility } from '../../hooks/useKeyboardVisibility';
-import { AudioRecorderManagerState } from '../../state-store/audio-recorder-manager';
-import { MessageInputHeightState } from '../../state-store/message-input-height-store';
+import type { AudioRecorderManagerState } from '../../state-store/audio-recorder-manager';
+import type { MessageInputHeightState } from '../../state-store/message-input-height-store';
 import { primitives } from '../../theme';
 import { type TextInputOverrideComponent } from '../AutoCompleteInput/AutoCompleteInput';
 import { useSettledWSConnectionHealth } from '../Chat/hooks/useWSConnectionState';

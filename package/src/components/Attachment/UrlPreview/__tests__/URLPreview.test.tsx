@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet } from 'react-native';
 
 import { cleanup, render, screen, waitFor } from '@testing-library/react-native';

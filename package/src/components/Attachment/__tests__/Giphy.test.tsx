@@ -1,4 +1,4 @@
-import React, { ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 import type { Image, ImageStyle, StyleProp } from 'react-native';
 
 import {
@@ -10,7 +10,7 @@ import {
   userEvent,
   waitFor,
 } from '@testing-library/react-native';
-import type { Channel as ChannelType, ChannelResponse, StreamChat } from 'stream-chat';
+import type { ChannelResponse, Channel as ChannelType, StreamChat } from 'stream-chat';
 
 import type { MessageContextValue } from '../../../contexts/messageContext/MessageContext';
 import { MessageProvider } from '../../../contexts/messageContext/MessageContext';
@@ -68,7 +68,7 @@ describe('Giphy', () => {
   };
   let chatClient: StreamChat;
   let channel: ChannelType;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   let attachment: any;
 
   const actions = [

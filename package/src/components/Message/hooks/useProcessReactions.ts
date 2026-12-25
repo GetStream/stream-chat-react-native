@@ -1,13 +1,13 @@
-import { ComponentType, useMemo } from 'react';
+import type { ComponentType } from 'react';
+import { useMemo } from 'react';
 
-import { convertTimestampToDate, ReactionGroupResponse, ReactionResponse } from 'stream-chat';
+import type { ReactionGroupResponse, ReactionResponse } from 'stream-chat';
+import { convertTimestampToDate } from 'stream-chat';
 
 import { useChatContext } from '../../../contexts';
-import {
-  MessagesContextValue,
-  useMessagesContext,
-} from '../../../contexts/messagesContext/MessagesContext';
-import { ReactionData } from '../../../utils/utils';
+import type { MessagesContextValue } from '../../../contexts/messagesContext/MessagesContext';
+import { useMessagesContext } from '../../../contexts/messagesContext/MessagesContext';
+import type { ReactionData } from '../../../utils/utils';
 
 export type ReactionSummary = {
   own: boolean;

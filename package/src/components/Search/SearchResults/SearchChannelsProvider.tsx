@@ -1,4 +1,5 @@
-import React, { PropsWithChildren, useMemo } from 'react';
+import type { PropsWithChildren } from 'react';
+import { useMemo } from 'react';
 
 import { DEFAULT_CHANNEL_ROW_SETTINGS } from '../../../contexts/channelsContext/channelRowDefaults';
 import { SearchChannelsContext } from '../../../contexts/searchContext/SearchChannelsContext';

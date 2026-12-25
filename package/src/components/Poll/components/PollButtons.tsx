@@ -1,7 +1,8 @@
-import React, { useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { GenericPollButton, PollButtonProps } from './Button';
+import type { PollButtonProps } from './Button';
+import { GenericPollButton } from './Button';
 import { PollAnswersList } from './PollAnswersList';
 import { PollInputDialog } from './PollInputDialog';
 import { PollModal } from './PollModal';

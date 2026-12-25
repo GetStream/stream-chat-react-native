@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { UserResponse } from 'stream-chat';
+import type { UserResponse } from 'stream-chat';
 
 import type { ActionHandler, ActionOptions } from './types';
 import { getNotificationErrorOptions } from './useChannelActions';

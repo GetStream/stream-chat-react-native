@@ -1,18 +1,19 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { AlertButton } from 'react-native';
 import {
   Alert,
-  AlertButton,
+  Image,
   Modal,
-  Text,
-  View,
+  Platform,
   Pressable,
   StyleSheet,
+  Text,
   useWindowDimensions,
-  Image,
-  Platform,
+  View,
 } from 'react-native';
 
-import MapView, { MapMarker, Marker } from 'react-native-maps';
+import type { MapMarker } from 'react-native-maps';
+import MapView, { Marker } from 'react-native-maps';
 
 import * as Location from 'expo-location';
 import {
@@ -61,6 +62,7 @@ export const LiveLocationCreateModal = ({
         longitudeDelta,
       };
     }
+    return undefined;
   }, [aspect_ratio, location]);
 
   useEffect(() => {

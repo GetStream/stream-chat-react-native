@@ -7,11 +7,9 @@ import { useMessageOwnReactions } from './hooks/useMessageOwnReactions';
 import { ReactionButton } from './ReactionButton';
 
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
-import { MessageContextValue } from '../../contexts/messageContext/MessageContext';
-import {
-  MessagesContextValue,
-  useMessagesContext,
-} from '../../contexts/messagesContext/MessagesContext';
+import type { MessageContextValue } from '../../contexts/messageContext/MessageContext';
+import type { MessagesContextValue } from '../../contexts/messagesContext/MessagesContext';
+import { useMessagesContext } from '../../contexts/messagesContext/MessagesContext';
 
 import { useOwnCapabilitiesContext } from '../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
@@ -20,7 +18,7 @@ import { NativeHandlers } from '../../native';
 import { scheduleActionOnClose } from '../../state-store';
 
 import { primitives } from '../../theme';
-import { ReactionData } from '../../utils/utils';
+import type { ReactionData } from '../../utils/utils';
 import { Button } from '../ui';
 import { BottomSheetModal } from '../UIComponents';
 

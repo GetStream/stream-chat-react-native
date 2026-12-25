@@ -1,4 +1,5 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import type React from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react-native';
@@ -19,10 +20,8 @@ import { v4 as uuidv4 } from 'uuid';
 
 import { Channel as ChannelRaw } from '../../components/Channel/Channel';
 import { Chat } from '../../components/Chat/Chat';
-import {
-  MessageOperations,
-  useMessageOperations,
-} from '../../components/Message/hooks/useMessageOperations';
+import type { MessageOperations } from '../../components/Message/hooks/useMessageOperations';
+import { useMessageOperations } from '../../components/Message/hooks/useMessageOperations';
 import { MessageInputContext } from '../../contexts';
 import { deleteMessageApi } from '../../mock-builders/api/deleteMessage';
 import { deleteReactionApi } from '../../mock-builders/api/deleteReaction';
@@ -330,7 +329,7 @@ export const OptimisticUpdates = () => {
                   useMockedApis(chatClient, [erroredDeleteApi()]);
                   try {
                     await deleteMessage(message);
-                  } catch (e) {
+                  } catch {
                     // do nothing
                   }
                 }}
@@ -392,7 +391,7 @@ export const OptimisticUpdates = () => {
                   useMockedApis(chatClient, [erroredPostApi()]);
                   try {
                     await sendReaction(reaction.type, targetMessage.id);
-                  } catch (e) {
+                  } catch {
                     // do nothing
                   }
                 }}
@@ -461,7 +460,7 @@ export const OptimisticUpdates = () => {
                   useMockedApis(chatClient, [erroredPostApi()]);
                   try {
                     await sendMessage();
-                  } catch (e) {
+                  } catch {
                     // do nothing
                   }
                 }}
@@ -528,7 +527,7 @@ export const OptimisticUpdates = () => {
                   useMockedApis(chatClient, [erroredDeleteApi()]);
                   try {
                     await deleteReaction(reaction.type, targetMessage.id);
-                  } catch (e) {
+                  } catch {
                     // do nothing
                   }
                 }}
@@ -708,7 +707,7 @@ export const OptimisticUpdates = () => {
                       },
                       options: {},
                     });
-                  } catch (e) {
+                  } catch {
                     // do nothing
                   }
                 }}
@@ -858,7 +857,7 @@ export const OptimisticUpdates = () => {
                       },
                       options: {},
                     });
-                  } catch (e) {
+                  } catch {
                     // do nothing
                   }
                 }}
@@ -922,7 +921,7 @@ export const OptimisticUpdates = () => {
                       localMessage: { ...message, cid: channel.cid, text: editedText },
                       options: {},
                     });
-                  } catch (e) {
+                  } catch {
                     // do nothing
                   }
                 }}
@@ -965,7 +964,7 @@ export const OptimisticUpdates = () => {
                   markConnectionUnhealthy(chatClient);
                   try {
                     await deleteMessage(message);
-                  } catch (e) {
+                  } catch {
                     // do nothing
                   }
                 }}
@@ -1018,7 +1017,7 @@ export const OptimisticUpdates = () => {
                   markConnectionUnhealthy(chatClient);
                   try {
                     await sendMessage();
-                  } catch (e) {
+                  } catch {
                     // do nothing
                   }
                 }}
@@ -1094,7 +1093,7 @@ export const OptimisticUpdates = () => {
                   );
                   try {
                     await sendMessage();
-                  } catch (e) {
+                  } catch {
                     // do nothing
                   }
                 }}
@@ -1147,7 +1146,7 @@ export const OptimisticUpdates = () => {
                       localMessage: { ...message, cid: channel.cid, text: editedText },
                       options: {},
                     });
-                  } catch (e) {
+                  } catch {
                     // do nothing
                   }
                 }}
@@ -1194,14 +1193,14 @@ export const OptimisticUpdates = () => {
                   useMockedApis(chatClient, [erroredDeleteApi()]);
                   try {
                     await deleteMessage(message);
-                  } catch (e) {
+                  } catch {
                     // do nothing
                   }
 
                   useMockedApis(chatClient, [erroredPostApi()]);
                   try {
                     await sendReaction(reaction.type, message.id);
-                  } catch (e) {
+                  } catch {
                     // do nothing
                   }
                 }}
@@ -1261,7 +1260,7 @@ export const OptimisticUpdates = () => {
                   useMockedApis(chatClient, [erroredPostApi()]);
                   try {
                     await sendMessage();
-                  } catch (e) {
+                  } catch {
                     // do nothing
                   }
                 }}
@@ -1324,7 +1323,7 @@ export const OptimisticUpdates = () => {
                   markConnectionUnhealthy(chatClient);
                   try {
                     await sendMessage();
-                  } catch (e) {
+                  } catch {
                     // do nothing
                   }
                 }}
@@ -1432,7 +1431,7 @@ export const OptimisticUpdates = () => {
                   markConnectionUnhealthy(chatClient);
                   try {
                     await sendMessage();
-                  } catch (e) {
+                  } catch {
                     // do nothing
                   }
                 }}

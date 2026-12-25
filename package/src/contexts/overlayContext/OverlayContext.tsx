@@ -1,10 +1,10 @@
 import React, { useContext } from 'react';
 
-import { SharedValue } from 'react-native-reanimated';
+import type { SharedValue } from 'react-native-reanimated';
 
 import type { Streami18n } from '../../utils/i18n/Streami18n';
 import type { AccessibilityConfig } from '../accessibilityContext/AccessibilityContext';
-import { ImageGalleryProviderProps } from '../imageGalleryContext/ImageGalleryContext';
+import type { ImageGalleryProviderProps } from '../imageGalleryContext/ImageGalleryContext';
 import type { DeepPartial } from '../themeContext/ThemeContext';
 import type { Theme } from '../themeContext/utils/theme';
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';

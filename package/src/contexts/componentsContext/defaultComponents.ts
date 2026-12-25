@@ -1,5 +1,5 @@
-import React from 'react';
-import { FlatListProps, TextInputProps } from 'react-native';
+import type React from 'react';
+import type { FlatListProps, TextInputProps } from 'react-native';
 
 import type { LocalMessage, UserResponse } from 'stream-chat';
 
@@ -46,13 +46,13 @@ import {
   ChannelAddMembersForm,
   ChannelAddMembersFormContent,
   ChannelAddMembersFormHeader,
-  ChannelDetailsActionsSection,
   ChannelDetailsActionItem,
+  ChannelDetailsActionsSection,
+  ChannelDetailsEditButton,
   ChannelDetailsMemberSection,
+  ChannelDetailsNavHeader,
   ChannelDetailsNavigationSection,
   ChannelDetailsProfile,
-  ChannelDetailsEditButton,
-  ChannelDetailsNavHeader,
   ChannelEditDetailsForm,
   ChannelEditDetailsFormContent,
   ChannelEditDetailsFormHeader,
@@ -226,10 +226,10 @@ import { SearchSectionHeader } from '../../components/Search/SearchSections/Sear
 import { SearchSectionSkeleton } from '../../components/Search/SearchSections/SearchSectionSkeleton';
 import { SearchStatusMessage } from '../../components/Search/SearchStatusMessage';
 import {
-  DefaultThreadListComponent as ThreadListComponent,
   DefaultThreadListEmptyPlaceholder,
   DefaultThreadListLoadingIndicator,
   DefaultThreadListLoadingNextIndicator,
+  DefaultThreadListComponent as ThreadListComponent,
 } from '../../components/ThreadList/ThreadList';
 import { ThreadListItemComponent as ThreadListItem } from '../../components/ThreadList/ThreadListItem';
 import { ThreadListItemMessagePreview } from '../../components/ThreadList/ThreadListItemMessagePreview';

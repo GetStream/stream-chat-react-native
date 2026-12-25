@@ -1,8 +1,6 @@
-import React from 'react';
-
 import Svg, { Circle, Path } from 'react-native-svg';
 
-import { IconProps } from 'stream-chat-react-native';
+import type { IconProps } from 'stream-chat-react-native';
 
 type Props = IconProps & {
   size: number;

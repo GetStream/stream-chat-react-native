@@ -3,12 +3,10 @@ import { useEffect, useRef, useState } from 'react';
 import { PermissionsAndroid, Platform } from 'react-native';
 
 import notifee from '@notifee/react-native';
-import {
-  getMessaging,
-  AuthorizationStatus,
-  FirebaseMessagingTypes,
-} from '@react-native-firebase/messaging';
-import { ChannelPaginator, StreamChat, PushProvider } from 'stream-chat';
+import type { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
+import { AuthorizationStatus, getMessaging } from '@react-native-firebase/messaging';
+import type { PushProvider } from 'stream-chat';
+import { ChannelPaginator, StreamChat } from 'stream-chat';
 import { SqliteClient } from 'stream-chat-react-native';
 
 import { USER_TOKENS, USERS } from '../ChatUsers';

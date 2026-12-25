@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { Platform, StyleSheet, useColorScheme, View } from 'react-native';
 
 import { BlurView } from '@react-native-community/blur';

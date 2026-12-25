@@ -1,21 +1,22 @@
-import React, { PropsWithChildren, useMemo } from 'react';
+import type { PropsWithChildren } from 'react';
+import { useMemo } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 
-import { ChannelConfigProps, ChannelShell } from './ChannelShell';
+import type { ChannelConfigProps } from './ChannelShell';
+import { ChannelShell } from './ChannelShell';
 
 import { useChannelLifecycle } from './hooks/useChannelLifecycle';
 import { useSupersededChannelSwap } from './hooks/useSupersededChannelSwap';
 
-import { ChannelContextValue } from '../../contexts/channelContext/ChannelContext';
-import { ChatContextValue, useChatContext } from '../../contexts/chatContext/ChatContext';
+import type { ChannelContextValue } from '../../contexts/channelContext/ChannelContext';
+import type { ChatContextValue } from '../../contexts/chatContext/ChatContext';
+import { useChatContext } from '../../contexts/chatContext/ChatContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
-import {
-  TranslationContextValue,
-  useTranslationContext,
-} from '../../contexts/translationContext/TranslationContext';
+import type { TranslationContextValue } from '../../contexts/translationContext/TranslationContext';
+import { useTranslationContext } from '../../contexts/translationContext/TranslationContext';
 import { primitives } from '../../theme';
 
 import { getChannelNotificationHostId } from '../Notifications/notificationTarget';

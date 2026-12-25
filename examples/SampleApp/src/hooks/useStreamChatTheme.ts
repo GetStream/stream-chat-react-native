@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ColorSchemeName, useColorScheme } from 'react-native';
+import type { ColorSchemeName } from 'react-native';
+import { useColorScheme } from 'react-native';
 
 import type { DeepPartial, Theme } from 'stream-chat-react-native';
 

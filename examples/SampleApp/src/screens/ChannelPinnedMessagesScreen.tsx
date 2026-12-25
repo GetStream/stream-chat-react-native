@@ -1,16 +1,17 @@
-import React, { useCallback } from 'react';
+import type React from 'react';
+import { useCallback } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useNavigation, type RouteProp } from '@react-navigation/native';
+import { type RouteProp, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { PinnedMessageItemProps } from 'stream-chat-react-native';
 import {
-  useTheme,
-  PinnedMessageList,
   ChannelDetailsContextProvider,
-  PinnedMessageItemProps,
   PinnedMessageItem,
+  PinnedMessageList,
+  useTheme,
   WithComponents,
 } from 'stream-chat-react-native';
 

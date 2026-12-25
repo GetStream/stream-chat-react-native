@@ -1,4 +1,4 @@
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { fireEvent, render, screen } from '@testing-library/react-native';
@@ -16,10 +16,8 @@ import { defaultTheme } from '../../../contexts/themeContext/utils/theme';
 import { TranslationProvider } from '../../../contexts/translationContext/TranslationContext';
 import { useChannelActions } from '../../../hooks/actions/useChannelActions';
 import { generateChannelState } from '../../../mock-builders/generator/channelState';
-import {
-  ChannelDetailsEditButton,
-  ChannelDetailsEditButtonProps,
-} from '../components/ChannelDetailsEditButton';
+import type { ChannelDetailsEditButtonProps } from '../components/ChannelDetailsEditButton';
+import { ChannelDetailsEditButton } from '../components/ChannelDetailsEditButton';
 
 jest.mock('../../../hooks/actions/useChannelActions');
 const mockedUseChannelActions = jest.mocked(useChannelActions);

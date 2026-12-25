@@ -1,12 +1,13 @@
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
+import type React from 'react';
 
 import { LinearTransition } from 'react-native-reanimated';
 
 import { renderHook } from '@testing-library/react-native';
 
 import { transitions } from '../../../utils/animations/transitions';
+import type { AnimationOverrides } from '../AnimationsContext';
 import {
-  AnimationOverrides,
   DEFAULT_ANIMATIONS,
   noTransitions,
   useAnimationsContext,

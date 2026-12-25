@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { Text } from 'react-native';
 
 import { fireEvent, render, screen } from '@testing-library/react-native';
@@ -18,7 +18,6 @@ import type { ChannelDetailsActionItemProps } from '../../components/ChannelDeta
 import { ChannelMemberActionsSheet } from '../../components/members/ChannelMemberActionsSheet';
 
 jest.mock('../../../UIComponents/BottomSheetModal', () => {
-  const React = require('react');
   return {
     BottomSheetModal: ({ children, visible }: { children: React.ReactNode; visible: boolean }) =>
       visible ? <>{children}</> : null,

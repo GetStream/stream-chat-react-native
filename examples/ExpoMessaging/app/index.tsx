@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { useCallback, useContext } from 'react';
 import { Alert, Image, Pressable, StyleSheet, View } from 'react-native';
 

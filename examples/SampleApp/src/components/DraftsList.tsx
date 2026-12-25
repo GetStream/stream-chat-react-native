@@ -1,31 +1,33 @@
 import { useCallback, useEffect, useMemo } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { NavigationProp, useIsFocused, useNavigation } from '@react-navigation/native';
+import type { NavigationProp } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 import dayjs from 'dayjs';
 // `fromNow` below comes from this plugin — both the runtime method and its type. Imported here
 // rather than relied on from whichever other module happened to extend dayjs first.
 import relativeTime from 'dayjs/plugin/relativeTime';
-import {
+import type {
   ChannelResponse,
-  convertTimestampToDate,
   DraftMessage,
   DraftResponse,
   MessageResponse,
   TimestampNS,
 } from 'stream-chat';
+import { convertTimestampToDate } from 'stream-chat';
 import {
   useChatContext,
+  useMessagePreviewText,
   useStateStore,
   useTheme,
-  useMessagePreviewText,
 } from 'stream-chat-react-native';
 
 import { DraftsIcon } from '../icons/DraftIcon';
 
 import { useLegacyColors } from '../theme/useLegacyColors';
 import type { StackNavigatorParamList } from '../types';
-import { DraftManagerState, DraftsManager } from '../utils/DraftsManager';
+import type { DraftManagerState } from '../utils/DraftsManager';
+import { DraftsManager } from '../utils/DraftsManager';
 
 dayjs.extend(relativeTime);
 

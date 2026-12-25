@@ -31,7 +31,7 @@ The public API, as the SDK uses it, is fine. Tooling and agent skills that need 
 - **Languages:** TypeScript + React Native
 - **Runtime:** Node 24 (`.nvmrc` is `v24`; root `engines.node` is `>=22.13.0`; CI runs `24.x`)
 - **Package manager:** Yarn 4.15.0 (Berry). The binary lives at `.yarn/releases/yarn-4.15.0.cjs` and is activated via `yarnPath` in `.yarnrc.yml`. Any globally installed `yarn` (even the Homebrew classic 1.x) acts only as a launcher — no Corepack required.
-- **Workspaces:** single root `yarn.lock`; workspaces are `configs/typescript-config`, `package`, `package/native-package`, `package/expo-package`, `examples/SampleApp`, `examples/E2ETestApp`, `examples/ExpoMessaging`. **No Lerna.**
+- **Workspaces:** single root `yarn.lock`; workspaces are `package`, `package/native-package`, `package/expo-package`, `examples/SampleApp`, `examples/E2ETestApp`, `examples/ExpoMessaging`. **No Lerna.**
 - **Testing:** Jest with the `@react-native/jest-preset` + `@testing-library/react-native`.
 - **Build:** `react-native-builder-bob` → CommonJS (`lib/commonjs`), ESM (`lib/module`), types (`lib/typescript`)
 - **Lint/format:** ESLint 9 flat config + Prettier, strict (`--max-warnings 0`)
@@ -40,7 +40,7 @@ The public API, as the SDK uses it, is fine. Tooling and agent skills that need 
 
 ### Root configuration files
 
-`.nvmrc` · `.yarnrc.yml` · `eslint.config.mjs` · `.prettierrc` / `.prettierignore` · `commitlint.config.js` · `configs/typescript-config/` (`base.json`, `library.json` — the shared presets `package/tsconfig.json` extends) · `.editorconfig` · `.husky/`
+`.nvmrc` · `.yarnrc.yml` · `eslint.config.mjs` · `prettier.config.mjs` / `.prettierignore` · `commitlint.config.js` · `.editorconfig` · `.husky/`. ESLint, Prettier and the tsconfig presets (`library-rn.json`, `strictest.json`, `base.json`) come from `@stream-io/js-config`; the repo files hold only this repo's overrides.
 
 Per-package: `package/tsconfig.json` (library) · `package/tsconfig.test.json` (tests) · `package/jest.config.js` · `package/babel.config.js`
 
@@ -53,7 +53,6 @@ Respect repo-specific rules. Do not suppress lint rules broadly; justify and sco
   - `expo-package/` — Expo wrapper (`stream-chat-expo`)
   - `shared-native/{ios,android}` — native source shared by both wrappers; synced into them, never edited in place
 - `examples/` — `SampleApp` (full-featured), `E2ETestApp` (minimal app for the Detox e2e suite), `ExpoMessaging`
-- `configs/typescript-config/` — shared `tsconfig` presets
 - `ai-docs/` — agent-facing deep dives (see [References](#references))
 - `perf/` — on-device performance toolkit (see [Accessibility, RTL & performance](#accessibility-rtl--performance))
 - `release/` — semantic-release scripts
@@ -417,7 +416,7 @@ Accessibility is **opt-in** — see `ai-docs/accessibility.md` for the full cont
 
 Run `yarn lint-fix` before every commit. Follow the zero-warnings policy — fix new warnings, never introduce any. Scope `eslint-disable` narrowly with an inline rationale; no broad rule disabling.
 
-Prettier: single quotes, trailing commas, 100-char width (120 for Markdown) — see `.prettierrc`.
+Prettier: single quotes, trailing commas, 100-char width (120 for Markdown) — see `prettier.config.mjs`.
 
 ### Git hooks
 

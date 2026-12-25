@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity } from 'react-native';
 
 import type { UserResponse } from 'stream-chat';

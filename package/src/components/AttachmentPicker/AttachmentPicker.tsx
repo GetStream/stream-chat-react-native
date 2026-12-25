@@ -1,12 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  BackHandler,
-  Keyboard,
-  Platform,
-  View,
-  LayoutChangeEvent,
-  useWindowDimensions,
-} from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { LayoutChangeEvent } from 'react-native';
+import { BackHandler, Keyboard, Platform, useWindowDimensions, View } from 'react-native';
 
 import { runOnJS, useAnimatedReaction, useSharedValue } from 'react-native-reanimated';
 
@@ -159,7 +153,7 @@ export const AttachmentPicker = () => {
       index={currentIndex}
       onAnimate={setCurrentIndex}
       animatedIndex={animatedIndex}
-      // @ts-ignore
+      // @ts-expect-error -- the forwarded ref's type does not match the bottom sheet's `ref` prop
       ref={ref}
       snapPoints={snapPoints}
       topInset={pickerTopInset}

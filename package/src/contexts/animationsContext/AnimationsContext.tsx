@@ -1,4 +1,5 @@
-import React, { PropsWithChildren, useContext, useMemo } from 'react';
+import type { PropsWithChildren } from 'react';
+import React, { useContext, useMemo } from 'react';
 import type { ViewProps } from 'react-native';
 
 import type { AnimatedProps } from 'react-native-reanimated';

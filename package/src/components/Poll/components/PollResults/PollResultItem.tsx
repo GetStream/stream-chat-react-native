@@ -1,7 +1,7 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import {
+import type {
   LocalMessage,
   Poll,
   PollOptionResponseData,

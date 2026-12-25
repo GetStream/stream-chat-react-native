@@ -1,4 +1,4 @@
-import { LocalMessage } from 'stream-chat';
+import type { LocalMessage } from 'stream-chat';
 
 import { nsToMs } from 'stream-chat';
 

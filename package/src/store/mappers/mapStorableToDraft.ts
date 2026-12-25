@@ -1,4 +1,4 @@
-import { DraftResponse } from 'stream-chat';
+import type { DraftResponse } from 'stream-chat';
 
 import { mapStorableToChannel } from './mapStorableToChannel';
 import { mapStorableToDraftMessage } from './mapStorableToDraftMessage';

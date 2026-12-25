@@ -1,10 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 
 import Animated, { StretchInY, StretchOutY } from 'react-native-reanimated';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { PollComposerState } from 'stream-chat';
+import type { PollComposerState } from 'stream-chat';
 
 import { useCreatePollContentContext, useTheme, useTranslationContext } from '../../../contexts';
 import { useAnimationsContext } from '../../../contexts/animationsContext/AnimationsContext';

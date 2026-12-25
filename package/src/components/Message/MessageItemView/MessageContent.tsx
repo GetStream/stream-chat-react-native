@@ -1,25 +1,20 @@
 import React, { useMemo } from 'react';
-import { ColorValue, Platform, Pressable, StyleSheet, View, ViewStyle } from 'react-native';
+import type { ColorValue, ViewStyle } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { MessageTextContainer } from './MessageTextContainer';
 
 import { useA11yLabel } from '../../../a11y/hooks/useA11yLabel';
 import { useChatContext } from '../../../contexts';
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
-import {
-  MessageContextValue,
-  useMessageContext,
-} from '../../../contexts/messageContext/MessageContext';
+import type { MessageContextValue } from '../../../contexts/messageContext/MessageContext';
+import { useMessageContext } from '../../../contexts/messageContext/MessageContext';
 import { useMessageListItemContext } from '../../../contexts/messageListItemContext/MessageListItemContext';
-import {
-  MessagesContextValue,
-  useMessagesContext,
-} from '../../../contexts/messagesContext/MessagesContext';
+import type { MessagesContextValue } from '../../../contexts/messagesContext/MessagesContext';
+import { useMessagesContext } from '../../../contexts/messagesContext/MessagesContext';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
-import {
-  TranslationContextValue,
-  useTranslationContext,
-} from '../../../contexts/translationContext/TranslationContext';
+import type { TranslationContextValue } from '../../../contexts/translationContext/TranslationContext';
+import { useTranslationContext } from '../../../contexts/translationContext/TranslationContext';
 
 import { components, primitives } from '../../../theme';
 import { FileTypes } from '../../../types/types';

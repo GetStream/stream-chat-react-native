@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 import type { ChannelResponse } from 'stream-chat';
 
@@ -6,7 +6,8 @@ import { getDirectChatUser, getResponseUsers } from './utils/channelResponse';
 
 import { useChatContext } from '../../contexts/chatContext/ChatContext';
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
-import { Avatar, AvatarProps } from '../ui/Avatar/Avatar';
+import type { AvatarProps } from '../ui/Avatar/Avatar';
+import { Avatar } from '../ui/Avatar/Avatar';
 import { UserAvatarGroup } from '../ui/Avatar/AvatarGroup';
 import { UserAvatar } from '../ui/Avatar/UserAvatar';
 

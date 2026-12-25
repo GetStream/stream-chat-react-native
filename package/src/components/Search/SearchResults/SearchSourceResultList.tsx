@@ -1,14 +1,12 @@
-import React from 'react';
-
 import { SearchChannelsProvider } from './SearchChannelsProvider';
 
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { useSearchSourceResultsContext } from '../../../contexts/searchContext/SearchSourceResultsContext';
-import {
-  SearchResultFlatList,
+import type {
   SearchResultFlatListProps,
   SearchResultItemComponents,
 } from '../SearchResultFlatList';
+import { SearchResultFlatList } from '../SearchResultFlatList';
 
 export type SearchSourceResultListProps = Pick<
   SearchResultFlatListProps,

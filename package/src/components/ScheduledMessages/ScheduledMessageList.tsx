@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Alert,
   FlatList,
@@ -43,7 +43,8 @@ import { NotificationTargetProvider } from '../Notifications/NotificationTargetC
 import { Button } from '../ui';
 import { EmptyList } from '../UIComponents/EmptyList';
 import { EmptySearchResult } from '../UIComponents/EmptySearchResult';
-import { SearchInput, SearchInputProps } from '../UIComponents/SearchInput';
+import type { SearchInputProps } from '../UIComponents/SearchInput';
+import { SearchInput } from '../UIComponents/SearchInput';
 
 export type ScheduledMessageListProps = {
   /**

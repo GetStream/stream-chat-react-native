@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 import { useSearchSourceResultsContext } from '../../../contexts/searchContext/SearchSourceResultsContext';
 

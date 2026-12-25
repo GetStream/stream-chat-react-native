@@ -1,6 +1,5 @@
-import React from 'react';
-
-import { FlatListProps, StyleSheet, View } from 'react-native';
+import type { FlatListProps } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { FlatList } from 'react-native-gesture-handler';
 
 import type { Channel, ChannelPaginator } from 'stream-chat';
@@ -10,10 +9,8 @@ import { useCreateChannelsContext } from './hooks/useCreateChannelsContext';
 import { usePaginatedChannels } from './hooks/usePaginatedChannels';
 
 import { DEFAULT_CHANNEL_ROW_SETTINGS } from '../../contexts/channelsContext/channelRowDefaults';
-import {
-  ChannelsContextValue,
-  ChannelsProvider,
-} from '../../contexts/channelsContext/ChannelsContext';
+import type { ChannelsContextValue } from '../../contexts/channelsContext/ChannelsContext';
+import { ChannelsProvider } from '../../contexts/channelsContext/ChannelsContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { SwipeRegistryProvider } from '../../contexts/swipeableContext/SwipeRegistryContext';
 import { useLazyRef } from '../../hooks/useLazyRef';

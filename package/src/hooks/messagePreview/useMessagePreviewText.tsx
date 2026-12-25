@@ -1,11 +1,11 @@
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 import dayjs from 'dayjs';
-import {
+import type {
   DraftMessage,
-  SharedLocationResponseData,
   LocalMessage,
   MessageResponse,
   PollState,
+  SharedLocationResponseData,
 } from 'stream-chat';
 
 import { nowNs } from 'stream-chat';

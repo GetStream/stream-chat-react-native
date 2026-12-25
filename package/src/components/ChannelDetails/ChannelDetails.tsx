@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useChannelDetailsContext } from '../../contexts/channelDetailsContext/channelDetailsContext';

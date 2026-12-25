@@ -1,14 +1,6 @@
 import React from 'react';
-import {
-  Image,
-  ImageErrorEvent,
-  ImageProps,
-  ImageStyle,
-  StyleProp,
-  StyleSheet,
-  View,
-  ViewStyle,
-} from 'react-native';
+import type { ImageErrorEvent, ImageProps, ImageStyle, StyleProp, ViewStyle } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useLoadingImage } from '../../hooks/useLoadingImage';

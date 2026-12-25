@@ -1,6 +1,6 @@
 /* eslint no-underscore-dangle: 0 -- `_setStatus` is the SDK's own hook for faking socket status
    in tests; there is no public setter because only the socket itself should write it. */
-import React, { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 

@@ -1,7 +1,7 @@
-import React from 'react';
+import type React from 'react';
 import Svg, { Path } from 'react-native-svg';
 
-import { IconProps } from '../utils/base';
+import type { IconProps } from '../utils/base';
 
 export const UserSearch: React.FC<IconProps> = ({ height = 20, width = 20, ...rest }) => {
   return (

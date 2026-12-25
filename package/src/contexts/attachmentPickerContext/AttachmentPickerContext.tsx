@@ -1,12 +1,11 @@
-import React, { PropsWithChildren, useContext, useMemo, useState } from 'react';
+import type { PropsWithChildren } from 'react';
+import React, { useContext, useMemo, useState } from 'react';
 
-import BottomSheet from '@gorhom/bottom-sheet';
+import type BottomSheet from '@gorhom/bottom-sheet';
 
-import {
-  AttachmentPickerStore,
-  SelectedPickerType,
-} from '../../state-store/attachment-picker-store';
-import { MessageInputContextValue } from '../messageInputContext/MessageInputContext';
+import type { SelectedPickerType } from '../../state-store/attachment-picker-store';
+import { AttachmentPickerStore } from '../../state-store/attachment-picker-store';
+import type { MessageInputContextValue } from '../messageInputContext/MessageInputContext';
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';
 
 import { isTestEnvironment } from '../utils/isTestEnvironment';

@@ -124,7 +124,7 @@ async function main() {
   let targets;
   try {
     targets = await httpGetJson(`http://${METRO_HOST}:${METRO_PORT}/json/list`);
-  } catch (e) {
+  } catch {
     console.error(`✗ Could not reach Metro. Is \`yarn workspace sampleapp start\` running?`);
     process.exit(1);
   }

@@ -1,4 +1,4 @@
-import React, { Profiler } from 'react';
+import { Profiler } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { act, cleanup, render, screen } from '@testing-library/react-native';

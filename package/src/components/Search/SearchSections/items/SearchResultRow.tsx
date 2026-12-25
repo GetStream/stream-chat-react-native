@@ -1,5 +1,8 @@
-import React, { PropsWithChildren, useMemo } from 'react';
-import { I18nManager, Pressable, StyleSheet, TextStyle, View, ViewStyle } from 'react-native';
+import type { PropsWithChildren } from 'react';
+import type React from 'react';
+import { useMemo } from 'react';
+import type { TextStyle, ViewStyle } from 'react-native';
+import { I18nManager, Pressable, StyleSheet, View } from 'react-native';
 
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { primitives } from '../../../../theme';

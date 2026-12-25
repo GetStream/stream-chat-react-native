@@ -1,5 +1,5 @@
-import React from 'react';
-import { ImageStyle, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
+import type { ImageStyle, StyleProp, ViewStyle } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { LoadableGalleryImage } from './GalleryImage';
 

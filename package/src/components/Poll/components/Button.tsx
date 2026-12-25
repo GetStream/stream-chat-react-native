@@ -1,9 +1,9 @@
-import React from 'react';
-import { StyleProp, ViewStyle } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
 
-import { LocalMessage, Poll, PollOptionResponseData } from 'stream-chat';
+import type { LocalMessage, Poll, PollOptionResponseData } from 'stream-chat';
 
-import { Button, ButtonProps } from '../../ui';
+import type { ButtonProps } from '../../ui';
+import { Button } from '../../ui';
 
 export type PollButtonProps = {
   onPress?: ({ message, poll }: { message: LocalMessage; poll: Poll }) => void;

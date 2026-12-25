@@ -1,5 +1,5 @@
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { Channel } from 'stream-chat';
+import type { Channel } from 'stream-chat';
 
 const selector = (state: { data: Channel['data'] }) => ({
   name: state.data?.custom?.name,

@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import {
   type FlatListProps,
   Keyboard,
@@ -24,7 +25,7 @@ const LOAD_MORE_THRESHOLD = 0.2;
 const itemsSelector = ({ items }: SearchSourceState) => ({ items });
 
 /** The row component of each source `type`. */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 export type SearchResultItemComponents = Record<string, React.ComponentType<{ item: any }>>;
 
 export type SearchResultFlatListProps = {

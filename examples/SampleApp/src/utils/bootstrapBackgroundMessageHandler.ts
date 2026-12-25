@@ -1,16 +1,15 @@
 import notifee from '@notifee/react-native';
-import {
-  FirebaseMessagingTypes,
-  setBackgroundMessageHandler,
-} from '@react-native-firebase/messaging';
+import type { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
+import { setBackgroundMessageHandler } from '@react-native-firebase/messaging';
 import { getMessaging } from '@react-native-firebase/messaging';
-import { DeliveredMessagePayload, StreamChat } from 'stream-chat';
+import type { DeliveredMessagePayload } from 'stream-chat';
+import { StreamChat } from 'stream-chat';
 
 import AsyncStore from './AsyncStore';
 
 import { getTokenOrProvider } from './tokenProvider';
 
-import { LoginConfig } from '../types';
+import type { LoginConfig } from '../types';
 
 const messaging = getMessaging();
 

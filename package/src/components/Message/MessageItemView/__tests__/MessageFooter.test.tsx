@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react-native';
 import { msToNs } from 'stream-chat';
 import type { Channel as ChannelType, StreamChat } from 'stream-chat';

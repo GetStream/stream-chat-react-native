@@ -1,10 +1,10 @@
-import React from 'react';
+import type React from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { useTheme } from 'stream-chat-react-native';
 
@@ -12,7 +12,7 @@ import { ChatScreenHeader } from '../components/ChatScreenHeader';
 
 import { RemindersList } from '../components/Reminders/RemindersList';
 import { useLegacyColors } from '../theme/useLegacyColors';
-import { BottomTabNavigatorParamList } from '../types';
+import type { BottomTabNavigatorParamList } from '../types';
 
 export type RemindersScreenProps = {
   navigation: NativeStackNavigationProp<BottomTabNavigatorParamList, 'RemindersScreen'>;

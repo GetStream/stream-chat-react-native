@@ -1,7 +1,8 @@
 import type { ChannelResponse, SearchSource } from 'stream-chat';
 
 import { getDirectChatUser, getResponseMemberCount } from '../utils/channelResponse';
-import { getHighlightedText, GetHighlightedTextOptions } from '../utils/getHighlightedText';
+import type { GetHighlightedTextOptions } from '../utils/getHighlightedText';
+import { getHighlightedText } from '../utils/getHighlightedText';
 import { getSearchResultKey } from '../utils/getSearchResultKey';
 import { getMaxQueryLength, limitQuery } from '../utils/queryLength';
 import { runFirstPageQueryAgain } from '../utils/runSearchSourceQuery';

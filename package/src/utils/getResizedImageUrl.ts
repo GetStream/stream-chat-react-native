@@ -1,9 +1,7 @@
 import { PixelRatio } from 'react-native';
 
-import {
-  chatConfigContextDefaultvalue,
-  ChatConfigContextValue,
-} from '../contexts/chatConfigContext/ChatConfigContext';
+import type { ChatConfigContextValue } from '../contexts/chatConfigContext/ChatConfigContext';
+import { chatConfigContextDefaultvalue } from '../contexts/chatConfigContext/ChatConfigContext';
 
 export type GetResizedImageUrlParams = Pick<ChatConfigContextValue, 'resizableCDNHosts'> & {
   url: string;

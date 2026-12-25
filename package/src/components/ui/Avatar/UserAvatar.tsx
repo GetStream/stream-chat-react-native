@@ -1,10 +1,12 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
-import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { UserResponse } from 'stream-chat';
+import type { UserResponse } from 'stream-chat';
 
-import { Avatar, AvatarProps } from './Avatar';
+import type { AvatarProps } from './Avatar';
+import { Avatar } from './Avatar';
 import {
   fontSizes,
   iconSizes,

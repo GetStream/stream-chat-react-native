@@ -1,5 +1,5 @@
-import React from 'react';
-import { I18nManager, StyleSheet, Text, TextProps } from 'react-native';
+import type { TextProps } from 'react-native';
+import { I18nManager, StyleSheet, Text } from 'react-native';
 
 const styles = StyleSheet.create({
   defaultStyle: { writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr' },

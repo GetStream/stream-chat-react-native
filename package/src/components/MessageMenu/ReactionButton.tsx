@@ -1,9 +1,11 @@
-import React, { useCallback, useMemo } from 'react';
+import type React from 'react';
+import { useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useTheme } from '../../contexts/themeContext/ThemeContext';
-import { IconProps } from '../../icons';
-import { Button, ButtonProps } from '../ui';
+import type { IconProps } from '../../icons';
+import type { ButtonProps } from '../ui';
+import { Button } from '../ui';
 
 export type ReactionButtonProps = {
   /** Icon of the reaction. */

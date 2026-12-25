@@ -1,15 +1,11 @@
-import React from 'react';
-
 import type { SharedValue } from 'react-native-reanimated';
 
 import { act, render, screen, waitFor } from '@testing-library/react-native';
 import type { Channel, LocalMessage } from 'stream-chat';
 
 import { ChatConfigProvider } from '../../../contexts/chatConfigContext/ChatConfigContext';
-import {
-  ImageGalleryContext,
-  ImageGalleryContextValue,
-} from '../../../contexts/imageGalleryContext/ImageGalleryContext';
+import type { ImageGalleryContextValue } from '../../../contexts/imageGalleryContext/ImageGalleryContext';
+import { ImageGalleryContext } from '../../../contexts/imageGalleryContext/ImageGalleryContext';
 import { OverlayProvider } from '../../../contexts/overlayContext/OverlayProvider';
 import { initiateClientWithChannels } from '../../../mock-builders/api/initiateClientWithChannels';
 import { generateVideoAttachment } from '../../../mock-builders/generator/attachment';

@@ -1,5 +1,5 @@
-import React from 'react';
-import { ColorValue, View, ViewProps } from 'react-native';
+import type { ColorValue, ViewProps } from 'react-native';
+import { View } from 'react-native';
 
 import { NativeHandlers } from '../../native';
 

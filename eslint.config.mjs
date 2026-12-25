@@ -1,47 +1,22 @@
-import jsEslint from '@eslint/js';
-import eslintConfigPrettier from 'eslint-config-prettier';
-import eslintPluginComments from 'eslint-plugin-eslint-comments';
-import eslintPluginImport from 'eslint-plugin-import';
-import eslintPluginJest from 'eslint-plugin-jest';
-import eslintPluginPrettier from 'eslint-plugin-prettier';
-import eslintPluginReact from 'eslint-plugin-react';
-import eslintPluginReactHooks from 'eslint-plugin-react-hooks';
-import eslintPluginReactNative from 'eslint-plugin-react-native';
-import globals from 'globals';
-import tsEslint from 'typescript-eslint';
+import { defineConfig } from 'eslint/config';
 
-// React Native runtime globals that aren't in the standard `globals` package presets.
-const reactNativeGlobals = {
-  __DEV__: 'readonly',
-};
+import { base, react } from '@stream-io/js-config/eslint';
+import { jest } from '@stream-io/js-config/eslint/jest';
+import { reactNative } from '@stream-io/js-config/eslint/react-native';
 
-export default tsEslint.config(
-  jsEslint.configs.recommended,
-  tsEslint.configs.recommended,
-  eslintPluginReact.configs.flat.recommended,
-  // Settings that apply to every config object below. Without this, eslint-plugin-react's
-  // recommended preset runs with no React version and logs "React version not specified"
-  // on every invocation -- `detect` fails because React isn't a direct root dep.
-  { settings: { react: { version: '19' } } },
+const testFiles = ['**/__tests__/**', '**/*.test.*', 'package/src/mock-builders/**'];
+
+export default defineConfig(
+  base,
+  react,
+  reactNative,
+  jest({ files: testFiles }),
   {
     ignores: [
-      // Dependencies and build outputs
-      '**/node_modules/',
-      '**/build/',
-      '**/dist/',
+      // Build outputs and native scaffolding the shared ignores don't cover
       '**/lib/',
-      '**/.expo/',
       '**/.gradle/',
       '**/vendor/',
-      '**/coverage/',
-      '**/ios/build/',
-      '**/ios/Pods/',
-      '**/android/build/',
-      '**/android/app/build/',
-
-      // Native scaffolding (not source we lint)
-      '**/ios/',
-      '**/android/',
       '**/fastlane/',
 
       // Detox e2e: mock server checkout cloned by `fastlane start_mock_server`, test artifacts
@@ -61,11 +36,9 @@ export default tsEslint.config(
       '**/__snapshots__/',
       '**/*.snap',
 
-      // JSON is formatted by Prettier, not linted by ESLint
+      // JSON is formatted by Prettier, not linted. Ignored explicitly because the Jest layer's
+      // `**/*.test.*` glob would otherwise pick up `package/tsconfig.test.json`.
       '**/*.json',
-
-      // Markdown is not linted (core has historically excluded it)
-      '**/*.md',
 
       // Tooling config files
       '**/*.config.js',
@@ -91,89 +64,19 @@ export default tsEslint.config(
     ],
   },
   {
-    name: 'default',
-    files: ['**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx'],
-    languageOptions: {
-      ecmaVersion: 2020,
-      globals: {
-        ...globals.browser,
-        ...globals.node,
-        ...globals.es2021,
-        ...reactNativeGlobals,
-      },
-      parser: tsEslint.parser,
-      parserOptions: {
-        ecmaFeatures: {
-          modules: true,
-          jsx: true,
-        },
-      },
-      sourceType: 'module',
-    },
-    plugins: {
-      'eslint-comments': eslintPluginComments,
-      import: eslintPluginImport,
-      prettier: eslintPluginPrettier,
-      react: eslintPluginReact,
-      'react-hooks': eslintPluginReactHooks,
-      'react-native': eslintPluginReactNative,
-    },
+    name: 'chat-rn/settings',
     settings: {
-      'import/resolver': {
-        node: {
-          extensions: [
-            '.js',
-            '.jsx',
-            '.ts',
-            '.tsx',
-            '.ios.ts',
-            '.android.ts',
-            '.web.ts',
-            '.ios.tsx',
-            '.android.tsx',
-            '.web.tsx',
-          ],
-          paths: ['src'],
-        },
-      },
-      'import/ignore': ['react-native'],
-      react: {
-        pragma: 'React',
-        // 'detect' fails to find React from the root config location (React isn't a
-        // direct root dep), so we pin to the major version used across all workspaces.
-        version: '19',
-      },
+      // `detect` fails to find React from the root config location (React isn't a direct root
+      // dep), so we pin to the major version used across all workspaces.
+      react: { version: '19' },
     },
+  },
+  {
+    name: 'chat-rn/rules',
     rules: {
-      ...eslintConfigPrettier.rules,
-
-      // -- Silencing recommended-preset rules that don't fit this codebase.
-      // These were previously masked by @react-native/eslint-config; we keep them off
-      // explicitly to preserve behavior now that the config is owned in-tree.
-      'no-constant-condition': 'off',
-      'no-empty': 'off',
-      'no-inner-declarations': 'off',
-      'no-redeclare': 'off',
-      'no-undef': 'off',
-      'no-unused-vars': 'off',
-      'react/display-name': 'off',
-      'react/no-unknown-property': 'off',
-      'react/react-in-jsx-scope': 'off',
-      'react/prop-types': 'off',
-
       // -- Project conventions.
-      'prettier/prettier': 'warn',
-      'arrow-body-style': 'off',
-      'prefer-arrow-callback': 'off',
-      'array-callback-return': 'error',
-      'comma-dangle': 'off',
       'default-case': 'error',
-      eqeqeq: ['error', 'smart'],
-      // TypeScript already catches unresolved imports; the eslint-import-resolver-node
-      // resolver doesn't understand Yarn workspace hoisting or TS path aliases, so we
-      // turn this off repo-wide to avoid false positives in example apps.
-      'import/no-unresolved': 'off',
-      'import/order': [
+      'import-x/order': [
         'error',
         {
           alphabetize: {
@@ -192,43 +95,11 @@ export default tsEslint.config(
           pathGroupsExcludedImportTypes: ['react*'],
         },
       ],
-      'jsx-quotes': ['error', 'prefer-single'],
-      'linebreak-style': ['error', 'unix'],
-      'no-console': 'off',
-      'no-mixed-spaces-and-tabs': 'warn',
-      'no-self-compare': 'error',
-      'no-shadow': 'off',
       'no-underscore-dangle': ['error', { allowAfterThis: true }],
-      'no-useless-concat': 'error',
-      'no-var': 'error',
-      'object-shorthand': 'warn',
-      'prefer-const': 'warn',
       'require-await': 'error',
-      semi: ['warn', 'always'],
-      'valid-typeof': 'error',
-
-      // -- TypeScript-specific.
-      '@typescript-eslint/explicit-module-boundary-types': 'off',
-      '@typescript-eslint/no-empty-interface': 'off',
-      '@typescript-eslint/ban-ts-comment': 'off',
-      '@typescript-eslint/no-unused-vars': [
-        'warn',
-        {
-          ignoreRestSiblings: false,
-          caughtErrors: 'none',
-          argsIgnorePattern: '^_',
-          varsIgnorePattern: '^_',
-        },
-      ],
-      '@typescript-eslint/no-unused-expressions': 'off',
-      '@typescript-eslint/no-var-requires': 'off',
-      '@typescript-eslint/no-require-imports': 'off',
       '@typescript-eslint/no-invalid-this': 'error',
 
-      // -- React / React Native.
-      'react-hooks/exhaustive-deps': 'warn',
-      'react-hooks/rules-of-hooks': 'error',
-      'react-native/no-inline-styles': 'off',
+      // -- React.
       'react/no-unstable-nested-components': 'warn',
       // Reanimated ignores hook dependencies on native and warns when they're passed.
       'no-restricted-syntax': [
@@ -246,30 +117,35 @@ export default tsEslint.config(
         },
       ],
 
-      // -- Hygiene rules previously enabled via @react-native/eslint-config that we
-      // kept after dropping the package -- they catch real footguns.
+      // -- Hygiene rules previously enabled via @react-native/eslint-config that we kept after
+      // dropping the package -- they catch real footguns.
       'no-bitwise': 'warn',
       'no-extend-native': 'warn',
+
+      // -- Relaxations of the shared config.
+      // TODO(js-config): anonymous inline components (memo/forwardRef callbacks, test wrappers)
+      // need a `displayName`, which changes runtime output; 19 violations (13 in tests).
+      'react/display-name': 'off',
+      // TODO(js-config): shadowed names need renaming one by one; 132 violations (99 in tests).
+      '@typescript-eslint/no-shadow': 'off',
     },
   },
   {
-    name: 'jest',
-    files: ['**/__tests__/**', '**/*.test.*', 'package/src/mock-builders/**'],
-    plugins: { jest: eslintPluginJest },
-    languageOptions: {
-      globals: {
-        ...eslintPluginJest.environments.globals.globals,
-        jest: 'readonly',
-      },
-    },
+    name: 'chat-rn/tests',
+    files: testFiles,
     rules: {
+      // Test components and `renderHook` callbacks call hooks from functions the rule can't
+      // recognise as components or hooks.
       'react-hooks/rules-of-hooks': 'off',
-      'jest/expect-expect': 'off',
-      'jest/no-conditional-expect': 'off',
-      'jest/prefer-inline-snapshots': 'off',
-      'jest/prefer-expect-assertions': 'off',
-      'jest/no-hooks': 'off',
-      'jest/prefer-spy-on': 'off',
+    },
+  },
+  {
+    name: 'chat-rn/expo-config-plugins',
+    files: ['examples/ExpoMessaging/plugins/**'],
+    rules: {
+      // Config plugins run in Node at prebuild time and import `@expo/config-plugins`, which
+      // `expo` provides.
+      'import-x/no-extraneous-dependencies': 'off',
     },
   },
 );

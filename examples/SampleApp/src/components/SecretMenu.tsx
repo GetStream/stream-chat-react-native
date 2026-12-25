@@ -1,13 +1,14 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { LayoutChangeEvent } from 'react-native';
 import {
-  LayoutChangeEvent,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Switch,
   Text,
   TouchableOpacity,
   View,
-  Platform,
-  StyleSheet,
-  ScrollView,
-  Switch,
 } from 'react-native';
 import Animated, {
   useAnimatedStyle,
@@ -16,8 +17,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { StreamChat } from 'stream-chat';
-import { Edit, Delete, ZIP, useTheme } from 'stream-chat-react-native';
+import type { StreamChat } from 'stream-chat';
+import { Delete, Edit, useTheme, ZIP } from 'stream-chat-react-native';
 
 import { styles as menuDrawerStyles } from './MenuDrawer.tsx';
 

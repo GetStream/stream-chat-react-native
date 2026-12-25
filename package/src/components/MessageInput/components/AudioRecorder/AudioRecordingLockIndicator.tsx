@@ -1,12 +1,13 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { StyleProp, StyleSheet, ViewStyle } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { StyleProp, ViewStyle } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 
 import { useAnimationsContext } from '../../../../contexts/animationsContext/AnimationsContext';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
-import { AudioRecorderManagerState } from '../../../../state-store/audio-recorder-manager';
+import type { AudioRecorderManagerState } from '../../../../state-store/audio-recorder-manager';
 import { primitives } from '../../../../theme';
 
 export type AudioRecordingLockIndicatorProps = Pick<AudioRecorderManagerState, 'micLocked'> & {

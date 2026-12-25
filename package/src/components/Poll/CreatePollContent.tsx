@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Switch, Text, View } from 'react-native';
 
 import { ScrollView } from 'react-native-gesture-handler';
@@ -6,17 +6,17 @@ import Animated, { useSharedValue } from 'react-native-reanimated';
 
 import { StateStore } from '@stream-io/state-store';
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { PollComposerState } from 'stream-chat';
+import type { PollComposerState } from 'stream-chat';
 
-import { CreatePollOptions, CurrentOptionPositionsCache } from './components';
+import type { CurrentOptionPositionsCache } from './components';
+import { CreatePollOptions } from './components';
 
 import { CreatePollHeader } from './components/CreatePollHeader';
 import { MultipleAnswersField } from './components/MultipleAnswersField';
 import { NameField } from './components/NameField';
 
+import type { CreatePollContentContextValue, CreatePollModalState } from '../../contexts';
 import {
-  CreatePollModalState,
-  CreatePollContentContextValue,
   CreatePollContentProvider,
   useCreatePollContentContext,
   useTheme,

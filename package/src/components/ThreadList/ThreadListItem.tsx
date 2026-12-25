@@ -1,10 +1,9 @@
-import React, { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import {
+import type {
   AttachmentManagerState,
-  convertTimestampToDate,
   DraftMessage,
   LocalMessage,
   MessagePaginatorAggregateState,
@@ -12,6 +11,7 @@ import {
   Thread,
   ThreadState,
 } from 'stream-chat';
+import { convertTimestampToDate } from 'stream-chat';
 
 import { useChatContext, useTheme, useTranslationContext } from '../../contexts';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';

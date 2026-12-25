@@ -3,7 +3,7 @@ import * as sdk from '../../../index';
 import type { ChannelContextValue } from '../../../index';
 // Type-only half: these fail to COMPILE if the hooks stop being exported, which a runtime
 // check cannot catch.
-import type { useMessagePaginator, useIsTargetedMessage } from '../../../index';
+import type { useIsTargetedMessage, useMessagePaginator } from '../../../index';
 
 /**
  * `ChannelContextValue`'s shape, pinned.

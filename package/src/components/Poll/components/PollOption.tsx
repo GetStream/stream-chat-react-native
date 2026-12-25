@@ -1,20 +1,21 @@
-import React, { useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
-import { Pressable, ScrollViewProps, StyleSheet, Text, View } from 'react-native';
+import type { ScrollViewProps } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ScrollView } from 'react-native-gesture-handler';
 
-import {
+import type {
   PollOptionResponseData as PollOptionClass,
   PollVoteResponseData,
   UserResponse,
 } from 'stream-chat';
 
-import { PollVoteButtonProps } from './Button';
+import type { PollVoteButtonProps } from './Button';
 
+import type { PollContextValue } from '../../../contexts';
 import {
   PollContextProvider,
-  PollContextValue,
   useOwnCapabilitiesContext,
   usePollContext,
   useTheme,

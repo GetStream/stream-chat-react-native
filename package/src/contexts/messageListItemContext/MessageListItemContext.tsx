@@ -1,10 +1,11 @@
-import React, { createContext, PropsWithChildren, useContext } from 'react';
+import type { PropsWithChildren } from 'react';
+import { createContext, useContext } from 'react';
 
 import type { LocalMessage } from 'stream-chat';
 
-import { MessageListProps } from '../../components/MessageList/MessageList';
+import type { MessageListProps } from '../../components/MessageList/MessageList';
 
-import { Theme } from '../themeContext/utils/theme';
+import type { Theme } from '../themeContext/utils/theme';
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';
 import { isTestEnvironment } from '../utils/isTestEnvironment';
 

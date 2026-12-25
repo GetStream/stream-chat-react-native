@@ -1,4 +1,4 @@
-import React, { ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import type { Attachment, ChannelResponse } from 'stream-chat';

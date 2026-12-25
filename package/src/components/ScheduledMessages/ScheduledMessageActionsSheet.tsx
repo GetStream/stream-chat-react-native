@@ -1,13 +1,12 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { ScheduledMessageResponse } from 'stream-chat';
 
-import {
+import type {
   GetScheduledMessageActionItems,
   ScheduledMessageActions,
-  useScheduledMessageActionItems,
 } from './hooks/useScheduledMessageActionItems';
+import { useScheduledMessageActionItems } from './hooks/useScheduledMessageActionItems';
 
 import { useBottomSheetContext } from '../../contexts/bottomSheetContext/BottomSheetContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';

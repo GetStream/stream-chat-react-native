@@ -1,9 +1,11 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
-import Animated, { SharedValue, useAnimatedStyle } from 'react-native-reanimated';
+import type { SharedValue } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { PortalHost } from 'react-native-teleport';
 
-import { ClosingPortalLayoutEntry, useClosingPortalLayouts } from '../../state-store';
+import type { ClosingPortalLayoutEntry } from '../../state-store';
+import { useClosingPortalLayouts } from '../../state-store';
 
 type ClosingPortalHostSlotProps = {
   closeCoverOpacity: SharedValue<number>;

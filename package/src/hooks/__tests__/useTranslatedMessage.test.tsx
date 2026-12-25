@@ -1,14 +1,11 @@
-import React from 'react';
 import { Text } from 'react-native';
 
 import { render, screen, waitFor } from '@testing-library/react-native';
 
 import type { MessageResponse } from 'stream-chat';
 
-import {
-  TranslationContextValue,
-  TranslationProvider,
-} from '../../contexts/translationContext/TranslationContext';
+import type { TranslationContextValue } from '../../contexts/translationContext/TranslationContext';
+import { TranslationProvider } from '../../contexts/translationContext/TranslationContext';
 import { useTranslatedMessage } from '../useTranslatedMessage';
 
 type TestComponentProps = {

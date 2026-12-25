@@ -6,20 +6,16 @@ import { convertTimestampToDate } from 'stream-chat';
 import { SwipableMessageWrapper } from './MessageBubble';
 
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
-import {
+import type {
   Alignment,
   MessageContextValue,
-  useMessageContext,
 } from '../../../contexts/messageContext/MessageContext';
-import {
-  MessagesContextValue,
-  useMessagesContext,
-} from '../../../contexts/messagesContext/MessagesContext';
+import { useMessageContext } from '../../../contexts/messageContext/MessageContext';
+import type { MessagesContextValue } from '../../../contexts/messagesContext/MessagesContext';
+import { useMessagesContext } from '../../../contexts/messagesContext/MessagesContext';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
-import {
-  ThreadContextValue,
-  useThreadContext,
-} from '../../../contexts/threadContext/ThreadContext';
+import type { ThreadContextValue } from '../../../contexts/threadContext/ThreadContext';
+import { useThreadContext } from '../../../contexts/threadContext/ThreadContext';
 
 import { useStableCallback } from '../../../hooks/useStableCallback';
 

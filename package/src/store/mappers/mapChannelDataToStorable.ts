@@ -19,7 +19,7 @@ export const mapChannelDataToStorable = (channel: ChannelResponse): TableRow<'ch
     id,
     last_message_at,
     member_count,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
     members,
     muted,
     own_capabilities,

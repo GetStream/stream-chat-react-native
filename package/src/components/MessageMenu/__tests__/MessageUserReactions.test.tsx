@@ -1,28 +1,22 @@
-import React from 'react';
-
 import { Text } from 'react-native';
 
 import type { ReactTestInstance } from 'react-test-renderer';
 
 import { fireEvent, render } from '@testing-library/react-native';
 
-import { LocalMessage, ReactionResponse } from 'stream-chat';
+import type { LocalMessage, ReactionResponse } from 'stream-chat';
 
 import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
-import {
-  MessagesContextValue,
-  MessagesProvider,
-} from '../../../contexts/messagesContext/MessagesContext';
+import type { MessagesContextValue } from '../../../contexts/messagesContext/MessagesContext';
+import { MessagesProvider } from '../../../contexts/messagesContext/MessagesContext';
 import { ThemeProvider } from '../../../contexts/themeContext/ThemeContext';
 import { defaultTheme } from '../../../contexts/themeContext/utils/theme';
-import {
-  TranslationContextValue,
-  TranslationProvider,
-} from '../../../contexts/translationContext/TranslationContext';
+import type { TranslationContextValue } from '../../../contexts/translationContext/TranslationContext';
+import { TranslationProvider } from '../../../contexts/translationContext/TranslationContext';
 import { generateMessage } from '../../../mock-builders/generator/message';
 import * as useFetchReactionsModule from '../hooks/useFetchReactions';
 import { MessageUserReactions } from '../MessageUserReactions';
-import { MessageUserReactionsItemProps } from '../MessageUserReactionsItem';
+import type { MessageUserReactionsItemProps } from '../MessageUserReactionsItem';
 
 const mockTranslations = {
   // Prose keys pass their English copy inline: a bare second argument, or — for plurals —

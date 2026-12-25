@@ -1,6 +1,7 @@
 import { StateStore } from '@stream-io/state-store';
 
-import { AudioPlayer, AudioPlayerOptions } from './audio-player';
+import type { AudioPlayerOptions } from './audio-player';
+import { AudioPlayer } from './audio-player';
 
 export type AudioPlayerPoolOptions = {
   allowConcurrentAudioPlayback: boolean;

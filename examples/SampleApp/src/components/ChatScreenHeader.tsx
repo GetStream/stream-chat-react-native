@@ -1,8 +1,9 @@
-import React from 'react';
+import type React from 'react';
 import { Image, StyleSheet, TouchableOpacity } from 'react-native';
 
 import type { DrawerNavigationProp } from '@react-navigation/drawer';
-import { CompositeNavigationProp, useNavigation } from '@react-navigation/native';
+import type { CompositeNavigationProp } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useSettledWSConnectionHealth } from 'stream-chat-react-native';
 

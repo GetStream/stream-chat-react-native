@@ -4,15 +4,14 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import type { LocalAudioAttachment } from 'stream-chat';
 
-import {
-  MessageInputContext,
-  MessageInputContextValue,
-} from '../../../contexts/messageInputContext/MessageInputContext';
+import type { MessageInputContextValue } from '../../../contexts/messageInputContext/MessageInputContext';
+import { MessageInputContext } from '../../../contexts/messageInputContext/MessageInputContext';
 import { ThemeProvider } from '../../../contexts/themeContext/ThemeContext';
 import { defaultTheme } from '../../../contexts/themeContext/utils/theme';
 
 import { generateFileUploadPreview } from '../../../mock-builders/generator/attachment';
-import { AudioAttachment, AudioAttachmentProps } from '../../Attachment/Audio';
+import type { AudioAttachmentProps } from '../../Attachment/Audio';
+import { AudioAttachment } from '../../Attachment/Audio';
 
 jest.mock('../../../native.ts', () => {
   const View = require('react-native').View;

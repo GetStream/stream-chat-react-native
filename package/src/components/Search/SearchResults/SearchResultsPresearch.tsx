@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 
 /** The hint of an active search without a text. */

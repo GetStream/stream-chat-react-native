@@ -1,4 +1,5 @@
-import React, { ReactNode, useEffect, useMemo, useRef } from 'react';
+import type { ReactNode } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { View } from 'react-native';
 
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
@@ -12,10 +13,10 @@ import {
   clearClosingPortalLayout,
   createClosingPortalLayoutRegistrationId,
   setClosingPortalLayout,
-  useShouldTeleportToClosingPortal,
   useHasActiveId,
   useIsOverlayClosing,
   useIsTopOverlayHostLayer,
+  useShouldTeleportToClosingPortal,
 } from '../../state-store';
 import type { ViewRef } from '../../types/react-native-compat';
 

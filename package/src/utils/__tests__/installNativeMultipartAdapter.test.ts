@@ -1,11 +1,8 @@
 import type { AxiosProgressEvent, AxiosRequestConfig } from 'axios';
 
 import { getTestClient } from '../../mock-builders/mock';
-import {
-  isNativeMultipartUploadAvailable,
-  NativeHandlers,
-  NativeMultipartUploadProgressConfig,
-} from '../../native';
+import type { NativeMultipartUploadProgressConfig } from '../../native';
+import { isNativeMultipartUploadAvailable, NativeHandlers } from '../../native';
 import { installNativeMultipartAdapter } from '../installNativeMultipartAdapter';
 
 type NativeMultipartTestAxiosConfig = AxiosRequestConfig & {

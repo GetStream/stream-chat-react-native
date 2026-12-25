@@ -1,6 +1,7 @@
-import React, { PropsWithChildren, useContext } from 'react';
+import type { PropsWithChildren } from 'react';
+import React, { useContext } from 'react';
 
-import { Channel, DraftMessage, LocalMessage, Thread } from 'stream-chat';
+import type { Channel, DraftMessage, LocalMessage, Thread } from 'stream-chat';
 
 import { DEFAULT_BASE_CONTEXT_VALUE } from '../utils/defaultBaseContextValue';
 

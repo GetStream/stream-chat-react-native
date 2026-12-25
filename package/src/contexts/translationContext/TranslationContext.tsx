@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 
-import { TranslatorFunctions } from './types';
+import type { TranslatorFunctions } from './types';
 
 import { defaultDateTimeParser, defaultTranslatorFunction } from '../../i18n/utils';
 import { isTestEnvironment } from '../utils/isTestEnvironment';

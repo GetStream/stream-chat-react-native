@@ -1,6 +1,7 @@
-import * as React from 'react';
+import type * as React from 'react';
 
-import { Image, ImageBackgroundProps, ImageProps, StyleSheet, View } from 'react-native';
+import type { ImageBackgroundProps, ImageProps } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 
 /**
  * Drop-in replacement for `Image` that supports nesting views, adapted from React Native's

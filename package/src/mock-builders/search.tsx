@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import type React from 'react';
+import { useState } from 'react';
 import { Text } from 'react-native';
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';

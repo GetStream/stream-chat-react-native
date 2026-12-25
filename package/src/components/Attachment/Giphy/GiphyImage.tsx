@@ -1,14 +1,13 @@
 import React, { useMemo } from 'react';
-import { Image, ImageProps, StyleSheet, View } from 'react-native';
+import type { ImageProps } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 
 import type { Attachment } from 'stream-chat';
 
 import { useComponentsContext } from '../../../contexts/componentsContext/ComponentsContext';
 
-import {
-  MessagesContextValue,
-  useMessagesContext,
-} from '../../../contexts/messagesContext/MessagesContext';
+import type { MessagesContextValue } from '../../../contexts/messagesContext/MessagesContext';
+import { useMessagesContext } from '../../../contexts/messagesContext/MessagesContext';
 import { useTheme } from '../../../contexts/themeContext/ThemeContext';
 import { useLoadingImage } from '../../../hooks/useLoadingImage';
 

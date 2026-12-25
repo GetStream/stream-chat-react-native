@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 import BottomSheetOriginal from '@gorhom/bottom-sheet';
 import type { BottomSheetProps } from '@gorhom/bottom-sheet';

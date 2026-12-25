@@ -1,9 +1,10 @@
-import React, { PropsWithChildren } from 'react';
-import { SafeAreaView as RNFSafeAreaView, ViewStyle } from 'react-native';
+import type { PropsWithChildren } from 'react';
+import type { ViewStyle } from 'react-native';
+import { SafeAreaView as RNFSafeAreaView } from 'react-native';
+import type { SafeAreaViewProps } from 'react-native-safe-area-context';
 import {
   SafeAreaProvider,
   SafeAreaView as SafeAreaViewOriginal,
-  SafeAreaViewProps,
 } from 'react-native-safe-area-context';
 
 /**

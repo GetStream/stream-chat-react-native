@@ -4,7 +4,7 @@ import { type Attachment, isLocalUploadAttachment } from 'stream-chat';
 
 import type { Thumbnail } from './types';
 
-import { ChatConfigContextValue } from '../../../../contexts/chatConfigContext/ChatConfigContext';
+import type { ChatConfigContextValue } from '../../../../contexts/chatConfigContext/ChatConfigContext';
 
 import { getResizedImageUrl } from '../../../../utils/getResizedImageUrl';
 import { getUrlOfImageAttachment } from '../../../../utils/getUrlOfImageAttachment';

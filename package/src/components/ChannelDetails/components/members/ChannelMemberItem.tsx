@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { I18nManager, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { ChannelMemberResponse } from 'stream-chat';
@@ -11,7 +11,8 @@ import { useTranslationContext } from '../../../../contexts/translationContext/T
 import { primitives } from '../../../../theme';
 import { useUserMuteActive } from '../../../Message/hooks/useUserMuteActive';
 import { UserAvatar } from '../../../ui/Avatar/UserAvatar';
-import { GetMemberRoles, useMemberRoles } from '../../hooks/members/useMemberRoles';
+import type { GetMemberRoles } from '../../hooks/members/useMemberRoles';
+import { useMemberRoles } from '../../hooks/members/useMemberRoles';
 import { useUserActivityStatus } from '../../hooks/useUserActivityStatus';
 
 export type ChannelMemberItemSize = 'sm' | 'lg';

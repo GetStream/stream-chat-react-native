@@ -1,4 +1,4 @@
-import { PollState } from 'stream-chat';
+import type { PollState } from 'stream-chat';
 
 import { usePollStateStore } from './usePollStateStore';
 

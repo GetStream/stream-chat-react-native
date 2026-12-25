@@ -1,6 +1,8 @@
-import React, { PropsWithChildren, useCallback } from 'react';
+import type { PropsWithChildren } from 'react';
+import { useCallback } from 'react';
 
-import { NavigationProp, useIsFocused, useNavigation } from '@react-navigation/native';
+import type { NavigationProp } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 import type { SearchSource } from 'stream-chat';
 import { ChatSearch } from 'stream-chat-react-native';
 

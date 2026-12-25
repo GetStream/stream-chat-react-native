@@ -1,8 +1,9 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { StyleSheet, Text, View } from 'react-native';
 
-import { convertTimestampToDate, PollVoteResponseData as PollVoteClass } from 'stream-chat';
+import type { PollVoteResponseData as PollVoteClass } from 'stream-chat';
+import { convertTimestampToDate } from 'stream-chat';
 
 import { useTheme, useTranslationContext } from '../../../../contexts';
 import { getDateString } from '../../../../i18n/utils';

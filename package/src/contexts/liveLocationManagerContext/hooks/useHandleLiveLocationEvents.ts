@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { Channel, EventPayload, SharedLocationResponse } from 'stream-chat';
+import type { Channel, EventPayload, SharedLocationResponse } from 'stream-chat';
 
 import { nowNs } from 'stream-chat';
 

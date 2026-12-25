@@ -1,17 +1,21 @@
-import React, { RefObject, useEffect, useMemo } from 'react';
-import { I18nManager, StyleProp, StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native';
+import type { RefObject } from 'react';
+import React, { useEffect, useMemo } from 'react';
+import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
+import { I18nManager, StyleSheet, Text, View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
 
+import type {
+  LocalMessage,
+  AudioAttachment as StreamAudioAttachment,
+  VoiceRecordingAttachment as StreamVoiceRecordingAttachment,
+} from 'stream-chat';
 import {
   getAttachmentPreviewUrl,
   isLocalVoiceRecordingAttachment,
   isVoiceRecordingAttachment,
-  LocalMessage,
-  AudioAttachment as StreamAudioAttachment,
-  VoiceRecordingAttachment as StreamVoiceRecordingAttachment,
 } from 'stream-chat';
 
 import { PlayPauseButton } from './PlayPauseButton';
@@ -19,16 +23,16 @@ import { PlayPauseButton } from './PlayPauseButton';
 import { useChannelContext, useChatConfigContext, useTheme } from '../../../contexts';
 import { useStableCallback } from '../../../hooks';
 import { useAudioPlayer } from '../../../hooks/useAudioPlayer';
-import {
-  NativeHandlers,
+import type {
   SoundReturnType,
   VideoPayloadData,
   VideoProgressData,
   VideoSeekResponse,
 } from '../../../native';
-import { AudioPlayerState } from '../../../state-store/audio-player';
+import { NativeHandlers } from '../../../native';
+import type { AudioPlayerState } from '../../../state-store/audio-player';
 import { primitives } from '../../../theme';
-import { AudioConfig } from '../../../types/types';
+import type { AudioConfig } from '../../../types/types';
 import { defaultHandlePlaybackStarted, markPlayedMessage } from '../../../utils/markPlayedMessage';
 import { ProgressControl } from '../../ProgressControl/ProgressControl';
 import { StableDurationLabel } from '../../ProgressControl/StableDurationLabel';

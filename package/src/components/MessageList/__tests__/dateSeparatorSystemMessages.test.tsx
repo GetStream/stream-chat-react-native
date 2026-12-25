@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { View } from 'react-native';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
@@ -19,7 +19,8 @@ import { generateUser } from '../../../mock-builders/generator/user';
 import { getTestClientWithUser } from '../../../mock-builders/mock';
 import { Channel } from '../../Channel/Channel';
 import { Chat } from '../../Chat/Chat';
-import { InlineDateSeparator, InlineDateSeparatorProps } from '../InlineDateSeparator';
+import type { InlineDateSeparatorProps } from '../InlineDateSeparator';
+import { InlineDateSeparator } from '../InlineDateSeparator';
 import { MessageList } from '../MessageList';
 
 const user = generateUser();

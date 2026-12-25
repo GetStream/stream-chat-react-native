@@ -1,5 +1,3 @@
-import React from 'react';
-
 import type { ChannelMentionSuggestion, HereMentionSuggestion } from 'stream-chat';
 
 import { EnhancedMentionContent } from './EnhancedMentionContent';

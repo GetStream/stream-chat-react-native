@@ -3,11 +3,11 @@ import { useMemo } from 'react';
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 import type { Channel, OwnCapabilitiesState } from 'stream-chat';
 
-import {
-  allOwnCapabilities,
+import type {
   OwnCapabilitiesContextValue,
   OwnCapability,
 } from '../../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
+import { allOwnCapabilities } from '../../../contexts/ownCapabilitiesContext/OwnCapabilitiesContext';
 
 // TODO: Move own_capabilities as part of channel state rather than having to do
 //       stuff like this.

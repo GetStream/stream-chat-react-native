@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 import { Pressable, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';

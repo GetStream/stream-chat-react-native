@@ -1,11 +1,5 @@
-import React, {
-  PropsWithChildren,
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useRef,
-} from 'react';
+import type { PropsWithChildren } from 'react';
+import { createContext, useCallback, useContext, useMemo, useRef } from 'react';
 
 type CloseSwipeable = () => void;
 

@@ -1,5 +1,6 @@
-import React, { useMemo } from 'react';
-import { ColorValue, StyleSheet, View } from 'react-native';
+import { useMemo } from 'react';
+import type { ColorValue } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useTheme } from '../../contexts';
 import { primitives } from '../../theme';

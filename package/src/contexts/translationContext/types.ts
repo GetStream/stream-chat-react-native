@@ -1,3 +1,5 @@
+import type { TDateTimeParser } from '@stream-io/i18n';
+
 import type { StreamTFunction } from '../../i18n/types';
 
 /** The date/time parser types come from `@stream-io/i18n`, shared with the React SDK. */
@@ -11,5 +13,5 @@ export type TranslatorFunctions = {
    * calls.
    */
   t: StreamTFunction;
-  tDateTimeParser: import('@stream-io/i18n').TDateTimeParser;
+  tDateTimeParser: TDateTimeParser;
 };

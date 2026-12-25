@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { Channel, TypingUsersState } from 'stream-chat';
+import type { Channel, TypingUsersState } from 'stream-chat';
 
 import { useChannelContext, useChatContext, useThreadContext } from '../../../contexts';
 import { filterTypingUsers } from '../utils/filterTypingUsers';

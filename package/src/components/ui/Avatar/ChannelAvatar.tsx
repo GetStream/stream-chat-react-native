@@ -1,6 +1,6 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
-import {
+import type {
   Channel,
   ChannelMemberResponse,
   ScheduledMessageChannelResponse,

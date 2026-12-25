@@ -1,15 +1,15 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 
-import { LocalMessage, UserResponse } from 'stream-chat';
+import type { LocalMessage, UserResponse } from 'stream-chat';
 import {
   BottomSheetModal,
   useChatContext,
   useMessageDeliveredData,
   useMessageReadData,
-  useTheme,
   UserAvatar,
+  useTheme,
 } from 'stream-chat-react-native';
 
 import type { StreamThemeWithColors } from '../theme/AppTheme';

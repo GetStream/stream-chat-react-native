@@ -1,7 +1,7 @@
 import { useStateStore } from '@stream-io/state-store/react-bindings';
 
 import { useAttachmentPickerContext } from '../contexts/attachmentPickerContext/AttachmentPickerContext';
-import { AttachmentPickerState } from '../state-store/attachment-picker-store';
+import type { AttachmentPickerState } from '../state-store/attachment-picker-store';
 
 const selector = (nextState: AttachmentPickerState) => ({
   selectedPicker: nextState.selectedPicker,

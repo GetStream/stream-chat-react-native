@@ -1,6 +1,7 @@
 import { NativeHandlers } from '../../native';
 import { ONE_SECOND_IN_MILLISECONDS } from '../../utils/constants';
-import { INITIAL_VIDEO_PLAYER_STATE, VideoPlayer, VideoPlayerOptions } from '../video-player';
+import type { VideoPlayerOptions } from '../video-player';
+import { INITIAL_VIDEO_PLAYER_STATE, VideoPlayer } from '../video-player';
 import { VideoPlayerPool } from '../video-player-pool';
 
 // Mock the native module

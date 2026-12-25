@@ -1,20 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 
-import {
-  I18nManager,
-  LayoutChangeEvent,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import type { LayoutChangeEvent } from 'react-native';
+import { I18nManager, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import type { SharedValue } from 'react-native-reanimated';
 import Animated, {
   interpolate,
   runOnJS,
-  SharedValue,
   useAnimatedReaction,
   useAnimatedStyle,
   useDerivedValue,
@@ -24,8 +17,13 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { POLL_COMPOSER_VALIDATION_CODE, PollComposerOption, PollComposerState } from 'stream-chat';
-import type { PollComposerValidationCode, PollComposerValidationError } from 'stream-chat';
+import { POLL_COMPOSER_VALIDATION_CODE } from 'stream-chat';
+import type {
+  PollComposerOption,
+  PollComposerState,
+  PollComposerValidationCode,
+  PollComposerValidationError,
+} from 'stream-chat';
 
 import { useCreatePollContentContext, useTheme, useTranslationContext } from '../../../contexts';
 import { useAnimationsContext } from '../../../contexts/animationsContext/AnimationsContext';

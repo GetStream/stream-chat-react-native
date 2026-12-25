@@ -1,14 +1,13 @@
-import React, { useCallback } from 'react';
+import type React from 'react';
+import { useCallback } from 'react';
 import type { FlatListProps } from 'react-native';
 
 import type { AnimatedProps } from 'react-native-reanimated';
 
-import { BottomSheetFlatListMethods } from '@gorhom/bottom-sheet';
+import type { BottomSheetFlatListMethods } from '@gorhom/bottom-sheet';
 
-import {
-  BottomSheetFlatList as BottomSheetFlatListOriginal,
-  BottomSheetScrollableProps,
-} from '@gorhom/bottom-sheet';
+import type { BottomSheetScrollableProps } from '@gorhom/bottom-sheet';
+import { BottomSheetFlatList as BottomSheetFlatListOriginal } from '@gorhom/bottom-sheet';
 
 export type BottomSheetFlatListProps<T> = Omit<
   AnimatedProps<FlatListProps<T>>,

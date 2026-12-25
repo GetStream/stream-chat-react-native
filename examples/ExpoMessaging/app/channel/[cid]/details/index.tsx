@@ -1,15 +1,17 @@
-import React, { useCallback, useContext } from 'react';
+import { useCallback, useContext } from 'react';
 
 import { Stack, useRouter } from 'expo-router';
 
+import type {
+  ChannelDetailsNavigationSectionType,
+  GetChannelDetailsNavigationItems,
+} from 'stream-chat-expo';
 import {
   ChannelDetails,
   ChannelDetailsActionsSection,
   ChannelDetailsContextProvider,
-  ChannelDetailsNavigationSection,
-  ChannelDetailsNavigationSectionType,
-  GetChannelDetailsNavigationItems,
   ChannelDetailsEditButton,
+  ChannelDetailsNavigationSection,
   useCanEditChannel,
   useIsDirectChat,
   WithComponents,

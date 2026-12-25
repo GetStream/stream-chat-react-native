@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   SectionList,
@@ -14,7 +15,7 @@ import dayjs from 'dayjs';
 import calendar from 'dayjs/plugin/calendar';
 import { convertTimestampToDate } from 'stream-chat';
 import type { UserResponse } from 'stream-chat';
-import { useTheme, useViewport, UserAvatar } from 'stream-chat-react-native';
+import { UserAvatar, useTheme, useViewport } from 'stream-chat-react-native';
 
 import { useUserSearchContext } from '../../context/UserSearchContext';
 

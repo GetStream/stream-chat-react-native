@@ -81,11 +81,10 @@
     }
   },
   "devDependencies": {
-    "@stream-io/typescript-config": "workspace:^",
     "expo": "^58.0.8",
     "expo-audio": "patch:expo-audio@npm%3A58.0.9#~/.yarn/patches/expo-audio-npm-58.0.9-5c313f7a3f.patch",
     "expo-image-manipulator": "~58.0.14",
-    "typescript": "6.0.3"
+    "typescript": "^6.0.3"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",

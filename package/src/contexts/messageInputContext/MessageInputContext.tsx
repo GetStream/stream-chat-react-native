@@ -1,13 +1,7 @@
-import React, {
-  PropsWithChildren,
-  Ref,
-  useCallback,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
-import { Alert, Linking, TextInputProps } from 'react-native';
+import type { PropsWithChildren, Ref } from 'react';
+import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import type { TextInputProps } from 'react-native';
+import { Alert, Linking } from 'react-native';
 
 import { StateStore } from '@stream-io/state-store';
 import { lookup as lookupMimeType } from 'mime-types';
@@ -23,11 +17,12 @@ import { useNotificationApi } from '../../components/Notifications/hooks';
 import { useStableCallback } from '../../hooks/useStableCallback';
 import { setupVideoAttachmentPreviewMiddleware } from '../../middlewares/attachments';
 
-import { isDocumentPickerAvailable, MediaTypes, NativeHandlers } from '../../native';
+import type { MediaTypes } from '../../native';
+import { isDocumentPickerAvailable, NativeHandlers } from '../../native';
 import { AudioRecorderManager } from '../../state-store/audio-recorder-manager';
-import { MessageInputHeightStore } from '../../state-store/message-input-height-store';
-import { TextInputRef } from '../../types/react-native-compat';
-import { File } from '../../types/types';
+import type { MessageInputHeightStore } from '../../state-store/message-input-height-store';
+import type { TextInputRef } from '../../types/react-native-compat';
+import type { File } from '../../types/types';
 import { compressedImageURI } from '../../utils/compressImage';
 import { useAttachmentPickerContext } from '../attachmentPickerContext/AttachmentPickerContext';
 import { useOwnCapabilitiesContext } from '../ownCapabilitiesContext/OwnCapabilitiesContext';

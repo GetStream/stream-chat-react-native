@@ -30,6 +30,7 @@ export const usePaginatedChannels = ({ paginator }: { paginator: ChannelPaginato
   const error = lastQueryError;
 
   const isMountedRef = useRef(true);
+  // eslint-disable-next-line react-hooks/purity -- TODO(js-config): `Date.now()` is read during render
   const lastRefresh = useRef(Date.now());
 
   useEffect(() => {

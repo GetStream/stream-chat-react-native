@@ -1,8 +1,8 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
-import { LocalImageAttachment } from 'stream-chat';
+import type { LocalImageAttachment } from 'stream-chat';
 
 import { AttachmentRemoveControl } from './AttachmentRemoveControl';
 
@@ -10,7 +10,7 @@ import { useComponentsContext } from '../../../../contexts/componentsContext/Com
 import { usePendingUploadsEnabled } from '../../../../contexts/messageInputContext/hooks/usePendingUploadsEnabled';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { primitives } from '../../../../theme';
-import { UploadAttachmentPreviewProps } from '../../../../types/types';
+import type { UploadAttachmentPreviewProps } from '../../../../types/types';
 import { getIndicatorTypeForFileState, ProgressIndicatorTypes } from '../../../../utils/utils';
 
 const IMAGE_PREVIEW_SIZE = 72;

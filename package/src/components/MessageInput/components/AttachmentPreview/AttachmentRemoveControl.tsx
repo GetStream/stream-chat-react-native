@@ -1,6 +1,7 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 
-import { Pressable, PressableProps, StyleSheet } from 'react-native';
+import type { PressableProps } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 import { useA11yLabel } from '../../../../a11y/hooks/useA11yLabel';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';

@@ -1,8 +1,8 @@
-import React from 'react';
+import type React from 'react';
 import Svg, { Path } from 'react-native-svg';
 
 import { useLegacyColors } from '../theme/useLegacyColors';
-import { IconProps } from '../utils/base';
+import type { IconProps } from '../utils/base';
 
 export const StreamLogo: React.FC<IconProps> = ({ height = 40, width = 80 }) => {
   const { accent_blue } = useLegacyColors();

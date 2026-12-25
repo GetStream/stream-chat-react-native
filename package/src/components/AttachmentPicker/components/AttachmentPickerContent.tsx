@@ -1,16 +1,17 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, Platform, Pressable, StyleSheet, Text } from 'react-native';
 
 import { FlatList } from 'react-native-gesture-handler';
 
 import { useStateStore } from '@stream-io/state-store/react-bindings';
-import { CommandSearchSource, CommandSuggestion, notifyCommandDisabled } from 'stream-chat';
+import type { CommandSuggestion } from 'stream-chat';
+import { CommandSearchSource, notifyCommandDisabled } from 'stream-chat';
 
 import { AttachmentMediaPicker } from './AttachmentMediaPicker/AttachmentMediaPicker';
 
 import {
-  AttachmentPickerGenericContent,
   type AttachmentPickerContentProps,
+  AttachmentPickerGenericContent,
 } from './AttachmentPickerGenericContent';
 
 import {

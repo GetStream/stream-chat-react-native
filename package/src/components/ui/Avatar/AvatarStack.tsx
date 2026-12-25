@@ -1,7 +1,8 @@
-import React, { useMemo } from 'react';
+import type React from 'react';
+import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { UserResponse } from 'stream-chat';
+import type { UserResponse } from 'stream-chat';
 
 import { avatarSizes } from './constants';
 

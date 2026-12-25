@@ -1,4 +1,3 @@
-import React from 'react';
 import { Switch, Text } from 'react-native';
 
 import { StateStore } from '@stream-io/state-store';

@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
 import { GenericListLoadingSkeleton } from '../../../UIComponents/GenericListLoadingSkeleton';
 

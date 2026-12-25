@@ -1,12 +1,8 @@
-import React from 'react';
-
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { AccessibilityProvider } from '../../../../../contexts/accessibilityContext/AccessibilityContext';
-import {
-  MessageInputContext,
-  MessageInputContextValue,
-} from '../../../../../contexts/messageInputContext/MessageInputContext';
+import type { MessageInputContextValue } from '../../../../../contexts/messageInputContext/MessageInputContext';
+import { MessageInputContext } from '../../../../../contexts/messageInputContext/MessageInputContext';
 import { ThemeProvider } from '../../../../../contexts/themeContext/ThemeContext';
 import { defaultTheme } from '../../../../../contexts/themeContext/utils/theme';
 import { TranslationProvider } from '../../../../../contexts/translationContext/TranslationContext';

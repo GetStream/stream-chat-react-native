@@ -1,4 +1,3 @@
-import React from 'react';
 import { I18nManager, StyleSheet, Text, View } from 'react-native';
 
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';

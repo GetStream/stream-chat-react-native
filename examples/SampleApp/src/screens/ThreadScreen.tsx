@@ -1,24 +1,27 @@
-import React, { useCallback, useLayoutEffect } from 'react';
+import type React from 'react';
+import { useCallback, useLayoutEffect } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { type RouteProp } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Thread as ThreadInstance, ThreadState } from 'stream-chat';
-import {
-  DEFAULT_HIGHLIGHT_DURATION,
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { Thread as ThreadInstance, ThreadState } from 'stream-chat';
+import type {
   AlsoSentToChannelHeaderPressPayload,
   MessageActionsParams,
+} from 'stream-chat-react-native';
+import {
+  DEFAULT_HIGHLIGHT_DURATION,
   MessageComposer,
   MessageFlashList,
   MessageList,
+  PortalWhileClosingView,
   Thread,
   useChatContext,
   useTheme,
   useTranslationContext,
   useTypingString,
-  PortalWhileClosingView,
 } from 'stream-chat-react-native';
 import { useStateStore } from 'stream-chat-react-native';
 

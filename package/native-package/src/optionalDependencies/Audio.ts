@@ -1,15 +1,17 @@
 import { PermissionsAndroid, Platform } from 'react-native';
 
+import type {
+  RNCLIAudioRecordingConfiguration as AudioRecordingConfiguration,
+  RNCLIRecordingOptions as RecordingOptions,
+} from 'stream-chat-react-native-core';
 import {
   AudioEncoderAndroidType,
-  RNCLIAudioRecordingConfiguration as AudioRecordingConfiguration,
   AudioSourceAndroidType,
   AVEncoderAudioQualityIOSType,
   AVEncodingOption,
   AVModeIOSOption,
   AVModeIOSOptionNitroSound,
   OutputFormatAndroidType,
-  RNCLIRecordingOptions as RecordingOptions,
 } from 'stream-chat-react-native-core';
 
 import StreamChatReactNative from '../native';

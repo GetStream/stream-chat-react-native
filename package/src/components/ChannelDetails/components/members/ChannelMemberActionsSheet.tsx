@@ -1,16 +1,17 @@
-import React, { useCallback, useMemo } from 'react';
-import { ListRenderItem, StyleSheet, View } from 'react-native';
+import { useCallback, useMemo } from 'react';
+import type { ListRenderItem } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import type { ChannelMemberResponse } from 'stream-chat';
 
 import { useChannelDetailsContext } from '../../../../contexts/channelDetailsContext/channelDetailsContext';
 import { useComponentsContext } from '../../../../contexts/componentsContext/ComponentsContext';
 import { useTheme } from '../../../../contexts/themeContext/ThemeContext';
-import {
+import type {
   ChannelMemberActionItem,
   GetChannelMemberActionItems,
-  useChannelMemberActionItems,
 } from '../../../../hooks/actions/useChannelMemberActionItems';
+import { useChannelMemberActionItems } from '../../../../hooks/actions/useChannelMemberActionItems';
 import { BottomSheetModal } from '../../../UIComponents/BottomSheetModal';
 import { StreamBottomSheetModalFlatList } from '../../../UIComponents/StreamBottomSheetModalFlatList';
 
