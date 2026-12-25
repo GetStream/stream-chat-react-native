@@ -28,7 +28,7 @@ function Layout() {
         <ChatWrapper>
           <LiveLocationManagerProvider watchLocation={watchLocation}>
             <AppProvider>
-              <Stack />
+              <Stack screenOptions={{ headerTransparent: false }} />
             </AppProvider>
           </LiveLocationManagerProvider>
         </ChatWrapper>
