@@ -89,7 +89,13 @@ export const messageActions = ({
     actions.push(copyMessage);
   }
 
-  if (ownCapabilities.readEvents && !error && !isThreadMessage && !isMyMessage) {
+  if (
+    ownCapabilities.readEvents &&
+    ownCapabilities.markRead &&
+    !error &&
+    !isThreadMessage &&
+    !isMyMessage
+  ) {
     actions.push(markUnread);
   }
 

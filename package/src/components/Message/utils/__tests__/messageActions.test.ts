@@ -21,6 +21,7 @@ const getActionTypes = (overrides: Partial<MessageActionsParams>) =>
     message: generateMessage(),
     muteUser: action('muteUser'),
     ownCapabilities: {
+      markRead: true,
       quoteMessage: true,
       readEvents: true,
       sendReply: true,

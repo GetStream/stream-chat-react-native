@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { useChannelContext } from '../../contexts/channelContext/ChannelContext';
 import { useComponentsContext } from '../../contexts/componentsContext/ComponentsContext';
 import { useMessageContext } from '../../contexts/messageContext/MessageContext';
 import { useMessagesContext } from '../../contexts/messagesContext/MessagesContext';
@@ -20,6 +21,7 @@ export const MessageActionListWithActions = () => {
   const { thread } = useThreadContext();
   const { messageActions: messageActionsProp = defaultMessageActions } = useMessagesContext();
   const { updateMessage } = useMessageOperations();
+  const { channel } = useChannelContext();
   const ownCapabilities = useOwnCapabilitiesContext();
   const {
     banUser,
@@ -56,7 +58,10 @@ export const MessageActionListWithActions = () => {
           markUnread,
           message,
           muteUser,
-          ownCapabilities,
+          ownCapabilities: {
+            ...ownCapabilities,
+            markRead: ownCapabilities.markRead && channel.markReadEnabled,
+          },
           pinMessage,
           quotedReply,
           retry,

@@ -46,18 +46,18 @@ const createChannelMock = (params?: {
   createdById?: string;
   ownRead?: { soft_unread?: boolean; unread_messages?: number };
   ownUserId?: string;
-  readEventsEnabled?: boolean;
+  markReadEnabled?: boolean;
 }): Channel => {
   const {
     blockedUserIds = [],
     createdById = 'current-user-id',
     ownRead = { unread_messages: 0 },
     ownUserId = 'current-user-id',
-    readEventsEnabled = true,
+    markReadEnabled = true,
   } = params ?? {};
   return {
     configState: {
-      getLatestValue: () => ({ readEvents: { enabled: readEventsEnabled } }),
+      getLatestValue: () => ({ readEvents: { enabled: true } }),
       subscribeWithSelector: () => () => {},
     },
     data: {
@@ -72,7 +72,7 @@ const createChannelMock = (params?: {
       },
       userId: ownUserId,
     }),
-    readEventsEnabled,
+    markReadEnabled,
     state: {
       getLatestValue: () => ({ read: { [ownUserId]: ownRead } }),
       members: {
@@ -656,9 +656,9 @@ describe('buildMarkUnreadChannelActionItem', () => {
 
   it.each([
     ['a non-member', { isMember: false }],
-    ['a channel without read events', { readEventsEnabled: false }],
+    ['a user without own read state', { readEventsEnabled: false }],
     [
-      'params without membership or read events',
+      'params without membership or read state',
       { isMember: undefined, readEventsEnabled: undefined },
     ],
   ])('offers nothing to %s', (_, overrides) => {
@@ -717,12 +717,12 @@ describe('buildMarkUnreadChannelActionItem', () => {
       expect(renderContext(createChannelMock({ ownRead }))?.hasUnread).toBe(hasUnread);
     });
 
-    it('reports membership and read events', () => {
+    it('reports membership and own read state', () => {
       expect(renderContext(createChannelMock())).toMatchObject({
         isMember: true,
         readEventsEnabled: true,
       });
-      expect(renderContext(createChannelMock({ readEventsEnabled: false }), {})).toMatchObject({
+      expect(renderContext(createChannelMock({ markReadEnabled: false }), {})).toMatchObject({
         isMember: false,
         readEventsEnabled: false,
       });
