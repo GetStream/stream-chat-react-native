@@ -93,6 +93,32 @@ describe('useMarkRead', () => {
     });
   });
 
+  describe('without the mark-read capability', () => {
+    const markReadAsNonMember = () => {
+      channel.data = { ...channel.data, own_capabilities: ['read-events'] };
+      const local = jest.spyOn(channel, 'markReadLocally').mockImplementation(() => undefined);
+      const { result } = render();
+      act(() => result.current());
+      return local;
+    };
+
+    it('reports no read and keeps the unread snapshot', () => {
+      ingest(['one'], 2000);
+      const before = channel.messagePaginator.unreadStateSnapshot.getLatestValue();
+
+      expect(markReadAsNonMember()).not.toHaveBeenCalled();
+      expect(client.messageDeliveryReporter.throttledMarkRead).not.toHaveBeenCalled();
+      expect(channel.messagePaginator.unreadStateSnapshot.getLatestValue()).toBe(before);
+    });
+
+    it('resets the unread count locally when the channel opted into counting it', () => {
+      client.config.set({ channel: { readEvents: { localUnreadCountEnabled: true } } });
+
+      expect(markReadAsNonMember()).toHaveBeenCalledTimes(1);
+      expect(client.messageDeliveryReporter.throttledMarkRead).not.toHaveBeenCalled();
+    });
+  });
+
   it('keeps the snapshot as it is when asked not to update the unread state', () => {
     ingest(['one'], 2000);
     const before = channel.messagePaginator.unreadStateSnapshot.getLatestValue();

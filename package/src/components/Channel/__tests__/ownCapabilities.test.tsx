@@ -271,30 +271,50 @@ describe('Own capabilities', () => {
     });
   });
 
-  describe(`${allOwnCapabilities.readEvents} capability`, () => {
-    it(`should render "Mark as Unread" action for messages when "${allOwnCapabilities.readEvents}" capability is enabled`, async () => {
-      await generateChannelWithCapabilities([allOwnCapabilities.readEvents]);
+  describe(`${allOwnCapabilities.markRead} capability`, () => {
+    const readCapabilities = [allOwnCapabilities.readEvents, allOwnCapabilities.markRead];
+    const markUnreadItem = 'markUnread action list item';
+
+    it(`should render "Mark as Unread" action for received message when "${allOwnCapabilities.markRead}" capability is enabled`, async () => {
+      await generateChannelWithCapabilities(readCapabilities);
       const { queryByLabelText } = await renderChannelAndOpenMessageActionsList(receivedMessage);
-      expect(!!queryByLabelText('markUnread action list item')).toBeTruthy();
+      expect(!!queryByLabelText(markUnreadItem)).toBeTruthy();
     });
 
-    it(`should not render "Mark Read" action for received message when "${allOwnCapabilities.readEvents}" capability is disabled`, async () => {
-      await generateChannelWithCapabilities();
+    it.each([
+      ['no capabilities', []],
+      [
+        `only "${allOwnCapabilities.readEvents}", as non-members have`,
+        [allOwnCapabilities.readEvents],
+      ],
+    ])('should not render "Mark as Unread" action with %s', async (_, capabilities) => {
+      await generateChannelWithCapabilities(capabilities);
 
       const { queryByLabelText } = await renderChannelAndOpenMessageActionsList(receivedMessage);
-      expect(!!queryByLabelText('markUnread action list item')).toBeFalsy();
+      expect(!!queryByLabelText(markUnreadItem)).toBeFalsy();
     });
 
-    it('should override capability from "overrideOwnCapability.readEvents" prop', async () => {
-      await generateChannelWithCapabilities([allOwnCapabilities.readEvents]);
+    it('should not render "Mark as Unread" action when the client config turns read events off', async () => {
+      chatClient.config.set({ channel: { readEvents: { enabled: false } } });
+      await generateChannelWithCapabilities(readCapabilities);
 
-      const { queryByLabelText } = await renderChannelAndOpenMessageActionsList(receivedMessage, {
-        overrideOwnCapabilities: {
-          readEvents: false,
-        },
-      });
-      expect(!!queryByLabelText('markUnread action list item')).toBeFalsy();
+      const { queryByLabelText } = await renderChannelAndOpenMessageActionsList(receivedMessage);
+      expect(!!queryByLabelText(markUnreadItem)).toBeFalsy();
     });
+
+    it.each(['readEvents', 'markRead'] as const)(
+      'should override capability from "overrideOwnCapability.%s" prop',
+      async (capability) => {
+        await generateChannelWithCapabilities(readCapabilities);
+
+        const { queryByLabelText } = await renderChannelAndOpenMessageActionsList(receivedMessage, {
+          overrideOwnCapabilities: {
+            [capability]: false,
+          },
+        });
+        expect(!!queryByLabelText(markUnreadItem)).toBeFalsy();
+      },
+    );
   });
 
   describe(`${allOwnCapabilities.pinMessage} capability`, () => {

@@ -11,6 +11,7 @@ export const allOwnCapabilities = {
   deleteAnyMessage: 'delete-any-message',
   deleteOwnMessage: 'delete-own-message',
   flagMessage: 'flag-message',
+  markRead: 'mark-read',
   pinMessage: 'pin-message',
   queryPollVotes: 'query-poll-votes',
   quoteMessage: 'quote-message',

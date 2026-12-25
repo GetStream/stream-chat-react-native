@@ -1214,10 +1214,12 @@ describe('Channel initial load useEffect', () => {
     const otherUser = generateUser();
 
     const createUnloadedChannel = ({
+      id,
       messages: channelMessages = [generateMessage({ text: 'Hello', user: otherUser })],
       unread = 0,
-    }: { messages?: ReturnType<typeof generateMessage>[]; unread?: number } = {}) => {
+    }: { id?: string; messages?: ReturnType<typeof generateMessage>[]; unread?: number } = {}) => {
       const response = generateChannelResponse({
+        ...(id ? { id } : {}),
         members: [generateMember({ user }), generateMember({ user: otherUser })],
         messages: channelMessages,
         read: [{ last_read: asTimestampNS(1), unread_messages: unread, user }],
@@ -1466,6 +1468,29 @@ describe('Channel initial load useEffect', () => {
       await release();
       await waitFor(() => expect(markRead).toHaveBeenCalled());
     });
+
+    it.each([
+      ['a read channel', 0, 3],
+      ['a channel with unread messages', 2, 5],
+    ])(
+      'keeps %s unread when more messages arrive after the user left',
+      async (_, unreadOnOpen, unreadAfterLoad) => {
+        const testChannel = createUnloadedChannel({ unread: unreadOnOpen });
+        await testChannel.watch();
+        testChannel.watchStatus = ChannelWatchStatus.NotWatching;
+        const markRead = jest.spyOn(testChannel, 'markRead').mockResolvedValue({} as never);
+        const release = holdQueries(testChannel);
+        const { unmount } = renderComponent({ channel: testChannel });
+        await flush();
+        unmount();
+
+        createUnloadedChannel({ id: testChannel.id, unread: unreadAfterLoad });
+        await release();
+        await flush();
+        expect(testChannel.countUnread()).toBe(unreadAfterLoad);
+        expect(markRead).not.toHaveBeenCalled();
+      },
+    );
 
     it('does not mark it read when it has no unread messages', async () => {
       const testChannel = createUnloadedChannel();
