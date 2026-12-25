@@ -254,7 +254,7 @@ export type { AttachmentPickerContentProps } from './AttachmentPickerGenericCont
 export { AttachmentPickerGenericContent } from './AttachmentPickerGenericContent';
 
 export const AttachmentPickerContent = (props: AttachmentPickerContentProps) => {
-  const { height } = props;
+  const { height, width } = props;
   const { selectedPicker } = useAttachmentPickerState();
 
   // TODO V9: Think of a better way to do this. This is just a temporary fix.
@@ -264,7 +264,7 @@ export const AttachmentPickerContent = (props: AttachmentPickerContentProps) => 
   }
 
   if (lastSelectedPickerRef.current === 'images') {
-    return <AttachmentMediaPicker height={height} />;
+    return <AttachmentMediaPicker height={height} width={width} />;
   }
 
   if (lastSelectedPickerRef.current === 'files') {

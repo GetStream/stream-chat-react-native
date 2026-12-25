@@ -24,6 +24,7 @@ import { VideoAttachmentMetadataPill } from '../../../MessageInput/components/At
 
 type AttachmentPickerItemType = {
   asset: File;
+  containerWidth?: number;
 };
 
 /**
@@ -40,10 +41,10 @@ const useSelectedIndex = (isAsset: (attachment: LocalAttachment) => boolean) => 
 };
 
 const AttachmentVideo = (props: AttachmentPickerItemType) => {
-  const { asset } = props;
+  const { asset, containerWidth } = props;
   const { numberOfAttachmentPickerImageColumns } = useAttachmentPickerContext();
   const { ImageOverlaySelectedComponent } = useComponentsContext();
-  const contentWidth = useWindowContentWidth();
+  const contentWidth = useWindowContentWidth(containerWidth);
   const { t } = useTranslationContext();
   const { attachmentManager } = useMessageComposer();
   const { uploadNewFile } = useMessageInputContext();
@@ -114,7 +115,7 @@ const AttachmentVideo = (props: AttachmentPickerItemType) => {
 };
 
 const AttachmentImage = (props: AttachmentPickerItemType) => {
-  const { asset } = props;
+  const { asset, containerWidth } = props;
   const { numberOfAttachmentPickerImageColumns } = useAttachmentPickerContext();
   const { ImageOverlaySelectedComponent } = useComponentsContext();
   const {
@@ -123,7 +124,7 @@ const AttachmentImage = (props: AttachmentPickerItemType) => {
     },
   } = useTheme();
   const styles = useStyles();
-  const contentWidth = useWindowContentWidth();
+  const contentWidth = useWindowContentWidth(containerWidth);
   const { t } = useTranslationContext();
   const { uploadNewFile } = useMessageInputContext();
   const { attachmentManager } = useMessageComposer();
@@ -185,10 +186,10 @@ const AttachmentImage = (props: AttachmentPickerItemType) => {
   );
 };
 
-const AttachmentIosLimited = () => {
+const AttachmentIosLimited = ({ containerWidth }: { containerWidth?: number }) => {
   const { numberOfAttachmentPickerImageColumns } = useAttachmentPickerContext();
   const { icons } = useComponentsContext();
-  const contentWidth = useWindowContentWidth();
+  const contentWidth = useWindowContentWidth(containerWidth);
   const { t } = useTranslationContext();
   const size = contentWidth / (numberOfAttachmentPickerImageColumns || 3) - 2;
   const styles = useStyles();
@@ -211,19 +212,25 @@ const AttachmentIosLimited = () => {
   );
 };
 
-export const renderAttachmentPickerItem = ({ item }: { item: PhotoContentItemType }) => {
+export const renderAttachmentPickerItem = ({
+  containerWidth,
+  item,
+}: {
+  item: PhotoContentItemType;
+  containerWidth?: number;
+}) => {
   if (isIosLimited(item)) {
-    return <AttachmentIosLimited />;
+    return <AttachmentIosLimited containerWidth={containerWidth} />;
   }
   // `type` is a MIME type on native Android (such as `video/mp4`), `image` or `video` on native
   // iOS, and `photo` or `video` with Expo.
   const isVideoType = item.type?.includes('video');
 
   if (isVideoType) {
-    return <AttachmentVideo asset={item} />;
+    return <AttachmentVideo asset={item} containerWidth={containerWidth} />;
   }
 
-  return <AttachmentImage asset={item} />;
+  return <AttachmentImage asset={item} containerWidth={containerWidth} />;
 };
 
 const useStyles = () => {

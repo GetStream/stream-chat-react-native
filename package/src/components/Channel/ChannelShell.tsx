@@ -45,7 +45,6 @@ import {
 import { MessageInputHeightStore } from '../../state-store/message-input-height-store';
 import type { ReactionData } from '../../utils/utils';
 import { NotificationAnnouncer } from '../Accessibility/NotificationAnnouncer';
-import { AttachmentPicker } from '../AttachmentPicker/AttachmentPicker';
 import type { KeyboardCompatibleViewProps } from '../KeyboardCompatibleView/KeyboardCompatibleView';
 import { Emoji } from '../MessageMenu/EmojiPickerList';
 import { emojis } from '../MessageMenu/emojis';
@@ -106,6 +105,7 @@ export type ChannelConfigProps = Partial<
     | 'topInset'
     | 'disableAttachmentPicker'
     | 'shouldRenderAttachmentPicker'
+    | 'attachmentPickerPresentationStyle'
     | 'numberOfAttachmentPickerImageColumns'
     | 'numberOfAttachmentImagesToLoadPerCall'
   >
@@ -252,6 +252,7 @@ export const ChannelShell = (props: PropsWithChildren<ChannelShellProps>) => {
   const {
     disableAttachmentPicker = !isImageMediaLibraryAvailable(),
     shouldRenderAttachmentPicker = true,
+    attachmentPickerPresentationStyle = 'inline',
     additionalKeyboardAvoidingViewProps,
     additionalPressableProps,
     additionalTextInputProps,
@@ -348,7 +349,7 @@ export const ChannelShell = (props: PropsWithChildren<ChannelShellProps>) => {
     urlPreviewType = 'full',
   } = props;
 
-  const { KeyboardCompatibleView } = useComponentsContext();
+  const { AttachmentPicker, KeyboardCompatibleView } = useComponentsContext();
 
   const [messageInputHeightStore] = useState(() => new MessageInputHeightStore());
   const { bottomSheetRef, closePicker, openPicker } = useAttachmentPickerBottomSheet();
@@ -395,6 +396,7 @@ export const ChannelShell = (props: PropsWithChildren<ChannelShellProps>) => {
       disableAttachmentPicker,
       openPicker: handleOpenPicker,
       shouldRenderAttachmentPicker,
+      attachmentPickerPresentationStyle,
       topInset,
       numberOfAttachmentPickerImageColumns,
       attachmentPickerBottomSheetHeight,
@@ -408,6 +410,7 @@ export const ChannelShell = (props: PropsWithChildren<ChannelShellProps>) => {
       disableAttachmentPicker,
       handleOpenPicker,
       shouldRenderAttachmentPicker,
+      attachmentPickerPresentationStyle,
       topInset,
       numberOfAttachmentPickerImageColumns,
       attachmentPickerBottomSheetHeight,

@@ -1,5 +1,5 @@
 import type React from 'react';
-import type { TextInputProps } from 'react-native';
+import type { FlatListProps, TextInputProps } from 'react-native';
 
 import type { LocalMessage, UserResponse } from 'stream-chat';
 
@@ -27,6 +27,8 @@ import { VoiceRecordingTranscriptPending } from '../../components/Attachment/Voi
 import { VoiceRecordingTranscriptStatus } from '../../components/Attachment/VoiceRecordingTranscript/VoiceRecordingTranscriptStatus';
 import { VoiceRecordingTranscriptText } from '../../components/Attachment/VoiceRecordingTranscript/VoiceRecordingTranscriptText';
 import { VoiceRecordingTranscriptViewFullButton } from '../../components/Attachment/VoiceRecordingTranscript/VoiceRecordingTranscriptViewFullButton';
+import { AttachmentPicker } from '../../components/AttachmentPicker/AttachmentPicker';
+import type { PhotoContentItemType } from '../../components/AttachmentPicker/components/AttachmentMediaPicker/shared';
 import { AttachmentPickerContent } from '../../components/AttachmentPicker/components/AttachmentPickerContent';
 import { AttachmentPickerSelectionBar } from '../../components/AttachmentPicker/components/AttachmentPickerSelectionBar';
 import { ImageOverlaySelectedComponent } from '../../components/AttachmentPicker/components/ImageOverlaySelectedComponent';
@@ -37,6 +39,7 @@ import {
 } from '../../components/AutoCompleteInput/AutoCompleteSuggestionItem';
 import { AutoCompleteSuggestionList } from '../../components/AutoCompleteInput/AutoCompleteSuggestionList';
 import { InputView } from '../../components/AutoCompleteInput/InputView';
+import { BottomSheetFlatList } from '../../components/BottomSheetCompatibility/BottomSheetFlatList';
 import { ChannelDetailsContent } from '../../components/ChannelDetails/ChannelDetails';
 import {
   ChannelAddMembersButton,
@@ -438,12 +441,16 @@ export const defaultIcons = {
 /** The type of `defaultIcons`, which types the `icons` override slot. */
 export type IconsMap = typeof defaultIcons;
 
+const AttachmentMediaPickerList: AttachmentMediaPickerListComponent = BottomSheetFlatList;
+
 const components = {
   icons: defaultIcons,
   Attachment,
   AttachmentUploadIndicator,
   AttachButton,
+  AttachmentPicker,
   AttachmentPickerContent,
+  AttachmentMediaPickerList,
   AttachmentPickerSelectionBar,
   AttachmentUploadPreviewList,
   AudioAttachment,
@@ -685,6 +692,16 @@ export interface OptionalComponentOverrides {
   MessageText?: React.ComponentType<MessageTextProps>;
   PollContent?: React.ComponentType;
 }
+
+/**
+ * The media grid's list, typed against React Native's `FlatListProps` rather than the inferred
+ * `BottomSheetFlatList` props, so a plain `FlatList` can be passed as an override. A custom
+ * picker presents outside the Gorhom sheet, where `BottomSheetFlatList` does not apply; anything
+ * the sheet needs (such as `nestedScrollEnabled` on Android) is then the override's concern.
+ */
+export type AttachmentMediaPickerListComponent = React.ComponentType<
+  FlatListProps<PhotoContentItemType>
+>;
 
 /** The default component for every overridable slot, typed through `NormalizeComponents`. */
 export const DEFAULT_COMPONENTS: NormalizeComponents<typeof components> = components;

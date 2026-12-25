@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from 'react';
 import type React from 'react';
-import { Text } from 'react-native';
+import { FlatList, Text } from 'react-native';
+import { FlatList as GestureHandlerFlatList } from 'react-native-gesture-handler';
 
 import { render, renderHook } from '@testing-library/react-native';
 
@@ -16,6 +17,12 @@ const CustomMute = () => <Text>custom mute</Text>;
 const outerOverrides: ComponentOverrides = { Message: CustomMessage, SendButton: CustomSendButton };
 const innerOverrides: ComponentOverrides = { Message: InnerMessage };
 const iconOverrides: ComponentOverrides = { icons: { Mute: CustomMute } };
+// Typed assignments: a plain (or gesture-handler) FlatList must satisfy the
+// `AttachmentMediaPickerList` slot, whose default is Gorhom's `BottomSheetFlatList`.
+const rnFlatListOverrides: ComponentOverrides = { AttachmentMediaPickerList: FlatList };
+const gestureHandlerFlatListOverrides: ComponentOverrides = {
+  AttachmentMediaPickerList: GestureHandlerFlatList,
+};
 
 const Outer = ({ children }: PropsWithChildren) => (
   <WithComponents overrides={outerOverrides}>{children}</WithComponents>
@@ -29,6 +36,14 @@ const Nested = ({ children }: PropsWithChildren) => (
 
 const WithIcon = ({ children }: PropsWithChildren) => (
   <WithComponents overrides={iconOverrides}>{children}</WithComponents>
+);
+
+const WithRNFlatList = ({ children }: PropsWithChildren) => (
+  <WithComponents overrides={rnFlatListOverrides}>{children}</WithComponents>
+);
+
+const WithGestureHandlerFlatList = ({ children }: PropsWithChildren) => (
+  <WithComponents overrides={gestureHandlerFlatListOverrides}>{children}</WithComponents>
 );
 
 const renderTwoConsumers = (wrapper?: React.ComponentType<PropsWithChildren>) =>
@@ -68,6 +83,20 @@ describe('useComponentsContext', () => {
     expect(result.current.Message).toBe(InnerMessage);
     expect(result.current.SendButton).toBe(CustomSendButton);
     expect(result.current.TypingIndicator).toBe(DEFAULT_COMPONENTS.TypingIndicator);
+  });
+
+  it('accepts a plain react-native FlatList as the AttachmentMediaPickerList override', () => {
+    const { result } = renderHook(() => useComponentsContext(), { wrapper: WithRNFlatList });
+
+    expect(result.current.AttachmentMediaPickerList).toBe(FlatList);
+  });
+
+  it('accepts a gesture-handler FlatList as the AttachmentMediaPickerList override', () => {
+    const { result } = renderHook(() => useComponentsContext(), {
+      wrapper: WithGestureHandlerFlatList,
+    });
+
+    expect(result.current.AttachmentMediaPickerList).toBe(GestureHandlerFlatList);
   });
 
   it('keeps the other default icons when one icon is overridden', () => {

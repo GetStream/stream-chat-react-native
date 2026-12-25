@@ -1,6 +1,6 @@
 import type React from 'react';
 
-import { Alert, StyleSheet } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import type { Channel as ChannelType, StreamChat, UserResponse } from 'stream-chat';
@@ -91,6 +91,25 @@ describe('MessageComposer', () => {
     expect(paddings).toContain(300 + 80 + 16);
     expect(paddings).not.toContain(300 - 80 + 16);
   });
+
+  // A modal picker presents over the composer, so it must not displace it; the default inline
+  // sheet still does.
+  it.each(['inline', 'modal'] as const)(
+    'reserves composer space only for an inline picker (%s)',
+    (presentation) => {
+      attachmentPickerContextOverrides = {
+        attachmentPickerBottomSheetHeight: 333,
+        attachmentPickerPresentationStyle: presentation,
+        bottomInset: 0,
+      };
+      renderComponent({ channelProps: { channel }, client, props: {} });
+
+      const reservesPickerSpace = screen
+        .UNSAFE_getAllByType(View)
+        .some((view) => StyleSheet.flatten(view.props.style)?.paddingBottom === 333 + 16);
+      expect(reservesPickerSpace).toBe(presentation === 'inline');
+    },
+  );
 
   describe('measured height while the picker is open', () => {
     // Lays out the composer's measured view at `height` and returns the height it stored.

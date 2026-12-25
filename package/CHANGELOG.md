@@ -1,5 +1,25 @@
 # Change Log
 
+## [10.7.0](https://github.com/GetStream/stream-chat-react-native/compare/v10.6.0...v10.7.0) (2026-12-25)
+
+### Bug Fixes
+
+* check the edit and delete windows again when the action is sent ([#4101](https://github.com/GetStream/stream-chat-react-native/issues/4101)) ([7d0a2e0](https://github.com/GetStream/stream-chat-react-native/commit/7d0a2e0eaada98b2bb2243919a51795d2904bf64)), closes [#4057](https://github.com/GetStream/stream-chat-react-native/issues/4057) [GetStream/stream-chat-js#2080](https://github.com/GetStream/stream-chat-js/issues/2080) [GetStream/stream-chat-js#2080](https://github.com/GetStream/stream-chat-js/issues/2080)
+* hide mark as unread from users without the mark-read capability ([#4106](https://github.com/GetStream/stream-chat-react-native/issues/4106)) ([58cf389](https://github.com/GetStream/stream-chat-react-native/commit/58cf3896873cb235c6be7b7cfba50d953f6da345))
+* keep channel lists up to date while no ChannelList is mounted ([#4103](https://github.com/GetStream/stream-chat-react-native/issues/4103)) ([79d0152](https://github.com/GetStream/stream-chat-react-native/commit/79d0152d5aa9df4f395ae848b14f842bf751aaf3))
+* keep messages that arrive after leaving a channel offline unread ([#4107](https://github.com/GetStream/stream-chat-react-native/issues/4107)) ([d3f9607](https://github.com/GetStream/stream-chat-react-native/commit/d3f96074651f18475a2b16dbe10ba374017b982a))
+* only load the structuredClone polyfill when the runtime has none ([#4094](https://github.com/GetStream/stream-chat-react-native/issues/4094)) ([3a113a0](https://github.com/GetStream/stream-chat-react-native/commit/3a113a084dcd9136fd4cacda878ee7967385a8c7))
+
+### Features
+
+* add search for people, channels and messages ([#4104](https://github.com/GetStream/stream-chat-react-native/issues/4104)) ([3adf502](https://github.com/GetStream/stream-chat-react-native/commit/3adf5029e9278ff547687b8bbd83271d232ec806))
+* **attachment-picker:** add custom picker extension points ([#3940](https://github.com/GetStream/stream-chat-react-native/issues/3940)) ([016192f](https://github.com/GetStream/stream-chat-react-native/commit/016192ff8aebb7a149ecd7b4d70cdfa44c160234))
+* **attachment-picker:** add custom picker extension points ([#3940](https://github.com/GetStream/stream-chat-react-native/issues/3940)) ([1d5a2a3](https://github.com/GetStream/stream-chat-react-native/commit/1d5a2a347a03a61b9bd5f41df5bf8bd06167438c))
+* collection references on messages ([#4090](https://github.com/GetStream/stream-chat-react-native/issues/4090)) ([123aa69](https://github.com/GetStream/stream-chat-react-native/commit/123aa6974b480521423e5ba4adbd33dd3c45a1d5)), closes [GetStream/stream-chat-js#2074](https://github.com/GetStream/stream-chat-js/issues/2074)
+* drop the experimental label from stable features ([#4096](https://github.com/GetStream/stream-chat-react-native/issues/4096)) ([f9a4e98](https://github.com/GetStream/stream-chat-react-native/commit/f9a4e980637645c4dfe342446e66fa3761c010a2))
+* **MessageInput:** pause and resume voice recordings ([#4099](https://github.com/GetStream/stream-chat-react-native/issues/4099)) ([995fe41](https://github.com/GetStream/stream-chat-react-native/commit/995fe41a687ff38655ab7bf45debbf8c4d33666e))
+* **offline-support:** delete a rewound message range ([#4045](https://github.com/GetStream/stream-chat-react-native/issues/4045)) ([312313f](https://github.com/GetStream/stream-chat-react-native/commit/312313fbbf55c8a494261b51a6ea694042b81571)), closes [GetStream/stream-chat-js#2052](https://github.com/GetStream/stream-chat-js/issues/2052) [GetStream/stream-chat-js#2081](https://github.com/GetStream/stream-chat-js/issues/2081)
+
 ## [10.6.0](https://github.com/GetStream/stream-chat-react-native/compare/v10.5.0...v10.6.0) (2026-12-18)
 
 ### Bug Fixes

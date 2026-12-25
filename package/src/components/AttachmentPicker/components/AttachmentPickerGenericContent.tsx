@@ -46,6 +46,12 @@ const useStyles = () => {
 
 export type AttachmentPickerContentProps = {
   height?: number;
+  /**
+   * Width available to the picker content, when it is narrower than the window (for example a
+   * modal sheet centered on a tablet). The media picker derives its tile size from it; when
+   * omitted, the window width minus the horizontal safe area is used.
+   */
+  width?: number;
 };
 
 export type AttachmentPickerGenericContentProps = AttachmentPickerContentProps & {

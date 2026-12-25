@@ -1,6 +1,7 @@
 import { Profiler } from 'react';
+import { StyleSheet } from 'react-native';
 
-import { act, cleanup, render } from '@testing-library/react-native';
+import { act, cleanup, render, screen } from '@testing-library/react-native';
 import type { Channel, LocalImageAttachment, LocalVideoAttachment, StreamChat } from 'stream-chat';
 
 import { MessageComposerProvider } from '../../../../../contexts/messageComposerContext/MessageComposerContext';
@@ -87,5 +88,25 @@ describe('AttachmentPickerItem', () => {
     );
 
     expect(getByText('0:12')).toBeTruthy();
+  });
+
+  it('sizes a cell from the container width passed by the media picker', () => {
+    render(
+      <Chat client={chatClient}>
+        <MessageComposerProvider value={{ channel, thread: undefined }}>
+          {renderAttachmentPickerItem({
+            item: { name: 'photo.jpg', size: 1024, type: 'image/jpeg', uri: 'file://photo.jpg' },
+            containerWidth: 132,
+          })}
+        </MessageComposerProvider>
+      </Chat>,
+    );
+
+    const styles = screen.UNSAFE_root.findAll(
+      (node) => typeof node.type === 'string' && node.props.style !== undefined,
+    )
+      .map((node) => StyleSheet.flatten(node.props.style))
+      .filter(Boolean);
+    expect(styles).toContainEqual(expect.objectContaining({ height: 42, width: 42 }));
   });
 });

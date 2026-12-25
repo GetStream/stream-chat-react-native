@@ -1,15 +1,20 @@
 import type React from 'react';
+import { useImperativeHandle } from 'react';
 
 import { Text } from 'react-native';
+
+import type BottomSheet from '@gorhom/bottom-sheet';
 
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import type { Channel as ChannelType, StreamChat } from 'stream-chat';
 
-import { OverlayProvider } from '../../../contexts';
+import { OverlayProvider, useAttachmentPickerContext } from '../../../contexts';
+import { WithComponents } from '../../../contexts/componentsContext/ComponentsContext';
 import { useAttachmentPickerState } from '../../../hooks/useAttachmentPickerState';
 
 import { initiateClientWithChannels } from '../../../mock-builders/api/initiateClientWithChannels';
 import * as NativeHandler from '../../../native';
+import type { AttachmentPickerStore } from '../../../state-store/attachment-picker-store';
 import type { ChannelProps } from '../../Channel/Channel';
 import { Channel } from '../../Channel/Channel';
 import { Chat } from '../../Chat/Chat';
@@ -298,5 +303,80 @@ describe('AttachButton', () => {
     });
 
     expect(screen.queryByTestId('upload-file-touchable')).toBeNull();
+  });
+
+  it('renders a custom AttachmentPicker from WithComponents instead of the default sheet', async () => {
+    const CustomPicker = () => <Text>Custom attachment picker</Text>;
+    render(
+      <WithComponents overrides={{ AttachmentPicker: CustomPicker }}>
+        <OverlayProvider>
+          <Chat client={client}>
+            <Channel channel={channel} attachmentPickerPresentationStyle='modal'>
+              <AttachButton />
+            </Channel>
+          </Chat>
+        </OverlayProvider>
+      </WithComponents>,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('Custom attachment picker')).toBeTruthy();
+    });
+    expect(screen.queryByTestId('upload-file-touchable')).toBeNull();
+  });
+
+  it('opens and closes a custom AttachmentPicker through the bottom sheet ref', async () => {
+    jest.spyOn(NativeHandler, 'isImageMediaLibraryAvailable').mockImplementation(() => true);
+    const sheet = { close: jest.fn(), snapToIndex: jest.fn() };
+    let pickerStore: AttachmentPickerStore | undefined;
+    const CustomPicker = () => {
+      const { attachmentPickerStore, bottomSheetRef } = useAttachmentPickerContext();
+      pickerStore = attachmentPickerStore;
+      useImperativeHandle(bottomSheetRef, () => sheet as unknown as BottomSheet);
+      return null;
+    };
+    render(
+      <WithComponents overrides={{ AttachmentPicker: CustomPicker }}>
+        <OverlayProvider>
+          <Chat client={client}>
+            <Channel
+              attachmentPickerPresentationStyle='modal'
+              channel={channel}
+              focusInputOnPickerClose={false}
+            >
+              <AttachButton />
+              <SelectedPicker />
+            </Channel>
+          </Chat>
+        </OverlayProvider>
+      </WithComponents>,
+    );
+    await waitFor(() => expect(screen.getByTestId('attach-button')).toBeTruthy());
+
+    act(() => {
+      fireEvent.press(screen.getByTestId('attach-button'));
+    });
+    await waitFor(() => expect(screen.getByTestId('selected-picker')).toHaveTextContent('images'));
+    expect(sheet.snapToIndex).toHaveBeenCalledWith(0);
+
+    act(() => {
+      fireEvent.press(screen.getByTestId('attach-button'));
+    });
+    await waitFor(() => expect(screen.getByTestId('selected-picker')).toHaveTextContent('none'));
+    expect(sheet.close).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      fireEvent.press(screen.getByTestId('attach-button'));
+    });
+    await waitFor(() => expect(screen.getByTestId('selected-picker')).toHaveTextContent('images'));
+
+    act(() => pickerStore?.setSelectedPicker(undefined));
+    await waitFor(() => expect(screen.getByTestId('selected-picker')).toHaveTextContent('none'));
+
+    act(() => {
+      fireEvent.press(screen.getByTestId('attach-button'));
+    });
+    await waitFor(() => expect(sheet.snapToIndex).toHaveBeenCalledTimes(3));
+    expect(sheet.close).toHaveBeenCalledTimes(1);
   });
 });
