@@ -1,5 +1,7 @@
 # Change Log
 
+## [5.6.1](https://github.com/GetStream/stream-chat-react-native/compare/sampleapp@v5.6.0...sampleapp@v5.6.1) (2026-12-26)
+
 ## [5.6.0](https://github.com/GetStream/stream-chat-react-native/compare/sampleapp@v5.5.0...sampleapp@v5.6.0) (2026-12-25)
 
 ### Bug Fixes

@@ -1,5 +1,7 @@
 # Change Log
 
+## [10.7.1](https://github.com/GetStream/stream-chat-react-native/compare/v10.7.0...v10.7.1) (2026-12-26)
+
 ## [10.7.0](https://github.com/GetStream/stream-chat-react-native/compare/v10.6.0...v10.7.0) (2026-12-25)
 
 ### Bug Fixes
